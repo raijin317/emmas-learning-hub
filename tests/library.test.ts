@@ -169,6 +169,19 @@ describe('bringing lessons into the database', () => {
     renameSync(join(root, MATH), join(root, 'math/grade-1/math-g1-markets'));
     expect(await sync(2000)).toMatchObject({ changes: [], kept: ['math-g1-market'] });
     expect((await row('math-g1-market'))?.status).toBe('published');
+    edit('math/grade-1/math-g1-markets/lesson.json', t => t.slice(0, 300));
+    expect(await sync(3000)).toMatchObject({ changes: [], kept: ['math-g1-market'] });
+  });
+  test.each(['math/math-g1-market', 'english/grade-1/en-g1-farm/math-g1-market', 'math-g1-market'])('a lesson dragged to %s by mistake is reported and stays on the website', async place => {
+    await sync(1000);
+    renameSync(join(root, MATH), join(root, place));
+    expect(issues('math-g1-market')).toMatch(/Bài nằm sai chỗ/);
+    expect(await sync(2000)).toMatchObject({ changes: [], kept: ['math-g1-market'] });
+  });
+  test('a copy left in the wrong place does not hide the good lesson', async () => {
+    await sync(1000);
+    cpSync(join(root, MATH), join(root, 'math/copy'), { recursive: true });
+    expect(await sync(2000)).toMatchObject({ changes: [], same: 3, kept: [] });
   });
   test('new settings of a subject, program or set arrive too', async () => {
     await sync();

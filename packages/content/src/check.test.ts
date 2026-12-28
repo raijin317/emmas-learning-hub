@@ -48,6 +48,7 @@ describe('a lesson is refused when', () => {
     ['a game stop holds two games', 'math', l => { l.stops[5].activities.push({ ...l.stops[6].activities[0], id: 'more', template: 'bridge-builder', items: [1, 2, 3].map(n => ({ id: `m-${n}`, skill: 'math-add', prompt: { text: 'Xếp' }, pieces: ['1', '2', '3'] })) }); }, /chỉ có một trò chơi/],
 
     ['a longer note to check is left', 'math', l => { l.objective = 'Cộng trong 10 [Cần kiểm tra: số trang]'; }, /^objective: Còn chữ/],
+    ['a note to check has extra spaces', 'math', l => { l.objective = 'Cộng [ cần  kiểm tra ]'; }, /^objective: Còn chữ/],
     ['a note to check is left in the text', 'math', l => { l.curriculumRef.text = 'Cộng trong 10 [cần kiểm tra]'; }, /Còn chữ \[cần kiểm tra\]/],
     ['an English lesson speaks Vietnamese', 'eng', l => { act(l, 2).items[0].hints[0] = 'Con nghe lại nhé.'; }, /còn chữ tiếng Việt: "Con nghe lại nhé\."/],
     ['an English title is Vietnamese', 'eng', l => { l.title = 'Nông trại'; }, /^title: .*tiếng Việt/],
@@ -67,6 +68,7 @@ describe('a lesson is refused when', () => {
     ['the boat needs everything', 'eng', l => { act(l, 5).items[0].goal = ['cow', 'duck', 'hen', 'pig']; }, /không phải chọn/],
     ['the boat offers the same thing twice', 'eng', l => { act(l, 5).items[0].choices[0] = { text: 'hen', image: 'cow' }; }, /"hen" bị lặp/],
     ['two pairs show the same picture', 'eng', l => { act(l, 6).items[1].b.image = 'cow'; }, /"hình cow" có ở hai cặp/],
+    ['two pairs have the same name for screen readers', 'eng', l => { act(l, 6).items[1].b.text = 'picture of a cow'; }, /"picture of a cow" có ở hai cặp/],
     ['two pairs differ only in capital letters', 'eng', l => { act(l, 6).items[1].a.text = 'Cow'; }, /"cow" có ở hai cặp/],
     ['two pairs of a practice show the same picture', 'viet', l => { act(l, 2, 1).items[1].b.image = 'boat'; }, /"hình boat" có ở hai cặp/],
     ['there is nothing to put in order', 'eng', l => { act(l, 4).items[0].pieces = ['moo', 'moo']; }, /không có gì để xếp/],
@@ -115,7 +117,7 @@ describe('a good lesson is not refused because of', () => {
     expect(messages('viet', x => { act(x, 6).items[0].quote = 'Bà và bé đi đò.'.normalize('NFD'); })).toEqual([]);
   });
   test('the two spellings of one syllable', () => {
-    for (const [a, b] of [['hoà', 'hòa'], ['khoẻ', 'khỏe'], ['thuỷ', 'thủy'], ['HOẠ', 'họa']] as const) expect(syllables(a)).toEqual(syllables(b));
+    for (const [a, b] of [['hoà', 'hòa'], ['khoẻ', 'khỏe'], ['hoã', 'hõa'], ['thuỷ', 'thủy'], ['HOẠ', 'họa']] as const) expect(syllables(a)).toEqual(syllables(b));
     expect(syllables('quý hoàn ngoài thuyền')).toEqual(['quý', 'hoàn', 'ngoài', 'thuyền']);
     expect(messages('viet', l => { act(l, 1).words[6] = word('hòa'); act(l, 5).sentences[2] = 'Bé có cá hoà.'; act(l, 3).sentences[2].text = 'Bé có cá hoà.'; act(l, 6).items.pop(); })).toEqual([]);
   });
@@ -171,13 +173,25 @@ describe('early reading', () => {
     expect(messages('viet', () => {}, { learnt: before }).join()).toMatch(/dạy 0 từ mới/);
     expect(messages('viet', l => { act(l, 1).words.push(word('gà')); }, { learnt: new Map([['gà', 'vi-pre-animals']]) })).toEqual([]);
   });
+  test('a word of two syllables is remembered as one word', () => {
+    const l = lesson('viet'); act(l, 1).words[6] = word('con mèo');
+    expect(taught(l as Lesson)).toEqual(expect.arrayContaining(['con mèo', 'con', 'mèo']));
+    const learnt = new Map(taught(l as Lesson).map(w => [w, 'vi-pre-animals']));
+    expect(messages('viet', x => { act(x, 1).words = ['con mèo', 'Con Mèo', 'gà'].map(word); }, { learnt }).join()).toMatch(/dạy 1 từ mới/);
+  });
+  test('a sentence with a gap to fill uses known words only', () => {
+    const fill = (before: string) => (l: Loose) => { l.stops[4].activities.push({ id: 'fill', type: 'drag-drop', instruction: { text: 'Con điền từ nhé.' }, items: [{ id: 'fill-1', skill: 'vi-sentence', before, after: 'to.', pieces: ['cá', 'cò'], answer: 'cá', hints: ['Con đọc lại nhé.'] }] }); };
+    expect(messages('viet', fill('Cò có'))).toEqual([]);
+    expect(messages('viet', fill('Cò có'.normalize('NFD')))).toEqual([]);
+    expect(messages('viet', fill('Cò ăn')).join()).toMatch(/từ bé chưa học: ăn\./);
+  });
   test('one card or new word is one word, one line is one sentence', () => {
     expect(messages('viet', l => { act(l, 1).words[6].text = 'nhỏ xíu xiu'; }).join()).toMatch(/"nhỏ xíu xiu" có 3 tiếng, mỗi từ chỉ có 1–2 tiếng/);
     expect(messages('viet', l => { act(l, 1).words[6].text = '?!'; }).join()).toMatch(/"\?!" có 0 tiếng/);
     expect(messages('viet', l => { l.newWords[2] = { text: 'có mua bán chạy nhảy', note: 'x' }; }).join()).toMatch(/có 5 tiếng/);
     expect(messages('viet', l => { act(l, 5).sentences[2] = 'Bé có cá. Cá nhỏ.'; act(l, 6).items.pop(); }).join()).toMatch(/"Bé có cá\. Cá nhỏ\." có 2 câu/);
     expect(messages('viet', l => { act(l, 3).sentences[2].text = 'Bé có cá! Cá nhỏ.'; }).join()).toMatch(/^stops\.3\.activities\.0\.sentences\.2: .*có 2 câu/);
-    for (const [text, n] of [['Bà đi đò.', 1], ['Bà đi đò', 1], ['“Bà ơi!” Bé gọi.', 2], ['Mẹ ơi... Bé đây!', 2], ['', 0]] as const) expect(countSentences(text), text).toBe(n);
+    for (const [text, n] of [['Bé có cá... nhỏ.', 1], ['“Cá to!” – bé có cá.', 1], ['Bé có cá.Cá nhỏ.', 2], ['Bé có cá\nCá nhỏ', 2], ['«Bà ơi!» Bé gọi.', 2], ['Mẹ ơi… Bé đây!', 2], ['Bà đi đò.', 1], ['Bà đi đò', 1], ['“Bà ơi!” Bé gọi.', 2], ['Mẹ ơi... Bé đây!', 2], ['', 0]] as const) expect(countSentences(text), text).toBe(n);
   });
   test('2 to 4 questions about the passage, with pictures for the youngest', () => {
     expect(messages('viet', l => { act(l, 6).items.splice(1); }).join()).toMatch(/Hiểu bài có 1 câu chọn đáp án, cho phép 2–4 câu/);
@@ -185,6 +199,7 @@ describe('early reading', () => {
     expect(messages('viet', l => { l.stops[6].activities = [{ id: 'talk', type: 'open-question', instruction: { text: 'Con thích gì?' } }]; l.skillTags.pop(); }).join()).toMatch(/có 0 câu/);
     const noPicture = (l: Loose) => { delete act(l, 6).items[1].options[2].images; };
     expect(messages('viet', noPicture).join()).toMatch(/"Cò có gì\?" có lựa chọn chưa có hình/);
+    expect(messages('viet', l => { act(l, 6).items[1].options[2].images = ['boat']; }).join()).toMatch(/hai lựa chọn cùng hình "boat"/);
     const older = PLACES.viet.program, reading = { ...older.reading!, pictureAnswers: false };
     expect(messages('viet', noPicture, { program: { ...older, reading } })).toEqual([]);
   });

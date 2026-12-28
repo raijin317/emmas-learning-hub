@@ -1,10 +1,10 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-28 22:56 | Ghi bởi: Raijin
+Cập nhật: 2026-12-28 23:09 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
 - Bước root-new: Đã qua Cổng duyệt 3 (người dùng duyệt Phase 1 ngày 2026-12-28, gộp Cổng 2 và 3)
-- Giai đoạn: Phase 2, lát 2.1 đến 2.4 xong, đang kiểm tra cuối phase | Trạng thái: ĐANG LÀM
+- Giai đoạn: Phase 2, lát 2.1 đến 2.4 xong và đã thẩm định ĐẠT | Trạng thái: CHỜ NGHIỆM THU, chờ đồng ý làm lát 2.5
 
 ## Quyết định vòng 3 (người dùng chốt 2026-12-27)
 - Hình chibi: vẽ bằng SVG có chuyển động ngay trong code. Thay cho hướng skill "ve-chibi-hoat-hinh" + Canva, nên việc đó KHÔNG còn bị chặn.
@@ -28,7 +28,7 @@ Cập nhật: 2026-12-28 22:56 | Ghi bởi: Raijin
 
 - 2.4 Schema, luật kiểm tra bài, đối chiếu từ đã học, đồng bộ vào database trên máy, 3 bài mẫu dạng dữ liệu, lệnh demo. 112 test, 13 test bấm thử
 
-## Kiểm tra cuối Phase 2 (đang làm)
+## Kiểm tra cuối Phase 2 (xong)
 - [x] npm run check 2 lần liên tiếp: 112 test, 13 test bấm thử, đều qua
 - [x] Thử truy cập trái quyền trên mọi đường dẫn server: 107 kiểu, 0 lọt
 - [x] root-reviewer vòng 1: CHƯA ĐẠT. Phân quyền và đăng nhập đạt, không có lỗi chặn; 8 lỗi nên sửa ở kiểm tra bài, đồng bộ và test
@@ -36,12 +36,14 @@ Cập nhật: 2026-12-28 22:56 | Ghi bởi: Raijin
 - [x] Sửa lỗi nhỏ: mật khẩu bị cắt khoảng trắng, trùng mã bài, đếm bài đã gỡ, café, hòa/hoà, chữ dấu tách rời, luật chưa có test
 - [x] Phá thử 81 chỗ trong luật kiểm tra bài, đồng bộ và server: test phát hiện cả 81
 - [x] Chạy lại trên bản đã sửa: npm run check 2 lần đều qua (142 test, 13 test bấm thử); 107 kiểu truy cập trái quyền, 0 lọt
-- [ ] root-reviewer vòng 2 (vòng cuối): ĐANG CHẠY
-- [ ] Cập nhật PLAN, PROGRESS, README, PROJECTS
+- [x] root-reviewer vòng 2 (vòng cuối): ĐẠT. Đã sửa thêm các lỗi nhỏ, npm run check 2 lần đều qua (150 test, 13 test bấm thử)
+- [x] Cập nhật PLAN, PROGRESS, README, PROJECTS
 
 ## Nếu bị ngắt giữa chừng
-- Commit ổn định gần nhất: xem git log, commit "feat(2.4)"
+- Commit ổn định gần nhất: xem git log, commit mới nhất
 - Lịch sử vòng 1 và 2 của prototype (3 commit, mới nhất d503a6a) chỉ có ở D:\Project_Workspace\00_Claude_Code\emmas-learning-hub. Không xóa thư mục đó khi người dùng chưa quyết định.
 
 ## Đang chờ người dùng
-- Lát 2.5 (deploy thử): cần tài khoản Cloudflare và người dùng đồng ý riêng
+- Nghiệm thu lát 2.1 đến 2.4
+- Lát 2.5 (deploy thử): cần tài khoản Cloudflare và người dùng đồng ý riêng. Việc phải làm: tạo D1, khóa bí mật, library:publish, giới hạn số lần gọi /api/login
+- Có giới hạn số lần đoán mật khẩu của bé theo ngày không (BACKLOG)

@@ -3,8 +3,8 @@ const oneSpelling = (syllable: string) => syllable.normalize('NFD').replace(/(?<
 /** The syllables of a text, in lower case and without punctuation: "Bà và bé đi đò." -> bà, và, bé, đi, đò. */
 export const syllables = (text: string): string[] => (text.normalize('NFC').toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []).map(oneSpelling);
 
-/** How many sentences a text holds, counted by their closing marks. */
-export const countSentences = (text: string): number => text.split(/[.!?…]+["”’)]*(?=\s|$)/u).filter(part => syllables(part).length).length;
+/** How many sentences a text holds. A closing mark only ends a sentence when a capital letter follows: "Bé có cá... nhỏ." is one sentence. */
+export const countSentences = (text: string): number => text.split(/[.!?…]+["”’»)]*\s*(?=["“‘«(–—-]*\s*\p{Lu})|\n/u).filter(part => syllables(part).length).length;
 
 /* English words that keep their accents. */
 const BORROWED = /(?<!\p{L})(caf[ée]s?|cr[êe]pes?|pur[ée]es?|d[ée]cor)(?!\p{L})/giu;

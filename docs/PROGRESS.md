@@ -1,12 +1,12 @@
 # Tiến độ: Emma's Learning Hub
 
-Cập nhật: 2026-12-28 22:07
+Cập nhật: 2026-12-28 23:09
 
 | Phase | Trạng thái |
 |---|---|
 | 0. Làm rõ | Xong |
 | 1. Kế hoạch và prototype | **Xong, bạn duyệt ngày 2026-12-28** |
-| 2. Nền tảng | Đã cài 11 công cụ dùng trên máy. Chờ bạn duyệt 7 thư viện chạy trên website thật để làm lát 2.1 |
+| 2. Nền tảng | Lát 2.1 đến 2.4 xong trên máy, chờ bạn nghiệm thu. Lát 2.5 (deploy thử) chờ bạn đồng ý |
 | 3. Giao diện học sinh | Chưa bắt đầu |
 | 4. Giao diện phụ huynh | Chưa bắt đầu |
 | 5. Skill create-lesson và 6 bài mẫu | Chưa bắt đầu |
@@ -100,3 +100,19 @@ Cập nhật: 2026-12-28 22:07
 ## Việc tiếp theo
 1. Bạn duyệt 7 thư viện chạy trên website thật (PLAN.md mục 14, phần "Cần cài ở Phase 2").
 2. Phase 2, lát 2.1: khởi tạo project.
+
+## Phase 2 (2026-12-28)
+- **2.1 Khung project:** React, Hono, D1 chạy trên máy như trên Cloudflare; CLAUDE.md, PROCESS.md.
+- **2.2 Database:** đủ các bảng ở PLAN mục 4; lệnh `create-parent`.
+- **2.3 Đăng nhập, phân quyền:** khóa 15 phút sau 5 lần sai; dữ liệu tách theo gia đình; màn chọn vai trò và đăng nhập.
+- **2.4 Kho bài học:** luật kiểm tra bài, đối chiếu từ đã học, đồng bộ vào database trên máy; ba bài mẫu dạng dữ liệu trong `library/`; lệnh `demo`.
+
+### Đã kiểm tra trên bản cuối
+- `npm run check` 2 lần liên tiếp: 150 test, 13 test bấm thử, đều qua. Màn hình 320, 375, 768, 1440px: không tràn ngang, nút từ 48px.
+- 107 kiểu truy cập trái quyền vào server: không kiểu nào lọt.
+- Cố tình phá 82 chỗ trong luật kiểm tra bài, đồng bộ và server: test phát hiện cả 82.
+- root-reviewer vòng 1: chưa đạt, 8 lỗi nên sửa, không có lỗi chặn. Vòng 2: **đạt**. Sau vòng 2, Raijin sửa thêm các lỗi nhỏ và tự kiểm tra lại, không thẩm định lần 3 vì quy trình giới hạn 2 lần.
+
+### Chưa kiểm tra
+- Cloudflare thật, iPad, Android. Cookie đăng nhập chỉ chạy qua https, nên chưa đăng nhập được từ iPad vào bản trên máy.
+- Tên riêng có dấu như "José" trong bài Tiếng Anh vẫn bị từ chối.

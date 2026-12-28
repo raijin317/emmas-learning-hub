@@ -97,7 +97,7 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
   });
 
   /* ----- wording, time, age ----- */
-  for (const [where, value] of texts(lesson)) if (/\[\s*cần kiểm tra/iu.test(value)) say(where, 'Còn chữ [cần kiểm tra]');
+  for (const [where, value] of texts(lesson)) if (/\[\s*cần\s+kiểm\s+tra/iu.test(value)) say(where, 'Còn chữ [cần kiểm tra]');
   if (subject.uiLanguage === 'en') for (const [where, value] of texts({ title: lesson.title, newWords: lesson.newWords, stops: lesson.stops })) if (looksVietnamese(value)) say(where, `Bài Tiếng Anh còn chữ tiếng Việt: "${value}"`);
   if (lesson.durationMinutes > program.maxMinutes) say('durationMinutes', `Bài dài ${lesson.durationMinutes} phút, chương trình ${program.names.vi} chỉ cho tối đa ${program.maxMinutes} phút`);
   if (lesson.ages[0] < program.ages[0] || lesson.ages[1] > program.ages[1]) say('ages', `Độ tuổi phải nằm trong ${program.ages.join('–')} tuổi`);
@@ -109,9 +109,9 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
 
 type Say = (where: string, message: string) => void;
 function checkActivity(a: Activity, at: string, say: Say) {
-  /* The child sees the picture when there is one, otherwise the text. */
+  /* The child sees the picture when there is one; a screen reader reads the text. Neither may come twice. */
   const pairs = (items: { a: { text: string; image?: string | null }; b: { text: string; image?: string | null } }[]) => {
-    for (const side of ['a', 'b'] as const) for (const look of repeated(items.map(i => (i[side].image ? `hình ${i[side].image}` : i[side].text.toLowerCase())))) say(at, `"${look}" có ở hai cặp, bé sẽ không biết nối cặp nào`);
+    for (const side of ['a', 'b'] as const) for (const look of [...repeated(items.map(i => i[side].text.toLowerCase())), ...repeated(items.flatMap(i => (i[side].image ? [`hình ${i[side].image}`] : [])))]) say(at, `"${look}" có ở hai cặp, bé sẽ không biết nối cặp nào`);
   };
   /* The same piece may come twice ("The cow sees the cow"); the player compares what is written on it. */
   const ordered = (items: { pieces: string[] }[]) => items.forEach((item, n) => { if (new Set(item.pieces).size < 2) say(`${at}.items.${n}`, 'Các mảnh giống hệt nhau nên không có gì để xếp'); });
@@ -211,6 +211,7 @@ function checkReading(lesson: Lesson, limits: NonNullable<Program['reading']>, l
     const questions = stop.activities.flatMap(a => (a.type === 'choose' ? a.items : []));
     if (!inRange(questions.length, limits.questions)) say(`stops.${s}`, `Phần Hiểu bài có ${questions.length} câu chọn đáp án, cho phép ${limits.questions.join('–')} câu`);
     if (limits.pictureAnswers) for (const q of questions) if (q.options.some(o => !o.images)) say(`stops.${s}`, `Câu "${q.prompt.text}" có lựa chọn chưa có hình. Bé tiền tiểu học cần hình để chọn`);
+    if (limits.pictureAnswers) for (const q of questions) for (const look of repeated(q.options.flatMap(o => (o.images ? [o.images.join(', ')] : [])))) say(`stops.${s}`, `Câu "${q.prompt.text}" có hai lựa chọn cùng hình "${look}"`);
   });
   const news = lesson.newWords ?? [];
   if (news.length > limits.maxNewWords) say('newWords', `Có ${news.length} từ mới, tối đa ${limits.maxNewWords}`);

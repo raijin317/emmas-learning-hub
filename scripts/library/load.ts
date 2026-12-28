@@ -1,6 +1,6 @@
 /* Reads library/ and checks everything in it. Nothing is changed here. */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, dirname, join, relative, sep } from 'node:path';
 import type { z } from 'zod';
 import { checkLesson, LessonSet, parse, Program, Subject, taught, wordTable, type Issue, type Lesson } from '#content';
 import { Art } from '#art';
@@ -18,6 +18,8 @@ export interface Library {
 }
 
 const foldersIn = (dir: string) => readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory() && !/^[._]/.test(d.name)).map(d => d.name).sort();
+/** What a lesson file calls itself, even when the rest of it cannot be read. */
+const ownIdOf = (file: string) => (existsSync(file) ? /"id"\s*:\s*"([^"]*)"/.exec(readFileSync(file, 'utf8'))?.[1] ?? null : null);
 function readJson(file: string): { data: unknown; issues: Issue[] } {
   if (!existsSync(file)) return { data: null, issues: [{ where: 'cả file', message: 'Chưa có file này' }] };
   try { return { data: JSON.parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')), issues: [] }; }
@@ -57,8 +59,8 @@ export function loadLibrary(root = 'library'): Library {
       const learnt = new Map<string, string>(), orders = new Map<number, string>();
       const files = foldersIn(join(root, subjectId, programId)).map(id => {
         const folder = join(root, subjectId, programId, id), raw = readJson(join(folder, 'lesson.json'));
-        const { order, id: ownId } = (raw.data ?? {}) as { order?: unknown; id?: unknown };
-        return { id, folder, raw, order: Number(order) || 0, ownId: typeof ownId === 'string' ? ownId : null };
+        const { order, id: named } = (raw.data ?? {}) as { order?: unknown; id?: unknown };
+        return { id, folder, raw, order: Number(order) || 0, ownId: typeof named === 'string' ? named : ownIdOf(join(folder, 'lesson.json')) };
       }).sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1));
 
       for (const { id, folder, raw, order, ownId } of files) {
@@ -85,6 +87,12 @@ export function loadLibrary(root = 'library'): Library {
         if (!entry.issues.length) for (const word of taught(lesson)) if (!learnt.has(word)) learnt.set(word, id);
       }
     }
+  }
+  /* A lesson dragged to the wrong place is a mistake to report, not a lesson that was removed. */
+  for (const file of readdirSync(root, { recursive: true, encoding: 'utf8' }).filter(f => basename(f) === 'lesson.json').sort()) {
+    const steps = relative(root, join(root, dirname(file))).split(sep);
+    if (steps.length === 3 || steps.some(step => /^[._]/.test(step))) continue;
+    library.lessons.push({ id: basename(dirname(file)), ownId: ownIdOf(join(root, file)), folder: join(root, dirname(file)), lesson: null, words: [], issues: [{ where: 'thư mục', message: 'Bài nằm sai chỗ, phải là library/<môn>/<chương trình>/<mã bài>/lesson.json' }] });
   }
   return library;
 }
