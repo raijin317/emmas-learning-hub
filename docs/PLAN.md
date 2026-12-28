@@ -140,11 +140,12 @@ emmas-learning-hub/
 | `PUT /api/student/rounds/:id` | Lưu một lượt học |
 | `GET /api/audio/:hash` | File thu âm |
 
-- **Lưu một lượt học:** trình duyệt luôn gửi trọn lượt học, nên mất mạng rồi gửi lại không ghi trùng. Kỹ năng và loại câu lấy từ bài, không lấy từ trình duyệt. Mất mạng thì kết quả nằm chờ trên máy đó, có mạng thì tự gửi. Cùng một bài mở ở hai tab thì kết quả hai tab được gộp lại, không tab nào ghi đè tab kia.
+- **Lưu một lượt học:** trình duyệt luôn gửi trọn lượt học, nên mất mạng rồi gửi lại không ghi trùng. Kỹ năng và loại câu lấy từ bài, không lấy từ trình duyệt. Mất mạng thì kết quả nằm chờ trên máy đó, có mạng thì tự gửi. 
+- **Mỗi bài chỉ có một lượt đang học dở:** cùng một bài mở ở hai tab hoặc hai máy thì kết quả được gộp vào lượt đang dở, không nơi nào ghi đè hay che mất nơi kia. Server trả về mã lượt và các chặng đã xong để màn hình của bé theo kịp.
 - **Đồng hồ máy sai giờ:** mỗi lượt gửi kèm giờ hiện tại của máy (`sentAt`). Lệch từ 1 phút trở lên thì server chỉnh lại mọi mốc giờ của lượt đó.
 - **Học xong bài:** trình duyệt báo `finished` khi bé tới chặng cuối. Bài được thêm chặng lúc bé đang học thì bé vẫn nhận cúp.
 - **Mạng treo:** mỗi yêu cầu chờ tối đa 12 giây. Chuyển màn chỉ chờ lưu tối đa 2,5 giây, phần chưa lưu được gửi sau.
-- **Anh chị em dùng chung máy:** mỗi lượt gửi kèm mã của bé. Bé khác đang đăng nhập thì server từ chối (mã 409 `other-child`), kết quả chờ đến khi đúng bé đó đăng nhập lại.
+- **Anh chị em dùng chung máy:** mỗi lượt gửi kèm mã của bé. Bé khác đang đăng nhập thì server từ chối (mã 409 `other-child`), kết quả chờ đến khi đúng bé đó đăng nhập lại. Phụ huynh đăng nhập ở tab khác thì trang của bé chuyển sang trang phụ huynh, kết quả cũng được giữ lại.
 
 ### Bảo mật
 - Mỗi yêu cầu lấy vai trò và gia đình từ phiên đăng nhập ở server, không tin dữ liệu trình duyệt gửi lên. Truy vấn nào về học sinh cũng kèm điều kiện `family_id`.

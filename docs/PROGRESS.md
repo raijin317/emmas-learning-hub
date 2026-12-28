@@ -137,8 +137,17 @@ Cập nhật: 2026-12-29 00:59
   - máy có đồng hồ chậm bị mất tiến độ khi học lại bài cũ;
   - mạng treo lúc lưu làm kẹt màn hình và có thể đăng xuất nhầm bé khác.
 - Kiểm tra toàn bộ sau khi sửa: lượt đầu không đạt. Có 1 lỗi thật (file thu âm bị thiếu thì giọng máy đọc câu đó hai lần) và 3 chỗ sai trong test. Đã sửa hết. Sau đó `npm run check` đạt 2 lần liên tiếp: 223 test, 53 test bấm thử.
-- Sau khi sửa: tấn công thử từ ngoài 195 lượt, không lượt nào lọt. Cố ý làm hỏng 92 chỗ trong phần lưu tiến độ, test bắt được 91; chỗ còn lại không làm thay đổi kết quả. Hai bộ thử này là công cụ tạm, không nằm trong repo.
+- root-reviewer vòng 2: 10 lỗi cũ đã hết, nhưng **vẫn chưa đạt** vì có 2 lỗi nên sửa và 3 lỗi nhỏ, không có lỗi chặn. Đã sửa cả 5:
+  - bài mở sẵn ở máy hoặc tab thứ hai, bấm bắt đầu thì che mất tiến độ đang có;
+  - phần trình duyệt đối chiếu mã của bé chưa có test;
+  - mạng chậm có thể trả về bản cũ ngay sau khi lưu;
+  - phụ huynh đăng nhập ở tab khác thì bé thấy báo lỗi mạng sai;
+  - trình duyệt hết chỗ lưu thì các chặng sau không được gửi.
+- **Chưa có thẩm định độc lập lần 3** cho phần sửa sau vòng 2, vì quy trình giới hạn 2 vòng. Raijin tự kiểm tra: chạy lại script của người thẩm định, thấy hết mất tiến độ (hai tab giữ đủ 4 chặng, hai máy giữ đủ 7 chặng); bỏ thử từng phần sửa ở trình duyệt thì test báo lỗi cả 5 lần.
+- Trên bản cuối: `npm run check` đạt 2 lần liên tiếp: 228 test, 56 test bấm thử.
+- Trên bản cuối: tấn công thử từ ngoài 195 lượt, không lượt nào lọt. Cố ý làm hỏng 109 chỗ trong phần lưu tiến độ, test bắt được 108; chỗ còn lại không làm thay đổi kết quả. Các bộ thử này là công cụ tạm, không nằm trong repo.
 - Giọng tiếng Anh thật của Edge đọc hết một bài, không treo.
 
 ### Chưa kiểm tra
 - Giọng tiếng Việt thật (bản Edge do công cụ test mở không có), chất lượng giọng, iPad, iPhone, Android, và Cloudflare thật.
+- Máy sai giờ trong lúc mất mạng rồi tự chỉnh lại đúng trước khi gửi: server không biết giờ từng sai nên có thể ghi sai giờ học.

@@ -1,10 +1,10 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 06:42 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 06:58 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
 - Bước root-new: Đã qua Cổng duyệt 3 (người dùng duyệt Phase 1 ngày 2026-12-28, gộp Cổng 2 và 3)
-- Giai đoạn: Phase 3, lát 3.1 đến 3.6 đã viết xong và chạy được | Trạng thái: ĐANG KIỂM TRA CUỐI GIAI ĐOẠN. Phase 2 (2.1 đến 2.4) người dùng đã nghiệm thu 2026-12-28
+- Giai đoạn: Phase 3, lát 3.1 đến 3.6 đã xong | Trạng thái: CHỜ NGƯỜI DÙNG NGHIỆM THU. Chưa bắt đầu Phase 4. Phase 2 (2.1 đến 2.4) người dùng đã nghiệm thu 2026-12-28
 
 ## Quyết định vòng 3 (người dùng chốt 2026-12-27)
 - Hình chibi: vẽ bằng SVG có chuyển động ngay trong code. Thay cho hướng skill "ve-chibi-hoat-hinh" + Canva, nên việc đó KHÔNG còn bị chặn.
@@ -28,14 +28,11 @@ Cập nhật: 2026-12-29 06:42 | Ghi bởi: Raijin
 - Web: apps/web/src/learn (round.ts trạng thái một lượt học, outbox.ts giữ tạm khi mất mạng, voice.ts giọng đọc, words.ts lời giao diện, trophies.ts cúp) và learn/activities (learn, reading, practice, games, finish)
 - Thêm bài mẫu thứ 4 "Câu đủ 10 con cá" (library/math/grade-1/math-g1-ten) để có game bắc cầu. Phải nói rõ với người dùng khi báo cáo
 
-## Còn lại của Phase 3
-1. XONG: root-reviewer lần 1 CHƯA ĐẠT (4 lỗi nên sửa, 6 lỗi nhỏ). Đã sửa cả 10, thêm test, tấn công thử lại 195 lượt, làm hỏng thử 92 chỗ. Chi tiết ở PROGRESS.md
-2. XONG: `npm run check` đạt 2 lần liền trên commit d2a6a1e: 223 test, 53 test bấm thử. Lượt chạy trước đó (babd00f) không đạt; đã sửa 1 lỗi thật và 3 chỗ sai trong test, chi tiết ở PROGRESS.md
-3. root-reviewer lần 2 (lần cuối): 10 lỗi cũ đã hết, nhưng CHƯA ĐẠT vì 2 lỗi nên sửa, 3 lỗi nhỏ. Đã sửa code cả 5 và có test đơn vị; ĐANG viết test bấm thử, sau đó Raijin tự kiểm tra:
-   - M1: cùng bài mở sẵn (chưa bắt đầu) ở tab hoặc máy thứ hai, bấm bắt đầu thì tạo lượt mới và che mất lượt đang học dở. Sửa: máy hỏi lại server trước khi tạo lượt; server gộp lượt lạ vào lượt đang dở
-   - M2: phần trình duyệt đối chiếu mã của bé chưa có test
-   - N1: mạng chậm có thể nhận bản cũ của bài ngay sau khi lưu; N2: phụ huynh đăng nhập ở tab khác thì bé thấy báo lỗi mạng sai; N3: bộ nhớ trình duyệt đầy thì chặng sau không được gửi
-4. Cập nhật PROJECTS.md; commit trên máy; báo cáo và dừng chờ nghiệm thu
+## Kiểm tra cuối Phase 3
+1. root-reviewer lần 1: chưa đạt, 10 lỗi, đã sửa hết. Lần 2 (lần cuối theo quy trình): 10 lỗi cũ đã hết, chưa đạt vì 5 lỗi khác, đã sửa hết
+2. Phần sửa sau lần 2 do Raijin tự kiểm tra, CHƯA có thẩm định độc lập. Cách kiểm tra ghi ở PROGRESS.md
+3. `npm run check` trên bản cuối (commit 453c880) đạt 2 lần liền: 228 test, 56 test bấm thử
+4. Còn lại: người dùng nghiệm thu, rồi mới sang Phase 4 (khu phụ huynh)
 
 ## Nếu bị ngắt giữa chừng
 - Commit ổn định gần nhất: xem git log, commit mới nhất
