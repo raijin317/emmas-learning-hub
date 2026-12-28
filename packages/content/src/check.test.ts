@@ -78,6 +78,7 @@ describe('a lesson is refused when', () => {
     ['a tray is already full', 'math', l => { act(l, 4).items[0].have = 9; }, /have phải nhỏ hơn total/],
     ['there is nothing to listen to', 'eng', l => { delete act(l, 2).items[0].prompt.speech; }, /cần speech hoặc audio/],
     ['a word hides at two places in a scene', 'eng', l => { act(l, 0).spots[1].word = 'cow'; }, /"cow" có ở hai chỗ/],
+    ['a word is too long for a lantern', 'eng', l => { act(l, 6).items[1].a.text = 'chameleon'; }, /"chameleon" quá dài để viết trên đèn lồng/],
     ['two pairs have the same answer', 'math', l => { act(l, 6).items[1].b.text = '5'; }, /"5" có ở hai cặp/],
     ['the frog jumps past the line', 'math', l => { act(l, 3).by = 5; }, /tia số chỉ có đến 10/],
     ['a quote is not in the passage', 'viet', l => { act(l, 6).items[0].quote = 'Bà đi chợ.'; }, /Câu trích "Bà đi chợ\." không có trong đoạn văn/],

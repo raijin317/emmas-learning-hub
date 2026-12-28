@@ -10,6 +10,12 @@
 .options.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .equation.long { flex-wrap: wrap; font-size: clamp(27px, 4.4vw, 40px); white-space: normal; text-align: center; }
 .badge .medal { flex: none; }
+.ask-pic.n3 { gap: 10px; } .ask-pic.n3 .art { width: 24%; }
+/* whole sentences to choose from */
+.options.wordy.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wordy .opt { min-height: 88px; padding: 10px 18px; font-size: clamp(19px, 2.5vw, 28px); } .wordy .opt .mark { width: 40px; height: 40px; } .wordy .opt .mark .art { width: 30px; height: auto; } .wordy .opt-wrap { grid-template: auto / minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+/* many pairs, or long ones */
+.match, .lamp { container-type: inline-size; } .match > span { font-size: min(1em, calc(155cqi / var(--chars))); } .lamp > span { font-size: min(1em, calc(140cqi / var(--chars))); }
+.pairs.crowded:not(.lamps) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px clamp(18px, 6vw, 64px); width: min(780px, 100%); } .crowded:not(.lamps) .pair-row { grid-auto-flow: row; gap: 10px; } .crowded .match { height: auto; min-height: 66px; padding: 6px 10px; border-radius: 24px; font-size: clamp(20px, 3vw, 28px); } .crowded .match > span { font-size: 1em; } .crowded .match .pics { height: 58px; }
 .pile.sum.two { display: flex; width: auto; } .pile.sum.two .art { width: clamp(118px, 21vw, 180px); }
 
 /* counting anything else than the oranges on the tree */
@@ -28,10 +34,12 @@
 .crosser { position: absolute; z-index: 2; left: 2%; bottom: 130px; width: 96px; pointer-events: none; transition: left 1.8s ease-in-out .15s; } .ok .crosser { left: calc(94% - 196px); } .ok .crosser .art { animation: step .28s ease-in-out 7 alternate; }
 .planks { position: absolute; z-index: 1; inset: auto 6px 54px; display: flex; gap: 6px; } .planks::before { content: ''; position: absolute; z-index: -1; inset: 8px -6px auto; height: 12px; border-radius: 6px; background: #B9803C; box-shadow: 0 44px 0 #B9803C; }
 .plank { flex: 1 1 0; min-width: 48px; height: 78px; padding: 0 4px; border: 0; border-radius: 16px; background: #EBC08A; box-shadow: inset 0 3px 0 rgb(255 255 255 / .55), 0 7px 0 #B9803C; font-weight: 700; font-size: clamp(18px, 5cqw, 36px); line-height: 1.1; overflow-wrap: anywhere; } .plank.hole { background: rgb(255 255 255 / .55); box-shadow: inset 0 0 0 4px #fff; } .ok .plank { background: #B9EAAE; box-shadow: 0 6px 0 #3F9A4B; }
+.crossing.long .plank { font-size: clamp(17px, calc(17cqw / var(--n)), 30px); }
 .crossing .word-tile { background: #EBC08A; box-shadow: inset 0 3px 0 rgb(255 255 255 / .55), 0 7px 0 #B9803C; }
 
 @media (max-width: 600px) {
-  .options.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ask .lead { font-size: 15.5px; } .no-voice { font-size: 16px; }
+  .feedback blockquote { font-size: 19px; line-height: 1.3; } .feedback.show { max-height: 32dvh; overflow-y: auto; } /* a long hint must not hide the question */
+  .options.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .options.wordy, .options.wordy.n4 { grid-template-columns: minmax(0, 1fr); } .wordy .opt { min-height: 64px; } .ask-pic.n3 { gap: 5px; } .ask-pic.n3 .op { font-size: 28px; } .lamps.crowded .pair-row { grid-auto-flow: row; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); } .ask .lead { font-size: 15.5px; } .no-voice { font-size: 16px; }
   .gorge { height: 236px; } .crosser { width: 74px; bottom: 112px; } .ok .crosser { left: calc(96% - 150px); } .far-side { width: 82px; top: 44px; } .gorge .river-sun { display: none; } .gorge .count { z-index: 3; top: auto; bottom: 8px; } .tank { gap: 10px 12px; padding: 14px 10px 18px; } .thing { width: 70px; border-radius: 24px; } .thing b { width: 34px; height: 34px; font-size: 20px; } .options.n4 .opt { min-height: 88px; } .planks { gap: 4px; bottom: 46px; } .plank { height: 68px; border-radius: 13px; font-size: clamp(16px, 5.4cqw, 26px); }
   /* long planks lie in two rows, like stepping stones */
   .crossing.long .gorge { height: 306px; } .crossing.long .planks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 6px; } .crossing.long .planks::before { display: none; } .crossing.long .plank { font-size: clamp(18px, 7cqw, 28px); } .crossing.long .crosser { bottom: 192px; }
@@ -39,3 +47,8 @@
 }
 @media (max-width: 600px) and (max-height: 600px) { .gorge { height: 196px; } .far-side { width: 70px; top: 22px; } .crosser { width: 60px; } .crossing:not(.long) .plank { height: 62px; } .crossing:not(.long) .crosser { bottom: 104px; } .crossing { gap: 8px; } .show-pics .pics { height: 74px; } .slots { padding: 6px 4px; } .gap { min-width: 60px; height: 58px; border-bottom-width: 5px; } .word-tile { min-width: 58px; height: 54px; padding: 0 10px; font-size: 26px; border-radius: 18px; } }
 @media (min-width: 601px) and (max-height: 820px) { .gorge { height: 232px; } .crosser { width: 76px; bottom: 114px; } .ok .crosser { left: calc(94% - 160px); } .far-side { width: 84px; } .planks { bottom: 42px; } .plank { height: 68px; } .planks::before { box-shadow: 0 34px 0 #B9803C; } .crossing { gap: 12px; } .talk { gap: 12px; } .talk .pupils { width: 230px; } }
+/* the bridge on a phone held sideways: the river on the left, the planks to tap on the right; long planks need the whole width */
+@media (min-width: 640px) and (max-height: 500px) {
+  .task:has(.crossing) { align-content: start; padding-block: 4px 10px; gap: 6px; } .crossing { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 6px 14px; } .gorge { height: 190px; } .gorge .river-sun { display: none; } .gorge .count { z-index: 3; top: auto; bottom: 5px; font-size: 16px; } .far-side { width: 66px; top: 26px; } .crosser { width: 58px; bottom: 98px; } .ok .crosser { left: calc(96% - 128px); } .planks { bottom: 36px; gap: 4px; } .plank { height: 60px; border-radius: 13px; font-size: clamp(16px, 7cqw, 26px); } .planks::before { box-shadow: 0 30px 0 #B9803C; }
+  .crossing:not(.long) .gorge { grid-area: 1 / 1 / 3 / 2; } .crossing:not(.long) .tray { grid-area: 2 / 2; } .crossing:not(.long) .word-tile { min-width: 62px; height: 56px; padding: 0 10px; font-size: 27px; border-radius: 20px; } .crossing .tray { gap: 10px; min-height: 64px; } .crossing.long { grid-template-columns: minmax(0, 1fr); } .crossing.long .goal { grid-area: auto; }
+}

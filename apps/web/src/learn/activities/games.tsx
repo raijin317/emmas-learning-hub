@@ -1,5 +1,5 @@
 /* Games. The move that wins the game is the skill of the lesson; nobody loses, a wrong try gives a hint. */
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Art } from '../../art/index.js';
 import { Svg } from '../../Svg.tsx';
 import { ListenButton, picture } from '../parts.tsx';
@@ -87,7 +87,7 @@ function BridgeRound({ a, round, onRight }: { a: Bridge; round: number; onRight:
   });
   const long = q.pieces.join('').length > 18 && q.pieces.length > 3;
   return (
-    <div className={`crossing ${solved ? 'ok' : ''} ${long ? 'long' : ''}`}>
+    <div className={`crossing ${solved ? 'ok' : ''} ${long ? 'long' : ''}`} style={{ '--n': q.pieces.length } as CSSProperties}>
       <Goal what={q.prompt} big={[]} />
       <div className="stage gorge">
         <p className="count">{t.roundOf(round + 1, a.items.length)}</p><Svg className="river-sun" draw={picture('sun')} /><Svg className="far-side" draw={picture('house')} /><Svg className="crosser" draw={picture('kidhat')} />

@@ -133,7 +133,10 @@ function checkActivity(a: Activity, at: string, say: Say) {
     case 'number-line': if (a.from + a.by > a.max) say(at, `Nhảy tới ${a.from + a.by} nhưng tia số chỉ có đến ${a.max}`); break;
     case 'picture-explore': for (const w of repeated(a.spots.map(s => s.word))) say(at, `Từ "${w}" có ở hai chỗ`); break;
     case 'game':
-      if (a.template === 'lantern-pairs') pairs(a.items);
+      if (a.template === 'lantern-pairs') {
+        pairs(a.items);
+        for (const b of a.items.flatMap(i => [i.a, i.b])) if (!b.image && b.text.length > 8) say(at, `Chữ "${b.text}" quá dài để viết trên đèn lồng (tối đa 8 ký tự), hãy dùng từ ngắn hơn`);
+      }
       if (a.template === 'load-the-boat') a.items.forEach((item, n) => {
         const where = `${at}.items.${n}`;
         if (item.mode === 'sum') { if (!canAddUp(item.goal, item.choices)) say(where, `Không có cách nào cộng các số ${item.choices.join(', ')} thành ${item.goal}`); }

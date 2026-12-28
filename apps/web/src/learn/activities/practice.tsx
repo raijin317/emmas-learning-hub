@@ -1,5 +1,5 @@
 /* Practice: every wrong try gives a hint and the child tries again until it is right. */
-import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
 import type { Activity } from '#content';
 import { Art } from '../../art/index.js';
 import { Svg } from '../../Svg.tsx';
@@ -17,11 +17,11 @@ export function Choose({ a, q }: { a: Asked; q: Asked['items'][number] }) {
   };
   return (
     <>
-      {q.groups && <div className="stage yard ask-pic">{q.groups.counts.map((n, i) => <span key={i} className="svg">{i > 0 && <span className="op" aria-hidden="true">+</span>}<Svg draw={Art.basketOf(n, q.groups!.image)} /></span>)}</div>}
+      {q.groups && <div className={`stage yard ask-pic n${q.groups.counts.length}`}>{q.groups.counts.map((n, i) => <span key={i} className="svg">{i > 0 && <span className="op" aria-hidden="true">+</span>}<Svg draw={Art.basketOf(n, q.groups!.image)} /></span>)}</div>}
       {!listening && !hasWords(q.prompt.text) && <p className="equation">{q.prompt.text}</p>}
       {q.prompt.image && <div className="stage yard show-pics"><Pics names={[q.prompt.image]} /></div>}
       {listening && <button className="toy sun hear" type="button" onClick={() => void play.name(q.prompt)}><Pics names={['ear']} />{t.again}</button>}
-      <div className={`options n${q.options.length}`}>{q.options.map((o, i) => {
+      <div className={`options n${q.options.length} ${q.options.some(o => (o.text?.length ?? 0) > 14) ? 'wordy' : ''}`}>{q.options.map((o, i) => {
         const right = solved && o.id === q.answer;
         return (
           <div key={o.id} className="opt-wrap">
@@ -117,7 +117,9 @@ export function Pairs({ a, lamps = false }: { a: Matching; lamps?: boolean }) {
     return <button key={i} type="button" className={`${lamps ? 'lamp' : 'match'} ${lit.includes(i) ? 'lit' : ''} ${picked?.side === side && picked.i === i ? 'sel' : ''}`} data-pair={lit.includes(i) ? i % 4 : undefined} aria-label={block.image ? block.text : undefined} aria-pressed={picked?.side === side && picked.i === i} onClick={() => tap(side, i)}>
       {lamps && <Svg draw={Art.lamp()} />}{block.image ? <Pics names={[block.image]} /> : <span>{block.text}</span>}</button>;
   })}</div>;
-  return <div className={lamps ? 'pairs stage lamps' : 'pairs'}>{lamps && <Svg draw={Art.scene('night')} />}{row('a', a.items.map((_, i) => i))}{row('b', order)}</div>;
+  /* What does not fit in one row: pairs stand side by side on the left and the right, lanterns hang in more rows. */
+  const chars = Math.max(1, ...a.items.flatMap(i => [i.a, i.b]).map(b => (b.image ? 1 : b.text.length))), n = a.items.length, crowded = n > 4 || n * chars > (lamps ? 20 : 15);
+  return <div className={`pairs ${lamps ? 'stage lamps' : ''} ${crowded ? 'crowded' : ''}`} style={{ '--chars': chars, '--cols': n > 4 ? 3 : 2 } as CSSProperties}>{lamps && <Svg draw={Art.scene('night')} />}{row('a', a.items.map((_, i) => i))}{row('b', order)}</div>;
 }
 
 /** The child answers out loud; nobody marks it. */
