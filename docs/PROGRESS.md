@@ -1,13 +1,13 @@
 # Tiến độ: Emma's Learning Hub
 
-Cập nhật: 2026-12-28 23:09
+Cập nhật: 2026-12-29 00:08
 
 | Phase | Trạng thái |
 |---|---|
 | 0. Làm rõ | Xong |
 | 1. Kế hoạch và prototype | **Xong, bạn duyệt ngày 2026-12-28** |
 | 2. Nền tảng | **Lát 2.1 đến 2.4 xong, bạn duyệt ngày 2026-12-28.** Lát 2.5 (deploy thử) chờ bạn đồng ý riêng |
-| 3. Giao diện học sinh | Đang làm |
+| 3. Giao diện học sinh | **Lát 3.1 đến 3.6 xong, chờ bạn nghiệm thu** |
 | 4. Giao diện phụ huynh | Chưa bắt đầu |
 | 5. Skill create-lesson và 6 bài mẫu | Chưa bắt đầu |
 | Sau Phase 5: 7 khuôn game còn lại | Chưa bắt đầu |
@@ -116,3 +116,24 @@ Cập nhật: 2026-12-28 23:09
 ### Chưa kiểm tra
 - Cloudflare thật, iPad, Android. Cookie đăng nhập chỉ chạy qua https, nên chưa đăng nhập được từ iPad vào bản trên máy.
 - Tên riêng có dấu như "José" trong bài Tiếng Anh vẫn bị từ chối.
+
+## Phase 3: giao diện học sinh (2026-12-28 và 29)
+
+### Đã làm
+- **Trang chủ của bé, con đường trong bài, Tủ cúp, màn nhận cúp** theo đúng bản mẫu đã duyệt, nay dùng dữ liệu thật.
+- **Đủ các dạng bài:** 5 dạng luyện tập, 3 dạng học Toán, xem tranh, đọc từ, đọc câu, đọc đoạn văn, câu hỏi hiểu bài, nói với bố mẹ, và 3 khuôn game (chở thuyền, thắp đèn, bắc cầu).
+- **Lưu tiến độ:** thoát giữa chừng, tải lại trang hoặc đổi máy đều học tiếp đúng chỗ. Mất mạng vẫn học được, có mạng thì tự gửi.
+- **Giọng đọc:** file thu âm trước, rồi đến giọng của máy. Máy không có giọng thì báo rõ và bài vẫn học được.
+- **Thêm bài mẫu thứ 4, "Câu đủ 10 con cá" (Toán lớp 1).** Ba bài đã duyệt không bài nào có game bắc cầu, nên cần bài này để xem được game đó. Tên bài lấy từ danh sách trong bản mẫu.
+
+### Đã kiểm tra
+- Chơi hết cả 4 bài ở 320, 375, 768 và 1440px, lần nào cũng trả lời sai trước. Không lỗi, không tràn ngang, nút từ 48px.
+- Chơi thêm ở điện thoại cầm ngang, iPad cầm ngang, và khi hình đang chuyển động.
+- Một bài thử nhồi đầy mức tối đa (số đến 20, 6 cặp nối, từ và câu dài) không bị cắt chữ ở 4 cỡ màn hình. Nhờ bài này đã sửa 5 chỗ bị chật.
+- Lưu tiến độ: thoát giữa chặng, tải lại, mất mạng, đóng trang khi mất mạng, hai anh em dùng chung máy, học lại bài cũ. Không mất câu nào, không ghi trùng, cúp không trao hai lần.
+- Tấn công thử từ ngoài 192 lượt, không lượt nào lọt.
+- Cố ý làm hỏng 69 chỗ trong code: test bắt được 68; chỗ còn lại không làm thay đổi kết quả.
+- Giọng tiếng Anh thật của Edge đọc hết một bài, không treo.
+
+### Chưa kiểm tra
+- Giọng tiếng Việt thật (bản Edge do công cụ test mở không có), chất lượng giọng, iPad, iPhone, Android, và Cloudflare thật.

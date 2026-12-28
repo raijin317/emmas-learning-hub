@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-28 23:51 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 00:08 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -30,10 +30,9 @@ Cập nhật: 2026-12-28 23:51 | Ghi bởi: Raijin
 - Đã qua: tsc, eslint, 207 test máy chủ và logic, 16 lượt chơi hết bài (4 bài ở 320, 375, 768, 1440px), 27 test bấm thử về lưu tiến độ và đăng nhập
 
 ## Còn lại của Phase 3
-1. Kiểm tra thêm: chơi khi hình đang chuyển động, điện thoại cầm ngang, giọng thật của Edge
-2. Tấn công thử từ ngoài và cố ý làm hỏng code để xem test có bắt được không (script ở scratchpad, không nằm trong repo)
-3. `npm run check` 2 lần liền, root-reviewer tối đa 2 lần, sửa lỗi
-4. Cập nhật PLAN, PROGRESS, README, PROJECTS.md; commit trên máy; báo cáo và dừng chờ nghiệm thu
+1. XONG: kiểm tra thêm, tấn công thử, cố ý làm hỏng code, cập nhật PLAN, PROGRESS, README
+2. ĐANG LÀM: `npm run check` 2 lần liền; root-reviewer lần 1 (tối đa 2 lần), sửa lỗi
+3. Cập nhật PROJECTS.md; commit trên máy; báo cáo và dừng chờ nghiệm thu
 
 ## Nếu bị ngắt giữa chừng
 - Commit ổn định gần nhất: xem git log, commit mới nhất

@@ -2,7 +2,7 @@
 
 Website học tập cho trẻ 5–11 tuổi, có giao diện cho học sinh và cho phụ huynh.
 
-Project đang ở Phase 2: đã có nền tảng (đăng nhập, database, kho bài học), chạy trên máy, chưa đưa lên internet. Màn học bài làm ở Phase 3, khu phụ huynh ở Phase 4.
+Project đã xong Phase 3: bé đăng nhập và học được trọn bài, tiến độ và cúp được lưu lại. Website chạy trên máy, chưa đưa lên internet. Khu phụ huynh làm ở Phase 4.
 
 ## Chạy trên máy
 

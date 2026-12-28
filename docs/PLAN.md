@@ -132,6 +132,17 @@ emmas-learning-hub/
   tests/e2e/
 ```
 
+### Địa chỉ trên server cho phần học sinh
+| Địa chỉ | Việc |
+|---|---|
+| `GET /api/student/home` | Bài được thêm, bài đang học dở, huy hiệu |
+| `GET /api/student/lessons/:id` | Nội dung bài và chỗ đang học dở |
+| `PUT /api/student/rounds/:id` | Lưu một lượt học |
+| `GET /api/audio/:hash` | File thu âm |
+
+- **Lưu một lượt học:** trình duyệt luôn gửi trọn lượt học, nên mất mạng rồi gửi lại không ghi trùng. Kỹ năng và loại câu lấy từ bài, không lấy từ trình duyệt. Mất mạng thì kết quả nằm chờ trên máy đó, có mạng thì tự gửi.
+- **Anh chị em dùng chung máy:** mỗi lượt gửi kèm mã của bé. Bé khác đang đăng nhập thì server từ chối, kết quả chờ đến khi đúng bé đó đăng nhập lại.
+
 ### Bảo mật
 - Mỗi yêu cầu lấy vai trò và gia đình từ phiên đăng nhập ở server, không tin dữ liệu trình duyệt gửi lên. Truy vấn nào về học sinh cũng kèm điều kiện `family_id`.
 - Cookie `HttpOnly`, `Secure`, `SameSite=Lax`; server chỉ lưu bản băm của mã phiên. Phiên giữ 30 ngày để bé không phải gõ mật khẩu mỗi ngày; đặt lại mật khẩu thì mọi phiên cũ của bé bị đăng xuất.
@@ -260,8 +271,10 @@ So với cấu trúc 5 phần ban đầu: "Khám phá" và "Luyện tập" đư�
 - Dạng luyện tập dùng chung: `choose`, `drag-drop`, `match`, `listen-choose`, `order`.
 - Dạng để học: `tap-count`, `merge-groups`, `number-line` (Toán); `picture-explore`, `word-cards`, `sentence-cards` (mọi môn); `passage`, `open-question` (Tiếng Việt). Game dùng `type: "game"` kèm `template`.
 - `lesson-id` và `item.id` không đổi sau khi đã publish.
+- Trường không bắt buộc: `decor` của môn (hình dọc con đường); `owners` của `merge-groups` (ai đứng cạnh rổ); `rower` của game thuyền (ai chèo); `praise` và `hint` của từng cặp nối; `prompt` riêng cho từng câu `drag-drop` và `order`.
+- Ở `listen-choose`, `prompt.text` không hiện cho bé vì đó là đáp án; bé chỉ nghe.
 - `cover` là tên một ảnh bìa, `icon` và `image` là tên hình, đều lấy từ bộ hình dùng chung. Tên không có trong bộ hình thì bài bị từ chối.
-- Khuôn dữ liệu đầy đủ của từng dạng nằm ở `packages/content/src/schema.ts`; ba bài trong `library/` là mẫu để làm theo.
+- Khuôn dữ liệu đầy đủ của từng dạng nằm ở `packages/content/src/schema.ts`; bốn bài trong `library/` là mẫu để làm theo.
 
 ### Validate từ chối khi
 
@@ -275,7 +288,7 @@ So với cấu trúc 5 phần ban đầu: "Khám phá" và "Luyện tập" đư�
 
 Bài đạt thì `library:sync` tự ghi `published`. Bài lỗi giữ `draft` và in ra lý do bằng tiếng Việt. Bài đang có trên website mà bản mới bị lỗi thì website giữ bản cũ; thư viện không còn bài nào đạt thì lệnh dừng, không gỡ gì.
 
-Kiểm tra thêm: hình, cảnh, ảnh bìa phải có trong bộ hình; đề của game thuyền phải có cách giải; hai cặp nối không được trùng đáp án; câu trích ở phần hiểu bài phải có trong đoạn văn; file âm thanh phải có thật và không quá 500 KB.
+Kiểm tra thêm: hình, cảnh, ảnh bìa phải có trong bộ hình; đề của game thuyền phải có cách giải; hai cặp nối không được trùng đáp án; chữ trên đèn lồng tối đa 8 ký tự; câu trích ở phần hiểu bài phải có trong đoạn văn; file âm thanh phải có thật và không quá 500 KB.
 
 *Giả định của Raijin, sửa được trong `program.json`:* thời lượng tối đa là 10 phút cho tiền tiểu học và 15 phút cho lớp 1 (`maxMinutes`); một từ dài nhất 2 tiếng ở tiền tiểu học và 3 tiếng ở lớp 1 (`wordSyllables`).
 
@@ -526,7 +539,7 @@ Ngưỡng 80%, 60% và tối thiểu 8 câu đã được bạn duyệt ngày 20
 | Phase | Lát việc | Cỡ |
 |---|---|---|
 | 2. Nền tảng | ✓ 2.1 Khởi tạo project, CLAUDE.md · ✓ 2.2 Database, script tạo phụ huynh · ✓ 2.3 Đăng nhập, phân quyền · ✓ 2.4 Schema, validate, đồng bộ · 2.5 Deploy thử với dữ liệu giả, `library:publish` | Lớn |
-| 3. Học sinh | 3.1 Con đường bài học, điểm dừng, lưu tiến độ · 3.2 Năm dạng luyện tập và các dạng học Toán · 3.3 Giọng đọc · 3.4 Đọc từ, đọc câu · 3.5 Đọc đoạn văn, đọc hiểu · 3.6 Ba khuôn game | Lớn |
+| 3. Học sinh | ✓ 3.1 Con đường bài học, điểm dừng, lưu tiến độ · ✓ 3.2 Năm dạng luyện tập và các dạng học Toán · ✓ 3.3 Giọng đọc · ✓ 3.4 Đọc từ, đọc câu · ✓ 3.5 Đọc đoạn văn, đọc hiểu · ✓ 3.6 Ba khuôn game | Lớn |
 | 4. Phụ huynh | 4.1 Quản lý học sinh · 4.2 Thư viện, thêm bài · 4.3 Sửa bài, khôi phục · 4.4 Giọng đọc · 4.5 Báo cáo | Lớn |
 | 5. Nội dung | 5.1 Rule nội dung, skill create-lesson, thử cả hai dạng đầu vào · 5.2 Sáu bài mẫu · 5.3 Test toàn luồng, deploy chính thức | Vừa đến lớn |
 | Sau Phase 5 | Bảy khuôn game còn lại | Vừa |
