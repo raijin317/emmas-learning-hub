@@ -1,0 +1,36 @@
+import { useCallback, useEffect, useState } from 'react';
+import { call, whenSignedOut, type Me } from './api.ts';
+import { Art } from './art/index.js';
+import { Gate, Login, RolePicker } from './pages/Gate.tsx';
+import { ParentHome, StudentHome } from './pages/homes.tsx';
+import { go, usePath } from './router.ts';
+import { Svg } from './Svg.tsx';
+
+type Session = { state: 'loading' } | { state: 'offline' } | { state: 'out'; expired: boolean } | { state: 'in'; me: Me };
+const homeOf = (me: Me) => `/${me.role}`;
+
+export function App() {
+  const path = usePath(), [session, setSession] = useState<Session>({ state: 'loading' });
+  const check = useCallback(async () => {
+    const r = await call<{ me: Me }>('GET', '/me');
+    setSession(r.ok ? { state: 'in', me: r.me } : r.error === 'signed-out' ? { state: 'out', expired: false } : { state: 'offline' });
+  }, []);
+  useEffect(() => {
+    whenSignedOut(() => setSession(old => ({ state: 'out', expired: old.state === 'in' || (old.state === 'out' && old.expired) })));
+    void check();
+  }, [check]);
+
+  /* Where this visitor belongs. Strangers can only see the front door; each role only sees its own area. */
+  const wanted = path.split('/')[1], role = path === '/login/parent' ? 'parent' : 'student';
+  const target = session.state === 'in' ? (wanted === session.me.role ? path : homeOf(session.me))
+    : session.state === 'out' ? (wanted === 'student' || wanted === 'parent' ? `/login/${wanted}` : path === '/login/student' || path === '/login/parent' ? path : '/') : path;
+  useEffect(() => { go(target, true); }, [target]);
+
+  const leave = async () => { const r = await call('POST', '/logout'); if (r.ok) setSession({ state: 'out', expired: false }); else setSession({ state: 'offline' }); };
+
+  if (session.state === 'loading') return <Gate><Svg draw={Art.mascot(150)} /><p className="bubble" role="status">Đang mở cửa…</p></Gate>;
+  if (session.state === 'offline') return <Gate><Svg draw={Art.mascot(150)} /><p className="bubble" role="alert">Chưa kết nối được. Kiểm tra mạng rồi thử lại nhé.</p><button className="toy sun big" type="button" onClick={() => { setSession({ state: 'loading' }); void check(); }}>Thử lại</button></Gate>;
+  if (target !== path) return null;
+  if (session.state === 'in') return session.me.role === 'student' ? <StudentHome me={session.me} onLogout={leave} /> : <ParentHome me={session.me} onLogout={leave} />;
+  return path === '/' ? <RolePicker /> : <Login key={role} role={role} expired={session.expired} onDone={me => setSession({ state: 'in', me })} />;
+}

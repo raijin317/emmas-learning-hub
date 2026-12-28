@@ -1,0 +1,40 @@
+/* Creating accounts. Used by the scripts now and by the parent pages in Phase 4. */
+import { z } from 'zod';
+import type { Database } from './db.ts';
+import { hashPassword, randomCode } from './passwords.ts';
+
+export const cleanUsername = (text: string) => text.normalize('NFC').trim().toLowerCase();
+
+const username = z.string().transform(cleanUsername).pipe(z.string().regex(/^[a-z0-9._-]{2,30}$/, 'Tên đăng nhập gồm 2–30 chữ không dấu, số, dấu chấm hoặc gạch ngang'));
+const name = z.string().trim().min(1, 'Chưa có tên').max(40, 'Tên dài quá 40 chữ');
+export const NewParent = z.object({ familyId: z.string().min(1), username, displayName: name, password: z.string().min(6, 'Mật khẩu phụ huynh cần ít nhất 6 ký tự').max(100) });
+export const NewStudent = z.object({ familyId: z.string().min(1), username, name, age: z.number().int().min(3).max(15), avatar: z.string().min(1).max(30), password: z.string().min(4, 'Mật khẩu của bé cần ít nhất 4 ký tự').max(100) });
+
+export async function createFamily(db: Database, familyName: string): Promise<string> {
+  const id = crypto.randomUUID();
+  await db.prepare('INSERT INTO families (id, name, created_at) VALUES (?1, ?2, ?3)').bind(id, name.parse(familyName), Date.now()).run();
+  return id;
+}
+
+export async function createParent(db: Database, secret: string | undefined, input: z.input<typeof NewParent>): Promise<string> {
+  const p = NewParent.parse(input), id = crypto.randomUUID(), salt = randomCode(16);
+  await db.prepare('INSERT INTO parents (id, family_id, username, display_name, password_salt, password_hash, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)')
+    .bind(id, p.familyId, p.username, p.displayName, salt, await hashPassword(secret, salt, p.password), Date.now()).run();
+  return id;
+}
+
+export async function createStudent(db: Database, secret: string | undefined, input: z.input<typeof NewStudent>): Promise<string> {
+  const s = NewStudent.parse(input), id = crypto.randomUUID(), salt = randomCode(16), now = Date.now();
+  await db.prepare('INSERT INTO students (id, family_id, name, age, age_updated_at, avatar, username, password_salt, password_hash, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?5)')
+    .bind(id, s.familyId, s.name, s.age, now, s.avatar, s.username, salt, await hashPassword(secret, salt, s.password)).run();
+  return id;
+}
+
+/** Sets a new password and signs the account out everywhere. */
+export async function setPassword(db: Database, secret: string | undefined, role: 'parent' | 'student', id: string, password: string): Promise<void> {
+  const clean = (role === 'parent' ? NewParent : NewStudent).shape.password.parse(password), salt = randomCode(16);
+  await db.batch([
+    db.prepare(`UPDATE ${role === 'parent' ? 'parents' : 'students'} SET password_salt = ?1, password_hash = ?2 WHERE id = ?3`).bind(salt, await hashPassword(secret, salt, clean), id),
+    db.prepare('DELETE FROM sessions WHERE role = ?1 AND user_id = ?2').bind(role, id),
+  ]);
+}

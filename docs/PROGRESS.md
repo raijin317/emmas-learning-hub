@@ -1,12 +1,12 @@
 # Tiến độ: Emma's Learning Hub
 
-Cập nhật: 2026-12-28 21:53
+Cập nhật: 2026-12-28 22:07
 
 | Phase | Trạng thái |
 |---|---|
 | 0. Làm rõ | Xong |
 | 1. Kế hoạch và prototype | **Xong, bạn duyệt ngày 2026-12-28** |
-| 2. Nền tảng | Chờ bạn duyệt danh sách phiên bản để bắt đầu lát 2.1 |
+| 2. Nền tảng | Đã cài 11 công cụ dùng trên máy. Chờ bạn duyệt 7 thư viện chạy trên website thật để làm lát 2.1 |
 | 3. Giao diện học sinh | Chưa bắt đầu |
 | 4. Giao diện phụ huynh | Chưa bắt đầu |
 | 5. Skill create-lesson và 6 bài mẫu | Chưa bắt đầu |
@@ -96,8 +96,7 @@ Cập nhật: 2026-12-28 21:53
 - Đăng nhập là giả. Dữ liệu lưu trong trình duyệt đang mở.
 - Điện thoại cầm ngang: ngoài game thuyền, bé phải cuộn trang để thấy hết nút ở nhiều màn. Điện thoại 320px cũng phải cuộn ở màn xếp câu và đọc đoạn.
 - Font lấy từ Google Fonts khi có mạng. Bản thật sẽ chứa font trong website.
-- `prototype/js/spelling.js` và `prototype/spelling.test.js` không còn được dùng, chờ bạn cho phép xóa.
 
 ## Việc tiếp theo
-1. Bạn duyệt danh sách phiên bản ở PLAN.md mục 14, phần "Cần cài ở Phase 2".
+1. Bạn duyệt 7 thư viện chạy trên website thật (PLAN.md mục 14, phần "Cần cài ở Phase 2").
 2. Phase 2, lát 2.1: khởi tạo project.

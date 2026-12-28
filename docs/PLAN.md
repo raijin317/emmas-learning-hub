@@ -528,25 +528,30 @@ Ngưỡng 80%, 60% và tối thiểu 8 câu đã được bạn duyệt ngày 20
 Nên mở phiên chat mới cho mỗi phase.
 
 ### Cần cài ở Phase 2
-Danh sách dưới đây đã duyệt. **Phiên bản `[cần duyệt]`** trước khi cài, xem bảng bên dưới.
-
 `typescript`, `vite`, `react`, `react-dom`, `@vitejs/plugin-react`, `hono`, `zod`, `wrangler`, `vitest`, `@playwright/test`, `eslint`, và font được chọn ở mục 2. Deploy thử cần tài khoản Cloudflare của bạn; Raijin sẽ hỏi riêng lúc đó.
 
 Phiên bản tra trên npm ngày 2026-12-28. Chỉ lấy bản đã phát hành ít nhất 14 ngày, ghim đúng số phiên bản.
 
-| Nhóm | Gói và phiên bản |
-|---|---|
-| Chạy trong website | `react` 19.3.1, `react-dom` 19.3.1, `hono` 4.13.27, `zod` 4.6.7 |
-| Font (chứa sẵn trong website) | `@fontsource/quicksand`, `@fontsource/nunito`, `@fontsource/baloo-2`, cùng bản 5.3.1 |
-| Dựng và chạy thử | `typescript` 6.0.3, `vite` 8.4.3, `@vitejs/plugin-react` 6.3.1, `wrangler` 4.173.1 |
-| Kiểm tra | `vitest` 5.1.2, `@playwright/test` 1.66.0, `eslint` 10.17.0 |
-| Bổ sung ngoài danh sách đã duyệt | `typescript-eslint` 8.75.0, `@types/react` 19.3.3, `@types/react-dom` 19.3.0, `@types/node` 26.6.12 |
+| Nhóm | Gói và phiên bản | Tình trạng |
+|---|---|---|
+| Chạy trên website thật | `react` 19.3.1, `react-dom` 19.3.1, `hono` 4.13.27, `zod` 4.6.7 | Dùng được trên Cloudflare, chưa cài `[cần duyệt]` |
+| Font, chứa sẵn trong website | `@fontsource/quicksand`, `@fontsource/nunito`, `@fontsource/baloo-2`, cùng bản 5.3.1 | Dùng được trên Cloudflare, chưa cài `[cần duyệt]` |
+| Chỉ dùng trên máy: dựng và đưa web lên | `typescript` 6.0.3, `vite` 8.4.3, `@vitejs/plugin-react` 6.3.1, `wrangler` 4.173.1 | Đã duyệt, đã cài 2026-12-28 |
+| Chỉ dùng trên máy: kiểm tra | `vitest` 5.1.2, `@playwright/test` 1.66.0, `eslint` 10.17.0, `typescript-eslint` 8.75.0 | Đã duyệt, đã cài 2026-12-28 |
+| Chỉ dùng trên máy: mô tả kiểu dữ liệu | `@types/react` 19.3.3, `@types/react-dom` 19.3.0, `@types/node` 26.6.12 | Đã duyệt, đã cài 2026-12-28 |
 
 - **TypeScript 6 thay vì 7:** `typescript-eslint` chưa hỗ trợ TypeScript 7 (yêu cầu dưới 6.1).
 - **Hono 4 thay vì 5:** bản 5.0 mới ra ngày 2026-12-08.
-- **Bốn gói bổ sung** chỉ dùng lúc viết code: ESLint cần `typescript-eslint` để đọc TypeScript, ba gói `@types` mô tả kiểu dữ liệu cho React và Node.
 - **Playwright dùng Edge có sẵn trên máy**, chưa tải thêm trình duyệt.
-- **Đã tính thử cây phụ thuộc, chưa cài** (với Hono 5.0.3; Hono 4 cũng không kéo theo gói nào): 299 gói, trong đó 88 gói tùy chọn theo hệ máy; tất cả từ npm; `npm audit` báo 0 lỗ hổng. Có 3 gói chạy script khi cài: `esbuild`, `workerd` và `fsevents` (chỉ máy Mac). Khi cài sẽ tắt script trước, chỉ mở cho gói nào thật sự cần.
+- **Script tự chạy khi cài bị tắt** (`.npmrc`). `esbuild` và `workerd` vẫn chạy được khi tắt.
+
+**Đánh giá trên Cloudflare (2026-12-28).** Dựng một website thử ngoài project, chạy trên `workerd` (phần lõi Cloudflare dùng để chạy Workers), chưa deploy thật:
+- Hono, Zod, cookie, D1 và cách lưu mật khẩu HMAC đều chạy đúng: đăng nhập đúng 200, sai 401, thiếu dữ liệu 400.
+- Cloudflare chặn tạo code lúc chạy (`new Function`). Zod tự chuyển sang cách kiểm tra không cần nó, kết quả vẫn đúng.
+- Server đóng gói 138 KB sau nén; gói miễn phí cho 3 MB. Giao diện là file tĩnh, 68 file; gói miễn phí cho 20.000.
+- Ba font hiện đủ dấu tiếng Việt, tải từ chính website.
+- Kiểm tra một bài 40 câu bằng Zod mất tới 4,8 ms ở lần đầu (đo bằng Node trên máy này), trong khi mỗi lượt gọi miễn phí có 10 ms. Vì vậy chỉ kiểm tra toàn bộ bài lúc soạn và đưa lên, không kiểm tra lại mỗi lần bé mở bài.
+- Wrangler báo Cloudflare nay khuyên dùng lệnh `cf` mới. Wrangler vẫn đóng gói được; xem lại ở lát 2.5.
 
 ## 15. Những điều đã duyệt
 

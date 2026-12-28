@@ -1,10 +1,10 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-28 21:53 | Ghi bởi: Raijin
+Cập nhật: 2026-12-28 22:21 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
 - Bước root-new: Đã qua Cổng duyệt 3 (người dùng duyệt Phase 1 ngày 2026-12-28, gộp Cổng 2 và 3)
-- Giai đoạn: Phase 2, chưa bắt đầu | Trạng thái: chờ duyệt phiên bản cần cài
+- Giai đoạn: Phase 2, lát 2.4 Schema, validate, đồng bộ | Trạng thái: ĐANG LÀM
 
 ## Quyết định vòng 3 (người dùng chốt 2026-12-27)
 - Hình chibi: vẽ bằng SVG có chuyển động ngay trong code. Thay cho hướng skill "ve-chibi-hoat-hinh" + Canva, nên việc đó KHÔNG còn bị chặn.
@@ -17,16 +17,22 @@ Cập nhật: 2026-12-28 21:53 | Ghi bởi: Raijin
 3. Chuyển sang repo mới (2026-12-28): file giống hệt bản cũ, đã thêm .gitignore, sửa README và đường dẫn
 4. root-reviewer lần 2 (2026-12-28): 15 lỗi cũ đã hết; 2 lỗi nên sửa đã sửa và tự kiểm tra lại (19 lượt chơi, khu phụ huynh 44/44 ở 3 cỡ). Chi tiết ở PROGRESS.md
 5. Hai góp ý của người dùng (2026-12-28): đọc trọn vật cuối cùng trước lời khen; đọc câu và đọc đoạn bấm tiếp được ngay. Đã kiểm tra, gồm cả giọng thật của Edge
+6. Xóa phần đánh vần không dùng (spelling.js, spelling.test.js); ba bài vẫn chơi hết, không lỗi
+7. Cài 11 công cụ (package.json, package-lock.json, .npmrc tắt script khi cài); đánh giá Cloudflare ở PLAN.md mục 14
 
-## Bước kế tiếp
-- Được duyệt phiên bản: làm lát 2.1 khởi tạo project và CLAUDE.md. Danh sách ở PLAN.md mục 14, "Cần cài ở Phase 2"
-- Chưa có docs/PROCESS.md; quy trình test đang nằm ở PLAN.md mục 14. Tạo cùng CLAUDE.md ở lát 2.1
+## Phase 2 đã xong
+- 2.1 Khung project, CLAUDE.md, docs/PROCESS.md, lệnh dev/lint/test
+- 2.2 Database (apps/api/migrations/0001_init.sql), lệnh create-parent
+- 2.3 Đăng nhập, khóa 15 phút, phân quyền theo gia đình; màn chọn vai trò và đăng nhập
+- Kiểm tra: 39 test server, 12 test bấm thử, 6 lần phá code đều bị test bắt
+
+## Trước lát 2.4
+- Sẽ làm: packages/content (schema, luật kiểm tra bài, đối chiếu từ), scripts/library.ts (validate, sync), library/ với 3 bài lấy từ prototype
+- Test viết trước ở packages/content/src/*.test.ts và tests/library.test.ts
 
 ## Nếu bị ngắt giữa chừng
-- Repo mới chỉ có commit b046f89 (README, LICENSE). docs/ và prototype/ CHƯA commit, không xóa.
-- Lịch sử vòng 1 và 2 (3 commit, mới nhất d503a6a) chỉ có ở D:\Project_Workspace\00_Claude_Code\emmas-learning-hub. Không xóa thư mục đó khi người dùng chưa quyết định.
+- Commit ổn định gần nhất: xem git log, commit "feat(2.1-2.3)"
+- Lịch sử vòng 1 và 2 của prototype (3 commit, mới nhất d503a6a) chỉ có ở D:\Project_Workspace\00_Claude_Code\emmas-learning-hub. Không xóa thư mục đó khi người dùng chưa quyết định.
 
 ## Đang chờ người dùng
-- Commit tài liệu và prototype vào repo mới (chỉ trên máy, chưa push)
-- Cho phép xóa prototype/js/spelling.js và prototype/spelling.test.js (không còn dùng); commit trước rồi mới xóa để lấy lại được
-- Duyệt phiên bản cần cài ở Phase 2, gồm 4 gói bổ sung
+- Lát 2.5 (deploy thử): cần tài khoản Cloudflare và người dùng đồng ý riêng
