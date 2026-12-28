@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 00:45 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 00:59 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -30,8 +30,8 @@ Cập nhật: 2026-12-29 00:45 | Ghi bởi: Raijin
 
 ## Còn lại của Phase 3
 1. XONG: root-reviewer lần 1 CHƯA ĐẠT (4 lỗi nên sửa, 6 lỗi nhỏ). Đã sửa cả 10, thêm test, tấn công thử lại 195 lượt, làm hỏng thử 92 chỗ. Chi tiết ở PROGRESS.md
-2. CHƯA ĐẠT: `npm run check` trên commit babd00f: 223 test qua, nhưng test bấm thử hỏng 5 (lần 1) và 7 (lần 2), ở big.spec và remember.spec. ĐANG tìm nguyên nhân
-3. root-reviewer lần 2 (lần cuối theo quy trình): kiểm tra 10 lỗi đã hết, tìm lỗi mới trong phần vừa sửa (git diff f3c0a8e..HEAD)
+2. XONG: `npm run check` đạt 2 lần liền trên commit d2a6a1e: 223 test, 53 test bấm thử. Lượt chạy trước đó (babd00f) không đạt; đã sửa 1 lỗi thật và 3 chỗ sai trong test, chi tiết ở PROGRESS.md
+3. ĐANG LÀM: root-reviewer lần 2 (lần cuối theo quy trình): kiểm tra 10 lỗi đã hết, tìm lỗi mới trong phần vừa sửa (git diff f3c0a8e..HEAD)
 4. Cập nhật PROJECTS.md; commit trên máy; báo cáo và dừng chờ nghiệm thu
 
 ## Nếu bị ngắt giữa chừng

@@ -1,6 +1,6 @@
 # Tiến độ: Emma's Learning Hub
 
-Cập nhật: 2026-12-29 00:08
+Cập nhật: 2026-12-29 00:59
 
 | Phase | Trạng thái |
 |---|---|
@@ -136,6 +136,7 @@ Cập nhật: 2026-12-29 00:08
   - hai tab cùng một bài ghi đè nhau khi mất mạng;
   - máy có đồng hồ chậm bị mất tiến độ khi học lại bài cũ;
   - mạng treo lúc lưu làm kẹt màn hình và có thể đăng xuất nhầm bé khác.
+- Kiểm tra toàn bộ sau khi sửa: lượt đầu không đạt. Có 1 lỗi thật (file thu âm bị thiếu thì giọng máy đọc câu đó hai lần) và 3 chỗ sai trong test. Đã sửa hết. Sau đó `npm run check` đạt 2 lần liên tiếp: 223 test, 53 test bấm thử.
 - Sau khi sửa: tấn công thử từ ngoài 195 lượt, không lượt nào lọt. Cố ý làm hỏng 92 chỗ trong phần lưu tiến độ, test bắt được 91; chỗ còn lại không làm thay đổi kết quả. Hai bộ thử này là công cụ tạm, không nằm trong repo.
 - Giọng tiếng Anh thật của Edge đọc hết một bài, không treo.
 
