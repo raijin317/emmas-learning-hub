@@ -30,11 +30,12 @@ export async function createStudent(db: Database, secret: string | undefined, in
   return id;
 }
 
-/** Sets a new password and signs the account out everywhere. */
-export async function setPassword(db: Database, secret: string | undefined, role: 'parent' | 'student', id: string, password: string): Promise<void> {
-  const clean = (role === 'parent' ? NewParent : NewStudent).shape.password.parse(password), salt = randomCode(16);
-  await db.batch([
-    db.prepare(`UPDATE ${role === 'parent' ? 'parents' : 'students'} SET password_salt = ?1, password_hash = ?2 WHERE id = ?3`).bind(salt, await hashPassword(secret, salt, clean), id),
-    db.prepare('DELETE FROM sessions WHERE role = ?1 AND user_id = ?2').bind(role, id),
+/** Sets a new password and signs the account out everywhere. Returns false when the family has no such account. */
+export async function setPassword(db: Database, secret: string | undefined, who: { role: 'parent' | 'student'; id: string; familyId: string }, password: string): Promise<boolean> {
+  const { role, id, familyId } = who, table = role === 'parent' ? 'parents' : 'students', clean = (role === 'parent' ? NewParent : NewStudent).shape.password.parse(password), salt = randomCode(16);
+  const [updated] = await db.batch([
+    db.prepare(`UPDATE ${table} SET password_salt = ?1, password_hash = ?2 WHERE id = ?3 AND family_id = ?4`).bind(salt, await hashPassword(secret, salt, clean), id, familyId),
+    db.prepare(`DELETE FROM sessions WHERE role = ?1 AND user_id IN (SELECT id FROM ${table} WHERE id = ?2 AND family_id = ?3)`).bind(role, id, familyId),
   ]);
+  return updated!.meta.changes > 0;
 }

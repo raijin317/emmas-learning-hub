@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-28 22:34 | Ghi bởi: Raijin
+Cập nhật: 2026-12-28 22:56 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -31,7 +31,12 @@ Cập nhật: 2026-12-28 22:34 | Ghi bởi: Raijin
 ## Kiểm tra cuối Phase 2 (đang làm)
 - [x] npm run check 2 lần liên tiếp: 112 test, 13 test bấm thử, đều qua
 - [x] Thử truy cập trái quyền trên mọi đường dẫn server: 107 kiểu, 0 lọt
-- [ ] root-reviewer vòng 1 (tối đa 2 vòng): ĐANG CHẠY, chưa có kết quả
+- [x] root-reviewer vòng 1: CHƯA ĐẠT. Phân quyền và đăng nhập đạt, không có lỗi chặn; 8 lỗi nên sửa ở kiểm tra bài, đồng bộ và test
+- [x] Sửa 8 lỗi: đổi nhầm tên thư mục làm gỡ bài (sync.ts); prompt.image của game; hai cặp nối cùng hình; 2–4 câu hiểu bài, lựa chọn có hình; đếm sai từ và câu; truy vấn thiếu family_id; test chưa thử sai môn; lesson.json là null
+- [x] Sửa lỗi nhỏ: mật khẩu bị cắt khoảng trắng, trùng mã bài, đếm bài đã gỡ, café, hòa/hoà, chữ dấu tách rời, luật chưa có test
+- [x] Phá thử 81 chỗ trong luật kiểm tra bài, đồng bộ và server: test phát hiện cả 81
+- [x] Chạy lại trên bản đã sửa: npm run check 2 lần đều qua (142 test, 13 test bấm thử); 107 kiểu truy cập trái quyền, 0 lọt
+- [ ] root-reviewer vòng 2 (vòng cuối): ĐANG CHẠY
 - [ ] Cập nhật PLAN, PROGRESS, README, PROJECTS
 
 ## Nếu bị ngắt giữa chừng

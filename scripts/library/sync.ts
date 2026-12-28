@@ -29,8 +29,8 @@ export async function planSync(db: Database, library: Library, now = Date.now())
   const good = library.lessons.filter(l => l.lesson && !l.issues.length);
   if (!good.length) throw new Error('Không có bài nào đạt nên không đồng bộ, để không gỡ nhầm bài đang có.');
   const { results } = await db.prepare('SELECT id, title, content_hash AS hash, version, status FROM lessons ORDER BY id').all<{ id: string; title: string; hash: string; version: number; status: string }>();
-  const stored = new Map(results.map(r => [r.id, r])), inLibrary = new Set(library.lessons.map(l => l.id));
-  const plan: Plan = { changes: [], same: 0, kept: library.lessons.filter(l => l.issues.length && stored.get(l.id)?.status === 'published').map(l => l.id), statements: [] };
+  const stored = new Map(results.map(r => [r.id, r])), inLibrary = new Set(library.lessons.flatMap(l => [l.id, l.ownId]));
+  const plan: Plan = { changes: [], same: 0, kept: [...new Set(library.lessons.filter(l => l.issues.length).flatMap(l => [l.id, l.ownId]))].filter((id): id is string => id !== null && stored.get(id)?.status === 'published' && !good.some(g => g.id === id)), statements: [] };
   const write = (sql: string, ...values: Parameters<Statement['bind']>) => { plan.statements.push(db.prepare(sql).bind(...values)); };
 
   for (const s of library.subjects) write('INSERT INTO subjects (id, config_json, sort_order) VALUES (?1, ?2, ?3) ON CONFLICT (id) DO UPDATE SET config_json = ?2, sort_order = ?3', s.id, JSON.stringify(s), s.order);

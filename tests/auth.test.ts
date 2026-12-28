@@ -2,14 +2,14 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, test, vi } from 'vi
 import { createFamily, createParent, createStudent, setPassword } from '../apps/api/src/accounts.ts';
 import { SECRET, startServer } from './helpers/server.ts';
 
-let s: Awaited<ReturnType<typeof startServer>>, kid: string;
+let s: Awaited<ReturnType<typeof startServer>>, kid: string, family: string;
 const START = Date.parse('2027-01-05T08:00:00Z'), MIN = 60_000;
 const at = (minutes: number) => vi.setSystemTime(START + minutes * MIN);
 const tryIn = (password: string, username = 'bi', role = 'student') => s.call('POST', '/login', { body: { role, username, password } });
 
 beforeAll(async () => {
   s = await startServer();
-  const family = await createFamily(s.db, 'Nhà Thử');
+  family = await createFamily(s.db, 'Nhà Thử');
   await createParent(s.db, SECRET, { familyId: family, username: 'me', displayName: 'Mẹ', password: 'matkhau1' });
   kid = await createStudent(s.db, SECRET, { familyId: family, username: 'bi', name: 'Bi', age: 6, avatar: 'turtle', password: '4821' });
 });
@@ -69,11 +69,18 @@ test('a session ends after 30 days', async () => {
 });
 test('a new password signs the child out everywhere', async () => {
   const cookie = await s.signIn('student', 'bi', '4821');
-  await setPassword(s.db, SECRET, 'student', kid, '7777');
+  expect(await setPassword(s.db, SECRET, { role: 'student', id: kid, familyId: 'another family' }, '0000')).toBe(false);
+  expect((await s.call('GET', '/me', { cookie })).status).toBe(200);
+  expect(await setPassword(s.db, SECRET, { role: 'student', id: kid, familyId: family }, '7777')).toBe(true);
   expect((await s.call('GET', '/me', { cookie })).status).toBe(401);
   expect((await tryIn('4821')).status).toBe(401);
   expect((await tryIn('7777')).status).toBe(200);
-  await setPassword(s.db, SECRET, 'student', kid, '4821');
+  await setPassword(s.db, SECRET, { role: 'student', id: kid, familyId: family }, '4821');
+});
+test('signing in again on the same device closes the session that was open there', async () => {
+  const cookie = await s.signIn('parent', 'me', 'matkhau1');
+  expect((await s.call('POST', '/login', { cookie, body: { role: 'student', username: 'bi', password: '4821' } })).status).toBe(200);
+  expect((await s.call('GET', '/me', { cookie })).status).toBe(401);
 });
 test('locking a student stops the open session and later sign-ins', async () => {
   const cookie = await s.signIn('student', 'bi', '4821');

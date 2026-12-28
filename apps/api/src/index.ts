@@ -31,22 +31,24 @@ const only = (role: Role): MiddlewareHandler<App> => async (c, next) => {
 
 const parent = new Hono<App>().use('*', only('parent'))
   .get('/students', async c => {
-    const { results } = await c.env.DB.prepare(`SELECT s.id, s.name, s.age, s.avatar, s.username, s.status, count(a.lesson_id) AS lessons
-      FROM students s LEFT JOIN assignments a ON a.student_id = s.id WHERE s.family_id = ?1 GROUP BY s.id ORDER BY s.created_at`).bind(c.get('who').familyId).all();
+    const { results } = await c.env.DB.prepare(`SELECT s.id, s.name, s.age, s.avatar, s.username, s.status, count(l.id) AS lessons
+      FROM students s LEFT JOIN assignments a ON a.student_id = s.id LEFT JOIN lessons l ON l.id = a.lesson_id AND l.status = 'published' WHERE s.family_id = ?1 GROUP BY s.id ORDER BY s.created_at`).bind(c.get('who').familyId).all();
     return c.json({ students: results });
   })
   .get('/students/:id', async c => {
     const student = await c.env.DB.prepare('SELECT id, name, age, avatar, username, status FROM students WHERE id = ?1 AND family_id = ?2').bind(c.req.param('id'), c.get('who').familyId).first();
     if (!student) return c.json({ error: 'not-found' }, 404);
-    const { results } = await c.env.DB.prepare(`SELECT l.id, l.title, json_extract(l.content_json, '$.cover') AS cover, l.subject_id AS subject, l.program_id AS program FROM assignments a JOIN lessons l ON l.id = a.lesson_id
-      WHERE a.student_id = ?1 ORDER BY l.subject_id, l.program_id, l.sort_order`).bind(c.req.param('id')).all();
+    const { results } = await c.env.DB.prepare(`SELECT l.id, l.title, json_extract(l.content_json, '$.cover') AS cover, l.subject_id AS subject, l.program_id AS program, l.status
+      FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id
+      WHERE s.id = ?1 AND s.family_id = ?2 ORDER BY l.subject_id, l.program_id, l.sort_order`).bind(c.req.param('id'), c.get('who').familyId).all();
     return c.json({ student, lessons: results });
   });
 
 const student = new Hono<App>().use('*', only('student'))
   .get('/lessons', async c => {
-    const { results } = await c.env.DB.prepare(`SELECT l.id, l.title, json_extract(l.content_json, '$.cover') AS cover, l.subject_id AS subject, l.program_id AS program FROM assignments a JOIN lessons l ON l.id = a.lesson_id
-      WHERE a.student_id = ?1 AND l.status = 'published' ORDER BY l.subject_id, l.program_id, l.sort_order`).bind(c.get('who').id).all();
+    const { results } = await c.env.DB.prepare(`SELECT l.id, l.title, json_extract(l.content_json, '$.cover') AS cover, l.subject_id AS subject, l.program_id AS program
+      FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id
+      WHERE s.id = ?1 AND s.family_id = ?2 AND l.status = 'published' ORDER BY l.subject_id, l.program_id, l.sort_order`).bind(c.get('who').id, c.get('who').familyId).all();
     return c.json({ lessons: results });
   });
 

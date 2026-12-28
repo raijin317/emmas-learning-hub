@@ -15,11 +15,11 @@ try {
   await syncLocal(db);
   const old = await db.prepare('SELECT id, family_id AS familyId FROM parents WHERE username = ?1').bind(PARENT.username).first<{ id: string; familyId: string }>();
   const familyId = old?.familyId ?? await createFamily(db, 'Nhà Mẫu'), password = randomCode(5), shown = [['Phụ huynh', PARENT.username, password]];
-  if (old) await setPassword(db, secret, 'parent', old.id, password);
+  if (old) await setPassword(db, secret, { role: 'parent', id: old.id, familyId }, password);
   const parentId = old?.id ?? await createParent(db, secret, { ...PARENT, familyId, password });
   for (const kid of KIDS) {
     const known = await db.prepare('SELECT id FROM students WHERE username = ?1 AND family_id = ?2').bind(kid.username, familyId).first<{ id: string }>(), code = pin();
-    if (known) await setPassword(db, secret, 'student', known.id, code);
+    if (known) await setPassword(db, secret, { role: 'student', id: known.id, familyId }, code);
     const id = known?.id ?? await createStudent(db, secret, { ...kid, familyId, password: code });
     await db.prepare(`INSERT INTO assignments (student_id, lesson_id, assigned_by, assigned_at) SELECT ?1, id, ?2, ?3 FROM lessons WHERE status = 'published' ON CONFLICT DO NOTHING`).bind(id, parentId, Date.now()).run();
     shown.push([`Bé ${kid.name}`, kid.username, code]);

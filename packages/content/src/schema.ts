@@ -2,7 +2,8 @@
 import { z } from 'zod';
 
 const Id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Mã chỉ gồm chữ thường không dấu, số và dấu gạch ngang');
-const Text = z.string().trim().min(1, 'Chưa có nội dung');
+/* Accented letters can be stored in two ways that look the same; everything is kept in one of them so texts can be compared. */
+const Text = z.string().normalize('NFC').trim().min(1, 'Chưa có nội dung');
 const Names = z.strictObject({ vi: Text, en: Text });
 const Range = z.tuple([z.number().int().min(0), z.number().int().min(1)]).refine(([a, b]) => a <= b, 'Số đầu phải nhỏ hơn hoặc bằng số sau');
 
@@ -26,7 +27,14 @@ export const Subject = z.strictObject({
   skills: z.array(z.strictObject({ id: Id, label: Names })).min(1),
 });
 /** Limits for children who are just learning to read. A program without this block is not checked word by word. */
-export const Reading = z.strictObject({ words: Range, sentences: Range.optional(), syllables: Range, maxNewWords: z.number().int().min(0) });
+export const Reading = z.strictObject({
+  /** New words on the word cards, and how many syllables one word may have. */
+  words: Range, wordSyllables: z.number().int().min(1),
+  /** Length of the passage, and words in it that are explained instead of learnt. */
+  sentences: Range.optional(), syllables: Range, maxNewWords: z.number().int().min(0),
+  /** Questions about the passage. pictureAnswers: every answer needs a picture. */
+  questions: Range, pictureAnswers: z.boolean(),
+});
 export const Program = z.strictObject({
   id: Id, names: Names, order: z.number().int(), ages: Range, maxMinutes: z.number().int().min(1),
   structure: Structure.optional(), reading: Reading.optional(),
@@ -56,7 +64,7 @@ const choice = { items: z.array(z.strictObject({ ...Question, prompt: Block, gro
 const Choose = activity('choose', choice);
 const ListenChoose = activity('listen-choose', choice);
 /** have, total and image draw a tray that is partly full. */
-const DragDrop = activity('drag-drop', { items: z.array(z.strictObject({ ...Question, before: z.string(), after: z.string(), pieces: z.array(Text).min(2).max(5), answer: Text, have: z.number().int().min(0).nullish(), total: z.number().int().min(1).nullish(), image: Id.nullish(), praise: Text.nullish() })).min(1) });
+const DragDrop = activity('drag-drop', { items: z.array(z.strictObject({ ...Question, before: z.string().normalize('NFC'), after: z.string().normalize('NFC'), pieces: z.array(Text).min(2).max(5), answer: Text, have: z.number().int().min(0).nullish(), total: z.number().int().min(1).nullish(), image: Id.nullish(), praise: Text.nullish() })).min(1) });
 const Match = activity('match', { items: z.array(Pair).min(2).max(6), hints });
 /** pieces are in the right order here; the player shuffles them. */
 const Order = activity('order', { items: z.array(z.strictObject({ ...Question, pieces: z.array(Text).min(2).max(8), images: z.array(Id).nullish(), praise: Text.nullish() })).min(1) });

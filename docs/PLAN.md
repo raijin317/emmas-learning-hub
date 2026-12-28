@@ -277,7 +277,7 @@ Bài đạt thì `library:sync` tự ghi `published`. Bài lỗi giữ `draft` v
 
 Kiểm tra thêm: hình, cảnh, ảnh bìa phải có trong bộ hình; đề của game thuyền phải có cách giải; hai cặp nối không được trùng đáp án; câu trích ở phần hiểu bài phải có trong đoạn văn; file âm thanh phải có thật và không quá 500 KB.
 
-*Giả định của Raijin:* thời lượng tối đa là 10 phút cho tiền tiểu học và 15 phút cho lớp 1 (`maxMinutes` trong `program.json`).
+*Giả định của Raijin, sửa được trong `program.json`:* thời lượng tối đa là 10 phút cho tiền tiểu học và 15 phút cho lớp 1 (`maxMinutes`); một từ dài nhất 2 tiếng ở tiền tiểu học và 3 tiếng ở lớp 1 (`wordSyllables`).
 
 ### Thêm bài vào website
 
@@ -458,7 +458,7 @@ Trình tự: **đọc trơn từ → đọc câu → đọc đoạn văn → hi�
 - Mỗi từ mới chỉ dùng một nghĩa trong bài. Ví dụ bài mẫu dùng "cá nhỏ" thay cho "cá bé", vì "bé" đã là tên nhân vật.
 
 ### Đối chiếu từ đã học
-Từ đã dạy lấy thẳng từ các thẻ từ của bài, nên không phải khai báo hai lần. Từ lạ có giải thích ghi ở `newWords`. Lệnh validate tách từng tiếng trong câu và đoạn văn, so với các từ đã dạy ở những bài đứng trước cùng chương trình và trong chính bài đó, rồi in bảng: tiếng – học ở bài nào – đã học hay là từ mới. Bài có từ lạ chưa khai báo hoặc quá 3 từ lạ thì bị từ chối. Bảng này thay cho bảng đối chiếu âm, vần trong yêu cầu ban đầu.
+Từ đã dạy lấy thẳng từ các thẻ từ của bài, nên không phải khai báo hai lần. Từ lạ có giải thích ghi ở `newWords`. Chỉ từ bé chưa gặp ở bài trước mới tính vào số từ mới của bài; thẻ ôn từ cũ không tính. Mỗi dòng của đoạn văn là đúng một câu. "Lựa chọn có hình" áp dụng cho phần Hiểu bài; phần luyện đọc từ vẫn chọn bằng chữ. Lệnh validate tách từng tiếng trong câu và đoạn văn, so với các từ đã dạy ở những bài đứng trước cùng chương trình và trong chính bài đó, rồi in bảng: tiếng – học ở bài nào – đã học hay là từ mới. Bài có từ lạ chưa khai báo hoặc quá 3 từ lạ thì bị từ chối. Bảng này thay cho bảng đối chiếu âm, vần trong yêu cầu ban đầu.
 
 ## 12. Đánh giá và báo cáo
 
@@ -558,6 +558,7 @@ Phiên bản tra trên npm ngày 2026-12-28. Chỉ lấy bản đã phát hành 
 - Ba font hiện đủ dấu tiếng Việt, tải từ chính website.
 - Kiểm tra một bài 40 câu bằng Zod mất tới 4,8 ms ở lần đầu (đo bằng Node trên máy này), trong khi mỗi lượt gọi miễn phí có 10 ms. Vì vậy chỉ kiểm tra toàn bộ bài lúc soạn và đưa lên, không kiểm tra lại mỗi lần bé mở bài.
 - Wrangler báo Cloudflare nay khuyên dùng lệnh `cf` mới. Wrangler vẫn đóng gói được; xem lại ở lát 2.5.
+- Người lạ gửi thật nhiều lần đăng nhập với tên bịa có thể làm hết hạn mức ghi miễn phí trong ngày. Ở lát 2.5 cần bật giới hạn số lần gọi `/api/login` của Cloudflare trước khi mở cho người dùng thật.
 
 ### Lấy từ prototype sang code chính thức
 Bộ hình SVG và ba file CSS đã duyệt được chép sang `apps/web/src/art` và `apps/web/src/styles`. Từ nay chỉ sửa bản trong `apps/web`; `prototype/` giữ nguyên để đối chiếu.

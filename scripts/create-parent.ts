@@ -16,7 +16,7 @@ async function ask(question: string, secret = false): Promise<string> {
   hidden = false;
   if (secret || !process.stdin.isTTY) process.stdout.write('\n');
   if (done) throw new Error('Đã dừng, chưa tạo gì.');
-  return value.trim();
+  return secret ? value : value.trim(); // a password is kept exactly as typed, the same as when signing in
 }
 
 const { db, secret, close } = await openLocal();

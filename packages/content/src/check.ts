@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { vi } from 'zod/locales';
 import { DEFAULT_STRUCTURE, Lesson, type Activity, type Program, type StopKind, type Structure, type Subject } from './schema.ts';
-import { looksVietnamese, syllables, texts } from './text.ts';
+import { countSentences, looksVietnamese, syllables, texts } from './text.ts';
 
 export interface Issue { where: string; message: string }
 export interface Context {
@@ -80,24 +80,25 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
   for (const skill of lesson.skillTags) if (declared.has(skill) && !used.has(skill)) say('skillTags', `skillTags ghi "${skill}" nhưng không có câu hỏi nào`);
 
   /* ----- each activity ----- */
-  const picture = (where: string, name: string | null | undefined) => { if (name && !ctx.pictures.has(name)) say(where, `Chưa có hình "${name}" trong bộ hình`); };
-  const scene = (where: string, name: string | null | undefined) => { if (name && !ctx.scenes.has(name)) say(where, `Chưa có cảnh "${name}" trong bộ hình`); };
   if (!ctx.covers.has(lesson.cover)) say('cover', `Chưa có ảnh bìa "${lesson.cover}"`);
-  lesson.newWords?.forEach((w, i) => picture(`newWords.${i}`, w.image));
+  /* Every place where a name can stand, found by its field name, so a new activity cannot be forgotten here. */
+  for (const [where, value] of texts(lesson)) {
+    if (/\.(image|icon|reveal)$|\.(images|cast)\.\d+$/.test(where) && !ctx.pictures.has(value)) say(where, `Chưa có hình "${value}" trong bộ hình`);
+    if (/\.scene$/.test(where) && !ctx.scenes.has(value)) say(where, `Chưa có cảnh "${value}" trong bộ hình`);
+    if (/\.audio$/.test(where) && !ctx.audio.has(value)) say(where, `Không thấy file âm thanh "${value}" trong thư mục audio của bài`);
+  }
   lesson.stops.forEach((stop, s) => {
-    picture(`stops.${s}.icon`, stop.icon);
+    if (stop.kind === 'game' && stop.activities.length > 1) say(`stops.${s}`, 'Mỗi chặng Trò chơi chỉ có một trò chơi');
     stop.activities.forEach((a, k) => {
       const at = `stops.${s}.activities.${k}`;
       if (!ALLOWED[stop.kind].includes(a.type)) say(at, `Chặng ${KIND_NAMES[stop.kind]} không dùng được dạng "${a.type}"`);
-      picture(at, a.instruction.image);
-      checkActivity(a, at, say, picture, scene);
+      checkActivity(a, at, say);
     });
   });
-  for (const [where, value] of texts(lesson.stops, 'stops')) if (/\.audio$/.test(where) && !ctx.audio.has(value)) say(where, `Không thấy file âm thanh "${value}" trong thư mục audio của bài`);
 
   /* ----- wording, time, age ----- */
-  for (const [where, value] of texts(lesson)) if (/\[\s*cần kiểm tra\s*\]/i.test(value.normalize('NFC'))) say(where, 'Còn chữ [cần kiểm tra]');
-  if (subject.uiLanguage === 'en') for (const [where, value] of texts({ title: lesson.title, stops: lesson.stops })) if (looksVietnamese(value)) say(where, `Bài Tiếng Anh còn chữ tiếng Việt: "${value}"`);
+  for (const [where, value] of texts(lesson)) if (/\[\s*cần kiểm tra/iu.test(value)) say(where, 'Còn chữ [cần kiểm tra]');
+  if (subject.uiLanguage === 'en') for (const [where, value] of texts({ title: lesson.title, newWords: lesson.newWords, stops: lesson.stops })) if (looksVietnamese(value)) say(where, `Bài Tiếng Anh còn chữ tiếng Việt: "${value}"`);
   if (lesson.durationMinutes > program.maxMinutes) say('durationMinutes', `Bài dài ${lesson.durationMinutes} phút, chương trình ${program.names.vi} chỉ cho tối đa ${program.maxMinutes} phút`);
   if (lesson.ages[0] < program.ages[0] || lesson.ages[1] > program.ages[1]) say('ages', `Độ tuổi phải nằm trong ${program.ages.join('–')} tuổi`);
 
@@ -107,17 +108,17 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
 }
 
 type Say = (where: string, message: string) => void;
-function checkActivity(a: Activity, at: string, say: Say, picture: (where: string, name: string | null | undefined) => void, scene: (where: string, name: string | null | undefined) => void) {
+function checkActivity(a: Activity, at: string, say: Say) {
+  /* The child sees the picture when there is one, otherwise the text. */
   const pairs = (items: { a: { text: string; image?: string | null }; b: { text: string; image?: string | null } }[]) => {
-    for (const side of ['a', 'b'] as const) for (const text of repeated(items.map(i => i[side].text))) say(at, `"${text}" có ở hai cặp, bé sẽ không biết nối cặp nào`);
-    items.forEach((i, n) => { picture(`${at}.items.${n}.a`, i.a.image); picture(`${at}.items.${n}.b`, i.b.image); });
+    for (const side of ['a', 'b'] as const) for (const look of repeated(items.map(i => (i[side].image ? `hình ${i[side].image}` : i[side].text.toLowerCase())))) say(at, `"${look}" có ở hai cặp, bé sẽ không biết nối cặp nào`);
   };
+  /* The same piece may come twice ("The cow sees the cow"); the player compares what is written on it. */
+  const ordered = (items: { pieces: string[] }[]) => items.forEach((item, n) => { if (new Set(item.pieces).size < 2) say(`${at}.items.${n}`, 'Các mảnh giống hệt nhau nên không có gì để xếp'); });
   switch (a.type) {
     case 'choose': case 'listen-choose':
       a.items.forEach((item, n) => {
         const where = `${at}.items.${n}`;
-        picture(where, item.prompt.image); picture(where, item.groups?.image); picture(where, item.reveal);
-        item.options.forEach(o => o.images?.forEach(name => picture(where, name)));
         if (!item.options.some(o => o.id === item.answer)) say(where, `Đáp án "${item.answer}" không nằm trong các lựa chọn`);
         for (const id of repeated(item.options.map(o => o.id))) say(where, `Hai lựa chọn cùng mã "${id}"`);
         for (const look of repeated(item.options.map(o => `${o.text ?? ''} ${o.images?.join(', ') ?? ''}`.trim()))) say(where, `Hai lựa chọn giống hệt nhau: "${look}"`);
@@ -127,7 +128,6 @@ function checkActivity(a: Activity, at: string, say: Say, picture: (where: strin
     case 'drag-drop':
       a.items.forEach((item, n) => {
         const where = `${at}.items.${n}`;
-        picture(where, item.image);
         if (!item.pieces.includes(item.answer)) say(where, `Đáp án "${item.answer}" không nằm trong các mảnh để kéo`);
         for (const p of repeated(item.pieces)) say(where, `Hai mảnh giống nhau: "${p}"`);
         if ((item.have ?? null) === null !== ((item.total ?? null) === null)) say(where, 'have và total phải đi cùng nhau');
@@ -135,33 +135,29 @@ function checkActivity(a: Activity, at: string, say: Say, picture: (where: strin
       });
       break;
     case 'match': pairs(a.items); break;
-    case 'order': a.items.forEach((item, n) => { item.images?.forEach(name => picture(`${at}.items.${n}`, name)); if (new Set(item.pieces).size < 2) say(`${at}.items.${n}`, 'Các mảnh giống hệt nhau nên không có gì để xếp'); }); break;
-    case 'tap-count': case 'merge-groups': picture(at, a.image); break;
+    case 'order': ordered(a.items); break;
     case 'number-line': if (a.from + a.by > a.max) say(at, `Nhảy tới ${a.from + a.by} nhưng tia số chỉ có đến ${a.max}`); break;
-    case 'picture-explore': scene(at, a.scene); for (const w of repeated(a.spots.map(s => s.word))) say(at, `Từ "${w}" có ở hai chỗ`); break;
-    case 'word-cards': a.words.forEach((w, n) => picture(`${at}.words.${n}`, w.image)); break;
-    case 'sentence-cards': a.sentences.forEach((x, n) => x.images.forEach(name => picture(`${at}.sentences.${n}`, name))); break;
-    case 'passage': scene(at, a.scene); break;
-    case 'finish': a.cast.forEach(name => picture(at, name)); break;
+    case 'picture-explore': for (const w of repeated(a.spots.map(s => s.word))) say(at, `Từ "${w}" có ở hai chỗ`); break;
     case 'game':
       if (a.template === 'lantern-pairs') pairs(a.items);
       if (a.template === 'load-the-boat') a.items.forEach((item, n) => {
         const where = `${at}.items.${n}`;
-        if (item.mode === 'sum') { picture(where, item.image); if (!canAddUp(item.goal, item.choices)) say(where, `Không có cách nào cộng các số ${item.choices.join(', ')} thành ${item.goal}`); }
+        if (item.mode === 'sum') { if (!canAddUp(item.goal, item.choices)) say(where, `Không có cách nào cộng các số ${item.choices.join(', ')} thành ${item.goal}`); }
         else {
           const names = item.choices.map(c => c.text);
-          item.choices.forEach(c => picture(where, c.image));
           for (const g of item.goal) if (!names.includes(g)) say(where, `Đề cần "${g}" nhưng không có để chọn`);
           for (const c of [...repeated(names), ...repeated(item.goal)]) say(where, `"${c}" bị lặp`);
           if (item.goal.length === item.choices.length) say(where, 'Đề cần tất cả món nên bé không phải chọn');
         }
       });
-      if (a.template === 'bridge-builder') a.items.forEach((item, n) => { for (const p of repeated(item.pieces)) say(`${at}.items.${n}`, `Hai tấm ván giống nhau: "${p}"`); });
+      if (a.template === 'bridge-builder') ordered(a.items);
   }
 }
 
-/** Syllables taught with word cards. */
-export const taught = (lesson: Lesson): string[] => [...new Set(lesson.stops.flatMap(s => s.activities.flatMap(a => (a.type === 'word-cards' ? a.words.flatMap(w => syllables(w.text)) : []))))];
+/** A word as it is remembered between lessons: "Con đò" -> "con đò". */
+const wordKey = (text: string) => syllables(text).join(' ');
+/** Words taught with word cards, and the syllables they are made of. */
+export const taught = (lesson: Lesson): string[] => [...new Set(lesson.stops.flatMap(s => s.activities.flatMap(a => (a.type === 'word-cards' ? a.words.flatMap(w => [wordKey(w.text), ...syllables(w.text)]) : []))))];
 /** For a person to look over: where the child learnt each syllable of the sentences and the passage. */
 export function wordTable(lesson: Lesson, learnt: ReadonlyMap<string, string>): { syllable: string; from: string }[] {
   const here = new Set(taught(lesson));
@@ -180,15 +176,25 @@ function checkQuotes(lesson: Lesson, say: Say) {
 function checkReading(lesson: Lesson, limits: NonNullable<Program['reading']>, learnt: ReadonlyMap<string, string>, say: Say) {
   const inRange = (n: number, [min, max]: readonly [number, number]) => n >= min && n <= max;
   const known = new Set(learnt.keys()), fresh = new Set((lesson.newWords ?? []).flatMap(w => syllables(w.text))), met = new Set<string>();
-  let cards = 0, sawSentences = false;
+  const cards = new Set<string>(); // words this lesson teaches for the first time
+  let sawCards = false, sawSentences = false;
+  const oneWord = (text: string, where: string) => { const n = syllables(text).length; if (n < 1 || n > limits.wordSyllables) say(where, `"${text}" có ${n} tiếng, mỗi từ chỉ có 1–${limits.wordSyllables} tiếng`); };
+  const oneSentence = (text: string, where: string) => { if (countSentences(text) !== 1) say(where, `"${text}" có ${countSentences(text)} câu, mỗi dòng phải là đúng một câu`); };
   const read = (text: string, where: string) => {
     const missing = [...new Set(syllables(text).filter(w => { if (fresh.has(w)) met.add(w); return !known.has(w) && !fresh.has(w); }))];
     if (missing.length) say(where, `Câu "${text}" có từ bé chưa học: ${missing.join(', ')}. Thêm vào thẻ từ hoặc newWords`);
   };
   lesson.stops.forEach((stop, s) => stop.activities.forEach((a, k) => {
     const at = `stops.${s}.activities.${k}`;
-    if (a.type === 'word-cards') { cards += a.words.length; a.words.forEach(w => syllables(w.text).forEach(x => known.add(x))); }
-    if (a.type === 'sentence-cards') { if (!cards) say(at, 'Đọc câu phải đứng sau Đọc từ'); sawSentences = true; a.sentences.forEach((x, n) => read(x.text, `${at}.sentences.${n}`)); }
+    if (a.type === 'word-cards') {
+      sawCards = true;
+      a.words.forEach((w, n) => {
+        oneWord(w.text, `${at}.words.${n}`);
+        if (!learnt.has(wordKey(w.text))) cards.add(wordKey(w.text));
+        for (const x of [wordKey(w.text), ...syllables(w.text)]) known.add(x);
+      });
+    }
+    if (a.type === 'sentence-cards') { if (!sawCards) say(at, 'Đọc câu phải đứng sau Đọc từ'); sawSentences = true; a.sentences.forEach((x, n) => { oneSentence(x.text, `${at}.sentences.${n}`); read(x.text, `${at}.sentences.${n}`); }); }
     if (a.type === 'order') a.items.forEach((x, n) => read(x.pieces.join(' '), `${at}.items.${n}`));
     if (a.type === 'drag-drop') a.items.forEach((x, n) => read(`${x.before} ${x.pieces.join(' ')} ${x.after}`.trim(), `${at}.items.${n}`));
     if (a.type === 'passage') {
@@ -196,13 +202,20 @@ function checkReading(lesson: Lesson, limits: NonNullable<Program['reading']>, l
       const count = a.sentences.reduce((n, x) => n + syllables(x).length, 0);
       if (limits.sentences && !inRange(a.sentences.length, limits.sentences)) say(at, `Đoạn văn có ${a.sentences.length} câu, cho phép ${limits.sentences.join('–')} câu`);
       if (!inRange(count, limits.syllables)) say(at, `Đoạn văn có ${count} tiếng, cho phép ${limits.syllables.join('–')} tiếng`);
-      a.sentences.forEach((x, n) => read(x, `${at}.sentences.${n}`));
+      a.sentences.forEach((x, n) => { oneSentence(x, `${at}.sentences.${n}`); read(x, `${at}.sentences.${n}`); });
     }
   }));
-  if (!inRange(cards, limits.words)) say('stops', `Bài có ${cards} thẻ từ, cho phép ${limits.words.join('–')} từ`);
+  if (!inRange(cards.size, limits.words)) say('stops', `Các thẻ từ dạy ${cards.size} từ mới, cho phép ${limits.words.join('–')} từ. Từ lặp lại hoặc đã học ở bài trước không được tính`);
+  lesson.stops.forEach((stop, s) => {
+    if (stop.kind !== 'comprehension') return;
+    const questions = stop.activities.flatMap(a => (a.type === 'choose' ? a.items : []));
+    if (!inRange(questions.length, limits.questions)) say(`stops.${s}`, `Phần Hiểu bài có ${questions.length} câu chọn đáp án, cho phép ${limits.questions.join('–')} câu`);
+    if (limits.pictureAnswers) for (const q of questions) if (q.options.some(o => !o.images)) say(`stops.${s}`, `Câu "${q.prompt.text}" có lựa chọn chưa có hình. Bé tiền tiểu học cần hình để chọn`);
+  });
   const news = lesson.newWords ?? [];
   if (news.length > limits.maxNewWords) say('newWords', `Có ${news.length} từ mới, tối đa ${limits.maxNewWords}`);
   news.forEach((w, i) => {
+    oneWord(w.text, `newWords.${i}`);
     if (!w.note && !w.image) say(`newWords.${i}`, `Từ mới "${w.text}" chưa có hình hoặc lời giải thích`);
     if (syllables(w.text).every(x => known.has(x))) say(`newWords.${i}`, `"${w.text}" đã học rồi, không cần khai báo là từ mới`);
     else if (!syllables(w.text).some(x => met.has(x))) say(`newWords.${i}`, `Từ mới "${w.text}" không có trong câu hay đoạn văn nào`);

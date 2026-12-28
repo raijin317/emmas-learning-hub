@@ -31,6 +31,24 @@ describe('checking the folders', () => {
   test('the folder must match the id, the program and the subject', () => {
     renameSync(join(root, VIET), join(root, 'vietnamese/grade-1/vi-g1-other'));
     expect(issues('vi-g1-other')).toMatch(/phải giống tên thư mục[\s\S]*chương trình "pre-primary" nhưng nằm trong thư mục "grade-1"/);
+    renameSync(join(root, MATH), join(root, 'english/grade-1/math-g1-market'));
+    expect(issues('math-g1-market')).toMatch(/Bài ghi môn "math" nhưng nằm trong thư mục "english"/);
+  });
+  test('a lesson file without a lesson in it is reported, not a crash', () => {
+    for (const text of ['null', '0', 'false', '""', '[]', '{}', '']) {
+      edit(`${MATH}/lesson.json`, () => text);
+      expect(issues('math-g1-market'), text).not.toBe('');
+    }
+    rmSync(join(root, MATH, 'lesson.json'));
+    expect(issues('math-g1-market')).toMatch(/Chưa có file này/);
+  });
+  test('two subjects cannot use the same skill', () => {
+    edit('english/subject.json', t => t.replace('"en-vocab"', '"math-add"'));
+    expect(loadLibrary(root).problems.flatMap(p => p.issues.map(i => i.message)).join()).toMatch(/Kỹ năng "math-add" đã khai báo ở môn english/);
+  });
+  test('a subject, program or set must be named like its folder or file', () => {
+    renameSync(join(root, '_sets/by-the-lake.json'), join(root, '_sets/lake.json'));
+    expect(loadLibrary(root).problems.map(p => p.issues[0]!.message)).toEqual([expect.stringMatching(/"by-the-lake" phải giống .*"lake"/)]);
   });
   test('a missing set, a reused number and broken JSON are reported', () => {
     edit(`${VIET}/lesson.json`, t => t.replace('by-the-lake', 'no-set'));
@@ -59,6 +77,11 @@ describe('checking the folders', () => {
     expect(issues('vi-pre-first')).toBe('');
     expect(issues('vi-pre-ferry')).toMatch(/"và" đã học rồi/);
     edit(`${VIET}/lesson.json`, t => { const l = JSON.parse(t); delete l.newWords; return JSON.stringify(l); });
+    expect(issues('vi-pre-ferry')).toBe('');
+    const twin = join(root, 'vietnamese/zz-other/vi-pre-first');
+    cpSync(join(root, first), twin, { recursive: true });
+    expect(issues('vi-pre-ferry')).toMatch(/từ bé chưa học: và, đi/);
+    rmSync(join(root, 'vietnamese/zz-other'), { recursive: true });
     expect(issues('vi-pre-ferry')).toBe('');
     edit(`${first}/lesson.json`, t => t.replace('"durationMinutes":9', '"durationMinutes":99'));
     expect(issues('vi-pre-ferry')).toMatch(/từ bé chưa học: và, đi/);
@@ -140,6 +163,21 @@ describe('bringing lessons into the database', () => {
       expect(await sync(2000)).toMatchObject({ changes: [], kept: ['math-g1-market'] });
       expect(await row('math-g1-market')).toEqual(before);
     }
+  });
+  test('a folder renamed by mistake does not take the lesson away', async () => {
+    await sync(1000);
+    renameSync(join(root, MATH), join(root, 'math/grade-1/math-g1-markets'));
+    expect(await sync(2000)).toMatchObject({ changes: [], kept: ['math-g1-market'] });
+    expect((await row('math-g1-market'))?.status).toBe('published');
+  });
+  test('new settings of a subject, program or set arrive too', async () => {
+    await sync();
+    edit('math/subject.json', t => t.replace('"Toán"', '"Toán vui"'));
+    edit('math/grade-1/program.json', t => t.replace('"maxMinutes": 15', '"maxMinutes": 20'));
+    edit('_sets/village-market.json', t => t.replace('Phiên chợ quê', 'Chợ quê'));
+    expect((await sync()).changes).toEqual([]);
+    expect(await s.db.prepare(`SELECT (SELECT config_json FROM subjects WHERE id = 'math') AS subject, (SELECT config_json FROM programs WHERE subject_id = 'math') AS program, (SELECT name FROM lesson_sets WHERE id = 'village-market') AS name`).first())
+      .toEqual({ subject: expect.stringContaining('Toán vui'), program: expect.stringContaining('"maxMinutes":20'), name: 'Chợ quê' });
   });
   test('an empty library never withdraws everything', async () => {
     await sync();

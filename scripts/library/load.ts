@@ -6,7 +6,11 @@ import { checkLesson, LessonSet, parse, Program, Subject, taught, wordTable, typ
 import { Art } from '#art';
 
 const MAX_AUDIO_KB = 500;
-export interface LoadedLesson { id: string; folder: string; lesson: Lesson | null; issues: Issue[]; words: { syllable: string; from: string }[] }
+export interface LoadedLesson {
+  /** Name of the folder. */ id: string;
+  /** What the file calls itself. Different from the folder only by mistake. */ ownId: string | null;
+  folder: string; lesson: Lesson | null; issues: Issue[]; words: { syllable: string; from: string }[];
+}
 export interface Library {
   subjects: Subject[]; programs: { subject: string; program: Program }[]; sets: LessonSet[]; lessons: LoadedLesson[];
   /** Problems in a subject, program or set file. */
@@ -38,7 +42,8 @@ export function loadLibrary(root = 'library'): Library {
   }
 
   const drawn = { pictures: new Set(Object.keys(Art.book)), covers: new Set(Art.covers), scenes: new Set(Object.keys(Art.stage)) };
-  const skillOwner = new Map<string, string>(), seen = new Map<string, LoadedLesson>();
+  const skillOwner = new Map<string, string>(), places = new Map<string, string[]>();
+  for (const s of foldersIn(root)) for (const p of foldersIn(join(root, s))) for (const id of foldersIn(join(root, s, p))) places.set(id, [...places.get(id) ?? [], join(root, s, p, id)]);
   for (const subjectId of foldersIn(root)) {
     const subjectFile = join(root, subjectId, 'subject.json'), subject = read(Subject, subjectFile, subjectId);
     for (const { id } of subject?.skills ?? []) {
@@ -52,16 +57,15 @@ export function loadLibrary(root = 'library'): Library {
       const learnt = new Map<string, string>(), orders = new Map<number, string>();
       const files = foldersIn(join(root, subjectId, programId)).map(id => {
         const folder = join(root, subjectId, programId, id), raw = readJson(join(folder, 'lesson.json'));
-        return { id, folder, raw, order: Number((raw.data as { order?: unknown } | null)?.order) || 0 };
+        const { order, id: ownId } = (raw.data ?? {}) as { order?: unknown; id?: unknown };
+        return { id, folder, raw, order: Number(order) || 0, ownId: typeof ownId === 'string' ? ownId : null };
       }).sort((a, b) => a.order - b.order || (a.id < b.id ? -1 : 1));
 
-      for (const { id, folder, raw, order } of files) {
-        const entry: LoadedLesson = { id, folder, lesson: null, issues: raw.issues, words: [] };
+      for (const { id, folder, raw, order, ownId } of files) {
+        const entry: LoadedLesson = { id, ownId, folder, lesson: null, issues: [...raw.issues], words: [] };
         library.lessons.push(entry);
-        const twin = seen.get(id);
-        if (twin) for (const [a, b] of [[entry, twin], [twin, entry]] as const) a.issues.push({ where: 'id', message: `Mã bài "${id}" đang dùng ở cả ${b.folder}` });
-        else seen.set(id, entry);
-        if (!raw.data) continue;
+        for (const other of places.get(id)!) if (other !== folder) entry.issues.push({ where: 'id', message: `Mã bài "${id}" đang dùng ở cả ${other}` });
+        if (raw.issues.length) continue;
         if (!subject || !program) { entry.issues.push({ where: 'cả bài', message: `Chưa kiểm tra được vì ${subject ? 'program.json' : 'subject.json'} đang có lỗi` }); continue; }
 
         const audioFolder = join(folder, 'audio'), audio = existsSync(audioFolder) ? readdirSync(audioFolder) : [];

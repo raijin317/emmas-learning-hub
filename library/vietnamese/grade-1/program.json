@@ -1,4 +1,4 @@
 {
   "id": "grade-1", "names": { "vi": "Lớp 1", "en": "Grade 1" }, "order": 2, "ages": [6, 7], "maxMinutes": 15,
-  "reading": { "words": [6, 10], "syllables": [30, 100], "maxNewWords": 3 }
+  "reading": { "words": [6, 10], "wordSyllables": 3, "syllables": [30, 100], "maxNewWords": 3, "questions": [2, 4], "pictureAnswers": false }
 }
