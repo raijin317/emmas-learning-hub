@@ -1,12 +1,11 @@
 /* What a child did is never lost, never counted twice, and always read to the end. */
 import { expect, type Page } from '@playwright/test';
 import { LEARNERS } from './accounts.ts';
-import { forget, goOn, heard, lessonOf, playStop, pretendVoice, signInAs, solve, test, type Heard } from './play.ts';
+import { api, forget, goOn, heard, lessonOf, playStop, pretendVoice, signInAs, solve, test, type Heard } from './play.ts';
 import { stepsOf } from '../../apps/web/src/learn/steps.ts';
 
 const FIRST = 16; // the ones before study in learn.spec.ts
 const kid = LEARNERS.slice(FIRST), MATH = 'math-g1-market', VIET = 'vi-pre-ferry', ENG = 'en-g1-farm';
-const api = (page: Page, method: string, path: string, body?: object) => page.evaluate(async ([method, path, body]) => (await fetch(`/api${path}`, { method, headers: { 'Content-Type': 'application/json' }, body })).json(), [method, path, body && JSON.stringify(body)] as const);
 const saved = async (page: Page, id: string) => { const r = await api(page, 'GET', `/student/lessons/${id}`); return { finished: r.finished as boolean, done: (r.round?.done ?? []) as string[], answers: (r.round?.answers ?? []).map((a: { item: string; retries: number }) => [a.item, a.retries]) as [string, number][] }; };
 /** Puts a child further along the road, without playing every stop. */
 async function walk(page: Page, id: string, stops: number) {
@@ -101,11 +100,11 @@ test('looking back at a finished stop changes nothing', async ({ page }) => {
 
 test('a brother or sister who signs in on the same tablet never gets these answers', async ({ page, context }) => {
   await start(page, 6, MATH, 2);
-  const rounds = '**/api/student/rounds/**'; await page.route(rounds, r => r.abort('internetdisconnected'));
+  const rounds = '**/api/student/rounds/**'; await context.route(rounds, r => r.abort('internetdisconnected')); // in both tabs, or the second one would send the answer while its own child is still signed in
   await page.locator('.cta').click(); await solve(page, step(MATH, 2));
   const other = await context.newPage(), become = async (who: { username: string; password: string }) => { await other.goto('/student'); await api(other, 'POST', '/logout'); await api(other, 'POST', '/login', { role: 'student', ...who }); await other.goto('/student'); await expect(other.locator('.kid.home')).toBeVisible(); };
   await pretendVoice(other); await become(kid[7]!);
-  await page.unroute(rounds); await page.evaluate(() => { dispatchEvent(new Event('online')); });
+  await context.unroute(rounds); await page.evaluate(() => { dispatchEvent(new Event('online')); });
   await expect(page.locator('.kid.home')).toBeVisible(); await expect(page.getByRole('button', { name: 'Phiên chợ của bà, 0 trên 8 chặng' })).toBeVisible(); // the home of the other child
   expect(await saved(other, MATH)).toEqual({ finished: false, done: [], answers: [] });
   await page.close();
@@ -144,7 +143,7 @@ test('the home opens at the subject the child has just studied', async ({ page }
 });
 test('the hints of a bridge fit what the round asks for', async ({ page }) => {
   const TEN = 'math-g1-ten', planks = async (list: string[]) => { for (const p of list) await page.locator('.tray .word-tile', { hasText: new RegExp(`^${p}$`) }).click(); };
-  await start(page, 18, TEN, 5); await page.locator('.cta').click();
+  await start(page, 20, TEN, 5); await page.locator('.cta').click();
   for (const row of [['2', '4', '7'], ['3', '5', '6', '9']]) { await planks(row); await expect(page.locator('.feedback')).toBeEmpty({ timeout: 6000 }); }
   await planks(['1', '4', '8', '10']); await expect(page.locator('.feedback.hint')).toBeVisible();
   await expect(page.locator('.tray .word-tile')).toHaveCount(4); await planks(['1', '4', '8', '10']);
@@ -230,11 +229,11 @@ test('a recording is played instead of the voice; one that hangs or is missing i
   let how: 'good' | 'missing' | 'hangs' = 'good', played = 0;
   await page.route('**/api/audio/**', async r => { played++; if (how === 'good') await r.fulfill({ body: wav, contentType: 'audio/wav' }); else if (how === 'missing') await r.fulfill({ status: 404, json: {} }); });
   await page.route('**/api/student/lessons/*', async r => { const a = await r.fetch(); await r.fulfill({ json: { ...await a.json(), lesson } }); });
-  await start(page, 9, MATH); await forget(page); await page.locator('.cta').click();
+  await start(page, 21, MATH); await forget(page); await page.locator('.cta').click();
   await expect.poll(() => played).toBe(1); await page.waitForTimeout(1500); expect(await heard(page)).toEqual([]);
   const listen = page.getByRole('button', { name: 'Nghe hướng dẫn' }), byVoice = async () => (await heard(page)).filter(h => h.text === ask.text && h.whole).length;
-  how = 'missing'; await listen.click(); await expect.poll(byVoice).toBe(1);
-  how = 'hangs'; await listen.click(); await expect.poll(byVoice, { timeout: 7000 }).toBe(2);
+  how = 'missing'; for (let n = 1; n <= 5; n++) { await listen.click(); await expect.poll(byVoice).toBe(n); await page.waitForTimeout(300); expect(await byVoice(), 'read once').toBe(n); }
+  how = 'hangs'; await listen.click(); await expect.poll(byVoice, { timeout: 7000 }).toBe(6);
 });
 
 test('a number can be dragged into the gap, and falls back when it is dropped elsewhere', async ({ page }) => {

@@ -2,7 +2,7 @@
 import { expect } from '@playwright/test';
 import { Lesson } from '#content';
 import { LEARNERS } from './accounts.ts';
-import { lessonOf, playStop, pretendVoice, signInAs, test } from './play.ts';
+import { api, lessonOf, playStop, pretendVoice, signInAs, test } from './play.ts';
 
 const base = lessonOf('math-g1-ten'), h = ['Con đọc lại câu hỏi thật chậm nhé.'], q = (id: string) => ({ id, skill: 'math-add', hints: h }), b = (text: string) => ({ text });
 const pair = (id: string, x: string, y: string) => ({ id, skill: 'math-add', a: b(x), b: b(y) });
@@ -31,7 +31,8 @@ const SIZES = [[320, 568], [667, 375], [768, 1024], [1440, 900]] as const;
 for (const [k, [width, height]] of SIZES.entries()) test(`the fullest lesson fits at ${width}px`, async ({ page }) => {
   test.setTimeout(60_000);
   await page.setViewportSize({ width, height }); await pretendVoice(page, .2); await signInAs(page, LEARNERS.at(-1 - k)!);
-  await page.route('**/api/student/lessons/*', r => r.fulfill({ json: { lesson: full, version: 1, finished: false, fixed: 0, round: null } }));
+  const child = (await api(page, 'GET', '/me')).me.id as string;
+  await page.route('**/api/student/lessons/*', r => r.fulfill({ json: { child, lesson: full, version: 1, finished: false, fixed: 0, round: null } }));
   await page.goto(`/student/lesson/${full.id}`);
   const look = async (name: string) => {
     await page.screenshot({ path: `test-results/look/full-${width}-${name}.png`, fullPage: true });

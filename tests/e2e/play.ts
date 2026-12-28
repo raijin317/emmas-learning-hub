@@ -40,6 +40,8 @@ export const pretendVoice = (page: Page, pace = 1, languages = ['vi-VN', 'en-US'
 export const heard = (page: Page) => page.evaluate(() => window.heard);
 export const forget = (page: Page) => page.evaluate(() => { window.heard.length = 0; });
 
+/** Asks the server directly, as whoever is signed in on this page. */
+export const api = (page: Page, method: string, path: string, body?: object) => page.evaluate(async ([method, path, body]) => (await fetch(`/api${path}`, { method, headers: { 'Content-Type': 'application/json' }, body })).json(), [method, path, body && JSON.stringify(body)] as const);
 export async function signInAs(page: Page, who: { username: string; password: string }) {
   await page.goto('/login/student');
   await page.getByLabel('Tên đăng nhập').fill(who.username);
