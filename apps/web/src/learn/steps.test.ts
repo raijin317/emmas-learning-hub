@@ -20,9 +20,16 @@ describe('screens of a stop', () => {
     const s = steps('en-g1-farm', 's3');
     expect(said(s)).toEqual([['Listen. Which animal is it?', 'duck'], ['sheep']]);
     expect(JSON.stringify(s.map(x => [x.ask, x.lead]))).not.toMatch(/duck|sheep/);
+    const stop = lesson('en-g1-farm').stops.find(x => x.id === 's3')!, a = stop.activities[0]!; if (a.type !== 'listen-choose') throw new Error('the lesson changed');
+    expect(stepsOf({ ...stop, activities: [{ ...a, items: a.items.map(q => ({ ...q, prompt: { text: 'goose' } })) }] }).map(x => [x.ask, x.lead, x.say.at(-1)])).toEqual(a.items.map(() => ['Listen. Which animal is it?', null, { text: 'goose' }]));
   });
   test('different activities in one stop follow each other', () => { expect(steps('vi-pre-ferry', 's3').map(s => s.key)).toEqual(['hear.0', 'join.0']); });
   test('the boat reads its first task together with the instruction', () => { expect(said(steps('en-g1-farm', 's6'))).toEqual([['Listen and put the right animals on the boat.', 'Take the duck and the pig.']]); });
+  test('the lanterns read the instruction only', () => { for (const [id, stop] of [['en-g1-farm', 's7'], ['math-g1-market', 's7']] as const) expect(steps(id, stop).map(s => s.say.length)).toEqual([1]); });
+  test('a question of a drag or an order screen may have its own words', () => {
+    const own = steps('math-g1-ten', 's5').filter(s => s.activity.type === 'drag-drop'), items = own.flatMap(s => ('items' in s.activity ? [s.activity.items[s.item] as { prompt?: { text: string } }] : []));
+    expect(own.length).toBeGreaterThan(1); expect(own.map(s => s.ask)).toEqual(items.map(i => i.prompt!.text)); expect(new Set(own.map(s => s.ask)).size).toBe(own.length);
+  });
   test('no two screens of a stop share a key', () => { for (const l of lessons) for (const s of l.stops) { const keys = stepsOf(s).map(x => x.key); expect(new Set(keys).size).toBe(keys.length); } });
 });
 describe('helpers', () => {
@@ -37,6 +44,7 @@ describe('helpers', () => {
   test('the important words of a task stand out', () => {
     expect(strong('Thuyền chở vừa đúng 7 quả cam, không phải 17', ['7'])).toEqual([['Thuyền chở vừa đúng ', false], ['7', true], [' quả cam, không phải 17', false]]);
     expect(strong('Take the duck and the pig.', ['pig', 'duck']).filter(p => p[1]).map(p => p[0])).toEqual(['duck', 'pig']);
+    expect(strong('Lấy cá to nhé', ['cá', 'cá to'])[1]).toEqual(['cá to', true]);
     expect(strong('5 + 2', [])).toEqual([['5 + 2', false]]);
   });
   test('signs are read as words', () => {

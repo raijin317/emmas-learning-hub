@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import { scoredItems, type Lesson } from '#content';
 import { createFamily, createParent, createStudent } from '../apps/api/src/accounts.ts';
+import { openLesson, saveRound, studentHome } from '../apps/api/src/study.ts';
 import { loadLibrary } from '../scripts/library/load.ts';
 import { applySync, planSync } from '../scripts/library/sync.ts';
 import { SECRET, startServer } from './helpers/server.ts';
@@ -50,7 +51,15 @@ test('a lesson that was not added, was withdrawn or does not exist cannot be ope
   for (const id of [VIET, 'en-g1-farm', 'khong-co', `' OR 1=1 --`]) expect((await s.call('GET', `/student/lessons/${encodeURIComponent(id)}`, { cookie: cookie.b })).status, id).toBe(404);
   await s.db.prepare(`UPDATE lessons SET status = 'withdrawn' WHERE id = ?1`).bind(VIET).run();
   expect((await s.call('GET', `/student/lessons/${VIET}`, { cookie: cookie.a })).status).toBe(404);
+  expect((await home()).lessons.map(l => l.id)).toEqual([MATH]);
   await s.db.prepare(`UPDATE lessons SET status = 'published' WHERE id = ?1`).bind(VIET).run();
+});
+test('every question to the database asks for the family too', async () => {
+  const { family_id: familyId } = (await s.db.prepare('SELECT family_id FROM students WHERE id = ?1').bind(ids.b!).first<{ family_id: string }>())!, mixed = { role: 'student', id: ids.a!, familyId, name: 'a', avatar: null } as unknown as Parameters<typeof studentHome>[1];
+  await save(randomUUID(), round({ done: ['s1'] })); await save(randomUUID(), round({ lesson: VIET, done: stops }));
+  expect(await studentHome(s.db, mixed)).toMatchObject({ lessons: [], open: {}, badges: [] });
+  expect(await openLesson(s.db, mixed, MATH)).toBeNull();
+  expect(await saveRound(s.db, mixed, randomUUID(), { ...round(), child: ids.a! })).toBe(false);
 });
 
 describe('saving a round', () => {
@@ -66,7 +75,9 @@ describe('saving a round', () => {
   });
   test('the same message twice, or an old one late, changes nothing', async () => {
     const id = randomUUID(), late = round({ stop: 's2', done: ['s1'], seconds: 5 }), now = round({ stop: 's4', done: ['s1', 's2', 's3'], answers: [{ item: 'add-1', retries: 0, at: T + 5 }], seconds: 50 });
+    now.tries = { 'add-1': 2, 'fill-1': 1 }; late.tries = { 'add-1': 1 };
     for (const m of [late, now, now, late]) await save(id, m);
+    expect((await open()).round!.tries).toEqual({ 'add-1': 2, 'fill-1': 1 });
     expect((await rows('answers')).length).toBe(1);
     expect((await open()).round).toMatchObject({ done: ['s1', 's2', 's3'], seconds: 50 });
   });
@@ -81,7 +92,12 @@ describe('saving a round', () => {
     await save(id, { ...round({ done: ['s1', 'x'], stop: 'nope', tries: { ghost: 3 }, answers: [{ item: 'boat-1', retries: 0, at: T, skill: 'en-vocab', source: 'practice' } as never, { item: 'ghost', retries: 0, at: T }] }), student_id: ids.b, stars: 3 });
     expect(await rows('answers')).toMatchObject([{ item_id: 'boat-1', skill_tag: 'math-add', source: 'game' }]);
     expect(await rows('study_sessions')).toMatchObject([{ student_id: ids.a, stop_id: null, stars: 0, completed_at: null }]);
-    expect((await open()).round).toMatchObject({ done: ['s1'], tries: {} });
+    const { done, tries } = (await open()).round!; expect([done, tries]).toEqual([['s1'], {}]);
+  });
+  test('questions about a passage are counted apart from practice', async () => {
+    const viet = library.lessons.find(l => l.id === VIET)!.lesson!, ask = (kind: string) => scoredItems({ ...viet, stops: viet.stops.filter(x => x.kind === kind) })[0]!.id;
+    await save(randomUUID(), round({ lesson: VIET, answers: [{ item: ask('comprehension'), retries: 0, at: T }, { item: ask('practice'), retries: 0, at: T }] }));
+    expect((await rows('answers')).map(a => a.source).sort()).toEqual(['comprehension', 'practice']);
   });
   test('finishing gives 3 stars and one badge; doing it again gives no second badge', async () => {
     const answers = scoredItems(math).map((i, n) => ({ item: i.id, retries: n % 2, at: T + n })), first = randomUUID(), again = randomUUID();
@@ -100,6 +116,8 @@ describe('saving a round', () => {
     expect(await rows('badges')).toEqual(badge);
     expect((await rows('answers')).length).toBe(answers.length * 2);
     expect(await open()).toMatchObject({ finished: true, round: null });
+    await save(randomUUID(), round({ startedAt: T - 5000, at: T - 4000, done: ['s1'] })); // begun on another device before the lesson was finished
+    expect((await home()).open).toEqual({});
   });
   test('a late message cannot reopen a finished round', async () => {
     const id = randomUUID();
@@ -108,8 +126,11 @@ describe('saving a round', () => {
     expect(await rows('answers')).toEqual([]);
   });
   test('a wrong clock on the tablet is corrected', async () => {
-    await save(randomUUID(), round({ startedAt: Date.now() + 9e9, at: Date.now() + 9e9, done: stops })); await save(randomUUID(), round({ startedAt: 0, at: 0 }));
+    await save(randomUUID(), round({ startedAt: Date.now() + 9e9, at: Date.now() + 9e9, done: stops })); await save(randomUUID(), round({ startedAt: 0, at: 0, answers: [{ item: 'add-1', retries: 0, at: 5 }, { item: 'fill-1', retries: 0, at: Date.now() + 9e9 }] }));
     for (const r of await rows('study_sessions')) { expect(r.started_at).toBeLessThanOrEqual(Date.now()); expect(r.started_at).toBeGreaterThan(Date.now() - 31 * 864e5); }
+    for (const a of await rows('answers')) { expect(a.answered_at).toBeLessThanOrEqual(Date.now()); expect(a.answered_at).toBeGreaterThan(Date.now() - 31 * 864e5); }
+    const id = randomUUID(); await save(id, round()); await save(id, round({ startedAt: T - 9000, at: T - 8000, done: stops })); // the clock went back during the lesson
+    expect((await rows('study_sessions')).find(r => r.id === id)).toMatchObject({ started_at: T, completed_at: T });
   });
   test('a lesson that changed half-way keeps the stops that are still there', async () => {
     const id = randomUUID(), changed = { ...math, stops: math.stops.filter(x => x.id !== 's2') };
@@ -117,7 +138,7 @@ describe('saving a round', () => {
     const before = await s.db.prepare('SELECT content_json AS j FROM lessons WHERE id = ?1').bind(MATH).first<{ j: string }>();
     await s.db.prepare('UPDATE lessons SET content_json = ?2, version = 2 WHERE id = ?1').bind(MATH, JSON.stringify(changed)).run();
     await save(id, round({ done: ['s1', 's2', 's3', 's4'] }));
-    expect(await open()).toMatchObject({ version: 2, round: { done: ['s1', 's3', 's4'] } });
+    expect(await open()).toMatchObject({ version: 2, round: { done: ['s1', 's3', 's4'] } }); expect(await rows('study_sessions')).toMatchObject([{ lesson_version: 2 }]);
     await s.db.prepare('UPDATE lessons SET content_json = ?2, version = 1 WHERE id = ?1').bind(MATH, before!.j).run();
   });
   test('nobody writes into the round of another child, or into a lesson that was not added', async () => {

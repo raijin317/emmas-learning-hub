@@ -33,14 +33,14 @@ describe('trophies', () => {
 
 describe('the outbox', () => {
   const store = new Map<string, string>(), sent: { path: string; body: { id: string; child: string; done: string[] } }[] = [];
-  let answer: () => Response | Promise<Response>;
+  const listeners = new Map<string, () => void>(); let answer: () => Response | Promise<Response>;
   /** A freshly opened page with this child signed in. */
   const box = async (child: string) => { vi.resetModules(); const b = await import('./outbox.ts'); return { ...b, close: b.openOutbox(child) }; };
   const ok = () => Response.json({ ok: true }), refuse = (status: number, error: string) => () => Response.json({ error }, { status }), kept = () => (JSON.parse(store.get('emma-outbox') ?? '[]') as { child: string }[]).map(l => l.child);
   beforeEach(() => {
     store.clear(); sent.length = 0; answer = ok;
     vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v); } });
-    vi.stubGlobal('addEventListener', () => {}); vi.stubGlobal('removeEventListener', () => {});
+    listeners.clear(); vi.stubGlobal('addEventListener', (on: string, f: () => void) => listeners.set(on, f)); vi.stubGlobal('removeEventListener', (on: string) => listeners.delete(on));
     vi.stubGlobal('fetch', async (path: string, init: RequestInit) => { const r = await answer(); sent.push({ path, body: JSON.parse(String(init.body)) }); return r; });
   });
   test('keeps a round without a network, even after the page was closed, and sends it later', async () => {
@@ -77,7 +77,20 @@ describe('the outbox', () => {
     const b = await box('kid'); answer = refuse(status, error); b.post('kid', newRound('math')); await b.flush();
     expect(kept().length).toBe(left);
   });
+  test('sends again when the network is back, or after a while', async () => {
+    vi.useFakeTimers();
+    try {
+      const b = await box('kid'), r = newRound('math'), away = () => Promise.reject(new Error('no network'));
+      answer = away; b.post('kid', r); await b.flush(); b.post('kid', pass(r, 's1')); await b.flush();
+      expect(kept()).toEqual(['kid']); // one round waits once, in its newest form
+      answer = ok; await vi.advanceTimersByTimeAsync(30_000);
+      expect([sent.map(x => x.body.done), kept()]).toEqual([[['s1']], []]);
+      answer = away; b.post('kid', r); await b.flush(); answer = ok; listeners.get('online')!(); await b.flush();
+      expect([sent.length, kept()]).toEqual([2, []]);
+      b.close(); expect(listeners.size).toBe(0);
+    } finally { vi.useRealTimers(); }
+  });
   test('damaged data on the device is ignored', async () => {
-    for (const bad of ['{', 'null', '[1,{"child":"a"}]']) { store.set('emma-outbox', bad); expect((await box('a')).waiting('a', 'math')).toBeNull(); }
+    for (const bad of ['{', 'null', '[1,{"child":"a"}]', '[{"child":"a","round":{"id":"1","lesson":"math","answers":[]}}]', '[{"child":"a","round":{"id":"1","lesson":"math","done":[]}}]']) { store.set('emma-outbox', bad); expect((await box('a')).waiting('a', 'math')).toBeNull(); }
   });
 });

@@ -32,7 +32,6 @@ export function shuffle<T>(list: readonly T[], look: (x: T) => string = String, 
   const out = [...list], solved = () => out.every((x, i) => look(x) === look(list[i]!));
   for (let i = out.length - 1; i > 0; i--) { const k = Math.floor(random() * (i + 1)); [out[i], out[k]] = [out[k]!, out[i]!]; }
   if (solved()) out.push(out.shift()!);
-  if (solved()) { const k = out.findIndex(x => look(x) !== look(out[0]!)); if (k > 0) [out[0], out[k]] = [out[k]!, out[0]!]; }
   return out;
 }
 /** Splits a text so that some words can be shown bigger: "7 quả" with "7" -> [["7", true], [" quả", false]]. */
