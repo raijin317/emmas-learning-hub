@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>So sánh font chữ (bản mẫu)</title>
+<link rel="icon" href="clover.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@500&family=Quicksand:wght@500;600;700&display=swap">
+<style>
+  body { margin: 0; color: #23423A; background: #F0F9EA; font: 500 17px/1.6 Quicksand, sans-serif; }
+  main { width: min(900px, 100%); margin: 0 auto; padding: 28px 18px 60px; display: grid; gap: 20px; }
+  h1, h2, p { margin: 0; } h1 { font-size: 30px; line-height: 1.25; } h2 { font-size: 20px; }
+  a { color: inherit; font-weight: 700; display: inline-flex; align-items: center; min-height: 48px; }
+  section { padding: 20px; background: #fff; border-radius: 30px; box-shadow: 0 6px 0 #DDEFD4; }
+  .show { font-size: clamp(27px, 5vw, 42px); line-height: 1.6; font-weight: 500; margin-top: 6px; }
+  .cg { font-family: 'Century Gothic', monospace; font-weight: 400; } .ma { font-family: 'Montserrat Alternates'; }
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html">Quay lại bản mẫu</a>
+  <h1><img src="clover.svg" alt="" width="44" height="44" style="vertical-align:-10px"> So sánh font chữ</h1>
+  <p>Mỗi khung là cùng một đoạn chữ. Bạn nhìn kĩ các chữ ơ, ư, ạ, ả, ế, ộ.</p>
+  <section><h2>Century Gothic</h2><p>Font có sẵn trong máy Windows. Thiếu 92 trong 125 chữ có dấu tiếng Việt, nên trình duyệt phải mượn font khác cho các chữ đó. Trên iPad và Android không có font này.</p>
+    <p class="show cg">Buổi sáng, mẹ rửa mặt cho Bin. Cả nhà cười rộn rã. Gió thổi nhẹ trên những tán lá.</p></section>
+  <section><h2>Quicksand (đang dùng trong bản mẫu)</h2><p>Dáng tròn và chữ a, g gần giống Century Gothic. Đủ chữ tiếng Việt, miễn phí, chạy giống nhau trên mọi thiết bị.</p>
+    <p class="show">Buổi sáng, mẹ rửa mặt cho Bin. Cả nhà cười rộn rã. Gió thổi nhẹ trên những tán lá.</p></section>
+  <section><h2>Montserrat Alternates (phương án khác)</h2><p>Chữ rộng và đậm hơn, cũng đủ chữ tiếng Việt và miễn phí.</p>
+    <p class="show ma">Buổi sáng, mẹ rửa mặt cho Bin. Cả nhà cười rộn rã. Gió thổi nhẹ trên những tán lá.</p></section>
+</main>
+</body>
+</html>
