@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import { vi } from 'zod/locales';
 import { DEFAULT_STRUCTURE, Lesson, type Activity, type Program, type StopKind, type Structure, type Subject } from './schema.ts';
+import { scoredItems } from './items.ts';
 import { countSentences, looksVietnamese, syllables, texts } from './text.ts';
 
 export interface Issue { where: string; message: string }
@@ -43,13 +44,6 @@ const ALLOWED: Record<StopKind, readonly Activity['type'][]> = {
   read: ['passage'], comprehension: ['choose', 'open-question'], game: ['game'], finish: ['finish'],
 };
 
-export interface ScoredItem { id: string; skill: string; source: 'practice' | 'comprehension' | 'game' }
-/** Every question whose answer is recorded. */
-export function scoredItems(lesson: Lesson): ScoredItem[] {
-  return lesson.stops.flatMap(stop => stop.activities.flatMap(a => 'items' in a
-    ? a.items.map(i => ({ id: i.id, skill: i.skill, source: a.type === 'game' ? 'game' as const : stop.kind === 'comprehension' ? 'comprehension' as const : 'practice' as const })) : []));
-}
-
 const repeated = (list: readonly string[]) => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
 function canAddUp(goal: number, numbers: readonly number[]): boolean {
   let sums = new Set([0]);
@@ -83,7 +77,7 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
   if (!ctx.covers.has(lesson.cover)) say('cover', `Chưa có ảnh bìa "${lesson.cover}"`);
   /* Every place where a name can stand, found by its field name, so a new activity cannot be forgotten here. */
   for (const [where, value] of texts(lesson)) {
-    if (/\.(image|icon|reveal)$|\.(images|cast)\.\d+$/.test(where) && !ctx.pictures.has(value)) say(where, `Chưa có hình "${value}" trong bộ hình`);
+    if (/\.(image|icon|reveal|rower)$|\.(images|cast|owners)\.\d+$/.test(where) && !ctx.pictures.has(value)) say(where, `Chưa có hình "${value}" trong bộ hình`);
     if (/\.scene$/.test(where) && !ctx.scenes.has(value)) say(where, `Chưa có cảnh "${value}" trong bộ hình`);
     if (/\.audio$/.test(where) && !ctx.audio.has(value)) say(where, `Không thấy file âm thanh "${value}" trong thư mục audio của bài`);
   }

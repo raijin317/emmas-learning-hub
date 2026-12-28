@@ -25,7 +25,7 @@ const closed = routes.filter(r => !PUBLIC.includes(r)).map(r => { const [method,
 const fill = (path: string) => path.replace(/:\w+/g, ids['kid-a']!);
 
 describe('every closed address', () => {
-  test('the list is not empty and has no surprise', () => { expect(closed.length).toBeGreaterThanOrEqual(4); for (const c of closed) expect(c.path).toMatch(/^\/(me$|parent\/|student\/)/); });
+  test('the list is not empty and has no surprise', () => { expect(closed.length).toBeGreaterThanOrEqual(4); for (const c of closed) expect(c.path).toMatch(/^\/(me$|audio\/|parent\/|student\/)/); });
   test.each(closed)('$r needs a session', async ({ method, path }) => {
     for (const c of [undefined, 'sid=', 'sid=made-up', `sid=${'0'.repeat(64)}`]) expect((await s.call(method, fill(path), { cookie: c, body: method === 'GET' ? undefined : {} })).status).toBe(401);
   });
@@ -56,8 +56,8 @@ test('lessons are listed and counted per child: not a brother or sister, not ano
   ]);
   try {
     const names = (r: { data: Record<string, unknown> }) => (r.data.lessons as { id: string }[]).map(l => l.id).sort();
-    expect(names(await s.call('GET', '/student/lessons', { cookie: cookie['kid-a'] }))).toEqual(['l1']);
-    expect(names(await s.call('GET', '/student/lessons', { cookie: cookie['kid-b'] }))).toEqual(['l2', 'l3']);
+    expect(names(await s.call('GET', '/student/home', { cookie: cookie['kid-a'] }))).toEqual(['l1']);
+    expect(names(await s.call('GET', '/student/home', { cookie: cookie['kid-b'] }))).toEqual(['l2', 'l3']);
     const detail = await s.call('GET', `/parent/students/${ids['kid-a']}`, { cookie: cookie['parent-a'] });
     expect(detail.data.lessons).toMatchObject([{ id: 'l1', status: 'published', cover: 'c' }, { id: 'old', status: 'withdrawn' }]);
     expect(names(await s.call('GET', `/parent/students/${sibling}`, { cookie: cookie['parent-a'] }))).toEqual(['l2']);
@@ -73,7 +73,7 @@ test('a family sent by the browser is ignored', async () => {
   expect((r.data.students as { id: string }[]).map(x => x.id)).toEqual([ids['kid-a']]);
 });
 test('no answer ever contains a password, salt or hash', async () => {
-  for (const [who, path] of [['parent-a', '/me'], ['parent-a', '/parent/students'], ['parent-a', `/parent/students/${ids['kid-a']}`], ['kid-a', '/me'], ['kid-a', '/student/lessons']] as const)
+  for (const [who, path] of [['parent-a', '/me'], ['parent-a', '/parent/students'], ['parent-a', `/parent/students/${ids['kid-a']}`], ['kid-a', '/me'], ['kid-a', '/student/home']] as const)
     expect(JSON.stringify((await s.call('GET', path, { cookie: cookie[who] })).data)).not.toMatch(/password|salt|hash|family/i);
 });
 test('another website cannot act for a signed-in family', async () => {

@@ -20,7 +20,7 @@ afterEach(() => { vi.useRealTimers(); });
 test('signs in, says who it is, signs out', async () => {
   const r = await tryIn('4821', ' BI ');
   expect(r.status).toBe(200);
-  expect(r.data).toEqual({ me: { role: 'student', name: 'Bi', avatar: 'turtle' } });
+  expect(r.data).toEqual({ me: { role: 'student', id: kid, name: 'Bi', avatar: 'turtle' } });
   const raw = r.headers.get('Set-Cookie')!;
   for (const flag of ['HttpOnly', 'Secure', 'SameSite=Lax', 'Path=/', `Max-Age=${30 * 86400}`]) expect(raw).toContain(flag);
   const cookie = raw.split(';')[0]!;

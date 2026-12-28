@@ -12,6 +12,7 @@
     "middle": { "stops": ["read", "comprehension"], "optional": true },
     "closing": ["finish"]
   },
+  "decor": ["bamboo", "duck", "lotus", "tree", "frog", "flower"],
   "skills": [
     { "id": "vi-word", "label": { "vi": "Đọc từ", "en": "Reading words" } },
     { "id": "vi-sentence", "label": { "vi": "Đọc câu", "en": "Reading sentences" } },

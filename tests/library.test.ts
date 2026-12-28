@@ -9,7 +9,7 @@ import { syncLocal } from '../scripts/library/report.ts';
 import { applySync, planSync } from '../scripts/library/sync.ts';
 import { SECRET, startServer } from './helpers/server.ts';
 
-const MATH = 'math/grade-1/math-g1-market', VIET = 'vietnamese/pre-primary/vi-pre-ferry';
+const ALL = loadLibrary().lessons.length, MATH = 'math/grade-1/math-g1-market', VIET = 'vietnamese/pre-primary/vi-pre-ferry';
 let root: string, s: Awaited<ReturnType<typeof startServer>>;
 beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'emma-library-')); cpSync('library', root, { recursive: true, filter: from => !from.includes('_inbox') }); });
 afterEach(() => { rmSync(root, { recursive: true, force: true }); });
@@ -63,7 +63,7 @@ describe('checking the folders', () => {
     edit('math/subject.json', t => t.replace('"sky"', '"pink"'));
     const l = loadLibrary(root);
     expect(l.problems.map(p => p.file)).toEqual([join(root, 'math/subject.json')]);
-    expect(l.lessons.filter(x => x.issues.length).map(x => x.id)).toEqual(['math-g1-market']);
+    expect(l.lessons.filter(x => x.issues.length).map(x => x.id)).toEqual(l.lessons.map(x => x.id).filter(id => id.startsWith('math-')));
   });
   test('words of an earlier lesson are known later, but only when that lesson passes', () => {
     const first = 'vietnamese/pre-primary/vi-pre-first', words = ['và', 'đi', 'có', 'mẹ', 'bố'];
@@ -101,18 +101,18 @@ describe('bringing lessons into the database', () => {
 
   test('first time: subjects, programs, sets and lessons arrive; second time: nothing changes', async () => {
     const first = await sync(1000);
-    expect(first.changes.map(c => c.kind)).toEqual(['added', 'added', 'added']);
+    expect(first.changes.map(c => c.kind)).toEqual(Array(ALL).fill('added'));
     expect(await s.db.prepare('SELECT (SELECT count(*) FROM subjects) AS subjects, (SELECT count(*) FROM programs) AS programs, (SELECT count(*) FROM lesson_sets) AS sets').first()).toEqual({ subjects: 3, programs: 4, sets: 2 });
     const before = await row('math-g1-market');
     expect(before).toMatchObject({ version: 1, status: 'published', title: 'Phiên chợ của bà', first_published_at: 1000 });
     const second = await sync(2000);
-    expect(second).toMatchObject({ changes: [], same: 3 });
+    expect(second).toMatchObject({ changes: [], same: ALL });
     expect(await row('math-g1-market')).toEqual(before);
   });
   test('neither the status word nor the order of fields counts as a change', async () => {
     await sync();
     edit(`${MATH}/lesson.json`, t => { const l = JSON.parse(t); l.status = l.status === 'draft' ? 'published' : 'draft'; return JSON.stringify(Object.fromEntries(Object.entries(l).reverse())); });
-    expect((await sync()).same).toBe(3);
+    expect((await sync()).same).toBe(ALL);
   });
 
   /** A child of family "a" has studied the maths lesson, and a parent has edited it. */
@@ -126,7 +126,7 @@ describe('bringing lessons into the database', () => {
       s.db.prepare(`INSERT INTO answers VALUES ('x', 'add-1', 'math-add', 'practice', 1, 0, 0, 1)`),
       s.db.prepare('INSERT INTO badges VALUES (?1, ?2, 2)').bind(kid, id),
     ]);
-    const lessons = async () => (await s.call('GET', '/student/lessons', { cookie: await s.signIn('student', 'be-a', '4821') })).data.lessons as { id: string }[];
+    const lessons = async () => (await s.call('GET', '/student/home', { cookie: await s.signIn('student', 'be-a', '4821') })).data.lessons as { id: string }[];
     return { lessons };
   }
   const kept = async () => Promise.all(['assignments', 'lesson_edits', 'study_sessions', 'answers', 'badges'].map(async t => (await s.db.prepare(`SELECT * FROM ${t}`).all()).results));
@@ -181,7 +181,7 @@ describe('bringing lessons into the database', () => {
   test('a copy left in the wrong place does not hide the good lesson', async () => {
     await sync(1000);
     cpSync(join(root, MATH), join(root, 'math/copy'), { recursive: true });
-    expect(await sync(2000)).toMatchObject({ changes: [], same: 3, kept: [] });
+    expect(await sync(2000)).toMatchObject({ changes: [], same: ALL, kept: [] });
   });
   test('new settings of a subject, program or set arrive too', async () => {
     await sync();

@@ -37,9 +37,9 @@
           "hints": ["Con nghe lại nhé. Đây là tên một con chim chân dài.", "Con nhìn kĩ chữ đầu và dấu của từng từ nhé."], "praise": "Đúng rồi, đây là từ \"cò\"." }
       ] },
       { "id": "join", "type": "match", "instruction": { "text": "Con nối từ với hình nhé." }, "hints": ["Con đọc lại từ rồi nhìn từng hình nhé."], "praise": "Con đã nối đúng cả 3 từ!", "items": [
-        { "id": "join-1", "skill": "vi-word", "a": { "text": "đò" }, "b": { "text": "hình đò", "image": "boat" } },
-        { "id": "join-2", "skill": "vi-word", "a": { "text": "bà" }, "b": { "text": "hình bà", "image": "grandma" } },
-        { "id": "join-3", "skill": "vi-word", "a": { "text": "cá" }, "b": { "text": "hình cá", "image": "fish" } }
+        { "id": "join-1", "skill": "vi-word", "a": { "text": "đò" }, "b": { "text": "hình đò", "image": "boat" }, "praise": "Đúng rồi, đây là \"đò\".", "hint": "Con đọc lại từ \"đò\" rồi nhìn từng hình nhé." },
+        { "id": "join-2", "skill": "vi-word", "a": { "text": "bà" }, "b": { "text": "hình bà", "image": "grandma" }, "praise": "Đúng rồi, đây là \"bà\".", "hint": "Con đọc lại từ \"bà\" rồi nhìn từng hình nhé." },
+        { "id": "join-3", "skill": "vi-word", "a": { "text": "cá" }, "b": { "text": "hình cá", "image": "fish" }, "praise": "Đúng rồi, đây là \"cá\".", "hint": "Con đọc lại từ \"cá\" rồi nhìn từng hình nhé." }
       ] }
     ] },
     { "id": "s4", "kind": "learn", "title": "Đọc câu", "icon": "bubble", "activities": [

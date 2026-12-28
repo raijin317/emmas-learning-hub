@@ -8,6 +8,7 @@
   },
   "imports": {
     "#content": "./packages/content/src/index.ts",
+    "#content/text": "./packages/content/src/text.ts",
     "#art": "./apps/web/src/art/index.js"
   },
   "scripts": {

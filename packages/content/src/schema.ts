@@ -24,6 +24,8 @@ export const Subject = z.strictObject({
   uiLanguage: z.enum(['vi', 'en']), speechLanguage: z.string().regex(/^[a-z]{2}-[A-Z]{2}$/, 'Ví dụ: vi-VN'),
   color: z.enum(['sky', 'berry', 'grass', 'sun', 'orange', 'grape']), icon: Id,
   structure: Structure.optional(),
+  /** Pictures that stand along the road of this subject. */
+  decor: z.array(Id).min(1).optional(),
   skills: z.array(z.strictObject({ id: Id, label: Names })).min(1),
 });
 /** Limits for children who are just learning to read. A program without this block is not checked word by word. */
@@ -55,7 +57,7 @@ const Option = z.strictObject({ id: Id, text: Text.nullish(), speech: Text.nulli
 const hints = z.array(Text).min(1, 'Câu hỏi chưa có gợi ý');
 const Question = { id: Id, skill: Id, hints };
 /** A side with an image shows only the picture; its text is then the name for screen readers. */
-const Pair = z.strictObject({ id: Id, skill: Id, a: Block, b: Block });
+const Pair = z.strictObject({ id: Id, skill: Id, a: Block, b: Block, praise: Text.nullish(), hint: Text.nullish() });
 const activity = <T extends string, S extends z.ZodRawShape>(type: T, shape: S) => z.strictObject({ id: Id, type: z.literal(type), instruction: Block, praise: Text.nullish(), ...shape });
 
 /** groups: baskets drawn next to the question. reveal: picture shown after the right answer. quote: the sentence to read again after a wrong answer. */
@@ -63,14 +65,17 @@ const Groups = z.strictObject({ image: Id, counts: z.array(z.number().int().min(
 const choice = { items: z.array(z.strictObject({ ...Question, prompt: Block, groups: Groups.nullish(), options: z.array(Option).min(2).max(4), answer: Id, reveal: Id.nullish(), quote: Text.nullish(), praise: Text.nullish() })).min(1) };
 const Choose = activity('choose', choice);
 const ListenChoose = activity('listen-choose', choice);
+/** prompt replaces the instruction when every question needs its own words. */
+const ownPrompt = Block.nullish();
 /** have, total and image draw a tray that is partly full. */
-const DragDrop = activity('drag-drop', { items: z.array(z.strictObject({ ...Question, before: z.string().normalize('NFC'), after: z.string().normalize('NFC'), pieces: z.array(Text).min(2).max(5), answer: Text, have: z.number().int().min(0).nullish(), total: z.number().int().min(1).nullish(), image: Id.nullish(), praise: Text.nullish() })).min(1) });
+const DragDrop = activity('drag-drop', { items: z.array(z.strictObject({ ...Question, prompt: ownPrompt, before: z.string().normalize('NFC'), after: z.string().normalize('NFC'), pieces: z.array(Text).min(2).max(5), answer: Text, have: z.number().int().min(0).nullish(), total: z.number().int().min(1).nullish(), image: Id.nullish(), praise: Text.nullish() })).min(1) });
 const Match = activity('match', { items: z.array(Pair).min(2).max(6), hints });
 /** pieces are in the right order here; the player shuffles them. */
-const Order = activity('order', { items: z.array(z.strictObject({ ...Question, pieces: z.array(Text).min(2).max(8), images: z.array(Id).nullish(), praise: Text.nullish() })).min(1) });
+const Order = activity('order', { items: z.array(z.strictObject({ ...Question, prompt: ownPrompt, pieces: z.array(Text).min(2).max(8), images: z.array(Id).nullish(), praise: Text.nullish() })).min(1) });
 
 const TapCount = activity('tap-count', { image: Id, count: z.number().int().min(1).max(10) });
-const MergeGroups = activity('merge-groups', { image: Id, a: z.number().int().min(1).max(10), b: z.number().int().min(1).max(10) });
+/** owners: who stands next to each basket. */
+const MergeGroups = activity('merge-groups', { image: Id, owners: z.tuple([Id, Id]).nullish(), a: z.number().int().min(1).max(10), b: z.number().int().min(1).max(10) });
 const NumberLine = activity('number-line', { from: z.number().int().min(0), by: z.number().int().min(1), max: z.number().int().min(5).max(20) });
 const PictureExplore = activity('picture-explore', { scene: Id, spots: z.array(z.strictObject({ word: Text, x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).min(2).max(8) });
 const WordCards = activity('word-cards', { words: z.array(z.strictObject({ text: Text, image: Id, note: Text.nullish(), audio: Block.shape.audio })).min(1) });
@@ -82,7 +87,7 @@ export const GAMES = ['load-the-boat', 'lantern-pairs', 'bridge-builder'] as con
 const game = <T extends (typeof GAMES)[number], S extends z.ZodRawShape>(template: T, shape: S) => z.strictObject({ id: Id, type: z.literal('game'), template: z.literal(template), instruction: Block, praise: Text.nullish(), hints, ...shape });
 const Game = z.discriminatedUnion('template', [
   /* sum: the baskets on the boat must add up to the goal. pick: exactly the things named in the goal must be on the boat. */
-  game('load-the-boat', { items: z.array(z.discriminatedUnion('mode', [
+  game('load-the-boat', { rower: Id.nullish(), items: z.array(z.discriminatedUnion('mode', [
     z.strictObject({ id: Id, skill: Id, mode: z.literal('sum'), prompt: Block, image: Id, unit: Text, goal: z.number().int().min(1), choices: z.array(z.number().int().min(1)).min(3).max(6) }),
     z.strictObject({ id: Id, skill: Id, mode: z.literal('pick'), prompt: Block, goal: z.array(Text).min(1), choices: z.array(z.strictObject({ text: Text, image: Id })).min(3).max(6) }),
   ])).length(3, 'Game thuyền cần đúng 3 lượt') }),

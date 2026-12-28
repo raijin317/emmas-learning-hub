@@ -6,6 +6,7 @@
   "speechLanguage": "vi-VN",
   "color": "sky",
   "icon": "abacus",
+  "decor": ["orangetree", "hen", "tree", "flower", "buffalo", "bush"],
   "skills": [
     { "id": "math-count", "label": { "vi": "Đếm đến 10", "en": "Counting to 10" } },
     { "id": "math-add", "label": { "vi": "Cộng trong phạm vi 10", "en": "Adding within 10" } },

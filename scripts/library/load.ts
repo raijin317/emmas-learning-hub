@@ -52,6 +52,7 @@ export function loadLibrary(root = 'library'): Library {
       if (skillOwner.has(id)) library.problems.push({ file: subjectFile, issues: [{ where: 'skills', message: `Kỹ năng "${id}" đã khai báo ở môn ${skillOwner.get(id)}` }] });
       skillOwner.set(id, subjectId);
     }
+    for (const name of subject ? [subject.icon, ...subject.decor ?? []] : []) if (!drawn.pictures.has(name)) library.problems.push({ file: subjectFile, issues: [{ where: 'icon, decor', message: `Chưa có hình "${name}" trong bộ hình` }] });
     if (subject) library.subjects.push(subject);
     for (const programId of foldersIn(join(root, subjectId))) {
       const program = read(Program, join(root, subjectId, programId, 'program.json'), programId);

@@ -1,0 +1,83 @@
+/* What a child sees and does: lessons, progress and answers. Every query starts from the signed-in student and family. */
+import { z } from 'zod';
+import type { Lesson } from '../../../packages/content/src/schema.ts';
+import { scoredItems } from '../../../packages/content/src/items.ts';
+import type { Who } from './auth.ts';
+import type { Database } from './db.ts';
+
+/* The badge is named on the last stop of a lesson. */
+const BADGE = `json_extract(l.content_json, '$.stops[#-1].activities[0].badge')`;
+const COVER = `json_extract(l.content_json, '$.cover')`;
+const ME = 's.id = ?1 AND s.family_id = ?2';
+
+export async function studentHome(db: Database, who: Who) {
+  const all = async <T>(sql: string) => (await db.prepare(sql).bind(who.id, who.familyId).all<T>()).results;
+  const [lessons, open, badges, subjects, programs] = await Promise.all([
+    all<object>(`SELECT l.id, l.subject_id AS subject, l.program_id AS program, l.title, ${COVER} AS cover, ${BADGE} AS badge, json_array_length(l.content_json, '$.stops') AS stops
+      FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id WHERE ${ME} AND l.status = 'published' ORDER BY l.subject_id, l.program_id, l.sort_order`),
+    /* The newest unfinished round of each lesson, unless the lesson was finished after it began. */
+    all<{ id: string; done: number }>(`SELECT o.lesson_id AS id, json_array_length(o.state_json, '$.done') AS done, max(o.started_at) AS newest FROM students s JOIN study_sessions o ON o.student_id = s.id
+      WHERE ${ME} AND o.completed_at IS NULL AND NOT EXISTS (SELECT 1 FROM study_sessions c WHERE c.student_id = o.student_id AND c.lesson_id = o.lesson_id AND c.completed_at IS NOT NULL AND c.started_at >= o.started_at) GROUP BY o.lesson_id`),
+    all<object>(`SELECT l.id, ${BADGE} AS name, ${COVER} AS cover, l.subject_id AS subject FROM students s JOIN badges b ON b.student_id = s.id JOIN lessons l ON l.id = b.badge_id WHERE ${ME} ORDER BY b.earned_at, b.badge_id`),
+    db.prepare('SELECT config_json AS json FROM subjects ORDER BY sort_order').all<{ json: string }>().then(r => r.results),
+    db.prepare('SELECT subject_id AS subject, config_json AS json FROM programs ORDER BY sort_order').all<{ subject: string; json: string }>().then(r => r.results),
+  ]);
+  return {
+    child: who.id,
+    subjects: subjects.map(s => { const { id, names, uiLanguage, speechLanguage, color, icon, decor } = JSON.parse(s.json); return { id, names, uiLanguage, speechLanguage, color, icon, decor }; }),
+    programs: programs.map(p => { const { id, names } = JSON.parse(p.json); return { subject: p.subject, id, names }; }),
+    lessons, badges, open: Object.fromEntries(open.map(o => [o.id, o.done])),
+  };
+}
+
+interface State { stop: string | null; done: string[]; tries: Record<string, number> }
+export async function openLesson(db: Database, who: Who, lessonId: string) {
+  const lesson = await db.prepare(`SELECT l.content_json AS json, l.version FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id
+    WHERE ${ME} AND l.id = ?3 AND l.status = 'published'`).bind(who.id, who.familyId, lessonId).first<{ json: string; version: number }>();
+  if (!lesson) return null;
+  const round = await db.prepare(`SELECT o.id, o.state_json AS state, o.active_seconds AS seconds, o.started_at AS startedAt, o.completed_at AS completedAt FROM students s JOIN study_sessions o ON o.student_id = s.id
+    WHERE ${ME} AND o.lesson_id = ?3 ORDER BY o.started_at DESC, o.completed_at IS NULL LIMIT 1`).bind(who.id, who.familyId, lessonId).first<{ id: string; state: string; seconds: number; startedAt: number; completedAt: number | null }>();
+  const answers = round && !round.completedAt ? (await db.prepare('SELECT item_id AS item, retries, answered_at AS at FROM answers WHERE session_id = ?1 ORDER BY answered_at').bind(round.id).all<object>()).results : [];
+  /* Questions the child put right alone in a finished round; the last stop shows it again. */
+  const fixed = round?.completedAt ? (await db.prepare('SELECT count(*) AS n FROM answers WHERE session_id = ?1 AND retries > 0').bind(round.id).first<{ n: number }>())!.n : 0;
+  return {
+    lesson: JSON.parse(lesson.json) as Lesson, version: lesson.version, finished: !!round?.completedAt, fixed,
+    round: round && !round.completedAt ? { id: round.id, lesson: lessonId, startedAt: round.startedAt, at: round.startedAt, seconds: round.seconds, ...(JSON.parse(round.state) as State), answers } : null,
+  };
+}
+
+const Key = z.string().min(1).max(80), Count = z.number().int().min(0).max(999), Time = z.number().int().min(0);
+/* child: whose round the browser thinks it is. It is only compared with the signed-in student, because brothers and sisters share a tablet. */
+export const Round = z.object({
+  child: Key, lesson: Key, startedAt: Time, at: Time, seconds: z.number().int().min(0).max(100_000), stop: Key.nullable(),
+  done: z.array(Key).max(30), tries: z.record(Key, Count).refine(t => Object.keys(t).length <= 200), answers: z.array(z.object({ item: Key, retries: Count, at: Time })).max(200),
+});
+export const RoundId = z.uuid();
+const MONTH = 30 * 24 * 60 * 60_000;
+
+/** Saves one round of a lesson. The browser always sends the whole round, so sending it again after a lost connection changes nothing.
+    What an answer is about comes from the lesson, never from the browser. Returns false when this child may not write here. */
+export async function saveRound(db: Database, who: Who, id: string, input: z.output<typeof Round>, now = Date.now()): Promise<boolean> {
+  const found = await db.prepare(`SELECT l.content_json AS json, l.version, o.student_id AS owner, o.lesson_id AS lesson, o.state_json AS state, o.started_at AS startedAt, o.completed_at AS completedAt
+    FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id LEFT JOIN study_sessions o ON o.id = ?4 WHERE ${ME} AND l.id = ?3`)
+    .bind(who.id, who.familyId, input.lesson, id).first<{ json: string; version: number; owner: string | null; lesson: string | null; state: string | null; startedAt: number | null; completedAt: number | null }>();
+  if (!found || (found.owner && (found.owner !== who.id || found.lesson !== input.lesson))) return false;
+  if (found.completedAt) return true; // an older message that arrives after the finish has nothing to add
+
+  const lesson = JSON.parse(found.json) as Lesson, items = new Map(scoredItems(lesson).map(i => [i.id, i])), old: State | null = found.state ? JSON.parse(found.state) : null;
+  const passed = new Set([...old?.done ?? [], ...input.done]), done = lesson.stops.map(s => s.id).filter(s => passed.has(s)), tries: Record<string, number> = {};
+  for (const [item, n] of [...Object.entries(old?.tries ?? {}), ...Object.entries(input.tries)]) if (items.has(item)) tries[item] = Math.max(tries[item] ?? 0, n);
+  /* The clock of a tablet can be wrong: times are kept between a month ago and now. */
+  const clamp = (t: number, from: number) => Math.min(now, Math.max(from, t));
+  const startedAt = found.startedAt ?? clamp(input.startedAt, now - MONTH), at = clamp(input.at, startedAt), complete = done.length === lesson.stops.length;
+  const state: State = { stop: lesson.stops.some(s => s.id === input.stop) ? input.stop : null, done, tries };
+  await db.batch([
+    db.prepare(`INSERT INTO study_sessions (id, student_id, lesson_id, lesson_version, stop_id, state_json, active_seconds, started_at, completed_at, stars) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
+      ON CONFLICT (id) DO UPDATE SET lesson_version = ?4, stop_id = ?5, state_json = ?6, active_seconds = max(active_seconds, ?7), completed_at = ?9, stars = ?10 WHERE student_id = ?2 AND completed_at IS NULL`)
+      .bind(id, who.id, input.lesson, found.version, state.stop, JSON.stringify(state), input.seconds, startedAt, complete ? at : null, complete ? 3 : 0),
+    ...input.answers.filter(a => items.has(a.item)).map(a => db.prepare(`INSERT INTO answers (session_id, item_id, skill_tag, source, first_try_correct, retries, hints_used, answered_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6, ?7) ON CONFLICT DO NOTHING`)
+      .bind(id, a.item, items.get(a.item)!.skill, items.get(a.item)!.source, a.retries ? 0 : 1, a.retries, clamp(a.at, startedAt))),
+    ...(complete ? [db.prepare('INSERT INTO badges (student_id, badge_id, earned_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING').bind(who.id, input.lesson, at)] : []),
+  ]);
+  return true;
+}

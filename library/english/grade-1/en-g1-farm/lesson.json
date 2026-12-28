@@ -44,7 +44,7 @@
       ] }
     ] },
     { "id": "s6", "kind": "game", "title": "Cross the river", "icon": "boaticon", "activities": [
-      { "id": "boat", "type": "game", "template": "load-the-boat", "instruction": { "text": "Listen and put the right animals on the boat." }, "hints": ["Listen again. Tap an animal to take it off the boat."], "praise": "Great! The boat can go now.", "items": [
+      { "id": "boat", "type": "game", "template": "load-the-boat", "rower": "kidhat", "instruction": { "text": "Listen and put the right animals on the boat." }, "hints": ["Listen again. Tap an animal to take it off the boat."], "praise": "Great! The boat can go now.", "items": [
         { "id": "boat-1", "skill": "en-listen", "mode": "pick", "prompt": { "text": "Take the duck and the pig." }, "goal": ["duck", "pig"], "choices": [{ "text": "cow", "image": "cow" }, { "text": "duck", "image": "duck" }, { "text": "hen", "image": "hen" }, { "text": "pig", "image": "pig" }] },
         { "id": "boat-2", "skill": "en-listen", "mode": "pick", "prompt": { "text": "Take the cow and the sheep." }, "goal": ["cow", "sheep"], "choices": [{ "text": "sheep", "image": "sheep" }, { "text": "pig", "image": "pig" }, { "text": "cow", "image": "cow" }, { "text": "duck", "image": "duck" }] },
         { "id": "boat-3", "skill": "en-listen", "mode": "pick", "prompt": { "text": "Take the hen, the pig and the cow." }, "goal": ["hen", "pig", "cow"], "choices": [{ "text": "cow", "image": "cow" }, { "text": "hen", "image": "hen" }, { "text": "sheep", "image": "sheep" }, { "text": "pig", "image": "pig" }] }
@@ -52,10 +52,10 @@
     ] },
     { "id": "s7", "kind": "game", "title": "Light the lanterns", "icon": "lantern", "activities": [
       { "id": "lamps", "type": "game", "template": "lantern-pairs", "instruction": { "text": "Match the word with the picture to light the lanterns." }, "hints": ["Say the word again, then look at the pictures."], "praise": "All the lanterns are on. You matched 4 pairs!", "items": [
-        { "id": "lamp-1", "skill": "en-vocab", "a": { "text": "cow" }, "b": { "text": "picture of a cow", "image": "cow" } },
-        { "id": "lamp-2", "skill": "en-vocab", "a": { "text": "hen" }, "b": { "text": "picture of a hen", "image": "hen" } },
-        { "id": "lamp-3", "skill": "en-vocab", "a": { "text": "sheep" }, "b": { "text": "picture of a sheep", "image": "sheep" } },
-        { "id": "lamp-4", "skill": "en-vocab", "a": { "text": "pig" }, "b": { "text": "picture of a pig", "image": "pig" } }
+        { "id": "lamp-1", "skill": "en-vocab", "a": { "text": "cow" }, "b": { "text": "picture of a cow", "image": "cow" }, "praise": "Yes, cow! Two lanterns are on.", "hint": "Say the word again: cow. Then look at the pictures." },
+        { "id": "lamp-2", "skill": "en-vocab", "a": { "text": "hen" }, "b": { "text": "picture of a hen", "image": "hen" }, "praise": "Yes, hen! Two lanterns are on.", "hint": "Say the word again: hen. Then look at the pictures." },
+        { "id": "lamp-3", "skill": "en-vocab", "a": { "text": "sheep" }, "b": { "text": "picture of a sheep", "image": "sheep" }, "praise": "Yes, sheep! Two lanterns are on.", "hint": "Say the word again: sheep. Then look at the pictures." },
+        { "id": "lamp-4", "skill": "en-vocab", "a": { "text": "pig" }, "b": { "text": "picture of a pig", "image": "pig" }, "praise": "Yes, pig! Two lanterns are on.", "hint": "Say the word again: pig. Then look at the pictures." }
       ] }
     ] },
     { "id": "s8", "kind": "finish", "title": "Get your badge", "icon": "cup", "activities": [

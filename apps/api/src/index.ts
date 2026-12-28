@@ -5,6 +5,7 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
 import { login, logout, SESSION_DAYS, whoIs, type Role, type Who } from './auth.ts';
 import type { Env } from './db.ts';
+import { openLesson, Round, RoundId, saveRound, studentHome } from './study.ts';
 
 type App = { Bindings: Env; Variables: { who: Who } };
 const COOKIE = 'sid', cookieOptions = { httpOnly: true, secure: true, sameSite: 'Lax', path: '/' } as const;
@@ -45,18 +46,20 @@ const parent = new Hono<App>().use('*', only('parent'))
   });
 
 const student = new Hono<App>().use('*', only('student'))
-  .get('/lessons', async c => {
-    const { results } = await c.env.DB.prepare(`SELECT l.id, l.title, json_extract(l.content_json, '$.cover') AS cover, l.subject_id AS subject, l.program_id AS program
-      FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id
-      WHERE s.id = ?1 AND s.family_id = ?2 AND l.status = 'published' ORDER BY l.subject_id, l.program_id, l.sort_order`).bind(c.get('who').id, c.get('who').familyId).all();
-    return c.json({ lessons: results });
+  .get('/home', async c => c.json(await studentHome(c.env.DB, c.get('who'))))
+  .get('/lessons/:id', async c => { const found = await openLesson(c.env.DB, c.get('who'), c.req.param('id')); return found ? c.json(found) : c.json({ error: 'not-found' }, 404); })
+  .put('/rounds/:id', async c => {
+    const id = RoundId.safeParse(c.req.param('id')), round = Round.safeParse(await c.req.json().catch(() => null));
+    if (!id.success || !round.success) return c.json({ error: 'bad-input' }, 400);
+    if (round.data.child !== c.get('who').id) return c.json({ error: 'signed-out' }, 401); // another child has signed in on this device since
+    return await saveRound(c.env.DB, c.get('who'), id.data, round.data) ? c.json({ ok: true }) : c.json({ error: 'not-found' }, 404);
   });
 
 const Login = z.object({ role: z.enum(['parent', 'student']), username: z.string().min(1).max(60), password: z.string().min(1).max(100) });
-const me = ({ role, name, avatar }: Who) => ({ role, name, avatar });
+const me = ({ role, id, name, avatar }: Who) => ({ role, id, name, avatar });
 
 const app = new Hono<App>().basePath('/api');
-app.use('*', async (c, next) => { await next(); c.header('Cache-Control', 'no-store'); c.header('X-Content-Type-Options', 'nosniff'); });
+app.use('*', async (c, next) => { await next(); if (!c.res.headers.has('Cache-Control')) c.header('Cache-Control', 'no-store'); c.header('X-Content-Type-Options', 'nosniff'); });
 app.use('*', ownPagesOnly, bodyLimit({ maxSize: 64 * 1024, onError: c => c.json({ error: 'too-large' }, 413) }));
 
 app.get('/health', c => c.json({ ok: true }));
@@ -75,6 +78,12 @@ app.post('/logout', async c => { await logout(c.env.DB, getCookie(c, COOKIE)); d
 /* ---------- signed in only ---------- */
 app.use('*', signedIn);
 app.get('/me', c => c.json({ me: me(c.get('who')) }));
+/* A recording is named by its content, so the browser may keep it for ever. */
+app.get('/audio/:hash', async c => {
+  const file = await c.env.DB.prepare('SELECT mime, bytes FROM assets WHERE hash = ?1').bind(c.req.param('hash')).first<{ mime: string; bytes: number[] | ArrayBuffer }>();
+  if (!file) return c.json({ error: 'not-found' }, 404);
+  return c.body(new Uint8Array(file.bytes).buffer, 200, { 'Content-Type': file.mime, 'Cache-Control': 'private, max-age=31536000, immutable' });
+});
 app.route('/parent', parent);
 app.route('/student', student);
 

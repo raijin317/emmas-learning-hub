@@ -22,10 +22,12 @@ export async function startServer() {
     }, env);
     return { status: response.status, headers: response.headers, data: await response.json() as Record<string, unknown> };
   };
+  /** The answer as it is, for things that are not JSON. */
+  const raw = async (path: string, cookie?: string) => app.request(`https://hub.test/api${path}`, { headers: cookie ? { Cookie: cookie } : {} }, env);
   const signIn = async (role: 'parent' | 'student', username: string, password: string) => {
     const r = await call('POST', '/login', { body: { role, username, password } });
     if (r.status !== 200) throw new Error(`sign-in failed: ${r.status} ${JSON.stringify(r.data)}`);
     return r.headers.get('Set-Cookie')!.split(';')[0]!;
   };
-  return { db, env, call, signIn, stop: () => proxy.dispose() };
+  return { db, env, call, raw, signIn, stop: () => proxy.dispose() };
 }
