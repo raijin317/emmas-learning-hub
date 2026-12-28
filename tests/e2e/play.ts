@@ -1,0 +1,126 @@
+/* Plays a lesson the way a child does: it only looks at the screen and taps. What is right comes from the lesson file. */
+import { expect, test as base, type Page } from '@playwright/test';
+import type { Activity, Lesson } from '#content';
+import { loadLibrary } from '../../scripts/library/load.ts';
+import { LOOK, WORDS } from '../../apps/web/src/learn/words.ts';
+import { stepsOf, type Step } from '../../apps/web/src/learn/steps.ts';
+
+const library = loadLibrary();
+export const lessonOf = (id: string): Lesson => library.lessons.find(l => l.id === id)!.lesson!;
+export const wordsOf = (l: Lesson) => WORDS[library.subjects.find(s => s.id === l.subject)!.uiLanguage];
+
+export interface Heard { text: string; lang: string; /** False when something else took over. */ whole: boolean }
+declare global { interface Window { heard: Heard[]; voicePace: number } }
+
+/* Every test also fails on any script error or blocked resource. Beating buttons never stand still, so these tests ask for less motion. */
+export const test = base.extend<{ problems: string[] }>({
+  contextOptions: { reducedMotion: 'reduce' },
+  problems: [async ({ page }, use) => {
+    const list: string[] = [];
+    page.on('pageerror', e => list.push(e.message));
+    page.on('console', m => { if (m.type() === 'error' && !/status of (4\d\d|500)|ERR_INTERNET_DISCONNECTED|ERR_FAILED/.test(m.text())) list.push(m.text()); });
+    await use(list);
+    expect(list).toEqual([]);
+  }, { auto: true }],
+});
+
+/** A voice nobody hears. It writes down what it is asked to read and how long that would take, much faster than a real one. */
+export const pretendVoice = (page: Page, pace = 1, languages = ['vi-VN', 'en-US']) => page.addInitScript(({ pace, languages }) => {
+  let now: { u: SpeechSynthesisUtterance; entry: Heard; timer: number } | null = null; const queue: SpeechSynthesisUtterance[] = [];
+  window.heard = []; window.voicePace = pace;
+  const next = () => {
+    const u = queue.shift(); if (!u) { now = null; return; }
+    const entry = { text: u.text, lang: u.lang, whole: false }; window.heard.push(entry); u.onstart?.(new Event('start') as SpeechSynthesisEvent);
+    now = { u, entry, timer: window.setTimeout(() => { entry.whole = true; next(); u.onend?.(new Event('end') as SpeechSynthesisEvent); }, u.text.length * window.voicePace) };
+  };
+  const synth = { getVoices: () => languages.map(lang => ({ lang, name: lang })), speak(u: SpeechSynthesisUtterance) { queue.push(u); if (!now) next(); }, cancel() { queue.length = 0; if (!now) return; clearTimeout(now.timer); const { u } = now; now = null; u.onerror?.(new Event('error') as SpeechSynthesisErrorEvent); }, addEventListener() {} };
+  Object.defineProperty(window, 'speechSynthesis', { value: synth });
+  Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class { text: string; constructor(text: string) { this.text = text; } } });
+}, { pace, languages });
+export const heard = (page: Page) => page.evaluate(() => window.heard);
+export const forget = (page: Page) => page.evaluate(() => { window.heard.length = 0; });
+
+export async function signInAs(page: Page, who: { username: string; password: string }) {
+  await page.goto('/login/student');
+  await page.getByLabel('Tên đăng nhập').fill(who.username);
+  await page.getByLabel('Mật khẩu').fill(who.password);
+  await page.getByRole('button', { name: 'Đăng nhập' }).click();
+  await expect(page.locator('.kid.home')).toBeVisible();
+}
+export const goOn = (page: Page) => page.locator('.go').click();
+const good = (page: Page) => expect(page.locator('.feedback.good')).toBeVisible();
+const hinted = (page: Page) => expect(page.locator('.feedback.hint')).toBeVisible();
+
+/** Does the task on the screen. wrong: makes a mistake first, wherever a mistake is possible. */
+export async function solve(page: Page, { activity: a, item }: Step, wrong = false) {
+  const host = page.locator('.host');
+  switch (a.type) {
+    case 'tap-count': for (let i = 0; i < a.count; i++) await host.locator('button:enabled').first().click(); break;
+    case 'merge-groups': await host.locator('.toy').click(); await expect(host.locator('.equation')).toContainText(String(a.a + a.b)); await expect(host.locator('.pile.sum')).toBeVisible(); break;
+    case 'number-line': for (let i = 0; i < a.by; i++) await host.locator('.toy').click(); break;
+    case 'picture-explore': for (let i = 0; i < a.spots.length; i++) await host.locator('.spot').nth(i).click(); break;
+    case 'word-cards': for (let i = 1; i < a.words.length; i++) await host.locator('.next').click(); break;
+    case 'sentence-cards': for (let i = 1; i < a.sentences.length; i++) await host.locator('.more').click(); break;
+    case 'passage': break; // nothing has to be finished
+    case 'choose': case 'listen-choose': {
+      const q = a.items[item]!, right = q.options.findIndex(o => o.id === q.answer);
+      if (wrong) { await host.locator('.opt').nth(right ? 0 : 1).click(); await hinted(page); }
+      await host.locator('.opt').nth(right).click(); break;
+    }
+    case 'drag-drop': {
+      const q = a.items[item]!;
+      if (wrong) { await host.locator('.piece', { hasNotText: q.answer }).first().click(); await hinted(page); }
+      await host.locator('.piece', { hasText: q.answer }).first().click(); break;
+    }
+    case 'order': await putInOrder(page, a.items[item]!.pieces, wrong); break;
+    case 'match': await pairUp(page, a.items, '.match', wrong); break;
+    case 'open-question': await host.locator('.toy').click(); break;
+    case 'finish': await expect(host.locator('.badge')).toContainText(a.badge); break;
+    case 'game': await playGame(page, a, wrong);
+  }
+  await expect(page.locator('.go')).toBeEnabled({ timeout: 8000 });
+}
+async function putInOrder(page: Page, pieces: string[], wrong: boolean) {
+  const tray = page.locator('.tray .word-tile'), tap = async (piece: string) => { for (const b of await tray.all()) if (await b.textContent() === piece) { await b.click(); return; } throw new Error(`no piece ${piece}`); };
+  if (wrong) { for (const p of [...pieces].reverse()) await tap(p); await hinted(page); }
+  /* Pieces that happened to stand right stay where they are. */
+  const placed = await page.locator('.gap, .plank').evaluateAll(list => list.map(e => e.textContent));
+  for (const [i, p] of pieces.entries()) if (!placed[i]) await tap(p);
+}
+async function pairUp(page: Page, items: { a: { text: string }; b: { text: string; image?: string | null } }[], look: string, wrong: boolean) {
+  const top = page.locator('.pair-row').first().locator(look), bottom = page.locator('.pair-row').last(), partner = (i: number) => (items[i]!.b.image ? bottom.getByRole('button', { name: items[i]!.b.text, exact: true }) : bottom.locator(look).filter({ hasText: new RegExp(`^${items[i]!.b.text}$`) }));
+  if (wrong) { await top.nth(0).click(); await partner(1).click(); await hinted(page); }
+  for (let i = 0; i < items.length; i++) { await top.nth(i).click(); await partner(i).click(); await good(page); }
+}
+async function playGame(page: Page, a: Extract<Activity, { type: 'game' }>, wrong: boolean) {
+  if (a.template === 'lantern-pairs') { await pairUp(page, a.items, '.lamp', wrong); return; }
+  for (const [round, q] of a.items.entries()) {
+    await expect(page.locator('.stage .count')).toContainText(String(round + 1));
+    if (a.template === 'bridge-builder') await putInOrder(page, (q as { pieces: string[] }).pieces, wrong && !round);
+    else {
+      const b = q as Extract<typeof a, { template: 'load-the-boat' }>['items'][number], crate = (name: string) => page.locator('.crates .crate', b.mode === 'sum' ? { hasText: new RegExp(`^${name}$`) } : undefined).and(b.mode === 'pick' ? page.getByRole('button', { name, exact: true }) : page.locator('.crate')).first();
+      if (wrong && !round) { await page.locator('.crates .crate').first().click(); await page.locator('.run').click(); await hinted(page); await page.locator('.load .crate').first().click(); }
+      for (const name of b.mode === 'pick' ? b.goal : sumUp(b.choices, b.goal)) await crate(name).click();
+      await page.locator('.run').click();
+    }
+    await good(page);
+    await expect(page.locator('.stage .count').filter({ hasText: String(round + 1) })).toHaveCount(round + 1 < a.items.length ? 0 : 1, { timeout: 8000 });
+  }
+}
+function sumUp(choices: number[], goal: number): string[] {
+  for (let mask = 1; mask < 1 << choices.length; mask++) { const pick = choices.filter((_, i) => mask & 1 << i); if (pick.reduce((a, b) => a + b, 0) === goal) return pick.map(String); }
+  throw new Error(`nothing adds up to ${goal}`);
+}
+
+/** Opens the stop that is waiting and plays it to the end. */
+export async function playStop(page: Page, lesson: Lesson, index: number, { wrong = false, look }: { wrong?: boolean; look?: (name: string) => Promise<void> } = {}) {
+  const stop = lesson.stops[index]!, steps = stepsOf(stop);
+  await page.locator('.cta').click();
+  for (const [i, step] of steps.entries()) {
+    await expect(page.locator(`.player.k-${LOOK[stop.kind]}`).getByRole('heading', { level: 1 })).toHaveText(step.ask);
+    await look?.(`${index + 1}${'abc'[i]}-start`);
+    await solve(page, step, wrong);
+    await look?.(`${index + 1}${'abc'[i]}-done`);
+    await goOn(page);
+  }
+}

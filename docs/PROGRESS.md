@@ -6,8 +6,8 @@ Cập nhật: 2026-12-28 23:09
 |---|---|
 | 0. Làm rõ | Xong |
 | 1. Kế hoạch và prototype | **Xong, bạn duyệt ngày 2026-12-28** |
-| 2. Nền tảng | Lát 2.1 đến 2.4 xong trên máy, chờ bạn nghiệm thu. Lát 2.5 (deploy thử) chờ bạn đồng ý |
-| 3. Giao diện học sinh | Chưa bắt đầu |
+| 2. Nền tảng | **Lát 2.1 đến 2.4 xong, bạn duyệt ngày 2026-12-28.** Lát 2.5 (deploy thử) chờ bạn đồng ý riêng |
+| 3. Giao diện học sinh | Đang làm |
 | 4. Giao diện phụ huynh | Chưa bắt đầu |
 | 5. Skill create-lesson và 6 bài mẫu | Chưa bắt đầu |
 | Sau Phase 5: 7 khuôn game còn lại | Chưa bắt đầu |

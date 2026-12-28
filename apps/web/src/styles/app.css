@@ -1,6 +1,41 @@
-/* Only what the React version needs on top of the approved prototype styles. */
-.svg { display: contents; }
-.shelf-list { display: grid; gap: 14px; width: min(560px, 100%); margin: 22px auto 0; } .shelf-list li { display: flex; align-items: center; gap: 18px; padding: 12px 24px 12px 12px; border-radius: 26px; background: #fff; font-weight: 700; box-shadow: var(--lift); }
-.shelf-cover { flex: none; width: 76px; height: 76px; overflow: hidden; border-radius: 20px; } .shelf-cover svg { display: block; width: 100%; height: 100%; }
+/* What the React version needs on top of the approved prototype styles. */
+.svg { display: contents !important; } /* the wrapper of a drawing never has a box of its own */
+.lamps > .svg > .scene { position: absolute; inset: 0; height: 100%; } .lamp > .svg > * { grid-area: 1 / 1; }
 .par.solo { grid-template-columns: minmax(0, 1fr); } .par.solo main { margin: 0 auto; }
 .p-row { display: flex; align-items: center; gap: 20px; }
+
+/* ---------- student area ---------- */
+.no-voice { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; margin: 16px auto 0; padding: 10px 22px; border-radius: 24px; background: #FFF0C4; font-weight: 700; font-size: 18px; line-height: 1.35; }
+.ask .lead { color: var(--soft-ink); font-weight: 600; font-size: 17px; line-height: 1.3; }
+.options.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.equation.long { flex-wrap: wrap; font-size: clamp(27px, 4.4vw, 40px); white-space: normal; text-align: center; }
+.badge .medal { flex: none; }
+.pile.sum.two { display: flex; width: auto; } .pile.sum.two .art { width: clamp(118px, 21vw, 180px); }
+
+/* counting anything else than the oranges on the tree */
+.tank { flex-wrap: wrap; align-content: center; gap: 14px 18px; padding: 22px 14px 26px; }
+.thing { position: relative; display: grid; place-items: center; width: clamp(76px, 15%, 118px); aspect-ratio: 1; padding: 6px; border: 0; border-radius: 30px; background: rgb(255 255 255 / .7); animation: ripe 1.4s ease-in-out infinite alternate; } .thing .art { width: 100%; height: 100%; }
+.thing.on { animation: none; background: #FFF4D2; } .thing b { position: absolute; right: -6px; bottom: -6px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #FFD05C; font-size: 25px; line-height: 1; animation: pop .35s; }
+
+/* answering out loud */
+.talk { display: grid; justify-items: center; gap: 18px; width: 100%; } .talk .pupils { width: min(330px, 80%); }
+.ideas { display: grid; gap: 12px; width: min(560px, 100%); } .ideas li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 10px 8px 24px; border-radius: 30px; background: #fff; font-weight: 700; line-height: 1.3; box-shadow: var(--lift); }
+
+/* build the bridge */
+.crossing { display: grid; justify-items: center; gap: 18px; width: min(860px, 100%); }
+.gorge { container-type: inline-size; width: 100%; height: 300px; background: linear-gradient(#D6F1FF 0 34%, #B4E49E 34% 52%, #A9E1F7 52%); } .gorge .count { position: absolute; left: 50%; top: 10px; translate: -50%; padding: 1px 14px 2px; border-radius: 16px; background: rgb(255 255 255 / .86); white-space: nowrap; }
+.far-side { position: absolute; right: 3%; top: 24px; width: 108px; } .gorge .river-sun { right: auto; left: 22%; }
+.crosser { position: absolute; z-index: 2; left: 2%; bottom: 130px; width: 96px; pointer-events: none; transition: left 1.8s ease-in-out .15s; } .ok .crosser { left: calc(94% - 196px); } .ok .crosser .art { animation: step .28s ease-in-out 7 alternate; }
+.planks { position: absolute; z-index: 1; inset: auto 6px 54px; display: flex; gap: 6px; } .planks::before { content: ''; position: absolute; z-index: -1; inset: 8px -6px auto; height: 12px; border-radius: 6px; background: #B9803C; box-shadow: 0 44px 0 #B9803C; }
+.plank { flex: 1 1 0; min-width: 48px; height: 78px; padding: 0 4px; border: 0; border-radius: 16px; background: #EBC08A; box-shadow: inset 0 3px 0 rgb(255 255 255 / .55), 0 7px 0 #B9803C; font-weight: 700; font-size: clamp(18px, 5cqw, 36px); line-height: 1.1; overflow-wrap: anywhere; } .plank.hole { background: rgb(255 255 255 / .55); box-shadow: inset 0 0 0 4px #fff; } .ok .plank { background: #B9EAAE; box-shadow: 0 6px 0 #3F9A4B; }
+.crossing .word-tile { background: #EBC08A; box-shadow: inset 0 3px 0 rgb(255 255 255 / .55), 0 7px 0 #B9803C; }
+
+@media (max-width: 600px) {
+  .options.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ask .lead { font-size: 15.5px; } .no-voice { font-size: 16px; }
+  .gorge { height: 236px; } .crosser { width: 74px; bottom: 112px; } .ok .crosser { left: calc(96% - 150px); } .far-side { width: 82px; top: 44px; } .gorge .river-sun { display: none; } .gorge .count { z-index: 3; top: auto; bottom: 8px; } .tank { gap: 10px 12px; padding: 14px 10px 18px; } .thing { width: 70px; border-radius: 24px; } .thing b { width: 34px; height: 34px; font-size: 20px; } .options.n4 .opt { min-height: 88px; } .planks { gap: 4px; bottom: 46px; } .plank { height: 68px; border-radius: 13px; font-size: clamp(16px, 5.4cqw, 26px); }
+  /* long planks lie in two rows, like stepping stones */
+  .crossing.long .gorge { height: 306px; } .crossing.long .planks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 6px; } .crossing.long .planks::before { display: none; } .crossing.long .plank { font-size: clamp(18px, 7cqw, 28px); } .crossing.long .crosser { bottom: 192px; }
+  .crossing { gap: 12px; } .talk { gap: 12px; }
+}
+@media (max-width: 600px) and (max-height: 600px) { .gorge { height: 196px; } .far-side { width: 70px; top: 22px; } .crosser { width: 60px; } .crossing:not(.long) .plank { height: 62px; } .crossing:not(.long) .crosser { bottom: 104px; } .crossing { gap: 8px; } .show-pics .pics { height: 74px; } .slots { padding: 6px 4px; } .gap { min-width: 60px; height: 58px; border-bottom-width: 5px; } .word-tile { min-width: 58px; height: 54px; padding: 0 10px; font-size: 26px; border-radius: 18px; } }
+@media (min-width: 601px) and (max-height: 820px) { .gorge { height: 232px; } .crosser { width: 76px; bottom: 114px; } .ok .crosser { left: calc(94% - 160px); } .far-side { width: 84px; } .planks { bottom: 42px; } .plank { height: 68px; } .planks::before { box-shadow: 0 34px 0 #B9803C; } .crossing { gap: 12px; } .talk { gap: 12px; } .talk .pupils { width: 230px; } }

@@ -9,6 +9,6 @@ export default defineConfig({
   fullyParallel: true,
   workers: 3,
   reporter: 'line',
-  use: { baseURL: 'http://localhost:8788', channel: 'msedge', screenshot: 'only-on-failure', trace: 'retain-on-failure' },
+  use: { baseURL: 'http://localhost:8788', channel: 'msedge', screenshot: 'only-on-failure', trace: 'retain-on-failure', actionTimeout: 6_000 },
   webServer: { command: 'node tests/e2e/server.ts', url: 'http://localhost:8788/api/health', reuseExistingServer: false, timeout: 60_000 },
 });

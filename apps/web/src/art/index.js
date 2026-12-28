@@ -2,4 +2,4 @@
 import './cast.js';
 import './things.js';
 import './scenes.js';
-export { Art, road } from './art.js';
+export { Art, Pen, road } from './art.js';

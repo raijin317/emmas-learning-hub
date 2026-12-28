@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { call, whenSignedOut, type Me } from './api.ts';
 import { Art } from './art/index.js';
 import { Gate, Login, RolePicker } from './pages/Gate.tsx';
-import { ParentHome, StudentHome } from './pages/homes.tsx';
+import { StudentArea } from './learn/StudentArea.tsx';
+import { ParentHome } from './pages/homes.tsx';
 import { go, usePath } from './router.ts';
 import { Svg } from './Svg.tsx';
 
@@ -31,6 +32,6 @@ export function App() {
   if (session.state === 'loading') return <Gate><Svg draw={Art.mascot(150)} /><p className="bubble" role="status">Đang mở cửa…</p></Gate>;
   if (session.state === 'offline') return <Gate><Svg draw={Art.mascot(150)} /><p className="bubble" role="alert">Chưa kết nối được. Kiểm tra mạng rồi thử lại nhé.</p><button className="toy sun big" type="button" onClick={() => { setSession({ state: 'loading' }); void check(); }}>Thử lại</button></Gate>;
   if (target !== path) return null;
-  if (session.state === 'in') return session.me.role === 'student' ? <StudentHome me={session.me} onLogout={leave} /> : <ParentHome me={session.me} onLogout={leave} />;
+  if (session.state === 'in') return session.me.role === 'student' ? <StudentArea key={session.me.id} me={session.me} path={path} onLogout={leave} /> : <ParentHome me={session.me} onLogout={leave} />;
   return path === '/' ? <RolePicker /> : <Login key={role} role={role} expired={session.expired} onDone={me => setSession({ state: 'in', me })} />;
 }

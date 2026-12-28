@@ -1,0 +1,43 @@
+/* A stop is shown as a row of screens. Every question gets its own screen; every other activity is one screen. */
+import type { Activity, Lesson } from '#content';
+import type { Spoken } from './voice.ts';
+
+export interface Step {
+  key: string; activity: Activity;
+  /** Which question of the activity this screen shows. */ item: number;
+  /** The heading. */ ask: string;
+  /** A smaller line above the heading. */ lead: string | null;
+  /** What is read when the screen opens and when the child taps the big listen button. */ say: Spoken[];
+}
+export const hasWords = (text: string) => /\p{L}/u.test(text);
+
+export function stepsOf(stop: Lesson['stops'][number]): Step[] {
+  return stop.activities.flatMap((a): Step[] => {
+    const one = (item: number, ask: string, say: Spoken[], lead: string | null = null): Step => ({ key: `${a.id}.${item}`, activity: a, item, ask, lead, say });
+    switch (a.type) {
+      /* "Ai đi đò?" is a heading. "5 + 2 = ?" is a sum under the instruction. */
+      case 'choose': return a.items.map((q, i) => { const say = i ? [q.prompt] : [a.instruction, q.prompt]; return hasWords(q.prompt.text) ? one(i, q.prompt.text, say, a.instruction.text) : one(i, a.instruction.text, say); });
+      case 'listen-choose': return a.items.map((q, i) => one(i, a.instruction.text, i ? [q.prompt] : [a.instruction, q.prompt]));
+      case 'drag-drop': case 'order': return a.items.map((q, i) => { const ask = q.prompt ?? a.instruction; return one(i, ask.text, [ask]); });
+      case 'game': return [one(0, a.instruction.text, a.template === 'lantern-pairs' ? [a.instruction] : [a.instruction, a.items[0]!.prompt])];
+      default: return [one(0, a.instruction.text, [a.instruction])];
+    }
+  });
+}
+/** Hints go from a small nudge to a bigger one; the last one stays. */
+export const hintFor = (hints: readonly string[], tries: number) => hints[Math.min(tries, hints.length - 1)]!;
+
+/** Mixes the pieces. The result never stands in the right order already, unless every piece looks the same. */
+export function shuffle<T>(list: readonly T[], look: (x: T) => string = String, random = Math.random): T[] {
+  const out = [...list], solved = () => out.every((x, i) => look(x) === look(list[i]!));
+  for (let i = out.length - 1; i > 0; i--) { const k = Math.floor(random() * (i + 1)); [out[i], out[k]] = [out[k]!, out[i]!]; }
+  if (solved()) out.push(out.shift()!);
+  if (solved()) { const k = out.findIndex(x => look(x) !== look(out[0]!)); if (k > 0) [out[0], out[k]] = [out[k]!, out[0]!]; }
+  return out;
+}
+/** Splits a text so that some words can be shown bigger: "7 quả" with "7" -> [["7", true], [" quả", false]]. */
+export function strong(text: string, words: readonly string[]): [string, boolean][] {
+  if (!words.length) return [[text, false]];
+  const wanted = words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).sort((a, b) => b.length - a.length).join('|');
+  return text.split(new RegExp(`(?<![\\p{L}\\p{N}])(${wanted})(?![\\p{L}\\p{N}])`, 'u')).flatMap((part, i): [string, boolean][] => (part ? [[part, i % 2 === 1]] : []));
+}

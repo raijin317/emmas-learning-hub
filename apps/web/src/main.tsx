@@ -10,6 +10,7 @@ import './styles/kid.css';
 import './styles/parent.css';
 import './styles/motion.css';
 import './styles/app.css';
+import './art/still.js';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 

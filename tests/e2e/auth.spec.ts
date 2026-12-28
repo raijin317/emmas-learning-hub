@@ -37,12 +37,16 @@ test('a child signs in from the front page, stays signed in after a reload, then
 });
 test('a child sees the lessons a parent has added, and a kind line when there are none', async ({ page }) => {
   await signIn(page, 'student', KID);
-  await expect(page.getByRole('listitem')).toHaveText(['Animals on the farm', 'Phiên chợ của bà', 'Đi đò trên hồ']);
-  await expect(page.getByRole('listitem').locator('svg.cover')).toHaveCount(3);
-  await page.getByRole('button', { name: 'Thoát' }).click();
+  await expect(page.getByRole('button', { name: /chặng$/ })).toHaveCount(2);
+  await page.getByRole('button', { name: 'Tiếng Việt' }).click();
+  await expect(page.getByRole('button', { name: 'Đi đò trên hồ, 0 trên 8 chặng' })).toBeVisible();
+  await page.getByRole('button', { name: 'Tiếng Anh' }).click();
+  await expect(page.getByRole('button', { name: 'Animals on the farm, 0 of 8 steps' })).toBeVisible();
+  await expect(page.locator('.kid')).not.toContainText(/[ăâđêôơư]/i);
+  await page.getByRole('button', { name: 'Exit' }).click();
   await signIn(page, 'student', NEW_KID);
   await expect(page.getByText('Chưa có bài ở đây')).toBeVisible();
-  await expect(page.getByRole('listitem')).toHaveCount(0);
+  await expect(page.locator('.isle')).toHaveCount(0);
 });
 test('next time the child taps a face and only types the password', async ({ page }) => {
   await signIn(page, 'student', KID);
@@ -72,13 +76,13 @@ test('kind messages for a wrong password, a locked account and too many tries', 
   await expect(page.getByRole('alert')).toHaveText(/chờ 15 phút/);
 });
 test('strangers are sent to the right door', async ({ page }) => {
-  for (const [from, to] of [['/student', '/login/student'], ['/parent', '/login/parent'], ['/khong-co', '/'], ['/login/khac', '/']]) { await page.goto(from!); await expect(page).toHaveURL(new RegExp(`${to}$`)); }
+  for (const [from, to] of [['/student', '/login/student'], ['/student/lesson/math-g1-market', '/login/student'], ['/parent', '/login/parent'], ['/khong-co', '/'], ['/login/khac', '/']]) { await page.goto(from!); await expect(page).toHaveURL(new RegExp(`${to}$`)); }
 });
 test('when the session is over, the child is asked to sign in again', async ({ page, context }) => {
   await signIn(page, 'student', KID);
   await expect(page.getByRole('heading', { name: 'Chào Bi!' })).toBeVisible();
   await context.clearCookies();
-  await page.route('**/api/me', r => r.fulfill({ json: { me: { role: 'student', name: 'Bi', avatar: 'turtle' } } }));
+  await page.route('**/api/me', r => r.fulfill({ json: { me: { role: 'student', id: 'x', name: 'Bi', avatar: 'turtle' } } }));
   await page.reload();
   await expect(page.getByRole('alert')).toHaveText(/đăng nhập lại để học tiếp/);
 });
@@ -111,7 +115,7 @@ for (const [w, height] of [[375, 667], [768, 1024], [1440, 900], [320, 568]] as 
       expect(r, name).toEqual({ wide: 0, small: [] });
     };
     await page.goto('/'); await expect(page.getByRole('link', { name: /Học sinh/ })).toBeVisible(); await look('1-door');
-    await signIn(page, 'student', KID); await expect(page.getByRole('listitem')).toHaveCount(3); await look('3-student');
+    await signIn(page, 'student', KID); await expect(page.locator('.isle')).toHaveCount(2); await look('3-student');
     await page.getByRole('button', { name: 'Thoát' }).click(); await expect(page.getByRole('button', { name: 'Bi', exact: true })).toBeVisible(); await look('2-login');
     await signIn(page, 'parent', PARENT); await expect(page.getByRole('heading', { name: 'Bi, 6 tuổi' })).toBeVisible(); await look('4-parent');
   });
