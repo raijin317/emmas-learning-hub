@@ -1,5 +1,5 @@
 import { expect, test as base, type Page } from '@playwright/test';
-import { GUESSED_KID, KID, LOCKED_KID, PARENT } from './accounts.ts';
+import { GUESSED_KID, KID, LOCKED_KID, NEW_KID, PARENT } from './accounts.ts';
 
 /* Every test also fails on any script error or blocked resource. */
 const test = base.extend<{ problems: string[] }>({
@@ -34,6 +34,15 @@ test('a child signs in from the front page, stays signed in after a reload, then
   await expect(page).toHaveURL(/\/login\/student$/);
   await page.goBack();
   await expect(page.getByRole('heading', { name: 'Chào Bi!' })).toHaveCount(0);
+});
+test('a child sees the lessons a parent has added, and a kind line when there are none', async ({ page }) => {
+  await signIn(page, 'student', KID);
+  await expect(page.getByRole('listitem')).toHaveText(['Animals on the farm', 'Phiên chợ của bà', 'Đi đò trên hồ']);
+  await expect(page.getByRole('listitem').locator('svg.cover')).toHaveCount(3);
+  await page.getByRole('button', { name: 'Thoát' }).click();
+  await signIn(page, 'student', NEW_KID);
+  await expect(page.getByText('Chưa có bài ở đây')).toBeVisible();
+  await expect(page.getByRole('listitem')).toHaveCount(0);
 });
 test('next time the child taps a face and only types the password', async ({ page }) => {
   await signIn(page, 'student', KID);
@@ -102,7 +111,7 @@ for (const [w, height] of [[375, 667], [768, 1024], [1440, 900], [320, 568]] as 
       expect(r, name).toEqual({ wide: 0, small: [] });
     };
     await page.goto('/'); await expect(page.getByRole('link', { name: /Học sinh/ })).toBeVisible(); await look('1-door');
-    await signIn(page, 'student', KID); await expect(page.getByText('Chưa có bài ở đây')).toBeVisible(); await look('3-student');
+    await signIn(page, 'student', KID); await expect(page.getByRole('listitem')).toHaveCount(3); await look('3-student');
     await page.getByRole('button', { name: 'Thoát' }).click(); await expect(page.getByRole('button', { name: 'Bi', exact: true })).toBeVisible(); await look('2-login');
     await signIn(page, 'parent', PARENT); await expect(page.getByRole('heading', { name: 'Bi, 6 tuổi' })).toBeVisible(); await look('4-parent');
   });

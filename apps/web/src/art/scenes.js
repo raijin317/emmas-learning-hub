@@ -30,6 +30,7 @@ import { Art, Pen } from './art.js';
     'en-g1-toys': land(GOLD, '#FFDDB8', '#FFCE9E', () => put('teddy', 30, 26, .96)),
     'en-g1-colours': land('#F1EBFE', '#D9CCF8', '#C6B4F1', () => put('palette', 22, 32, .98))
   };
+  Art.covers = Object.keys(COVERS);
   Art.cover = (id, cls = '') => Art.svg(160, 160, COVERS[id](), `cover ${cls}`, 'preserveAspectRatio="xMidYMid slice"');
 
   /* ---------- scenes that fill a stage: 600 x 360 ---------- */

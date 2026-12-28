@@ -1,10 +1,10 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-28 22:21 | Ghi bởi: Raijin
+Cập nhật: 2026-12-28 22:32 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
 - Bước root-new: Đã qua Cổng duyệt 3 (người dùng duyệt Phase 1 ngày 2026-12-28, gộp Cổng 2 và 3)
-- Giai đoạn: Phase 2, lát 2.4 Schema, validate, đồng bộ | Trạng thái: ĐANG LÀM
+- Giai đoạn: Phase 2, lát 2.1 đến 2.4 xong, đang kiểm tra cuối phase | Trạng thái: ĐANG LÀM
 
 ## Quyết định vòng 3 (người dùng chốt 2026-12-27)
 - Hình chibi: vẽ bằng SVG có chuyển động ngay trong code. Thay cho hướng skill "ve-chibi-hoat-hinh" + Canva, nên việc đó KHÔNG còn bị chặn.
@@ -26,12 +26,16 @@ Cập nhật: 2026-12-28 22:21 | Ghi bởi: Raijin
 - 2.3 Đăng nhập, khóa 15 phút, phân quyền theo gia đình; màn chọn vai trò và đăng nhập
 - Kiểm tra: 39 test server, 12 test bấm thử, 6 lần phá code đều bị test bắt
 
-## Trước lát 2.4
-- Sẽ làm: packages/content (schema, luật kiểm tra bài, đối chiếu từ), scripts/library.ts (validate, sync), library/ với 3 bài lấy từ prototype
-- Test viết trước ở packages/content/src/*.test.ts và tests/library.test.ts
+- 2.4 Schema, luật kiểm tra bài, đối chiếu từ đã học, đồng bộ vào database trên máy, 3 bài mẫu dạng dữ liệu, lệnh demo. 112 test, 13 test bấm thử
+
+## Kiểm tra cuối Phase 2 (đang làm)
+- [ ] npm run check 2 lần liên tiếp
+- [ ] Thử truy cập trái quyền trên mọi đường dẫn server
+- [ ] root-reviewer (tối đa 2 vòng)
+- [ ] Cập nhật PLAN, PROGRESS, README, PROJECTS
 
 ## Nếu bị ngắt giữa chừng
-- Commit ổn định gần nhất: xem git log, commit "feat(2.1-2.3)"
+- Commit ổn định gần nhất: xem git log, commit "feat(2.4)"
 - Lịch sử vòng 1 và 2 của prototype (3 commit, mới nhất d503a6a) chỉ có ở D:\Project_Workspace\00_Claude_Code\emmas-learning-hub. Không xóa thư mục đó khi người dùng chưa quyết định.
 
 ## Đang chờ người dùng

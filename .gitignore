@@ -10,3 +10,6 @@ dist/
 Thumbs.db
 test-results/
 playwright-report/
+
+# Material the lessons are written from. It may be copyrighted, so it stays on this computer.
+library/_inbox/

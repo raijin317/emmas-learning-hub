@@ -1,4 +1,4 @@
-/* Builds the site and serves it like Cloudflare does, with its own empty database and secret under .wrangler/e2e. */
+/* Builds the site and serves it like Cloudflare does, with its own database, the real lessons and its own secret under .wrangler/e2e. */
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { randomCode } from '../../apps/api/src/passwords.ts';
 
@@ -10,11 +10,16 @@ writeFileSync(`${STATE}/vars`, `AUTH_SECRET="${secret}"\n`);
 
 const { build, openLocal, runTogether, WRANGLER } = await import('../../scripts/local.ts');
 const { createFamily, createParent, createStudent } = await import('../../apps/api/src/accounts.ts');
-const { GUESSED_KID, KID, LOCKED_KID, PARENT } = await import('./accounts.ts');
+const { loadLibrary } = await import('../../scripts/library/load.ts');
+const { applySync, planSync } = await import('../../scripts/library/sync.ts');
+const { GUESSED_KID, KID, LOCKED_KID, NEW_KID, PARENT } = await import('./accounts.ts');
 build();
 const { db, close } = await openLocal(), familyId = await createFamily(db, 'Nhà Thử');
-await createParent(db, secret, { familyId, username: PARENT.username, displayName: PARENT.name, password: PARENT.password });
-for (const [i, k] of [KID, LOCKED_KID, GUESSED_KID].entries()) await createStudent(db, secret, { familyId, username: k.username, name: k.name, age: 6, avatar: ['turtle', 'rabbit', 'shrimp'][i]!, password: k.password });
+await applySync(db, await planSync(db, loadLibrary()));
+const parentId = await createParent(db, secret, { familyId, username: PARENT.username, displayName: PARENT.name, password: PARENT.password });
+const ids: string[] = [];
+for (const [i, k] of [KID, LOCKED_KID, GUESSED_KID, NEW_KID].entries()) ids.push(await createStudent(db, secret, { familyId, username: k.username, name: k.name, age: 6, avatar: ['turtle', 'rabbit', 'frog', 'duck'][i]!, password: k.password }));
+await db.prepare('INSERT INTO assignments (student_id, lesson_id, assigned_by, assigned_at) SELECT ?1, id, ?2, 1 FROM lessons').bind(ids[0]!, parentId).run();
 await db.prepare(`UPDATE students SET status = 'locked' WHERE username = ?1`).bind(LOCKED_KID.username).run();
 await close();
 

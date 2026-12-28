@@ -1,0 +1,16 @@
+{
+  "id": "math",
+  "names": { "vi": "Toán", "en": "Maths" },
+  "order": 1,
+  "uiLanguage": "vi",
+  "speechLanguage": "vi-VN",
+  "color": "sky",
+  "icon": "abacus",
+  "skills": [
+    { "id": "math-count", "label": { "vi": "Đếm đến 10", "en": "Counting to 10" } },
+    { "id": "math-add", "label": { "vi": "Cộng trong phạm vi 10", "en": "Adding within 10" } },
+    { "id": "math-compare", "label": { "vi": "So sánh số", "en": "Comparing numbers" } },
+    { "id": "math-shape", "label": { "vi": "Nhận biết hình", "en": "Shapes" } },
+    { "id": "math-pattern", "label": { "vi": "Quy luật", "en": "Patterns" } }
+  ]
+}

@@ -1,5 +1,6 @@
 /* Only what the React version needs on top of the approved prototype styles. */
 .svg { display: contents; }
-.shelf-list { display: grid; gap: 14px; width: min(560px, 100%); } .shelf-list li { padding: 16px 24px; border-radius: 26px; background: #fff; font-weight: 700; box-shadow: var(--lift); }
+.shelf-list { display: grid; gap: 14px; width: min(560px, 100%); margin: 22px auto 0; } .shelf-list li { display: flex; align-items: center; gap: 18px; padding: 12px 24px 12px 12px; border-radius: 26px; background: #fff; font-weight: 700; box-shadow: var(--lift); }
+.shelf-cover { flex: none; width: 76px; height: 76px; overflow: hidden; border-radius: 20px; } .shelf-cover svg { display: block; width: 100%; height: 100%; }
 .par.solo { grid-template-columns: minmax(0, 1fr); } .par.solo main { margin: 0 auto; }
 .p-row { display: flex; align-items: center; gap: 20px; }

@@ -1,0 +1,13 @@
+{
+  "id": "english",
+  "names": { "vi": "Tiếng Anh", "en": "English" },
+  "order": 3,
+  "uiLanguage": "en",
+  "speechLanguage": "en-US",
+  "color": "grass",
+  "icon": "abc",
+  "skills": [
+    { "id": "en-vocab", "label": { "vi": "Từ vựng tiếng Anh", "en": "Words" } },
+    { "id": "en-listen", "label": { "vi": "Nghe tiếng Anh", "en": "Listening" } }
+  ]
+}

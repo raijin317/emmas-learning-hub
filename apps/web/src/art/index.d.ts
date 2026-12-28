@@ -5,7 +5,10 @@ interface ArtBook {
   pic(name: string, cls?: string): string;
   clover(size?: number, filled?: number, cls?: string): string;
   mascot(size?: number, cls?: string): string;
+  covers: string[];
   cover(id: string): string;
+  /** scene name -> draw */
+  stage: Record<string, () => string>;
   scene(name: string): string;
   icon(name: string): string;
   sky(): string;

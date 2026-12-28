@@ -3,14 +3,14 @@
 import { useEffect, useState } from 'react';
 import { call, type Me, type Result } from '../api.ts';
 import { Art } from '../art/index.js';
-import { Pic, Svg } from '../Svg.tsx';
+import { Cover, Pic, Svg } from '../Svg.tsx';
 
 function useLoad<T>(path: string): [Result<T> | null, () => void] {
   const [data, setData] = useState<Result<T> | null>(null), [turn, setTurn] = useState(0);
   useEffect(() => { let live = true; void call<T>('GET', path).then(r => { if (live) setData(r); }); return () => { live = false; }; }, [path, turn]);
   return [data, () => { setData(null); setTurn(turn + 1); }];
 }
-interface Lesson { id: string; title: string; subject: string; program: string }
+interface Lesson { id: string; title: string; cover: string; subject: string; program: string }
 interface Child { id: string; name: string; age: number; avatar: string; username: string; status: string; lessons: number }
 
 export function StudentHome({ me, onLogout }: { me: Me; onLogout: () => void }) {
@@ -23,7 +23,7 @@ export function StudentHome({ me, onLogout }: { me: Me; onLogout: () => void }) 
       <main>
         <div className="guide"><Svg draw={Art.mascot(124)} /><p className="bubble" role="status">{line}</p></div>
         {data && !data.ok && <button className="toy sun" type="button" onClick={retry}>Thử lại</button>}
-        {data?.ok && data.lessons.length > 0 && <ul className="shelf-list">{data.lessons.map(l => <li key={l.id}>{l.title}</li>)}</ul>}
+        {data?.ok && data.lessons.length > 0 && <ul className="shelf-list">{data.lessons.map(l => <li key={l.id}><Cover name={l.cover} className="shelf-cover" />{l.title}</li>)}</ul>}
       </main>
     </div>
   );
