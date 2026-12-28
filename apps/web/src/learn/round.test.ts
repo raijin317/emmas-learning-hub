@@ -109,6 +109,7 @@ describe('the outbox', () => {
     b.post('kid', pass(r, 's1')); await b.flush(); expect(b.waiting('kid', 'math')).toMatchObject({ done: ['s1'] });
     answer = ok; await b.flush(); expect([sent.at(-1)!.body.done, b.waiting('kid', 'math')]).toEqual([['s1'], null]);
     localStorage.setItem = setItem; answer = refuse(500, 'server'); b.post('kid', r); await b.flush(); expect(kept()).toEqual(['kid']);
+    store.set('emma-outbox', '[]'); expect(b.waiting('kid', 'math')).toBeNull(); // what other tabs write counts again
   });
   test('another child has signed in, in another tab: the page is told, and the round waits', async () => {
     const b = await box('kid'); answer = refuse(409, 'other-child'); b.post('kid', newRound('math')); await b.flush();

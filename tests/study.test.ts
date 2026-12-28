@@ -132,7 +132,7 @@ describe('saving a round', () => {
     /* The end arrives twice from the second place, and once more after the child began again: still one round and one badge. */
     const end = round({ startedAt: T + 5000, at: T + 7000, done: stops, finished: true });
     await save(second, end); await save(second, end); expect(await open()).toMatchObject({ finished: true, round: null }); expect((await rows('study_sessions')).length).toBe(1);
-    await save(third, round({ startedAt: T + 8000, at: T + 8000, done: ['s1'] })); expect((await save(second, end)).data).toEqual({ ok: true, id: first, done: stops });
+    await save(third, round({ startedAt: T + 8000, at: T + 8000, done: ['s1'] })); for (const late of [first, second]) expect((await save(late, end)).data).toEqual({ ok: true, id: first, done: stops });
     expect((await open()).round).toMatchObject({ id: third, done: ['s1'] }); expect([(await rows('study_sessions')).length, (await rows('badges')).length]).toEqual([2, 1]);
   });
   test('the open round of another lesson or another child is left alone', async () => {
