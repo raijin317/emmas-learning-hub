@@ -131,8 +131,12 @@ Cập nhật: 2026-12-29 00:08
 - Chơi thêm ở điện thoại cầm ngang, iPad cầm ngang, và khi hình đang chuyển động.
 - Một bài thử nhồi đầy mức tối đa (số đến 20, 6 cặp nối, từ và câu dài) không bị cắt chữ ở 4 cỡ màn hình. Nhờ bài này đã sửa 5 chỗ bị chật.
 - Lưu tiến độ: thoát giữa chặng, tải lại, mất mạng, đóng trang khi mất mạng, hai anh em dùng chung máy, học lại bài cũ. Không mất câu nào, không ghi trùng, cúp không trao hai lần.
-- Tấn công thử từ ngoài 192 lượt, không lượt nào lọt.
-- Cố ý làm hỏng 69 chỗ trong code: test bắt được 68; chỗ còn lại không làm thay đổi kết quả.
+- root-reviewer vòng 1: **chưa đạt**, không có lỗi chặn, 4 lỗi nên sửa và 6 lỗi nhỏ. Đã sửa cả 10, mỗi lỗi có test riêng (trừ câu chữ của bài). Bốn lỗi nên sửa là:
+  - gợi ý sai ở lượt 3 của game bắc cầu;
+  - hai tab cùng một bài ghi đè nhau khi mất mạng;
+  - máy có đồng hồ chậm bị mất tiến độ khi học lại bài cũ;
+  - mạng treo lúc lưu làm kẹt màn hình và có thể đăng xuất nhầm bé khác.
+- Sau khi sửa: tấn công thử từ ngoài 195 lượt, không lượt nào lọt. Cố ý làm hỏng 92 chỗ trong phần lưu tiến độ, test bắt được 91; chỗ còn lại không làm thay đổi kết quả. Hai bộ thử này là công cụ tạm, không nằm trong repo.
 - Giọng tiếng Anh thật của Edge đọc hết một bài, không treo.
 
 ### Chưa kiểm tra

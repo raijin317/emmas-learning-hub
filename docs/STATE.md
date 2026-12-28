@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 00:28 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 00:45 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -29,11 +29,10 @@ Cập nhật: 2026-12-29 00:28 | Ghi bởi: Raijin
 - Thêm bài mẫu thứ 4 "Câu đủ 10 con cá" (library/math/grade-1/math-g1-ten) để có game bắc cầu. Phải nói rõ với người dùng khi báo cáo
 
 ## Còn lại của Phase 3
-1. XONG: kiểm tra thêm, tấn công thử, cố ý làm hỏng code, cập nhật PLAN, PROGRESS, README
-2. XONG: `npm run check` đạt 2 lần liền (213 test, 47 test bấm thử). root-reviewer lần 1: CHƯA ĐẠT, 4 lỗi nên sửa, 6 lỗi nhỏ. ĐANG SỬA cả 10, rồi thẩm định lần 2 (lần cuối):
-   - Nên sửa: gợi ý lượt 3 game bắc cầu sai (math-g1-ten); hai tab cùng lượt học ghi đè nhau khi mất mạng (outbox.ts); đồng hồ máy chậm làm mất tiến độ học lại (gửi kèm giờ của máy); lưu bị treo làm kẹt màn và đăng xuất nhầm bé khác (giới hạn thời gian, mã lỗi riêng)
-   - Nhỏ: bài tải về không kiểm tra đúng bé; bài thêm chặng lúc đang học làm mất cúp vừa nhận; tia số hơn 10 bước; file thu âm treo; quên tab môn; số cũ trong STATE
-3. Cập nhật PROJECTS.md; commit trên máy; báo cáo và dừng chờ nghiệm thu
+1. XONG: root-reviewer lần 1 CHƯA ĐẠT (4 lỗi nên sửa, 6 lỗi nhỏ). Đã sửa cả 10, thêm test, tấn công thử lại 195 lượt, làm hỏng thử 92 chỗ. Chi tiết ở PROGRESS.md
+2. ĐANG LÀM: `npm run check` 2 lần liền trên bản đã sửa
+3. root-reviewer lần 2 (lần cuối theo quy trình): kiểm tra 10 lỗi đã hết, tìm lỗi mới trong phần vừa sửa (git diff f3c0a8e..HEAD)
+4. Cập nhật PROJECTS.md; commit trên máy; báo cáo và dừng chờ nghiệm thu
 
 ## Nếu bị ngắt giữa chừng
 - Commit ổn định gần nhất: xem git log, commit mới nhất

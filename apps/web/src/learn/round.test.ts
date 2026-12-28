@@ -127,6 +127,6 @@ describe('the outbox', () => {
     } finally { vi.useRealTimers(); }
   });
   test('damaged data on the device is ignored', async () => {
-    for (const bad of ['[{"child":"a","round":{"id":"1","lesson":"math","done":[],"answers":[]}}]', '{', 'null', '[1,{"child":"a"}]', '[{"child":"a","round":{"id":"1","lesson":"math","answers":[]}}]', '[{"child":"a","round":{"id":"1","lesson":"math","done":[]}}]']) { store.set('emma-outbox', bad); expect((await box('a')).waiting('a', 'math')).toBeNull(); }
+    for (const bad of ['[{"child":"a","round":{"id":"1","lesson":"math","done":[],"answers":[]}}]', '{', 'null', '[1,{"child":"a"}]', '[{"child":"a","round":{"id":"1","lesson":"math","answers":[],"tries":{}}}]', '[{"child":"a","round":{"id":"1","lesson":"math","done":[],"tries":{}}}]']) { store.set('emma-outbox', bad); expect((await box('a')).waiting('a', 'math')).toBeNull(); }
   });
 });

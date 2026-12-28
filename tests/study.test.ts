@@ -27,7 +27,7 @@ beforeEach(async () => { await s.db.batch(['answers', 'study_sessions', 'badges'
 const T = Date.now() - 60_000;
 const round = (more: object = {}) => ({ lesson: MATH, sentAt: Date.now(), finished: false, startedAt: T, at: T + 1000, seconds: 10, stop: 's1', done: [] as string[], tries: {}, answers: [] as { item: string; retries: number; at: number }[], ...more });
 const save = (id: string, body: object, who = 'a') => s.call('PUT', `/student/rounds/${id}`, { cookie: cookie[who], body: { child: ids[who], ...body } });
-const home = async (who = 'a') => (await s.call('GET', '/student/home', { cookie: cookie[who] })).data as { lessons: { id: string; stops: number; badge: string; cover: string }[]; open: Record<string, number>; badges: { id: string; name: string }[]; subjects: { id: string; uiLanguage: string }[]; programs: object[] };
+const home = async (who = 'a') => (await s.call('GET', '/student/home', { cookie: cookie[who] })).data as { child: string; lessons: { id: string; stops: number; badge: string; cover: string }[]; open: Record<string, number>; badges: { id: string; name: string }[]; subjects: { id: string; uiLanguage: string }[]; programs: object[] };
 const open = async (id = MATH, who = 'a') => (await s.call('GET', `/student/lessons/${id}`, { cookie: cookie[who] })).data as { child: string; lesson: Lesson; version: number; finished: boolean; fixed: number; round: { id: string; done: string[]; tries: object; answers: { item: string; retries: number }[]; seconds: number } | null };
 const rows = async (t: string) => (await s.db.prepare(`SELECT * FROM ${t}`).all<Record<string, unknown>>()).results;
 
@@ -45,7 +45,8 @@ test('home shows only the lessons of this child, with what the road needs', asyn
   ]);
   expect(h.subjects.map(x => [x.id, x.uiLanguage])).toEqual([['math', 'vi'], ['vietnamese', 'vi'], ['english', 'en']]);
   expect([h.open, h.badges]).toEqual([{}, []]);
-  expect((await home('b')).lessons.map(l => l.id)).toEqual([MATH]);
+  const b = await home('b');
+  expect([h.child, b.child, b.lessons.map(l => l.id)]).toEqual([ids.a, ids.b, [MATH]]); // the browser compares child with who it thinks is signed in
 });
 test('a lesson that was not added, was withdrawn or does not exist cannot be opened', async () => {
   for (const id of [VIET, 'en-g1-farm', 'khong-co', `' OR 1=1 --`]) expect((await s.call('GET', `/student/lessons/${encodeURIComponent(id)}`, { cookie: cookie.b })).status, id).toBe(404);
