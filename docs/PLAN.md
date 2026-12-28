@@ -166,7 +166,7 @@ erDiagram
 | `sessions` | token_hash, role, user_id, expires_at | |
 | `login_attempts` | username, at | Phục vụ tạm khóa khi sai nhiều lần |
 | `subjects`, `programs` | id, config_json, sort_order | Đồng bộ từ `library/` |
-| `lesson_sets` | id, name, created_at, subject_id, program_id, source_json | `source_json`: soạn từ file nào hoặc từ mô tả nào |
+| `lesson_sets` | id, name, created_at, source_json | `source_json`: soạn từ file nào hoặc từ mô tả nào. Một bộ có thể gồm bài của nhiều môn, nên môn và chương trình chỉ ghi ở bài |
 | `lessons` | id, subject_id, program_id, set_id, version, content_hash, content_json, status, first_published_at | `status`: published / withdrawn. Bài draft không vào database |
 | `assets` | hash, mime, bytes | Âm thanh, hình nhỏ; tối đa 500 KB mỗi file |
 | `assignments` | student_id + lesson_id (khóa chính), assigned_by, assigned_at | Khóa chính chống thêm trùng |
@@ -233,7 +233,7 @@ So với cấu trúc 5 phần ban đầu: "Khám phá" và "Luyện tập" đư�
   "status": "published",
   "title": "Phiên chợ của bà",
   "description": "Gộp hai nhóm quả để hiểu phép cộng trong phạm vi 10.",
-  "icon": "orange",
+  "cover": "math-g1-market",
   "ages": [6, 7],
   "objective": "Tính được phép cộng trong phạm vi 10 bằng cách gộp hai nhóm.",
   "curriculumRef": { "source": "GDPT-2018", "text": "...", "verified": false },
@@ -260,6 +260,8 @@ So với cấu trúc 5 phần ban đầu: "Khám phá" và "Luyện tập" đư�
 - Dạng luyện tập dùng chung: `choose`, `drag-drop`, `match`, `listen-choose`, `order`.
 - Dạng để học: `tap-count`, `merge-groups`, `number-line` (Toán); `picture-explore`, `word-cards`, `sentence-cards` (mọi môn); `passage`, `open-question` (Tiếng Việt). Game dùng `type: "game"` kèm `template`.
 - `lesson-id` và `item.id` không đổi sau khi đã publish.
+- `cover` là tên một ảnh bìa, `icon` và `image` là tên hình, đều lấy từ bộ hình dùng chung. Tên không có trong bộ hình thì bài bị từ chối.
+- Khuôn dữ liệu đầy đủ của từng dạng nằm ở `packages/content/src/schema.ts`; ba bài trong `library/` là mẫu để làm theo.
 
 ### Validate từ chối khi
 
@@ -271,7 +273,11 @@ So với cấu trúc 5 phần ban đầu: "Khám phá" và "Luyện tập" đư�
 | Tiếng Việt tiền tiểu học, lớp 1 | Câu hoặc đoạn văn có từ chưa học mà không khai báo là từ mới; quá 3 từ mới; từ mới không có hình hoặc lời giải thích; độ dài ngoài khoảng cho phép |
 | Thư viện | Trùng `lesson-id` ở thư mục khác, thư mục không khớp môn hoặc chương trình |
 
-Bài đạt thì lệnh tự ghi `published`. Bài lỗi giữ `draft` và in ra lý do bằng tiếng Việt.
+Bài đạt thì `library:sync` tự ghi `published`. Bài lỗi giữ `draft` và in ra lý do bằng tiếng Việt. Bài đang có trên website mà bản mới bị lỗi thì website giữ bản cũ; thư viện không còn bài nào đạt thì lệnh dừng, không gỡ gì.
+
+Kiểm tra thêm: hình, cảnh, ảnh bìa phải có trong bộ hình; đề của game thuyền phải có cách giải; hai cặp nối không được trùng đáp án; câu trích ở phần hiểu bài phải có trong đoạn văn; file âm thanh phải có thật và không quá 500 KB.
+
+*Giả định của Raijin:* thời lượng tối đa là 10 phút cho tiền tiểu học và 15 phút cho lớp 1 (`maxMinutes` trong `program.json`).
 
 ### Thêm bài vào website
 
@@ -452,7 +458,7 @@ Trình tự: **đọc trơn từ → đọc câu → đọc đoạn văn → hi�
 - Mỗi từ mới chỉ dùng một nghĩa trong bài. Ví dụ bài mẫu dùng "cá nhỏ" thay cho "cá bé", vì "bé" đã là tên nhân vật.
 
 ### Đối chiếu từ đã học
-Mỗi bài khai báo `teaches: { "words": ["bà", "đò", ...] }`. Lệnh validate tách từng tiếng trong câu và đoạn văn, so với các từ đã dạy ở những bài đứng trước cùng chương trình và trong chính bài đó, rồi in bảng: tiếng – học ở bài nào – đã học hay là từ mới. Bài có từ lạ chưa khai báo hoặc quá 3 từ lạ thì bị từ chối. Bảng này thay cho bảng đối chiếu âm, vần trong yêu cầu ban đầu.
+Từ đã dạy lấy thẳng từ các thẻ từ của bài, nên không phải khai báo hai lần. Từ lạ có giải thích ghi ở `newWords`. Lệnh validate tách từng tiếng trong câu và đoạn văn, so với các từ đã dạy ở những bài đứng trước cùng chương trình và trong chính bài đó, rồi in bảng: tiếng – học ở bài nào – đã học hay là từ mới. Bài có từ lạ chưa khai báo hoặc quá 3 từ lạ thì bị từ chối. Bảng này thay cho bảng đối chiếu âm, vần trong yêu cầu ban đầu.
 
 ## 12. Đánh giá và báo cáo
 
@@ -519,7 +525,7 @@ Ngưỡng 80%, 60% và tối thiểu 8 câu đã được bạn duyệt ngày 20
 
 | Phase | Lát việc | Cỡ |
 |---|---|---|
-| 2. Nền tảng | 2.1 Khởi tạo project, CLAUDE.md · 2.2 Database, script tạo phụ huynh · 2.3 Đăng nhập, phân quyền · 2.4 Schema, validate, đồng bộ · 2.5 Deploy thử với dữ liệu giả | Lớn |
+| 2. Nền tảng | ✓ 2.1 Khởi tạo project, CLAUDE.md · ✓ 2.2 Database, script tạo phụ huynh · ✓ 2.3 Đăng nhập, phân quyền · ✓ 2.4 Schema, validate, đồng bộ · 2.5 Deploy thử với dữ liệu giả, `library:publish` | Lớn |
 | 3. Học sinh | 3.1 Con đường bài học, điểm dừng, lưu tiến độ · 3.2 Năm dạng luyện tập và các dạng học Toán · 3.3 Giọng đọc · 3.4 Đọc từ, đọc câu · 3.5 Đọc đoạn văn, đọc hiểu · 3.6 Ba khuôn game | Lớn |
 | 4. Phụ huynh | 4.1 Quản lý học sinh · 4.2 Thư viện, thêm bài · 4.3 Sửa bài, khôi phục · 4.4 Giọng đọc · 4.5 Báo cáo | Lớn |
 | 5. Nội dung | 5.1 Rule nội dung, skill create-lesson, thử cả hai dạng đầu vào · 5.2 Sáu bài mẫu · 5.3 Test toàn luồng, deploy chính thức | Vừa đến lớn |
@@ -527,15 +533,15 @@ Ngưỡng 80%, 60% và tối thiểu 8 câu đã được bạn duyệt ngày 20
 
 Nên mở phiên chat mới cho mỗi phase.
 
-### Cần cài ở Phase 2
+### Đã cài ở Phase 2
 `typescript`, `vite`, `react`, `react-dom`, `@vitejs/plugin-react`, `hono`, `zod`, `wrangler`, `vitest`, `@playwright/test`, `eslint`, và font được chọn ở mục 2. Deploy thử cần tài khoản Cloudflare của bạn; Raijin sẽ hỏi riêng lúc đó.
 
 Phiên bản tra trên npm ngày 2026-12-28. Chỉ lấy bản đã phát hành ít nhất 14 ngày, ghim đúng số phiên bản.
 
 | Nhóm | Gói và phiên bản | Tình trạng |
 |---|---|---|
-| Chạy trên website thật | `react` 19.3.1, `react-dom` 19.3.1, `hono` 4.13.27, `zod` 4.6.7 | Dùng được trên Cloudflare, chưa cài `[cần duyệt]` |
-| Font, chứa sẵn trong website | `@fontsource/quicksand`, `@fontsource/nunito`, `@fontsource/baloo-2`, cùng bản 5.3.1 | Dùng được trên Cloudflare, chưa cài `[cần duyệt]` |
+| Chạy trên website thật | `react` 19.3.1, `react-dom` 19.3.1, `hono` 4.13.27, `zod` 4.6.7 | Dùng được trên Cloudflare. Đã duyệt, đã cài 2026-12-28 |
+| Font, chứa sẵn trong website | `@fontsource/quicksand`, `@fontsource/nunito`, `@fontsource/baloo-2`, cùng bản 5.3.1 | Dùng được trên Cloudflare. Đã duyệt, đã cài 2026-12-28 |
 | Chỉ dùng trên máy: dựng và đưa web lên | `typescript` 6.0.3, `vite` 8.4.3, `@vitejs/plugin-react` 6.3.1, `wrangler` 4.173.1 | Đã duyệt, đã cài 2026-12-28 |
 | Chỉ dùng trên máy: kiểm tra | `vitest` 5.1.2, `@playwright/test` 1.66.0, `eslint` 10.17.0, `typescript-eslint` 8.75.0 | Đã duyệt, đã cài 2026-12-28 |
 | Chỉ dùng trên máy: mô tả kiểu dữ liệu | `@types/react` 19.3.3, `@types/react-dom` 19.3.0, `@types/node` 26.6.12 | Đã duyệt, đã cài 2026-12-28 |
@@ -553,6 +559,9 @@ Phiên bản tra trên npm ngày 2026-12-28. Chỉ lấy bản đã phát hành 
 - Kiểm tra một bài 40 câu bằng Zod mất tới 4,8 ms ở lần đầu (đo bằng Node trên máy này), trong khi mỗi lượt gọi miễn phí có 10 ms. Vì vậy chỉ kiểm tra toàn bộ bài lúc soạn và đưa lên, không kiểm tra lại mỗi lần bé mở bài.
 - Wrangler báo Cloudflare nay khuyên dùng lệnh `cf` mới. Wrangler vẫn đóng gói được; xem lại ở lát 2.5.
 
+### Lấy từ prototype sang code chính thức
+Bộ hình SVG và ba file CSS đã duyệt được chép sang `apps/web/src/art` và `apps/web/src/styles`. Từ nay chỉ sửa bản trong `apps/web`; `prototype/` giữ nguyên để đối chiếu.
+
 ## 15. Những điều đã duyệt
 
 Bạn duyệt Phase 1 ngày 2026-12-28, gồm:
@@ -562,3 +571,5 @@ Bạn duyệt Phase 1 ngày 2026-12-28, gồm:
 3. **Công nghệ** ở mục 2 và danh sách cần cài ở mục 14.
 4. **Số từ mỗi bài** ở mục 11: 5–7 từ cho tiền tiểu học, 6–10 từ cho lớp 1.
 5. **Tủ cúp:** cách trao cúp (mục 12).
+
+Cùng ngày, bạn duyệt cài 7 thư viện chạy trên website và cho làm Phase 2.

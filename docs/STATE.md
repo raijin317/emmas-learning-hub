@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-28 22:32 | Ghi bởi: Raijin
+Cập nhật: 2026-12-28 22:34 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -29,9 +29,9 @@ Cập nhật: 2026-12-28 22:32 | Ghi bởi: Raijin
 - 2.4 Schema, luật kiểm tra bài, đối chiếu từ đã học, đồng bộ vào database trên máy, 3 bài mẫu dạng dữ liệu, lệnh demo. 112 test, 13 test bấm thử
 
 ## Kiểm tra cuối Phase 2 (đang làm)
-- [ ] npm run check 2 lần liên tiếp
-- [ ] Thử truy cập trái quyền trên mọi đường dẫn server
-- [ ] root-reviewer (tối đa 2 vòng)
+- [x] npm run check 2 lần liên tiếp: 112 test, 13 test bấm thử, đều qua
+- [x] Thử truy cập trái quyền trên mọi đường dẫn server: 107 kiểu, 0 lọt
+- [ ] root-reviewer vòng 1 (tối đa 2 vòng): ĐANG CHẠY, chưa có kết quả
 - [ ] Cập nhật PLAN, PROGRESS, README, PROJECTS
 
 ## Nếu bị ngắt giữa chừng

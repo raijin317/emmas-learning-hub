@@ -27,6 +27,8 @@ PowerShell trên máy này chặn `npm`, nên gõ `npm.cmd`. Trong Git Bash gõ 
 | Việc | Lệnh |
 |---|---|
 | Chạy trên máy | `npm.cmd run dev`, mở http://localhost:8787 |
+| Gia đình mẫu để đăng nhập thử | `npm.cmd run demo` (in mật khẩu một lần) |
+| Kiểm tra bài, đưa bài vào database trên máy | `npm.cmd run library:validate`, `npm.cmd run library:sync` |
 | Lint, kiểm tra kiểu | `npm.cmd run lint`, `npm.cmd run typecheck` |
 | Test phần vừa sửa | `npm.cmd test -- <tên file>` |
 | Test bấm thử | `npm.cmd run e2e` |
