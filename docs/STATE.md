@@ -31,7 +31,7 @@ Cập nhật: 2026-12-29 00:08 | Ghi bởi: Raijin
 
 ## Còn lại của Phase 3
 1. XONG: kiểm tra thêm, tấn công thử, cố ý làm hỏng code, cập nhật PLAN, PROGRESS, README
-2. ĐANG LÀM: `npm run check` 2 lần liền; root-reviewer lần 1 (tối đa 2 lần), sửa lỗi
+2. XONG: `npm run check` đạt 2 lần liền (213 test, 47 test bấm thử). ĐANG LÀM: root-reviewer lần 1 (tối đa 2 lần), rồi sửa lỗi
 3. Cập nhật PROJECTS.md; commit trên máy; báo cáo và dừng chờ nghiệm thu
 
 ## Nếu bị ngắt giữa chừng
