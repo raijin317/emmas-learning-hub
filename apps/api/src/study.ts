@@ -30,7 +30,7 @@ export async function studentHome(db: Database, who: Who) {
   };
 }
 
-interface State { stop: string | null; done: string[]; tries: Record<string, number> }
+interface State { stop: string | null; done: string[]; tries: Record<string, number>; /** Ids of rounds that were begun elsewhere and went on in this one. */ also?: string[] }
 export async function openLesson(db: Database, who: Who, lessonId: string) {
   const lesson = await db.prepare(`SELECT l.content_json AS json, l.version FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id
     WHERE ${ME} AND l.id = ?3 AND l.status = 'published'`).bind(who.id, who.familyId, lessonId).first<{ json: string; version: number }>();
@@ -40,9 +40,10 @@ export async function openLesson(db: Database, who: Who, lessonId: string) {
   const answers = round && !round.completedAt ? (await db.prepare('SELECT item_id AS item, retries, answered_at AS at FROM answers WHERE session_id = ?1 ORDER BY answered_at').bind(round.id).all<object>()).results : [];
   /* Questions the child put right alone in a finished round; the last stop shows it again. */
   const fixed = round?.completedAt ? (await db.prepare('SELECT count(*) AS n FROM answers WHERE session_id = ?1 AND retries > 0').bind(round.id).first<{ n: number }>())!.n : 0;
+  const { stop, done, tries }: State = round ? JSON.parse(round.state) : { stop: null, done: [], tries: {} };
   return {
     child: who.id, lesson: JSON.parse(lesson.json) as Lesson, version: lesson.version, finished: !!round?.completedAt, fixed,
-    round: round && !round.completedAt ? { id: round.id, lesson: lessonId, startedAt: round.startedAt, at: round.startedAt, seconds: round.seconds, ...(JSON.parse(round.state) as State), answers, finished: false } : null,
+    round: round && !round.completedAt ? { id: round.id, lesson: lessonId, startedAt: round.startedAt, at: round.startedAt, seconds: round.seconds, stop, done, tries, answers, finished: false } : null,
   };
 }
 
@@ -57,21 +58,26 @@ export const RoundId = z.uuid();
 const MONTH = 30 * 24 * 60 * 60_000;
 
 /** Saves one round of a lesson. The browser always sends the whole round, so sending it again after a lost connection changes nothing.
-    What an answer is about comes from the lesson, never from the browser. Returns false when this child may not write here. */
-export async function saveRound(db: Database, who: Who, id: string, input: z.output<typeof Round>, now = Date.now()): Promise<boolean> {
+    What an answer is about comes from the lesson, never from the browser. Returns null when this child may not write here, otherwise the round that now holds the work.
+    A child has one open round of a lesson at a time. The page may have been open on a second device since before the first one began; what is done there goes on in the open round and never hides it. */
+export async function saveRound(db: Database, who: Who, sent: string, input: z.output<typeof Round>, now = Date.now()): Promise<{ id: string; done: string[] } | null> {
   const found = await db.prepare(`SELECT l.content_json AS json, l.version, o.student_id AS owner, o.lesson_id AS lesson, o.state_json AS state, o.started_at AS startedAt, o.completed_at AS completedAt
     FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id LEFT JOIN study_sessions o ON o.id = ?4 WHERE ${ME} AND l.id = ?3`)
-    .bind(who.id, who.familyId, input.lesson, id).first<{ json: string; version: number; owner: string | null; lesson: string | null; state: string | null; startedAt: number | null; completedAt: number | null }>();
-  if (!found || (found.owner && (found.owner !== who.id || found.lesson !== input.lesson))) return false;
-  if (found.completedAt) return true; // an older message that arrives after the finish has nothing to add
+    .bind(who.id, who.familyId, input.lesson, sent).first<{ json: string; version: number; owner: string | null; lesson: string | null; state: string | null; startedAt: number | null; completedAt: number | null }>();
+  if (!found || (found.owner && (found.owner !== who.id || found.lesson !== input.lesson))) return null;
+  const lesson = JSON.parse(found.json) as Lesson, items = new Map(scoredItems(lesson).map(i => [i.id, i]));
+  const others = found.owner ? [] : (await db.prepare(`SELECT o.id, o.state_json AS state, o.started_at AS startedAt, o.completed_at AS completedAt FROM students s JOIN study_sessions o ON o.student_id = s.id
+    WHERE ${ME} AND o.lesson_id = ?3 ORDER BY o.started_at DESC, o.completed_at IS NULL LIMIT 20`).bind(who.id, who.familyId, input.lesson).all<{ id: string; state: string; startedAt: number; completedAt: number | null }>()).results;
+  const into = others.find(o => (JSON.parse(o.state) as State).also?.includes(sent)) ?? others.slice(0, 1).find(o => !o.completedAt), { state: was, startedAt: began, completedAt } = into ?? found, id = into?.id ?? sent;
+  if (completedAt) return { id, done: lesson.stops.map(s => s.id) }; // an older message that arrives after the finish has nothing to add
 
-  const lesson = JSON.parse(found.json) as Lesson, items = new Map(scoredItems(lesson).map(i => [i.id, i])), old: State | null = found.state ? JSON.parse(found.state) : null;
+  const old: State | null = was ? JSON.parse(was) : null, also = [...new Set([...old?.also ?? [], ...(id === sent ? [] : [sent])])].slice(-20);
   const passed = new Set([...old?.done ?? [], ...input.done]), done = lesson.stops.map(s => s.id).filter(s => passed.has(s)), tries: Record<string, number> = {};
   for (const [item, n] of [...Object.entries(old?.tries ?? {}), ...Object.entries(input.tries)]) if (items.has(item)) tries[item] = Math.max(tries[item] ?? 0, n);
   /* The clock of a tablet can be wrong. How wrong shows when it sends, and every time is moved by that much; less than a minute is only the way through the network. All times stay between a month ago and now. */
   const wrong = now - input.sentAt, shift = Math.abs(wrong) < 60_000 ? 0 : wrong, clamp = (t: number, from: number) => Math.min(now, Math.max(from, t + shift));
-  const startedAt = found.startedAt ?? clamp(input.startedAt, now - MONTH), at = clamp(input.at, startedAt), complete = input.finished || done.length === lesson.stops.length; // a stop that was added on the way does not take the badge away
-  const state: State = { stop: lesson.stops.some(s => s.id === input.stop) ? input.stop : null, done, tries };
+  const startedAt = began ?? clamp(input.startedAt, now - MONTH), at = clamp(input.at, startedAt), complete = input.finished || done.length === lesson.stops.length; // a stop that was added on the way does not take the badge away
+  const state: State = { stop: lesson.stops.some(s => s.id === input.stop) ? input.stop : null, done, tries, ...(also.length ? { also } : {}) };
   await db.batch([
     db.prepare(`INSERT INTO study_sessions (id, student_id, lesson_id, lesson_version, stop_id, state_json, active_seconds, started_at, completed_at, stars) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
       ON CONFLICT (id) DO UPDATE SET lesson_version = ?4, stop_id = ?5, state_json = ?6, active_seconds = max(active_seconds, ?7), completed_at = ?9, stars = ?10 WHERE student_id = ?2 AND completed_at IS NULL`)
@@ -80,5 +86,5 @@ export async function saveRound(db: Database, who: Who, id: string, input: z.out
       .bind(id, a.item, items.get(a.item)!.skill, items.get(a.item)!.source, a.retries ? 0 : 1, a.retries, clamp(a.at, startedAt))),
     ...(complete ? [db.prepare('INSERT INTO badges (student_id, badge_id, earned_at) VALUES (?1, ?2, ?3) ON CONFLICT DO NOTHING').bind(who.id, input.lesson, at)] : []),
   ]);
-  return true;
+  return { id, done };
 }

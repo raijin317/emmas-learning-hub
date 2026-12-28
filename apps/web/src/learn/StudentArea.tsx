@@ -1,12 +1,12 @@
 /* The student area: home, trophies and lessons. It keeps the home data, so going back works without a network too. */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { call, type Me } from '../api.ts';
+import type { Me } from '../api.ts';
 import { go } from '../router.ts';
 import { Cabinet } from './Cabinet.tsx';
 import { withRound, type HomeData } from './data.ts';
 import { Home } from './Home.tsx';
 import { LessonScreen } from './LessonScreen.tsx';
-import { openOutbox, settle, waiting } from './outbox.ts';
+import { ask, openOutbox, waiting } from './outbox.ts';
 import { Waiting } from './Waiting.tsx';
 import { WORDS } from './words.ts';
 
@@ -17,8 +17,8 @@ export function StudentArea({ me, path, onLogout }: { me: Me; path: string; onLo
   const [home, setHome] = useState<HomeData | null>(null), [failed, setFailed] = useState(false), [, , page = '', id = '', stopId] = path.split('/'), live = useRef(true), t = WORDS.vi;
   useEffect(() => { live.current = true; const close = openOutbox(me.id, startAgain); return () => { live.current = false; close(); }; }, [me.id]);
   const refresh = useCallback(async () => {
-    setFailed(false); await settle();
-    const r = await call<HomeData>('GET', '/student/home');
+    setFailed(false);
+    const r = await ask<HomeData>('/student/home');
     if (!live.current) return;
     if (!r.ok) { setFailed(true); return; }
     if (r.child !== me.id) { startAgain(); return; }

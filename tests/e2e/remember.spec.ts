@@ -1,6 +1,6 @@
 /* What a child did is never lost, never counted twice, and always read to the end. */
 import { expect, type Page } from '@playwright/test';
-import { LEARNERS } from './accounts.ts';
+import { LEARNERS, PARENT } from './accounts.ts';
 import { api, forget, goOn, heard, lessonOf, playStop, pretendVoice, signInAs, solve, test, type Heard } from './play.ts';
 import { stepsOf } from '../../apps/web/src/learn/steps.ts';
 
@@ -10,7 +10,7 @@ const saved = async (page: Page, id: string) => { const r = await api(page, 'GET
 /** Puts a child further along the road, without playing every stop. */
 async function walk(page: Page, id: string, stops: number) {
   const { me } = await api(page, 'GET', '/me'), now = Date.now();
-  expect(await api(page, 'PUT', `/student/rounds/${crypto.randomUUID()}`, { child: me.id, lesson: id, sentAt: now, startedAt: now, at: now, seconds: 60, stop: null, done: lessonOf(id).stops.slice(0, stops).map(s => s.id), tries: {}, answers: [], finished: stops === lessonOf(id).stops.length })).toEqual({ ok: true });
+  expect(await api(page, 'PUT', `/student/rounds/${crypto.randomUUID()}`, { child: me.id, lesson: id, sentAt: now, startedAt: now, at: now, seconds: 60, stop: null, done: lessonOf(id).stops.slice(0, stops).map(s => s.id), tries: {}, answers: [], finished: stops === lessonOf(id).stops.length })).toMatchObject({ ok: true });
 }
 const start = async (page: Page, who: number, id: string, stops = 0, pace = 1) => { await pretendVoice(page, pace); await signInAs(page, kid[who]!); if (stops) await walk(page, id, stops); await page.goto(`/student/lesson/${id}`); await expect(page.locator('.trip')).toBeVisible(); };
 const badges = async (page: Page) => (await api(page, 'GET', '/student/home')).badges.length as number;
@@ -121,6 +121,35 @@ test('the same lesson in two tabs without a network: what both did arrives', asy
   await context.unroute(rounds); await page.evaluate(() => { dispatchEvent(new Event('online')); });
   await expect.poll(() => saved(page, MATH)).toMatchObject({ finished: true }); expect(await badges(page)).toBe(1);
   await two.goto('/student'); await expect(two.getByRole('button', { name: /Phiên chợ của bà, 8 trên 8 chặng/ })).toBeVisible();
+});
+test('the road was left open on a second device: starting there goes on where the child is', async ({ page, context, browser }) => {
+  await start(page, 22, MATH);
+  const tablet = await browser.newContext({ reducedMotion: 'reduce' }), two = await tablet.newPage(), tab = await context.newPage();
+  await start(two, 22, MATH); await pretendVoice(tab); await tab.goto(`/student/lesson/${MATH}`); await expect(tab.locator('.trip')).toBeVisible();
+  for (let i = 0; i < 3; i++) await playStop(page, lessonOf(MATH), i);
+  const before = await saved(page, MATH); expect(before.done).toEqual(['s1', 's2', 's3']);
+  await expect(two.locator('.stop.done')).toHaveCount(0); await playStop(two, lessonOf(MATH), 0);
+  await expect(two.locator('.stop.done')).toHaveCount(3); expect(await saved(two, MATH)).toEqual(before); // nothing is lost, and the road knows
+  await playStop(two, lessonOf(MATH), 3); await expect.poll(async () => (await saved(page, MATH)).done).toEqual(['s1', 's2', 's3', 's4']);
+  await expect(tab.locator('.stop.done')).toHaveCount(0); await tab.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); });
+  await expect(tab.locator('.stop.done')).toHaveCount(4); // coming back to the tab is enough
+  await tablet.close();
+});
+test('a page of one child never shows the lesson or the home of another who has signed in since', async ({ page, context }) => {
+  await pretendVoice(page); await signInAs(page, kid[23]!);
+  const lessons = '**/api/student/lessons/**', mark = () => page.evaluate(() => { document.title = 'old page'; }), reopened = () => expect.poll(() => page.evaluate(() => [document.title === 'old page', location.pathname]).catch(() => null)).toEqual([false, '/student']);
+  await page.route(lessons, r => r.abort('internetdisconnected')); await page.locator('.land').first().click(); await expect(page.getByRole('alert')).toBeVisible();
+  const other = await context.newPage(), become = async (who: { username: string; password: string }) => { await other.goto('/login/student'); await api(other, 'POST', '/logout'); await api(other, 'POST', '/login', { role: 'student', ...who }); };
+  await pretendVoice(other); await become(kid[24]!); await walk(other, MATH, 2);
+  await mark(); await page.unroute(lessons); await page.getByRole('button', { name: 'Thử lại' }).click(); await reopened();
+  await expect(page.getByRole('button', { name: 'Phiên chợ của bà, 2 trên 8 chặng' })).toBeVisible(); // now it is the home of the other child
+  await become(kid[23]!); await mark(); await page.locator('.stars').click(); await reopened();
+  await expect(page.getByRole('button', { name: 'Phiên chợ của bà, 0 trên 8 chặng' })).toBeVisible();
+});
+test('a parent signs in in another tab: the page of the child follows and does not blame the network', async ({ page, context }) => {
+  await pretendVoice(page); await signInAs(page, kid[25]!);
+  const other = await context.newPage(); await other.goto('/login/parent'); await api(other, 'POST', '/logout'); await api(other, 'POST', '/login', { role: 'parent', username: PARENT.username, password: PARENT.password });
+  await page.locator('.land').first().click(); await expect(page).toHaveURL(/\/parent$/); await expect(page.getByRole('alert')).toHaveCount(0);
 });
 test('on a tablet whose clock is a day slow a lesson can be done again', async ({ page }) => {
   await page.addInitScript(() => { const now = Date.now; Date.now = () => now() - 864e5; });

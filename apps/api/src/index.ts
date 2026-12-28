@@ -52,7 +52,8 @@ const student = new Hono<App>().use('*', only('student'))
     const id = RoundId.safeParse(c.req.param('id')), round = Round.safeParse(await c.req.json().catch(() => null));
     if (!id.success || !round.success) return c.json({ error: 'bad-input' }, 400);
     if (round.data.child !== c.get('who').id) return c.json({ error: 'other-child' }, 409); // another child has signed in on this device since
-    return await saveRound(c.env.DB, c.get('who'), id.data, round.data) ? c.json({ ok: true }) : c.json({ error: 'not-found' }, 404);
+    const kept = await saveRound(c.env.DB, c.get('who'), id.data, round.data);
+    return kept ? c.json({ ok: true, ...kept }) : c.json({ error: 'not-found' }, 404);
   });
 
 const Login = z.object({ role: z.enum(['parent', 'student']), username: z.string().min(1).max(60), password: z.string().min(1).max(100) });

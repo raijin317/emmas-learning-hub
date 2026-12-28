@@ -88,6 +88,28 @@ describe('the outbox', () => {
     expect(two.waiting('kid', 'math')).toMatchObject({ done: ['s1', 's2'], answers: [{ item: 'q1' }], seconds: 9, finished: true });
     expect(kept()).toEqual(['kid']);
   });
+  test('the page is told in which round the server kept the work, unless another child is here by then', async () => {
+    const b = await box('kid'), r = newRound('math'), told = vi.fn(), off = b.whenKept(told), kept = { id: 'older', done: ['s1', 's2'] }; answer = () => Response.json({ ok: true, ...kept });
+    b.post('kid', r); await b.flush(); expect(told.mock.calls).toMatchObject([[r.id, kept]]);
+    answer = refuse(404, 'not-found'); b.post('kid', r); await b.flush(); answer = ok; off(); b.post('kid', r); await b.flush(); expect(told).toHaveBeenCalledTimes(1);
+    let release = () => {}; answer = () => new Promise(done => { release = () => { done(ok()); }; }); b.whenKept(told); b.post('kid', r); const c = b.flush(); b.close(); release(); await c; expect(told).toHaveBeenCalledTimes(1);
+  });
+  test('an answer that is older than a save which has just arrived is asked for again', async () => {
+    const b = await box('kid'), asked: string[] = []; let letGo = () => {}, reply = () => {};
+    vi.stubGlobal('fetch', (path: string, init: RequestInit) => new Promise<Response>(done => { if (init.method === 'PUT') { letGo = () => { done(ok()); }; return; } asked.push(path); const old = asked.length === 1; if (old) reply = () => { done(Response.json({ news: 'old' })); }; else done(Response.json({ news: 'new' })); }));
+    vi.useFakeTimers();
+    try {
+      b.post('kid', newRound('math')); const got = b.ask<{ news: string }>('/student/lessons/math'); await vi.advanceTimersByTimeAsync(3000); expect(asked.length).toBe(1);
+      letGo(); await vi.advanceTimersByTimeAsync(10); reply(); expect(await got).toMatchObject({ news: 'new' }); expect(asked.length).toBe(2);
+    } finally { vi.useRealTimers(); }
+  });
+  test('a device that refuses to store more: what comes after is still sent', async () => {
+    const b = await box('kid'), r = newRound('math'); answer = refuse(500, 'server'); b.post('kid', r); await b.flush();
+    const setItem = localStorage.setItem; localStorage.setItem = () => { throw new Error('full'); };
+    b.post('kid', pass(r, 's1')); await b.flush(); expect(b.waiting('kid', 'math')).toMatchObject({ done: ['s1'] });
+    answer = ok; await b.flush(); expect([sent.at(-1)!.body.done, b.waiting('kid', 'math')]).toEqual([['s1'], null]);
+    localStorage.setItem = setItem; answer = refuse(500, 'server'); b.post('kid', r); await b.flush(); expect(kept()).toEqual(['kid']);
+  });
   test('another child has signed in, in another tab: the page is told, and the round waits', async () => {
     const b = await box('kid'); answer = refuse(409, 'other-child'); b.post('kid', newRound('math')); await b.flush();
     expect([kept(), b.stranger.mock.calls.length]).toEqual([['kid'], 1]);
@@ -108,6 +130,7 @@ describe('the outbox', () => {
     const old = call('PUT', '/student/rounds/x', {}), free = release; answer = ok; await call('POST', '/login', {}); free(); await old;
     expect(out).not.toHaveBeenCalled();
     answer = refuse(401, 'signed-out'); await call('PUT', '/student/rounds/x', {}); expect(out).toHaveBeenCalledTimes(1);
+    const other = vi.fn(); whenSignedOut(out, other); answer = refuse(403, 'forbidden'); await call('PUT', '/student/rounds/x', {}); expect([out.mock.calls.length, other.mock.calls.length]).toEqual([1, 1]);
   });
   test.each([['server trouble', 500, 'server', 1], ['a finished session', 401, 'signed-out', 1], ['a lesson that was taken away', 404, 'not-found', 0]])('%s: still waiting = %3$s', async (_n, status, error, left) => {
     const b = await box('kid'); answer = refuse(status, error); b.post('kid', newRound('math')); await b.flush();

@@ -60,7 +60,7 @@ test('every question to the database asks for the family too', async () => {
   await save(randomUUID(), round({ done: ['s1'] })); await save(randomUUID(), round({ lesson: VIET, done: stops }));
   expect(await studentHome(s.db, mixed)).toMatchObject({ lessons: [], open: {}, badges: [] });
   expect(await openLesson(s.db, mixed, MATH)).toBeNull();
-  expect(await saveRound(s.db, mixed, randomUUID(), { ...round(), child: ids.a! })).toBe(false);
+  expect(await saveRound(s.db, mixed, randomUUID(), { ...round(), child: ids.a! })).toBeNull();
 });
 
 describe('saving a round', () => {
@@ -119,6 +119,26 @@ describe('saving a round', () => {
     expect(await open()).toMatchObject({ finished: true, round: null });
     await save(randomUUID(), round({ startedAt: T - 5000, at: T - 4000, done: ['s1'] })); // begun on another device before the lesson was finished
     expect((await home()).open).toEqual({});
+  });
+  test('begun in a second place that did not know about the first: it goes on in the open round and hides nothing', async () => {
+    const first = randomUUID(), second = randomUUID(), third = randomUUID(), a = (item: string, retries: number, at: number) => ({ item, retries, at });
+    await save(first, round({ done: ['s1', 's2', 's3'], tries: { 'fill-1': 2 }, answers: [a('add-1', 1, T)] }));
+    const r = await save(second, round({ startedAt: T + 5000, at: T + 5000, stop: 's1' }));
+    expect([r.status, r.data]).toEqual([200, { ok: true, id: first, done: ['s1', 's2', 's3'] }]);
+    expect(await open()).toMatchObject({ round: { id: first, done: ['s1', 's2', 's3'], tries: { 'fill-1': 2 }, answers: [{ item: 'add-1', retries: 1 }] } }); expect((await home()).open).toEqual({ [MATH]: 3 });
+    await save(second, round({ startedAt: T + 5000, at: T + 6000, done: ['s1', 's4'], answers: [a('add-1', 0, T + 5500), a('fill-1', 0, T + 5600)] }));
+    expect((await open()).round).toMatchObject({ id: first, done: ['s1', 's2', 's3', 's4'], answers: [{ item: 'add-1', retries: 1 }, { item: 'fill-1', retries: 0 }] });
+    expect((await open()).round).not.toHaveProperty('also');
+    /* The end arrives twice from the second place, and once more after the child began again: still one round and one badge. */
+    const end = round({ startedAt: T + 5000, at: T + 7000, done: stops, finished: true });
+    await save(second, end); await save(second, end); expect(await open()).toMatchObject({ finished: true, round: null }); expect((await rows('study_sessions')).length).toBe(1);
+    await save(third, round({ startedAt: T + 8000, at: T + 8000, done: ['s1'] })); expect((await save(second, end)).data).toEqual({ ok: true, id: first, done: stops });
+    expect((await open()).round).toMatchObject({ id: third, done: ['s1'] }); expect([(await rows('study_sessions')).length, (await rows('badges')).length]).toEqual([2, 1]);
+  });
+  test('the open round of another lesson or another child is left alone', async () => {
+    const mine = randomUUID(), other = randomUUID();
+    await save(mine, round({ done: ['s1'] })); await save(other, round({ done: ['s1', 's2'] }), 'b'); await save(randomUUID(), round({ lesson: VIET, done: ['s1', 's2', 's3'] }));
+    expect([(await open()).round, (await open(MATH, 'b')).round]).toMatchObject([{ id: mine, done: ['s1'] }, { id: other, done: ['s1', 's2'] }]);
   });
   test('a late message cannot reopen a finished round', async () => {
     const id = randomUUID();

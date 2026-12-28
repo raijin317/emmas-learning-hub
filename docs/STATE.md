@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 00:59 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 06:42 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -31,7 +31,10 @@ Cập nhật: 2026-12-29 00:59 | Ghi bởi: Raijin
 ## Còn lại của Phase 3
 1. XONG: root-reviewer lần 1 CHƯA ĐẠT (4 lỗi nên sửa, 6 lỗi nhỏ). Đã sửa cả 10, thêm test, tấn công thử lại 195 lượt, làm hỏng thử 92 chỗ. Chi tiết ở PROGRESS.md
 2. XONG: `npm run check` đạt 2 lần liền trên commit d2a6a1e: 223 test, 53 test bấm thử. Lượt chạy trước đó (babd00f) không đạt; đã sửa 1 lỗi thật và 3 chỗ sai trong test, chi tiết ở PROGRESS.md
-3. ĐANG LÀM: root-reviewer lần 2 (lần cuối theo quy trình): kiểm tra 10 lỗi đã hết, tìm lỗi mới trong phần vừa sửa (git diff f3c0a8e..HEAD)
+3. root-reviewer lần 2 (lần cuối): 10 lỗi cũ đã hết, nhưng CHƯA ĐẠT vì 2 lỗi nên sửa, 3 lỗi nhỏ. Đã sửa code cả 5 và có test đơn vị; ĐANG viết test bấm thử, sau đó Raijin tự kiểm tra:
+   - M1: cùng bài mở sẵn (chưa bắt đầu) ở tab hoặc máy thứ hai, bấm bắt đầu thì tạo lượt mới và che mất lượt đang học dở. Sửa: máy hỏi lại server trước khi tạo lượt; server gộp lượt lạ vào lượt đang dở
+   - M2: phần trình duyệt đối chiếu mã của bé chưa có test
+   - N1: mạng chậm có thể nhận bản cũ của bài ngay sau khi lưu; N2: phụ huynh đăng nhập ở tab khác thì bé thấy báo lỗi mạng sai; N3: bộ nhớ trình duyệt đầy thì chặng sau không được gửi
 4. Cập nhật PROJECTS.md; commit trên máy; báo cáo và dừng chờ nghiệm thu
 
 ## Nếu bị ngắt giữa chừng

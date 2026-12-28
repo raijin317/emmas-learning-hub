@@ -1,11 +1,11 @@
 /* One open lesson: the road, the stop the child is on, and everything that has to be remembered. */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Lesson } from '#content';
-import { call, type Me } from '../api.ts';
+import type { Me } from '../api.ts';
 import { go } from '../router.ts';
 import type { Won } from './activities/play.ts';
 import { fixedIn, withRound, type HomeData, type OpenedLesson, type SubjectInfo } from './data.ts';
-import { post, settle, waiting } from './outbox.ts';
+import { ask, post, waiting, whenKept } from './outbox.ts';
 import { lookAt } from './Home.tsx';
 import { usePageLanguage } from './parts.tsx';
 import { Road } from './Road.tsx';
@@ -32,26 +32,28 @@ interface Props { me: Me; home: HomeData; id: string; stopId: string | undefined
 /** Loads the lesson, then plays it. */
 export function LessonScreen(p: Props) {
   const { id, me, onStranger } = p, [state, setState] = useState<'loading' | 'offline' | 'gone' | OpenedLesson>('loading'), live = useRef(true);
-  const load = useCallback(async () => {
-    setState('loading'); await settle();
-    const r = await call<OpenedLesson>('GET', `/student/lessons/${id}`);
-    if (!live.current) return;
-    if (!r.ok) { setState(r.error === 'not-found' ? 'gone' : 'offline'); return; }
-    if (r.child !== me.id) { onStranger(); return; }
+  const read = useCallback(async (): Promise<'offline' | 'gone' | OpenedLesson | null> => {
+    const r = await ask<OpenedLesson>(`/student/lessons/${id}`);
+    if (!live.current) return null;
+    if (!r.ok) return r.error === 'not-found' ? 'gone' : 'offline';
+    if (r.child !== me.id) { onStranger(); return null; }
     const mine = waiting(me.id, id), kept = mine && r.round?.id === mine.id ? join(r.round, mine) : mine; // newer than what the server knows
-    if (!kept) setState(r); else if (kept.finished || placeOf(r.lesson.stops, kept) === r.lesson.stops.length) setState({ ...r, finished: true, fixed: fixedIn(kept), round: null }); else setState({ ...r, finished: false, round: kept });
+    if (!kept) return r;
+    return kept.finished || placeOf(r.lesson.stops, kept) === r.lesson.stops.length ? { ...r, finished: true, fixed: fixedIn(kept), round: null } : { ...r, finished: false, round: kept };
   }, [id, me.id, onStranger]);
+  const load = useCallback(async () => { setState('loading'); const r = await read(); if (r) setState(r); }, [read]);
   useEffect(() => { live.current = true; void load(); return () => { live.current = false; }; }, [load]);
   const info = p.home.lessons.find(l => l.id === id), sub = p.home.subjects.find(s => s.id === (typeof state === 'object' ? state.lesson.subject : info?.subject)) ?? p.home.subjects[0]!, t = WORDS[sub.uiLanguage];
   usePageLanguage(sub.uiLanguage);
   useEffect(() => { if (info) lookAt(info.subject, info.program); }, [info]); // the home opens where the child has been
-  if (typeof state === 'object') return <Playing {...p} opened={state} sub={sub} />;
+  if (typeof state === 'object') return <Playing key={state.round?.id ?? String(state.finished)} {...p} opened={state} sub={sub} read={read} reopen={setState} />;
   const back = { label: t.home, run: () => go('/student') };
   if (state === 'loading') return <Waiting line={t.wait} back={back} />;
   return <Waiting line={state === 'gone' ? t.gone : t.offline} alert action={state === 'gone' ? undefined : { label: t.retry, run: () => void load() }} back={back} />;
 }
 
-function Playing({ me, home, id, stopId, onRound, opened, sub }: Props & { opened: OpenedLesson; sub: SubjectInfo }) {
+interface Opened { opened: OpenedLesson; sub: SubjectInfo; read: () => Promise<string | OpenedLesson | null>; reopen: (o: OpenedLesson) => void }
+function Playing({ me, home, id, stopId, onRound, opened, sub, read, reopen }: Props & Opened) {
   const lesson: Lesson = opened.lesson, stops = lesson.stops, map = `/student/lesson/${id}`, t = WORDS[sub.uiLanguage], clock = useStudyClock();
   const [round, setRound] = useState(opened.round), [finished, setFinished] = useState(opened.finished), [fixed, setFixed] = useState(opened.fixed), [from, setFrom] = useState<number | null>(null);
   const now = useRef(opened.round); // the newest round, also between two draws of the screen
@@ -67,6 +69,19 @@ function Playing({ me, home, id, stopId, onRound, opened, sub }: Props & { opene
     document.addEventListener('visibilitychange', hide);
     return () => { document.removeEventListener('visibilitychange', hide); save.current(); };
   }, []);
+  /* The road was left open and nothing has begun here: the child may have gone on in another tab or on another device since. */
+  useEffect(() => {
+    if (stopId) return;
+    let gone = false;
+    const back = async () => { if (document.hidden || now.current) return; const r = await read(); if (!gone && !now.current && r && typeof r === 'object' && (r.round || r.finished)) reopen(r); };
+    const seen = () => void back(); document.addEventListener('visibilitychange', seen);
+    return () => { gone = true; document.removeEventListener('visibilitychange', seen); };
+  }, [stopId, read, reopen]);
+  /* The server kept the work in a round that knows more than this page does. */
+  useEffect(() => whenKept((sent, kept) => {
+    const r = now.current; if (!r || r.id !== sent || (kept.id === r.id && kept.done.every(s => r.done.includes(s)))) return;
+    const all = [...new Set([...kept.done, ...r.done])], next = { ...r, id: kept.id, done: all, finished: stops.every(s => all.includes(s.id)) }; now.current = next; setRound(next); onRound(next);
+  }), [onRound, stops]);
 
   const here = finished ? stops.length : placeOf(stops, round), done = round?.done ?? [], index = stopId ? stops.findIndex(s => s.id === stopId) : -1, stop = stops[index];
   const isOpen = !!stop && (finished || index === here || done.includes(stop.id));

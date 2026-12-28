@@ -3,8 +3,9 @@ export type Failure = { ok: false; error: string; minutes?: number };
 export type Result<T> = ({ ok: true } & T) | Failure;
 
 /* Set by the app: called when the server says the session is over, so every screen reacts the same way. */
-let onSignedOut = () => {};
-export const whenSignedOut = (run: () => void) => { onSignedOut = run; };
+let onSignedOut = () => {}, onOther = () => {};
+/** other: somebody with another role has signed in, in another tab. */
+export const whenSignedOut = (run: () => void, other = () => {}) => { onSignedOut = run; onOther = other; };
 
 const PATIENCE = 12_000;
 let visit = 0; // grows with every sign-in and sign-out: a late answer that belongs to the child before must not sign out the one who is here now
@@ -16,7 +17,7 @@ export async function call<T>(method: 'GET' | 'POST' | 'PUT', path: string, body
     const r = await fetch(`/api${path}`, method === 'GET' ? { signal: late.signal } : { method, signal: late.signal, keepalive: method === 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body ?? {}) });
     const data = await r.json();
     if (r.ok) return { ok: true, ...data };
-    if (data.error === 'signed-out' && mine === visit) onSignedOut();
+    if (mine === visit) { if (data.error === 'signed-out') onSignedOut(); else if (data.error === 'forbidden') onOther(); }
     return { ok: false, ...data };
   } catch { return { ok: false, error: 'offline' }; } finally { clearTimeout(timer); }
 }

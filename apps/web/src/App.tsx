@@ -17,7 +17,7 @@ export function App() {
     setSession(r.ok ? { state: 'in', me: r.me } : r.error === 'signed-out' ? { state: 'out', expired: false } : { state: 'offline' });
   }, []);
   useEffect(() => {
-    whenSignedOut(() => setSession(old => ({ state: 'out', expired: old.state === 'in' || (old.state === 'out' && old.expired) })));
+    whenSignedOut(() => setSession(old => ({ state: 'out', expired: old.state === 'in' || (old.state === 'out' && old.expired) })), () => void check());
     void check();
   }, [check]);
 
