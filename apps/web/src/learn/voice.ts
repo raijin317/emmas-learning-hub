@@ -48,8 +48,12 @@ function one(what: Spoken, lang: string, id: number): Promise<void> {
     };
     if (!audio || muted) { byVoice(); return; }
     const sound = playing = new Audio(`/api/audio/${audio}`);
-    sound.onplaying = () => { if (id === run) talk(true); }; sound.onended = end; sound.onpause = () => { if (!sound.ended) end(); }; sound.onerror = byVoice;
-    sound.play().catch(() => { if (!sound.error) byVoice(); });
+    /* A recording that is missing or does not start: the voice takes over. One that gets stuck is ended. */
+    const instead = () => { if (ended) return; clearTimeout(guard); sound.onplaying = sound.onended = sound.onpause = sound.onerror = null; sound.pause(); if (playing === sound) playing = null; byVoice(); };
+    guard = setTimeout(instead, 4000);
+    sound.onplaying = () => { clearTimeout(guard); guard = setTimeout(() => sound.pause(), ((Number.isFinite(sound.duration) ? sound.duration : 60) + 4) * 1000); if (id === run) talk(true); };
+    sound.onended = end; sound.onpause = () => { if (!sound.ended) end(); }; sound.onerror = instead;
+    sound.play().catch(instead);
   });
 }
 

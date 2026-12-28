@@ -82,7 +82,7 @@ function BridgeRound({ a, round, onRight }: { a: Bridge; round: number; onRight:
   const play = usePlay(), { t } = play, q = a.items[round]!, tries = useRef(0), last = round === a.items.length - 1;
   const { row, solved, left, put, back } = useOrder(q.pieces, {
     put: piece => void play.name(piece),
-    wrong() { play.miss(q.id); play.hint(tries.current ? hintFor(a.hints, tries.current - 1) : t.plankBack); tries.current++; },
+    wrong() { play.miss(q.id); play.hint(tries.current ? hintFor(q.hints ?? a.hints, tries.current - 1) : t.plankBack); tries.current++; },
     right() { play.solve(q.id); onRight(play.praise(last && a.praise ? `${t.crossed} ${a.praise}` : t.crossed)); },
   });
   const long = q.pieces.join('').length > 18 && q.pieces.length > 3;

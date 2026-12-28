@@ -51,7 +51,7 @@ const student = new Hono<App>().use('*', only('student'))
   .put('/rounds/:id', async c => {
     const id = RoundId.safeParse(c.req.param('id')), round = Round.safeParse(await c.req.json().catch(() => null));
     if (!id.success || !round.success) return c.json({ error: 'bad-input' }, 400);
-    if (round.data.child !== c.get('who').id) return c.json({ error: 'signed-out' }, 401); // another child has signed in on this device since
+    if (round.data.child !== c.get('who').id) return c.json({ error: 'other-child' }, 409); // another child has signed in on this device since
     return await saveRound(c.env.DB, c.get('who'), id.data, round.data) ? c.json({ ok: true }) : c.json({ error: 'not-found' }, 404);
   });
 

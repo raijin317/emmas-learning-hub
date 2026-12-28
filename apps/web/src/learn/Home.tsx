@@ -14,7 +14,8 @@ const ISLES = ['sky', 'orange', 'grape', 'grass', 'berry', 'sun'], DECOR = ['tre
 /* A four-leaf clover fills up, one leaf for every quarter of the lesson. */
 const leavesOf = (n: number, all: number) => (n >= all ? 4 : Math.min(3, Math.ceil(n / all * 4)));
 /* Where the child looked last, kept while the page is open. */
-const last: { subject?: string; program: Record<string, string> } = { program: {} };
+const last: { subject?: string; /** The tab that was tapped; its name is read out loud. */ tapped?: string; program: Record<string, string> } = { program: {} };
+export const lookAt = (subject: string, program: string) => { last.subject = subject; last.program[subject] = program; };
 
 export const Purse = ({ picture: name, n }: { picture: string; n: number }) => <span><Svg draw={picture(name)} />{n}</span>;
 
@@ -27,7 +28,7 @@ export function Home({ me, data, onLogout }: { me: Me; data: HomeData; onLogout:
   const stars = data.badges.length * STARS, cups = album(data.badges).cups, silent = useSilent(sub.speechLanguage);
   const ROW = 272, X = wide ? [50, 74, 50, 26] : [36, 64], H = list.length * ROW + 40, pts = list.map((_, k) => ({ x: X[k % X.length]!, y: k * ROW + 104 })), decor = sub.decor ?? DECOR;
   const line = nextI < 0 ? t.allDone : t.go(list[nextI]!.title);
-  usePageLanguage(lang); useGreeting(last.subject === sub.id ? [sub.names[lang], line] : [line], sub.speechLanguage);
+  usePageLanguage(lang); useGreeting(last.tapped === sub.id ? [sub.names[lang], line] : [line], sub.speechLanguage);
 
   /* A decoration that would sit under an island or its name is left out. */
   const ground = useRef<HTMLElement>(null);
@@ -46,7 +47,7 @@ export function Home({ me, data, onLogout }: { me: Me; data: HomeData; onLogout:
       </header>
       <main>
         <nav className="tabs" aria-label={t.subjects}>{subjects.map(s => (
-          <button key={s.id} type="button" className={`toy ${s.color}`} aria-current={s === sub ? 'page' : undefined} onClick={() => { last.subject = s.id; redraw(n => n + 1); }}><i aria-hidden="true"><Svg draw={picture(s.icon)} /></i><span>{s.names[lang]}</span></button>
+          <button key={s.id} type="button" className={`toy ${s.color}`} aria-current={s === sub ? 'page' : undefined} onClick={() => { last.subject = last.tapped = s.id; redraw(n => n + 1); }}><i aria-hidden="true"><Svg draw={picture(s.icon)} /></i><span>{s.names[lang]}</span></button>
         ))}</nav>
         <div className="guide"><Svg draw={Art.mascot(124)} /><p className="bubble">{line}</p></div>
         {silent && <p className="no-voice" role="note"><Icon name="mute" /> {t.silent}</p>}

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { Lesson } from '#content';
-import { miss, newRound, pass, placeOf, solve } from './round.ts';
+import { finish, join, miss, newRound, pass, placeOf, solve } from './round.ts';
 import { album, type Badge } from './trophies.ts';
 
 const { stops } = Lesson.parse(JSON.parse(readFileSync('library/math/grade-1/math-g1-market/lesson.json', 'utf8')));
@@ -21,6 +21,14 @@ describe('a round', () => {
   });
 });
 
+describe('one round in two tabs', () => {
+  const both = pass(newRound('l', 1), 's1', 2), one = { ...pass(solve(miss(both, 'q1', 3), 'q1', 4), 's2', 5), seconds: 90 }, two = { ...solve(miss(miss(both, 'q1', 6), 'q1', 7), 'q1', 8), stop: 's9', seconds: 40 };
+  test.each([['one way', one, two], ['the other way', two, one]])('nothing gets lost, %s', (_name, a, b) => {
+    expect(join(a, b)).toEqual({ ...both, at: 8, stop: 's9', seconds: 90, done: ['s1', 's2'], tries: { q1: 2 }, answers: [{ item: 'q1', retries: 1, at: 4 }], finished: false });
+    expect([join(finish(a, 's3', 9), b).finished, join(b, finish(a, 's3', 9)).done.includes('s3')]).toEqual([true, true]);
+  });
+});
+
 describe('trophies', () => {
   const badges = (n: number): Badge[] => Array.from({ length: n }, (_, i) => ({ id: `l${i}`, name: `b${i}`, cover: 'c', subject: 'math' }));
   test.each([[0, 0, 3], [2, 0, 1], [3, 1, 4], [6, 1, 1], [7, 2, 5], [12, 3, 5], [47, 10, 5]])('%i badges: %i cups, %i more for the next', (n, cups, more) => {
@@ -35,7 +43,7 @@ describe('the outbox', () => {
   const store = new Map<string, string>(), sent: { path: string; body: { id: string; child: string; done: string[] } }[] = [];
   const listeners = new Map<string, () => void>(); let answer: () => Response | Promise<Response>;
   /** A freshly opened page with this child signed in. */
-  const box = async (child: string) => { vi.resetModules(); const b = await import('./outbox.ts'); return { ...b, close: b.openOutbox(child) }; };
+  const box = async (child: string) => { vi.resetModules(); const b = await import('./outbox.ts'); const stranger = vi.fn(); return { ...b, stranger, close: b.openOutbox(child, stranger) }; };
   const ok = () => Response.json({ ok: true }), refuse = (status: number, error: string) => () => Response.json({ error }, { status }), kept = () => (JSON.parse(store.get('emma-outbox') ?? '[]') as { child: string }[]).map(l => l.child);
   beforeEach(() => {
     store.clear(); sent.length = 0; answer = ok;
@@ -73,6 +81,34 @@ describe('the outbox', () => {
     await one.flush(); await two.flush();
     expect(['math', 'vietnamese', 'english'].map(l => !!two.waiting('kid', l))).toEqual([true, true, true]);
   });
+  test('the same lesson in two tabs: the older tab does not wipe out what the other one did', async () => {
+    answer = refuse(500, 'server');
+    const one = await box('kid'), two = await box('kid'), start = pass(newRound('math', 1), 's1', 2);
+    one.post('kid', finish(solve(start, 'q1', 3), 's2', 4)); two.post('kid', { ...start, seconds: 9, at: 5 });
+    expect(two.waiting('kid', 'math')).toMatchObject({ done: ['s1', 's2'], answers: [{ item: 'q1' }], seconds: 9, finished: true });
+    expect(kept()).toEqual(['kid']);
+  });
+  test('another child has signed in, in another tab: the page is told, and the round waits', async () => {
+    const b = await box('kid'); answer = refuse(409, 'other-child'); b.post('kid', newRound('math')); await b.flush();
+    expect([kept(), b.stranger.mock.calls.length]).toEqual([['kid'], 1]);
+  });
+  test('a save that never ends is given up, and nobody waits for it', async () => {
+    vi.useFakeTimers();
+    try {
+      const b = await box('kid'); let cut = false, open = false;
+      vi.stubGlobal('fetch', (_path: string, init: RequestInit) => new Promise((_ok, no) => { init.signal!.addEventListener('abort', () => { cut = true; no(new Error('late')); }); }));
+      b.post('kid', newRound('math')); void b.settle().then(() => { open = true; });
+      await vi.advanceTimersByTimeAsync(3000); expect([open, cut]).toEqual([true, false]);
+      await vi.advanceTimersByTimeAsync(10_000); expect([cut, kept()]).toEqual([true, ['kid']]);
+    } finally { vi.useRealTimers(); }
+  });
+  test('a late "signed out" for the child before does not sign out the one who is here now', async () => {
+    const { call, whenSignedOut } = await import('../api.ts'), out = vi.fn(); whenSignedOut(out);
+    let release = () => {}; answer = () => new Promise(done => { release = () => { done(refuse(401, 'signed-out')()); }; });
+    const old = call('PUT', '/student/rounds/x', {}), free = release; answer = ok; await call('POST', '/login', {}); free(); await old;
+    expect(out).not.toHaveBeenCalled();
+    answer = refuse(401, 'signed-out'); await call('PUT', '/student/rounds/x', {}); expect(out).toHaveBeenCalledTimes(1);
+  });
   test.each([['server trouble', 500, 'server', 1], ['a finished session', 401, 'signed-out', 1], ['a lesson that was taken away', 404, 'not-found', 0]])('%s: still waiting = %3$s', async (_n, status, error, left) => {
     const b = await box('kid'); answer = refuse(status, error); b.post('kid', newRound('math')); await b.flush();
     expect(kept().length).toBe(left);
@@ -91,6 +127,6 @@ describe('the outbox', () => {
     } finally { vi.useRealTimers(); }
   });
   test('damaged data on the device is ignored', async () => {
-    for (const bad of ['{', 'null', '[1,{"child":"a"}]', '[{"child":"a","round":{"id":"1","lesson":"math","answers":[]}}]', '[{"child":"a","round":{"id":"1","lesson":"math","done":[]}}]']) { store.set('emma-outbox', bad); expect((await box('a')).waiting('a', 'math')).toBeNull(); }
+    for (const bad of ['[{"child":"a","round":{"id":"1","lesson":"math","done":[],"answers":[]}}]', '{', 'null', '[1,{"child":"a"}]', '[{"child":"a","round":{"id":"1","lesson":"math","answers":[]}}]', '[{"child":"a","round":{"id":"1","lesson":"math","done":[]}}]']) { store.set('emma-outbox', bad); expect((await box('a')).waiting('a', 'math')).toBeNull(); }
   });
 });

@@ -3,7 +3,7 @@ import { loadLibrary } from '../../../../scripts/library/load.ts';
 import { withRound, type HomeData } from './data.ts';
 import { aloud, inWords } from './numbers.ts';
 import { newWordsIn, split } from './reading.ts';
-import { newRound, pass } from './round.ts';
+import { finish, newRound, pass } from './round.ts';
 import { hintFor, shuffle, stepsOf, strong } from './steps.ts';
 
 const lessons = loadLibrary().lessons.map(l => l.lesson!), lesson = (id: string) => lessons.find(l => l.id === id)!, steps = (id: string, stop: string) => stepsOf(lesson(id).stops.find(s => s.id === stop)!);
@@ -68,8 +68,8 @@ describe('reading', () => {
 });
 test('the home follows a round: leaves while it is open, one badge when it is done, no second badge', () => {
   const start: HomeData = { child: 'k', subjects: [], programs: [], badges: [], open: {}, lessons: [{ id: 'm', subject: 'math', program: 'g', title: 'M', cover: 'c', badge: 'B', stops: 2 }] };
-  const half = withRound(start, pass(newRound('m'), 's1'), 2), done = withRound(half, pass(pass(newRound('m'), 's1'), 's2'), 2);
+  const half = withRound(start, pass(newRound('m'), 's1')), done = withRound(half, finish(pass(newRound('m'), 's1'), 's2'));
   expect([half.open, half.badges]).toEqual([{ m: 1 }, []]);
   expect([done.open, done.badges]).toEqual([{}, [{ id: 'm', name: 'B', cover: 'c', subject: 'math' }]]);
-  expect(withRound(done, pass(pass(newRound('m'), 's1'), 's2'), 2).badges).toHaveLength(1);
+  expect(withRound(done, finish(pass(newRound('m'), 's1'), 's2')).badges).toHaveLength(1);
 });

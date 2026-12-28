@@ -11,12 +11,12 @@ export interface HomeData {
   /** Stops done in lessons that are under way. */ open: Record<string, number>;
 }
 /** fixed: questions the child put right alone in the last finished round. */
-export interface OpenedLesson { lesson: Lesson; version: number; finished: boolean; fixed: number; round: Round | null }
+export interface OpenedLesson { child: string; lesson: Lesson; version: number; finished: boolean; fixed: number; round: Round | null }
 
 /** The home data after the child went on in a lesson, without asking the server again. */
-export function withRound(home: HomeData, round: Round, stops: number): HomeData {
+export function withRound(home: HomeData, round: Round): HomeData {
   const open = Object.fromEntries(Object.entries(home.open).filter(([id]) => id !== round.lesson)), info = home.lessons.find(l => l.id === round.lesson);
-  if (round.done.length < stops) return { ...home, open: { ...open, [round.lesson]: round.done.length } };
+  if (!round.finished) return { ...home, open: { ...open, [round.lesson]: round.done.length } };
   return { ...home, open, badges: !info || home.badges.some(b => b.id === round.lesson) ? home.badges : [...home.badges, { id: info.id, name: info.badge, cover: info.cover, subject: info.subject }] };
 }
 export const fixedIn = (round: Round) => round.answers.filter(a => a.retries > 0).length;

@@ -6,21 +6,24 @@ import { Cabinet } from './Cabinet.tsx';
 import { withRound, type HomeData } from './data.ts';
 import { Home } from './Home.tsx';
 import { LessonScreen } from './LessonScreen.tsx';
-import { flush, openOutbox, waiting } from './outbox.ts';
+import { openOutbox, settle, waiting } from './outbox.ts';
 import { Waiting } from './Waiting.tsx';
 import { WORDS } from './words.ts';
 
+/** Another child has signed in on this device, in another tab: start again at the home of that child. */
+const startAgain = () => location.assign('/student');
+
 export function StudentArea({ me, path, onLogout }: { me: Me; path: string; onLogout: () => void }) {
   const [home, setHome] = useState<HomeData | null>(null), [failed, setFailed] = useState(false), [, , page = '', id = '', stopId] = path.split('/'), live = useRef(true), t = WORDS.vi;
-  useEffect(() => { live.current = true; const close = openOutbox(me.id); return () => { live.current = false; close(); }; }, [me.id]);
+  useEffect(() => { live.current = true; const close = openOutbox(me.id, startAgain); return () => { live.current = false; close(); }; }, [me.id]);
   const refresh = useCallback(async () => {
-    setFailed(false); await flush();
+    setFailed(false); await settle();
     const r = await call<HomeData>('GET', '/student/home');
     if (!live.current) return;
     if (!r.ok) { setFailed(true); return; }
-    if (r.child !== me.id) { location.reload(); return; } // another child has signed in on this device, in another tab
+    if (r.child !== me.id) { startAgain(); return; }
     /* What could not be sent yet is shown as well. */
-    setHome(r.lessons.reduce<HomeData>((h, l) => { const round = waiting(me.id, l.id); return round ? withRound(h, round, l.stops) : h; }, r));
+    setHome(r.lessons.reduce<HomeData>((h, l) => { const round = waiting(me.id, l.id); return round ? withRound(h, round) : h; }, r));
   }, [me.id]);
   useEffect(() => { void refresh(); }, [page, refresh]);
   const known = page === '' || page === 'trophies' || (page === 'lesson' && id !== '');
@@ -28,8 +31,8 @@ export function StudentArea({ me, path, onLogout }: { me: Me; path: string; onLo
 
   if (!known) return null;
   const leave = { label: t.logout, run: onLogout };
-  if (!home) return failed ? <Waiting line={t.offline} alert action={{ label: t.retry, run: () => void refresh() }} back={leave} /> : <Waiting line={t.wait} />;
-  if (page === 'lesson') return <LessonScreen key={id} me={me} home={home} id={id} stopId={stopId} onRound={(round, stops) => setHome(h => h && withRound(h, round, stops))} />;
+  if (!home) return failed ? <Waiting line={t.offline} alert action={{ label: t.retry, run: () => void refresh() }} back={leave} /> : <Waiting line={t.wait} back={leave} />;
+  if (page === 'lesson') return <LessonScreen key={id} me={me} home={home} id={id} stopId={stopId} onStranger={startAgain} onRound={round => setHome(h => h && withRound(h, round))} />;
   if (page === 'trophies') return <Cabinet me={me} data={home} />;
   return home.lessons.length ? <Home me={me} data={home} onLogout={onLogout} /> : <Waiting line={t.empty} back={leave} />;
 }

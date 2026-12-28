@@ -41,15 +41,16 @@ export async function openLesson(db: Database, who: Who, lessonId: string) {
   /* Questions the child put right alone in a finished round; the last stop shows it again. */
   const fixed = round?.completedAt ? (await db.prepare('SELECT count(*) AS n FROM answers WHERE session_id = ?1 AND retries > 0').bind(round.id).first<{ n: number }>())!.n : 0;
   return {
-    lesson: JSON.parse(lesson.json) as Lesson, version: lesson.version, finished: !!round?.completedAt, fixed,
-    round: round && !round.completedAt ? { id: round.id, lesson: lessonId, startedAt: round.startedAt, at: round.startedAt, seconds: round.seconds, ...(JSON.parse(round.state) as State), answers } : null,
+    child: who.id, lesson: JSON.parse(lesson.json) as Lesson, version: lesson.version, finished: !!round?.completedAt, fixed,
+    round: round && !round.completedAt ? { id: round.id, lesson: lessonId, startedAt: round.startedAt, at: round.startedAt, seconds: round.seconds, ...(JSON.parse(round.state) as State), answers, finished: false } : null,
   };
 }
 
 const Key = z.string().min(1).max(80), Count = z.number().int().min(0).max(999), Time = z.number().int().min(0);
-/* child: whose round the browser thinks it is. It is only compared with the signed-in student, because brothers and sisters share a tablet. */
+/* child: whose round the browser thinks it is. It is only compared with the signed-in student, because brothers and sisters share a tablet.
+   sentAt: what the clock of the tablet says now. finished: the child reached the end of the lesson it was given. */
 export const Round = z.object({
-  child: Key, lesson: Key, startedAt: Time, at: Time, seconds: z.number().int().min(0).max(100_000), stop: Key.nullable(),
+  child: Key, lesson: Key, sentAt: Time, finished: z.boolean(), startedAt: Time, at: Time, seconds: z.number().int().min(0).max(100_000), stop: Key.nullable(),
   done: z.array(Key).max(30), tries: z.record(Key, Count).refine(t => Object.keys(t).length <= 200), answers: z.array(z.object({ item: Key, retries: Count, at: Time })).max(200),
 });
 export const RoundId = z.uuid();
@@ -67,9 +68,9 @@ export async function saveRound(db: Database, who: Who, id: string, input: z.out
   const lesson = JSON.parse(found.json) as Lesson, items = new Map(scoredItems(lesson).map(i => [i.id, i])), old: State | null = found.state ? JSON.parse(found.state) : null;
   const passed = new Set([...old?.done ?? [], ...input.done]), done = lesson.stops.map(s => s.id).filter(s => passed.has(s)), tries: Record<string, number> = {};
   for (const [item, n] of [...Object.entries(old?.tries ?? {}), ...Object.entries(input.tries)]) if (items.has(item)) tries[item] = Math.max(tries[item] ?? 0, n);
-  /* The clock of a tablet can be wrong: times are kept between a month ago and now. */
-  const clamp = (t: number, from: number) => Math.min(now, Math.max(from, t));
-  const startedAt = found.startedAt ?? clamp(input.startedAt, now - MONTH), at = clamp(input.at, startedAt), complete = done.length === lesson.stops.length;
+  /* The clock of a tablet can be wrong. How wrong shows when it sends, and every time is moved by that much; less than a minute is only the way through the network. All times stay between a month ago and now. */
+  const wrong = now - input.sentAt, shift = Math.abs(wrong) < 60_000 ? 0 : wrong, clamp = (t: number, from: number) => Math.min(now, Math.max(from, t + shift));
+  const startedAt = found.startedAt ?? clamp(input.startedAt, now - MONTH), at = clamp(input.at, startedAt), complete = input.finished || done.length === lesson.stops.length; // a stop that was added on the way does not take the badge away
   const state: State = { stop: lesson.stops.some(s => s.id === input.stop) ? input.stop : null, done, tries };
   await db.batch([
     db.prepare(`INSERT INTO study_sessions (id, student_id, lesson_id, lesson_version, stop_id, state_json, active_seconds, started_at, completed_at, stars) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)

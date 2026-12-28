@@ -76,7 +76,7 @@ const Order = activity('order', { items: z.array(z.strictObject({ ...Question, p
 const TapCount = activity('tap-count', { image: Id, count: z.number().int().min(1).max(10) });
 /** owners: who stands next to each basket. */
 const MergeGroups = activity('merge-groups', { image: Id, owners: z.tuple([Id, Id]).nullish(), a: z.number().int().min(1).max(10), b: z.number().int().min(1).max(10) });
-const NumberLine = activity('number-line', { from: z.number().int().min(0), by: z.number().int().min(1), max: z.number().int().min(5).max(20) });
+const NumberLine = activity('number-line', { from: z.number().int().min(0), by: z.number().int().min(1).max(10, 'Ếch nhảy tối đa 10 bước, xa hơn thì chạy ra ngoài tia số'), max: z.number().int().min(5).max(20) });
 const PictureExplore = activity('picture-explore', { scene: Id, spots: z.array(z.strictObject({ word: Text, x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).min(2).max(8) });
 const WordCards = activity('word-cards', { words: z.array(z.strictObject({ text: Text, image: Id, note: Text.nullish(), audio: Block.shape.audio })).min(1) });
 const SentenceCards = activity('sentence-cards', { sentences: z.array(z.strictObject({ text: Text, images: z.array(Id).min(1), audio: Block.shape.audio })).min(1) });
@@ -92,7 +92,8 @@ const Game = z.discriminatedUnion('template', [
     z.strictObject({ id: Id, skill: Id, mode: z.literal('pick'), prompt: Block, goal: z.array(Text).min(1), choices: z.array(z.strictObject({ text: Text, image: Id })).min(3).max(6) }),
   ])).length(3, 'Game thuyền cần đúng 3 lượt') }),
   game('lantern-pairs', { items: z.array(Pair).min(4).max(6) }),
-  game('bridge-builder', { items: z.array(z.strictObject({ id: Id, skill: Id, prompt: Block, pieces: z.array(Text).min(3).max(6) })).length(3, 'Game bắc cầu cần đúng 3 lượt') }),
+  /* hints of a round replace those of the game, for a round that asks for something else (from big to small, for example). */
+  game('bridge-builder', { items: z.array(z.strictObject({ id: Id, skill: Id, prompt: Block, pieces: z.array(Text).min(3).max(6), hints: hints.nullish() })).length(3, 'Game bắc cầu cần đúng 3 lượt') }),
 ]);
 const Finish = activity('finish', { effort: Text, badge: Text, cast: z.array(Id).min(1).max(4) });
 

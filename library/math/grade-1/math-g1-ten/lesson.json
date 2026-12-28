@@ -7,10 +7,10 @@
   "order": 3,
   "status": "published",
   "title": "Câu đủ 10 con cá",
-  "description": "Tìm số còn thiếu để được 10 và xếp số từ bé đến lớn.",
+  "description": "Tìm số còn thiếu để được 10 và xếp các số theo thứ tự.",
   "cover": "math-g1-ten",
   "ages": [6, 7],
-  "objective": "Tìm được số còn thiếu để gộp thành 10 và xếp được bốn số trong phạm vi 10 từ bé đến lớn.",
+  "objective": "Tìm được số còn thiếu để gộp thành 10 và xếp được các số trong phạm vi 10 từ bé đến lớn và từ lớn đến bé.",
   "curriculumRef": { "source": "GDPT-2018", "text": null, "verified": false },
   "skillTags": ["math-add", "math-compare"],
   "durationMinutes": 14,
@@ -44,15 +44,15 @@
       { "id": "bridge", "type": "game", "template": "bridge-builder", "instruction": { "text": "Bé mang cá về nhà. Con xếp các tấm ván để làm cầu nhé." }, "hints": ["Con tìm số bé nhất và đặt trước nhé.", "Con đếm từ 1 đến 10. Số nào được đếm trước thì đứng trước."], "praise": "Bé mang cá về tới nhà rồi!", "items": [
         { "id": "bridge-1", "skill": "math-compare", "prompt": { "text": "Xếp số từ bé đến lớn" }, "pieces": ["2", "4", "7"] },
         { "id": "bridge-2", "skill": "math-compare", "prompt": { "text": "Xếp số từ bé đến lớn" }, "pieces": ["3", "5", "6", "9"] },
-        { "id": "bridge-3", "skill": "math-compare", "prompt": { "text": "Bây giờ xếp số từ lớn đến bé" }, "pieces": ["10", "8", "4", "1"] }
+        { "id": "bridge-3", "skill": "math-compare", "prompt": { "text": "Bây giờ xếp số từ lớn đến bé" }, "pieces": ["10", "8", "4", "1"], "hints": ["Con tìm số lớn nhất và đặt trước nhé.", "Con đếm lùi từ 10 về 1. Số nào được đếm trước thì đứng trước."] }
       ] }
     ] },
     { "id": "s7", "kind": "game", "title": "Thắp đèn lồng", "icon": "lantern", "activities": [
       { "id": "lamps", "type": "game", "template": "lantern-pairs", "instruction": { "text": "Nối hai số cộng lại bằng 10 để thắp đèn." }, "hints": ["Con đếm tiếp từ số ở trên cho tới 10 nhé."], "praise": "Cả dãy đèn đã sáng. Con ghép đủ 4 cặp!", "items": [
-        { "id": "lamp-1", "skill": "math-add", "a": { "text": "9" }, "b": { "text": "1" }, "praise": "9 + 1 = 10. Hai đèn sáng rồi!", "hint": "Con đếm tiếp từ 9 đến 10. Con đã đếm thêm mấy số?" },
-        { "id": "lamp-2", "skill": "math-add", "a": { "text": "8" }, "b": { "text": "2" }, "praise": "8 + 2 = 10. Hai đèn sáng rồi!", "hint": "Con đếm tiếp từ 8 đến 10. Con đã đếm thêm mấy số?" },
-        { "id": "lamp-3", "skill": "math-add", "a": { "text": "7" }, "b": { "text": "3" }, "praise": "7 + 3 = 10. Hai đèn sáng rồi!", "hint": "Con đếm tiếp từ 7 đến 10. Con đã đếm thêm mấy số?" },
-        { "id": "lamp-4", "skill": "math-add", "a": { "text": "6" }, "b": { "text": "4" }, "praise": "6 + 4 = 10. Hai đèn sáng rồi!", "hint": "Con đếm tiếp từ 6 đến 10. Con đã đếm thêm mấy số?" }
+        { "id": "lamp-1", "skill": "math-add", "a": { "text": "9", "speech": "Chín" }, "b": { "text": "1", "speech": "Một" }, "praise": "9 + 1 = 10. Hai đèn sáng rồi!", "hint": "Con đếm tiếp từ 9 đến 10. Con đã đếm thêm mấy số?" },
+        { "id": "lamp-2", "skill": "math-add", "a": { "text": "8", "speech": "Tám" }, "b": { "text": "2", "speech": "Hai" }, "praise": "8 + 2 = 10. Hai đèn sáng rồi!", "hint": "Con đếm tiếp từ 8 đến 10. Con đã đếm thêm mấy số?" },
+        { "id": "lamp-3", "skill": "math-add", "a": { "text": "7", "speech": "Bảy" }, "b": { "text": "3", "speech": "Ba" }, "praise": "7 + 3 = 10. Hai đèn sáng rồi!", "hint": "Con đếm tiếp từ 7 đến 10. Con đã đếm thêm mấy số?" },
+        { "id": "lamp-4", "skill": "math-add", "a": { "text": "6", "speech": "Sáu" }, "b": { "text": "4", "speech": "Bốn" }, "praise": "6 + 4 = 10. Hai đèn sáng rồi!", "hint": "Con đếm tiếp từ 6 đến 10. Con đã đếm thêm mấy số?" }
       ] }
     ] },
     { "id": "s8", "kind": "finish", "title": "Nhận huy hiệu", "icon": "cup", "activities": [

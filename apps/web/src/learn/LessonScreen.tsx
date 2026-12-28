@@ -5,10 +5,11 @@ import { call, type Me } from '../api.ts';
 import { go } from '../router.ts';
 import type { Won } from './activities/play.ts';
 import { fixedIn, withRound, type HomeData, type OpenedLesson, type SubjectInfo } from './data.ts';
-import { flush, post, waiting } from './outbox.ts';
+import { post, settle, waiting } from './outbox.ts';
+import { lookAt } from './Home.tsx';
 import { usePageLanguage } from './parts.tsx';
 import { Road } from './Road.tsx';
-import { miss, newRound, pass, placeOf, solve, type Round } from './round.ts';
+import { finish as reachEnd, join, miss, newRound, pass, placeOf, solve, type Round } from './round.ts';
 import { Stop } from './Stop.tsx';
 import { album } from './trophies.ts';
 import { isSpeaking } from './voice.ts';
@@ -27,24 +28,27 @@ function useStudyClock() {
   return seconds;
 }
 
-interface Props { me: Me; home: HomeData; id: string; stopId: string | undefined; onRound: (round: Round, stops: number) => void }
+interface Props { me: Me; home: HomeData; id: string; stopId: string | undefined; onRound: (round: Round) => void; onStranger: () => void }
 /** Loads the lesson, then plays it. */
 export function LessonScreen(p: Props) {
-  const { id, me } = p, [state, setState] = useState<'loading' | 'offline' | 'gone' | OpenedLesson>('loading'), live = useRef(true);
+  const { id, me, onStranger } = p, [state, setState] = useState<'loading' | 'offline' | 'gone' | OpenedLesson>('loading'), live = useRef(true);
   const load = useCallback(async () => {
-    setState('loading'); await flush();
+    setState('loading'); await settle();
     const r = await call<OpenedLesson>('GET', `/student/lessons/${id}`);
     if (!live.current) return;
     if (!r.ok) { setState(r.error === 'not-found' ? 'gone' : 'offline'); return; }
-    const kept = waiting(me.id, id); // newer than what the server knows
-    if (!kept) setState(r); else if (placeOf(r.lesson.stops, kept) === r.lesson.stops.length) setState({ ...r, finished: true, fixed: fixedIn(kept), round: null }); else setState({ ...r, finished: false, round: kept });
-  }, [id, me.id]);
+    if (r.child !== me.id) { onStranger(); return; }
+    const mine = waiting(me.id, id), kept = mine && r.round?.id === mine.id ? join(r.round, mine) : mine; // newer than what the server knows
+    if (!kept) setState(r); else if (kept.finished || placeOf(r.lesson.stops, kept) === r.lesson.stops.length) setState({ ...r, finished: true, fixed: fixedIn(kept), round: null }); else setState({ ...r, finished: false, round: kept });
+  }, [id, me.id, onStranger]);
   useEffect(() => { live.current = true; void load(); return () => { live.current = false; }; }, [load]);
   const info = p.home.lessons.find(l => l.id === id), sub = p.home.subjects.find(s => s.id === (typeof state === 'object' ? state.lesson.subject : info?.subject)) ?? p.home.subjects[0]!, t = WORDS[sub.uiLanguage];
   usePageLanguage(sub.uiLanguage);
+  useEffect(() => { if (info) lookAt(info.subject, info.program); }, [info]); // the home opens where the child has been
   if (typeof state === 'object') return <Playing {...p} opened={state} sub={sub} />;
-  if (state === 'loading') return <Waiting line={t.wait} />;
-  return <Waiting line={state === 'gone' ? t.gone : t.offline} alert action={state === 'gone' ? undefined : { label: t.retry, run: () => void load() }} back={{ label: t.home, run: () => go('/student') }} />;
+  const back = { label: t.home, run: () => go('/student') };
+  if (state === 'loading') return <Waiting line={t.wait} back={back} />;
+  return <Waiting line={state === 'gone' ? t.gone : t.offline} alert action={state === 'gone' ? undefined : { label: t.retry, run: () => void load() }} back={back} />;
 }
 
 function Playing({ me, home, id, stopId, onRound, opened, sub }: Props & { opened: OpenedLesson; sub: SubjectInfo }) {
@@ -53,7 +57,7 @@ function Playing({ me, home, id, stopId, onRound, opened, sub }: Props & { opene
   const now = useRef(opened.round); // the newest round, also between two draws of the screen
   useEffect(() => { clock.current = opened.round?.seconds ?? 0; }, [clock, opened]);
 
-  const keep = (next: Round) => { const r = { ...next, seconds: clock.current }; now.current = r; setRound(r); post(me.id, r); onRound(r, stops.length); };
+  const keep = (next: Round) => { const r = { ...next, seconds: clock.current }; now.current = r; setRound(r); post(me.id, r); onRound(r); };
   const change = (how: (r: Round) => Round) => { const old = now.current ?? newRound(id), next = how(old); if (next !== old || !now.current) keep(next); };
   /* The time spent since the last answer is saved when the child puts the tablet away. */
   const save = useRef(() => {});
@@ -79,7 +83,7 @@ function Playing({ me, home, id, stopId, onRound, opened, sub }: Props & { opene
   const finish = (): Won => {
     const before = album(home.badges), old = now.current;
     if (again) return { fresh: false, cup: null, next: before.next, fixed };
-    const fresh = !home.badges.some(b => b.id === id), last = pass(old ?? newRound(id), stop.id), after = album(withRound(home, last, stops.length).badges);
+    const fresh = !home.badges.some(b => b.id === id), last = reachEnd(old ?? newRound(id), stop.id), after = album(withRound(home, last).badges);
     keep(last); setFinished(true); setFixed(fixedIn(last)); now.current = null;
     return { fresh, cup: after.cups > before.cups ? after.pages[before.cups]! : null, next: after.next, fixed: fixedIn(last) };
   };

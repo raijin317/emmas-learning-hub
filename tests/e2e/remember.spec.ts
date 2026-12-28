@@ -11,7 +11,7 @@ const saved = async (page: Page, id: string) => { const r = await api(page, 'GET
 /** Puts a child further along the road, without playing every stop. */
 async function walk(page: Page, id: string, stops: number) {
   const { me } = await api(page, 'GET', '/me'), now = Date.now();
-  expect(await api(page, 'PUT', `/student/rounds/${crypto.randomUUID()}`, { child: me.id, lesson: id, startedAt: now, at: now, seconds: 60, stop: null, done: lessonOf(id).stops.slice(0, stops).map(s => s.id), tries: {}, answers: [] })).toEqual({ ok: true });
+  expect(await api(page, 'PUT', `/student/rounds/${crypto.randomUUID()}`, { child: me.id, lesson: id, sentAt: now, startedAt: now, at: now, seconds: 60, stop: null, done: lessonOf(id).stops.slice(0, stops).map(s => s.id), tries: {}, answers: [], finished: stops === lessonOf(id).stops.length })).toEqual({ ok: true });
 }
 const start = async (page: Page, who: number, id: string, stops = 0, pace = 1) => { await pretendVoice(page, pace); await signInAs(page, kid[who]!); if (stops) await walk(page, id, stops); await page.goto(`/student/lesson/${id}`); await expect(page.locator('.trip')).toBeVisible(); };
 const badges = async (page: Page) => (await api(page, 'GET', '/student/home')).badges.length as number;
@@ -106,11 +106,49 @@ test('a brother or sister who signs in on the same tablet never gets these answe
   const other = await context.newPage(), become = async (who: { username: string; password: string }) => { await other.goto('/student'); await api(other, 'POST', '/logout'); await api(other, 'POST', '/login', { role: 'student', ...who }); await other.goto('/student'); await expect(other.locator('.kid.home')).toBeVisible(); };
   await pretendVoice(other); await become(kid[7]!);
   await page.unroute(rounds); await page.evaluate(() => { dispatchEvent(new Event('online')); });
-  await expect(page.getByRole('alert')).toHaveText(/đăng nhập lại để học tiếp/);
+  await expect(page.locator('.kid.home')).toBeVisible(); await expect(page.getByRole('button', { name: 'Phiên chợ của bà, 0 trên 8 chặng' })).toBeVisible(); // the home of the other child
   expect(await saved(other, MATH)).toEqual({ finished: false, done: [], answers: [] });
   await page.close();
   await become(kid[6]!);
   await expect.poll(() => saved(other, MATH)).toEqual({ finished: false, done: ['s1', 's2'], answers: [['add-1', 0]] });
+});
+
+test('the same lesson in two tabs without a network: what both did arrives', async ({ page, context }) => {
+  await start(page, 15, MATH, 2);
+  const two = await context.newPage(); await pretendVoice(two); await two.goto(`/student/lesson/${MATH}`); await expect(two.locator('.stop.done')).toHaveCount(2);
+  const rounds = '**/api/student/rounds/**'; await context.route(rounds, r => r.abort('internetdisconnected'));
+  for (let i = 2; i < 8; i++) await playStop(page, lessonOf(MATH), i);
+  await two.locator('.cta').click(); await solve(two, step(MATH, 2), true); // the older tab goes on from where it was
+  await context.unroute(rounds); await page.evaluate(() => { dispatchEvent(new Event('online')); });
+  await expect.poll(() => saved(page, MATH)).toMatchObject({ finished: true }); expect(await badges(page)).toBe(1);
+  await two.goto('/student'); await expect(two.getByRole('button', { name: /Phiên chợ của bà, 8 trên 8 chặng/ })).toBeVisible();
+});
+test('on a tablet whose clock is a day slow a lesson can be done again', async ({ page }) => {
+  await page.addInitScript(() => { const now = Date.now; Date.now = () => now() - 864e5; });
+  await start(page, 16, VIET, 8); await page.locator('.cta').click(); await expect(page.locator('.stop.done')).toHaveCount(0);
+  for (let i = 0; i < 2; i++) await playStop(page, lessonOf(VIET), i);
+  await page.reload(); await expect(page.locator('.stop.done')).toHaveCount(2);
+});
+test('a save that hangs keeps nobody waiting, also not the next child', async ({ page }) => {
+  await start(page, 17, MATH); const free: (() => void)[] = []; await page.route('**/api/student/rounds/**', async r => { await new Promise<void>(ok => { free.push(ok); }); await r.continue().catch(() => {}); });
+  await playStop(page, lessonOf(MATH), 0);
+  await page.getByRole('button', { name: 'Về trang chủ' }).click(); await expect(page.getByRole('button', { name: 'Phiên chợ của bà, 1 trên 8 chặng' })).toBeVisible();
+  await page.goto(`/student/lesson/${VIET}`); await expect(page.locator('.trip')).toBeVisible();
+  await page.getByRole('button', { name: 'Về trang chủ' }).click(); await page.getByRole('button', { name: 'Thoát' }).click(); await signInAs(page, kid[18]!);
+  free.forEach(f => f()); await page.waitForTimeout(1500);
+  await expect(page.locator('.kid.home')).toBeVisible(); expect((await api(page, 'GET', '/student/home')).open).toEqual({});
+});
+test('the home opens at the subject the child has just studied', async ({ page }) => {
+  await start(page, 19, ENG); await page.getByRole('button', { name: 'Home' }).click();
+  await expect(page.getByRole('button', { name: 'English' })).toHaveAttribute('aria-current', 'page');
+});
+test('the hints of a bridge fit what the round asks for', async ({ page }) => {
+  const TEN = 'math-g1-ten', planks = async (list: string[]) => { for (const p of list) await page.locator('.tray .word-tile', { hasText: new RegExp(`^${p}$`) }).click(); };
+  await start(page, 18, TEN, 5); await page.locator('.cta').click();
+  for (const row of [['2', '4', '7'], ['3', '5', '6', '9']]) { await planks(row); await expect(page.locator('.feedback')).toBeEmpty({ timeout: 6000 }); }
+  await planks(['1', '4', '8', '10']); await expect(page.locator('.feedback.hint')).toBeVisible();
+  await expect(page.locator('.tray .word-tile')).toHaveCount(4); await planks(['1', '4', '8', '10']);
+  await expect(page.locator('.feedback.hint')).toHaveText('Con tìm số lớn nhất và đặt trước nhé.');
 });
 
 /* ---------- the voice ---------- */
@@ -183,6 +221,20 @@ test('sound off stays off, and the name of the child is never read', async ({ pa
   await page.getByRole('button', { name: 'Bật tiếng' }).click(); await page.goto('/student'); await expect(page.locator('.isle').first()).toBeVisible();
   await page.goto('/student/trophies'); await expect.poll(async () => (await heard(page)).length).toBeGreaterThan(0);
   expect(JSON.stringify(await heard(page))).not.toContain('Bông');
+});
+
+test('a recording is played instead of the voice; one that hangs or is missing is replaced by the voice', async ({ page }) => {
+  const lesson = structuredClone(lessonOf(MATH)), ask = lesson.stops[0]!.activities[0]!.instruction; ask.audio = 'f'.repeat(64);
+  /* A third of a second of silence. */
+  const wav = Buffer.alloc(44 + 2666, 128); wav.write('RIFF', 0); wav.writeUInt32LE(36 + 2666, 4); wav.write('WAVEfmt ', 8); [[16, 4], [8000, 4], [8000, 4]].forEach(([v], i) => wav.writeUInt32LE(v!, [16, 24, 28][i]!)); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt16LE(1, 32); wav.writeUInt16LE(8, 34); wav.write('data', 36); wav.writeUInt32LE(2666, 40);
+  let how: 'good' | 'missing' | 'hangs' = 'good', played = 0;
+  await page.route('**/api/audio/**', async r => { played++; if (how === 'good') await r.fulfill({ body: wav, contentType: 'audio/wav' }); else if (how === 'missing') await r.fulfill({ status: 404, json: {} }); });
+  await page.route('**/api/student/lessons/*', async r => { const a = await r.fetch(); await r.fulfill({ json: { ...await a.json(), lesson } }); });
+  await start(page, 9, MATH); await forget(page); await page.locator('.cta').click();
+  await expect.poll(() => played).toBe(1); await page.waitForTimeout(1500); expect(await heard(page)).toEqual([]);
+  const listen = page.getByRole('button', { name: 'Nghe hướng dẫn' }), byVoice = async () => (await heard(page)).filter(h => h.text === ask.text && h.whole).length;
+  how = 'missing'; await listen.click(); await expect.poll(byVoice).toBe(1);
+  how = 'hangs'; await listen.click(); await expect.poll(byVoice, { timeout: 7000 }).toBe(2);
 });
 
 test('a number can be dragged into the gap, and falls back when it is dropped elsewhere', async ({ page }) => {
