@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 00:08 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 00:28 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -27,11 +27,12 @@ Cập nhật: 2026-12-29 00:08 | Ghi bởi: Raijin
 - Server: apps/api/src/study.ts. GET /student/home, GET /student/lessons/:id, PUT /student/rounds/:id (gửi trọn trạng thái một lượt học, gửi lại không ghi trùng; kèm mã của bé, khác bé đang đăng nhập thì từ chối), GET /audio/:hash
 - Web: apps/web/src/learn (round.ts trạng thái một lượt học, outbox.ts giữ tạm khi mất mạng, voice.ts giọng đọc, words.ts lời giao diện, trophies.ts cúp) và learn/activities (learn, reading, practice, games, finish)
 - Thêm bài mẫu thứ 4 "Câu đủ 10 con cá" (library/math/grade-1/math-g1-ten) để có game bắc cầu. Phải nói rõ với người dùng khi báo cáo
-- Đã qua: tsc, eslint, 207 test máy chủ và logic, 16 lượt chơi hết bài (4 bài ở 320, 375, 768, 1440px), 27 test bấm thử về lưu tiến độ và đăng nhập
 
 ## Còn lại của Phase 3
 1. XONG: kiểm tra thêm, tấn công thử, cố ý làm hỏng code, cập nhật PLAN, PROGRESS, README
-2. XONG: `npm run check` đạt 2 lần liền (213 test, 47 test bấm thử). ĐANG LÀM: root-reviewer lần 1 (tối đa 2 lần), rồi sửa lỗi
+2. XONG: `npm run check` đạt 2 lần liền (213 test, 47 test bấm thử). root-reviewer lần 1: CHƯA ĐẠT, 4 lỗi nên sửa, 6 lỗi nhỏ. ĐANG SỬA cả 10, rồi thẩm định lần 2 (lần cuối):
+   - Nên sửa: gợi ý lượt 3 game bắc cầu sai (math-g1-ten); hai tab cùng lượt học ghi đè nhau khi mất mạng (outbox.ts); đồng hồ máy chậm làm mất tiến độ học lại (gửi kèm giờ của máy); lưu bị treo làm kẹt màn và đăng xuất nhầm bé khác (giới hạn thời gian, mã lỗi riêng)
+   - Nhỏ: bài tải về không kiểm tra đúng bé; bài thêm chặng lúc đang học làm mất cúp vừa nhận; tia số hơn 10 bước; file thu âm treo; quên tab môn; số cũ trong STATE
 3. Cập nhật PROJECTS.md; commit trên máy; báo cáo và dừng chờ nghiệm thu
 
 ## Nếu bị ngắt giữa chừng
