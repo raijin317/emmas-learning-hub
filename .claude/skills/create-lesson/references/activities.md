@@ -69,7 +69,7 @@ Nghe rồi chọn: như `choose`. Câu nào cũng phải có `prompt.speech`; `p
 ```json
 { "id": "hear", "type": "listen-choose", "instruction": { "text": "Listen. Which one is it?" }, "items": [{ "id": "hear-1", "skill": "en-listen", "prompt": { "text": "Which one is it?", "speech": "kite" }, "options": [{ "id": "a", "images": ["kite"], "label": "Picture 1" }, { "id": "b", "images": ["boat"], "label": "Picture 2" }], "answer": "a", "hints": ["Listen again. It flies in the wind."], "praise": "Yes! It is a kite." }] }
 ```
-Kéo thả vào chỗ trống, 2–5 mảnh, mỗi mảnh nên dưới 40 ký tự. Lời hỏi phải nằm trong `prompt.text`, vì bé có thể tắt tiếng. `have` và `total` vẽ khay còn thiếu. `prompt` riêng khi mỗi câu cần lời khác nhau.
+Kéo thả vào chỗ trống, 2–5 mảnh, mỗi mảnh nên dưới 40 ký tự. Lời hỏi phải nằm trong `prompt.text`, vì bé có thể tắt tiếng. `have` và `total` vẽ khay còn thiếu; chỉ có `image` thì hiện một tranh phía trên câu, nên có ở bài Tiếng Việt tiền tiểu học. `prompt` riêng khi mỗi câu cần lời khác nhau.
 ```json
 { "id": "fill", "type": "drag-drop", "instruction": { "text": "Con kéo số còn thiếu vào ô trống." }, "items": [{ "id": "fill-1", "skill": "math-add", "before": "6 +", "after": "= 9", "pieces": ["2", "3", "4"], "answer": "3", "image": "orange", "have": 6, "total": 9, "hints": ["Con đếm tiếp từ 6 đến 9 nhé."], "praise": "Sáu thêm ba là chín." }] }
 ```

@@ -49,6 +49,13 @@ test('home shows only the lessons of this child, with what the road needs', asyn
   const b = await home('b');
   expect([h.child, b.child, b.lessons.map(l => l.id)]).toEqual([ids.a, ids.b, [MATH]]); // the browser compares child with who it thinks is signed in
 });
+test('lessons under way are told with the newest last', async () => {
+  for (const [first, second] of [[MATH, VIET], [VIET, MATH]] as const) {
+    await s.db.batch(['answers', 'study_sessions'].map(t => s.db.prepare(`DELETE FROM ${t}`)));
+    await save(randomUUID(), round({ lesson: first, startedAt: T, done: ['s1'] })); await save(randomUUID(), round({ lesson: second, startedAt: T + 500, done: ['s1'] }));
+    expect(Object.keys((await home()).open)).toEqual([first, second]);
+  }
+});
 test('a lesson that was not added, was withdrawn or does not exist cannot be opened', async () => {
   for (const id of [VIET, 'en-g1-farm', 'khong-co', `' OR 1=1 --`]) expect((await s.call('GET', `/student/lessons/${encodeURIComponent(id)}`, { cookie: cookie.b })).status, id).toBe(404);
   await s.db.prepare(`UPDATE lessons SET status = 'withdrawn' WHERE id = ?1`).bind(VIET).run();

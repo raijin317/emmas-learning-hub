@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-01",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 1,
+  "status": "published",
+  "title": "Bài 1: ia, oa",
+  "description": "Học vần ia và vần oa quanh bức tranh \"Ở nhà bà\": nghe tên đồ vật, đọc từ, đọc câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-vase",
+  "ages": [5, 6],
+  "objective": "Nhận ra vần ia, vần oa; tự đánh vần được từ có hai vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 1, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Ở nhà bà",
+      "icon": "house",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần ia và vần oa. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "kitchen",
+          "praise": "Con tìm đủ rồi! Mía, đĩa, thìa có vần ia. Hoa, loa, khóa có vần oa.",
+          "spots": [
+            {"word": "mía", "x": 15, "y": 67},
+            {"word": "đĩa", "x": 58, "y": 76},
+            {"word": "thìa", "x": 82, "y": 76},
+            {"word": "hoa", "x": 35, "y": 51},
+            {"word": "loa", "x": 78, "y": 21},
+            {"word": "chìa khóa", "x": 55, "y": 22}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ia và vần oa!",
+          "rhymes": [
+            {
+              "text": "ia",
+              "words": [{"text": "mía", "image": "sugarcane"}, {"text": "đĩa", "image": "plate"}, {"text": "thìa", "image": "spoon"}, {"text": "bìa vở", "image": "notebook"}]
+            },
+            {
+              "text": "oa",
+              "words": [{"text": "hoa", "image": "flower"}, {"text": "loa", "image": "speaker"}, {"text": "tòa nhà", "image": "tower"}, {"text": "chìa khóa", "image": "key"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe và tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "loa"},
+              "options": [{"id": "a", "text": "lá"}, {"id": "b", "text": "loa"}, {"id": "c", "text": "lo"}],
+              "answer": "b",
+              "reveal": "speaker",
+              "hints": ["Con nghe lại nhé. Vật này phát ra tiếng hát.", "Từ này có vần oa."],
+              "praise": "Đúng rồi, cái loa!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "mía"},
+              "options": [{"id": "a", "text": "mía"}, {"id": "b", "text": "má"}, {"id": "c", "text": "mì"}],
+              "answer": "a",
+              "reveal": "sugarcane",
+              "hints": ["Con nghe lại nhé. Vật này có nhiều đốt, ăn rất ngọt.", "Từ này có vần ia."],
+              "praise": "Đúng rồi, cây mía!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ia?"},
+              "options": [{"id": "a", "text": "khóa"}, {"id": "b", "text": "thỏ"}, {"id": "c", "text": "thìa"}],
+              "answer": "c",
+              "hints": ["Vần ia có chữ i đứng trước chữ a. Con tìm trong từng từ nhé."],
+              "praise": "Đúng rồi, thìa có vần ia!",
+              "reveal": "spoon"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần oa?"},
+              "options": [{"id": "a", "text": "chìa"}, {"id": "b", "text": "hoa"}, {"id": "c", "text": "hò"}],
+              "answer": "b",
+              "hints": ["Vần oa có chữ o đứng trước chữ a. Con tìm trong từng từ nhé."],
+              "praise": "Đúng rồi, hoa có vần oa!",
+              "reveal": "flower"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "lọ hoa", "images": ["vase"]},
+            {"text": "đĩa mía", "images": ["caneplate"]},
+            {"text": "Bà chia mía cho bé.", "images": ["canegift"]},
+            {"text": "Mẹ có chìa khóa nhà.", "images": ["homekey"]},
+            {"text": "Bé là họa sĩ, bé vẽ tòa nhà.", "images": ["painter"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo vần, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ đĩa nhé."},
+              "before": "đ",
+              "after": "",
+              "pieces": ["óa", "ĩa", "á"],
+              "answer": "ĩa",
+              "image": "plate",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần ia."],
+              "praise": "Con ghép được từ đĩa rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-word",
+              "before": "Bé để thìa ở",
+              "after": ".",
+              "pieces": ["loa", "hoa", "đĩa"],
+              "answer": "đĩa",
+              "image": "spoonplate",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Vật này tròn, để đựng món ăn."],
+              "praise": "Bé để thìa ở đĩa. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé vẽ tòa nhà."},
+              "pieces": ["Bé", "vẽ", "tòa", "nhà"],
+              "images": ["painter"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
+              "praise": "Bé vẽ tòa nhà. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Ở nhà bà",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "kitchen",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Nhà bà có lọ hoa to.", "Bà chia mía cho bé.", "Bé để mía ở đĩa."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Nhà bà có gì?"},
+              "options": [
+                {"id": "a", "images": ["clock"], "label": "Hình 1"},
+                {"id": "b", "images": ["kite"], "label": "Hình 2"},
+                {"id": "c", "images": ["vase"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Nhà bà có lọ hoa to.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, nhà bà có lọ hoa to!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bà chia gì cho bé?"},
+              "options": [
+                {"id": "a", "images": ["sugarcane"], "label": "Hình 1"},
+                {"id": "b", "images": ["orange"], "label": "Hình 2"},
+                {"id": "c", "images": ["apple"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Bà chia mía cho bé.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, bà chia mía cho bé!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé để mía ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["backpack"], "label": "Hình 1"},
+                {"id": "b", "images": ["plate"], "label": "Hình 2"},
+                {"id": "c", "images": ["hat"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Bé để mía ở đĩa.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, bé để mía ở đĩa!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của hoa",
+          "cast": ["vase", "sugarcane", "speaker"]
+        }
+      ]
+    }
+  ]
+}

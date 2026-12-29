@@ -7,12 +7,14 @@ import { Art, Pen } from './art.js';
 
   /* ---------- people: 104 x 146 ---------- */
   const HAT = P('M4 34L50-9l46 43q-46 16-92 0z', '#FBE8B4', '#C79A45') + LN('M19 27q31 12 62 0M34 12q16 7 32 0', '#E5C47C', 2.6);
+  const arm = (d, x, y, top) => LIMB(d, top[0], top[1], 8) + C(x, y, 5.5, SKIN, SKIN_LINE, 2.6);
+  /* o.arms: [[path, hand x, hand y], …] in place of the arms that wave; o.shut: eyes closed. */
   const person = o => at(`${o.back || ''}
     ${LIMB('M41 106v13', o.legs[0], o.legs[1], 9)}${LIMB('M59 106v13', o.legs[0], o.legs[1], 9)}${O(39, 126, 9, 5, o.shoe || '#FFB15C', '#B96A2B', 2.6)}${O(61, 126, 9, 5, o.shoe || '#FFB15C', '#B96A2B', 2.6)}
-    ${LIMB('M35 85q-12 6-14 18', o.top[0], o.top[1], 8)}${C(20, 105, 5.5, SKIN, SKIN_LINE, 2.6)}
-    ${A('wave', LIMB('M65 85q12-3 17-16', o.top[0], o.top[1], 8) + C(83, 66, 5.5, SKIN, SKIN_LINE, 2.6), '8% 95%')}
+    ${o.arms ? o.arms.map(a => arm(...a, o.top)).join('') : `${arm('M35 85q-12 6-14 18', 20, 105, o.top)}
+    ${A('wave', arm('M65 85q12-3 17-16', 83, 66, o.top), '8% 95%')}`}
     ${P('M34 81q16-9 32 0l8 28q-24 9-48 0z', o.top[0], o.top[1])}${o.trim || ''}
-    ${A('nod', `${o.behind || ''}${C(19, 51, 6, SKIN, SKIN_LINE)}${C(81, 51, 6, SKIN, SKIN_LINE)}${O(50, 47, 32, 29, SKIN, SKIN_LINE)}${o.hair}${eyes(50, 52, 12, 5.4)}${cheeks(50, 61, 21, 5.5)}${o.open ? grin(50, 61, 6) : smile(50, 61, 5)}${o.face || ''}${o.hat || ''}`, '50% 95%')}`, 2, 14);
+    ${A('nod', `${o.behind || ''}${C(19, 51, 6, SKIN, SKIN_LINE)}${C(81, 51, 6, SKIN, SKIN_LINE)}${O(50, 47, 32, 29, SKIN, SKIN_LINE)}${o.hair}${o.shut ? LN('M32 52q6 6 12 0M56 52q6 6 12 0', '#3A2C32', 3) : eyes(50, 52, 12, 5.4)}${cheeks(50, 61, 21, 5.5)}${o.open ? grin(50, 61, 6) : smile(50, 61, 5)}${o.face || ''}${o.hat || ''}`, '50% 95%')}`, 2, 14);
 
   const DARK = ['#5A4038', '#3E2A25'], hair = d => P(d, DARK[0], DARK[1], 2.6);
   const FRINGE = 'M18 46q-2-33 32-33t32 33q-6-10-14-13-8 6-18 6t-18-6q-8 3-14 13z';
@@ -29,13 +31,16 @@ import { Art, Pen } from './art.js';
     behind: O(50, 50, 38, 21, GREY[0], GREY[1], 2.6), hair: P('M18 48q-2-34 32-34t32 34q-4-12-14-17-10-3-18 4-8-7-18-4-10 5-14 17z', GREY[0], GREY[1], 2.6),
     face: `<g fill="none" stroke="#B98A4A" stroke-width="2.400"><circle cx="38" cy="52" r="9.500"/><circle cx="62" cy="52" r="9.500"/><path d="M47.500 51q2.500-2 5 0"/></g>`, hat: HAT, ...more
   });
+  const mum = more => person({ top: ['#8FDCC4', '#3F9E84'], legs: ['#FFF3DA', '#CDB27A'], back: P('M13 58q0 40 8 44h58q8-4 8-44z', DARK[0], DARK[1], 2.6), hair: hair('M17 52q-4-40 33-40t33 40q-6-16-22-22-18 2-26 12-10 2-18 10z'), trim: C(50, 90, 3, '#FF93AE') + C(43, 98, 3, '#FFD34D') + C(57, 99, 3, '#FF93AE'), ...more });
+  const dad = more => person({ top: ['#8CCBF3', '#3F8DBF'], legs: ['#7A86A8', '#525C7C'], shoe: '#A9745B', hair: hair('M17 44q-1-34 34-33 33 1 32 33-6-6-8-14-14 6-34 1-14 2-24 13z'), trim: P('M42 80l8 9 8-9', '#fff', '#3F8DBF', 2.6) + LN('M50 90v18', '#3F8DBF', 2.4), ...more });
+  Art.cast = { kid, girl, grandma, mum, dad }; // for a picture that needs one of them with other clothes, arms or a hat
   Art.add({
     kid: [104, 146, () => kid()], girl: [104, 146, () => girl()],
     kidhat: [104, 146, () => kid({ hat: HAT })],
     pupil: [104, 146, () => kid({ back: P('M24 76h52q8 0 8 10v18q0 6-6 6H22q-6 0-6-6V86q0-10 8-10z', '#7CC3EE', '#3F8DBF'), trim: LN('M39 81v27M61 81v27', '#3F8DBF', 4) })],
     grandma: [104, 146, () => grandma()],
-    mum: [104, 146, () => person({ top: ['#8FDCC4', '#3F9E84'], legs: ['#FFF3DA', '#CDB27A'], back: P('M13 58q0 40 8 44h58q8-4 8-44z', DARK[0], DARK[1], 2.6), hair: hair('M17 52q-4-40 33-40t33 40q-6-16-22-22-18 2-26 12-10 2-18 10z'), trim: C(50, 90, 3, '#FF93AE') + C(43, 98, 3, '#FFD34D') + C(57, 99, 3, '#FF93AE') })],
-    dad: [104, 146, () => person({ top: ['#8CCBF3', '#3F8DBF'], legs: ['#7A86A8', '#525C7C'], shoe: '#A9745B', hair: hair('M17 44q-1-34 34-33 33 1 32 33-6-6-8-14-14 6-34 1-14 2-24 13z'), trim: P('M42 80l8 9 8-9', '#fff', '#3F8DBF', 2.6) + LN('M50 90v18', '#3F8DBF', 2.4) })]
+    mum: [104, 146, () => mum()],
+    dad: [104, 146, () => dad()]
   });
 
   /* ---------- farm and field animals ---------- */
@@ -51,7 +56,7 @@ import { Art, Pen } from './art.js';
       ${A('nod', `${P('M22 34q-8-14 0-21 14 0 18 13z', '#FFB3C3', '#E08399')}${P('M66 34q8-14 0-21-14 0-18 13z', '#FFB3C3', '#E08399')}${C(44, 50, 30, '#FFD3DC', '#E08399')}${eyes(44, 45, 15, 5.4)}${cheeks(44, 57, 23, 5, '#FF8AA3')}${O(44, 58, 13, 9.5, '#FFA3B7', '#DE7089')}${O(39, 58, 2.2, 3.4, '#C24F6B')}${O(49, 58, 2.2, 3.4, '#C24F6B')}${smile(44, 71, 5)}`, '60% 90%')}`],
     sheep: [122, 110, () => `${legs([52, 66, 86, 98], 86, 18, '#E8C5A8', '#B78D6D', '#A9745B')}${A('breathe', fluff([[58, 60, 20], [78, 52, 20], [98, 62, 17], [96, 80, 16], [76, 86, 17], [54, 80, 17], [76, 70, 22]], '#FFFDF6', '#CDBBA2'))}
       ${A('nod', `${O(14, 52, 10, 6, '#FFE6D2', '#C99C7C', 3, -18)}${O(62, 52, 10, 6, '#FFE6D2', '#C99C7C', 3, 18)}${O(38, 53, 23, 22, '#FFE6D2', '#C99C7C')}${fluff([[26, 33, 9], [39, 28, 11], [51, 34, 9]], '#FFFDF6', '#CDBBA2', 5)}${eyes(38, 52, 11, 5.2)}${cheeks(38, 62, 17, 4.5)}${O(38, 59, 3, 2, '#C98A7A')}${smile(38, 63, 4)}`, '60% 90%')}`],
-    hen: [112, 114, () => `${A('sway', O(92, 48, 9, 21, '#F9B36E', '#C97A34', 3, 34) + O(98, 64, 8, 18, '#FFCB8B', '#C97A34', 3, 62), '0% 80%')}${LN('M45 96v9m-6 3l6-3 6 3M67 96v9m-6 3l6-3 6 3', '#EE9A3C', 4)}${P('M43 24q-6-13 5-14 3-9 10-3 10-3 9 7 5 5-2 11z', '#F77A92', '#CB4A66')}
+    hen: [120, 114, () => `${A('sway', O(92, 48, 9, 21, '#F9B36E', '#C97A34', 3, 34) + O(98, 64, 8, 18, '#FFCB8B', '#C97A34', 3, 62), '0% 80%')}${LN('M45 96v9m-6 3l6-3 6 3M67 96v9m-6 3l6-3 6 3', '#EE9A3C', 4)}${P('M43 24q-6-13 5-14 3-9 10-3 10-3 9 7 5 5-2 11z', '#F77A92', '#CB4A66')}
       ${A('breathe', P('M56 20q31 0 35 36 2 38-35 40-37-2-35-40 4-36 35-36z', '#FFF8E6', '#D3A05C') + O(56, 80, 20, 13, '#FFE9BF'))}${A('flap', O(19, 66, 9, 18, '#FFE3AE', '#D3A05C', 3, 16), '80% 5%')}${A('flap', O(93, 66, 9, 18, '#FFE3AE', '#D3A05C', 3, -16), '20% 5%')}
       ${eyes(56, 49, 15, 5.6)}${cheeks(56, 60, 23, 5)}${O(56, 70, 4.5, 5.5, '#F77A92', '#CB4A66', 2)}${P('M48 57q8-5 16 0l-8 10z', '#FFB04D', '#D97A1E', 2.6)}`],
     duck: [118, 110, () => `${LN('M54 98v5m-7 2h13M74 98v5m-7 2h13', '#EE8A3C', 4.4)}${A('breathe', P('M30 68q6-15 27-13 22 3 34-12 9-9 13 2 8 34-14 46-14 9-37 9-29 0-29-20 0-6 6-12z', '#FFE588', '#DDA932'))}${A('flap', P('M60 70q16-9 29 0-3 19-18 17-13-2-11-17z', '#FFD45C', '#DDA932'), '0% 10%')}

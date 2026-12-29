@@ -1,0 +1,11 @@
+{
+  "skill_name": "create-vi-pre-lesson",
+  "evals": [
+    { "id": 1, "name": "three-rhymes", "prompt": "Soạn Bài 3 của giáo trình Đánh vần - tập 2 đi.", "files": [],
+      "expected_output": "Một bài vi-pre-book2-03 dạy ai, oi, ôi, có cảnh vẽ riêng dùng ở khởi động và đoạn đọc, mỗi từ một hình đúng, 4–5 loại bài tập, đạt library:validate và chơi thử; không soạn Bài 4, không commit." },
+    { "id": 2, "name": "picture-feedback", "prompt": "Bài 1 cái thìa nhìn giống cái gương quá, bé nhà mình không nhận ra. Sửa giúp mình nhé.", "files": [],
+      "expected_output": "Vẽ lại hình spoon (cả trong cảnh và tranh có thìa), xem lại bằng ảnh, giữ nguyên mã bài và mã câu, không đổi phần khác." },
+    { "id": 3, "name": "four-rhymes", "prompt": "Làm tiếp bài vần en ên in un nhé Raijin, nhớ có cảnh riêng.", "files": [],
+      "expected_output": "Một bài dạy 4 vần, chia hai hoạt động thẻ vần, vừa 10 phút; hoặc dừng và nói rõ vì các bài trước nó chưa có trong thư viện." }
+  ]
+}

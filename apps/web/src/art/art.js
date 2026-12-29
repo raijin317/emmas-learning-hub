@@ -22,7 +22,11 @@ export const Pen = (() => {
   const grin = (x, y, w = 6) => P(`M${x - w} ${y}q${w} 1.500 ${w * 2} 0-1 ${w * 1.5}-${w} ${w * 1.5}t-${w}-${w * 1.5}z`, '#D9556B', '#8A4248', 2);
   const face = (x, y, s = 1) => eyes(x, y, 9 * s, 4 * s) + cheeks(x, y + 7 * s, 15 * s, 4 * s) + smile(x, y + 5 * s, 4 * s);
   const fluff = (list, f, l, w = 6) => list.map(([x, y, r]) => C(x, y, r, f, l, w)).join('') + list.map(([x, y, r]) => C(x, y, r, f)).join('');
-  return { P, LN, C, O, R, LIMB, T, A, at, eye, eyes, cheeks, smile, grin, face, fluff };
+  const turn = (inner, deg, x, y) => `<g transform="rotate(${deg} ${x} ${y})">${inner}</g>`; // round the point x, y
+  const who = (name, inner) => `<g data-who="${name}">${inner}</g>`; // a thing in a scene that moves when its word is read
+  const wall = (x, y, w, h, c) => `<path d="M${x} ${y}h${w}v${h}H${x}z" fill="${c}"/>`;
+  const WOOD = ['#E3A768', '#A86B32'], LEAFY = ['#8FD98A', '#3E9A50'], STEEL = ['#E3ECF5', '#8492A8']; // fill, outline
+  return { P, LN, C, O, R, LIMB, T, A, at, eye, eyes, cheeks, smile, grin, face, fluff, turn, who, wall, WOOD, LEAFY, STEEL };
 })();
 
 export const LEAF = 'M0 0C-5-10-26-17-27-37-27-54-9-59 0-49 9-59 27-54 27-37 26-17 5-10 0 0z';
@@ -80,16 +84,15 @@ export const Art = {
   }
 };
 
-/* Road through a list of points ({x: percent, y: px}); `upTo` paints the part already travelled. */
-export function road(pts, height, upTo) {
-  const seg = list => list.map((p, k) => {
-    if (!k) return `M${p.x} ${p.y}`;
-    const a = list[k - 1];
+/* Road through a list of points ({x: percent, y: px}); the piece from point k to the next one is painted as travelled when `walked(k)`. */
+export function road(pts, height, walked) {
+  const bend = (p, k) => {
+    const a = pts[k - 1];
     if (Math.abs(a.y - p.y) < 70) return `C${(a.x + p.x) / 2} ${a.y} ${(a.x + p.x) / 2} ${p.y} ${p.x} ${p.y}`;
     const out = Math.abs(a.x - p.x) < 12 ? (a.x > 50 ? 16 : -16) : 0; // bulge outwards when the road turns a corner
     return `C${a.x + out} ${a.y + (p.y - a.y) * .5} ${p.x + out} ${p.y - (p.y - a.y) * .5} ${p.x} ${p.y}`;
-  }).join('');
-  const d = seg(pts), done = seg(pts.slice(0, upTo + 1));
+  };
+  const start = p => `M${p.x} ${p.y}`, d = pts.map((p, k) => (k ? bend(p, k) : start(p))).join(''), done = pts.map((p, k) => (k && walked(k - 1) ? (k > 1 && walked(k - 2) ? '' : start(pts[k - 1])) + bend(p, k) : '')).join('');
   const line = (path, color, w, more = '') => `<path d="${path}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" ${more}/>`;
-  return `<svg class="road" viewBox="0 0 100 ${height}" preserveAspectRatio="none" aria-hidden="true">${line(d, 'var(--road-edge)', 46)}${line(d, '#FFF6DF', 34)}${upTo > 0 ? line(done, '#FFD468', 34) : ''}${line(d, '#E9D3A4', 6, 'stroke-dasharray="1 20"')}${upTo > 0 ? line(done, '#fff', 6, 'stroke-dasharray="1 20"') : ''}</svg>`;
+  return `<svg class="road" viewBox="0 0 100 ${height}" preserveAspectRatio="none" aria-hidden="true">${line(d, 'var(--road-edge)', 46)}${line(d, '#FFF6DF', 34)}${done ? line(done, '#FFD468', 34) : ''}${line(d, '#E9D3A4', 6, 'stroke-dasharray="1 20"')}${done ? line(done, '#fff', 6, 'stroke-dasharray="1 20"') : ''}</svg>`;
 }

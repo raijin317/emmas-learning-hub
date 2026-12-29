@@ -32,7 +32,7 @@ export function RhymeCards({ a, item }: { a: Of<'rhyme-cards'>; item: number }) 
     <div className="cards rhyme-cards">
       <div className="card">
         <button className="round step prev" type="button" aria-label={t.prevWord} disabled={at === 0} onClick={() => show(at - 1)}><Icon name="back" /></button>
-        {word ? <button key={at} className={saying ? 'face say' : 'face'} type="button" aria-label={t.hearWord(word.text)} onClick={() => void speak(at)}><Svg className="blob" draw={picture(word.image)} /><strong style={{ '--len': longestIn(word.text) } as CSSProperties}><Marked text={word.text} rhymes={rhyme} /></strong><span className="note"><Icon name="sound" /> {t.spellFirst}</span></button>
+        {word ? <button key={at} className={saying ? 'face say' : 'face'} type="button" aria-label={t.hearWord(word.text)} onClick={() => void speak(at)}><Svg className="blob" draw={picture(word.image)} /><strong style={{ '--len': word.text.length > 10 ? longestIn(word.text) : word.text.length } as CSSProperties}><Marked text={word.text} rhymes={rhyme} /></strong><span className="note"><Icon name="sound" /> {t.spellFirst}</span></button>
           : <button className={saying ? 'face say big-rhyme' : 'face big-rhyme'} type="button" aria-label={t.hearRhyme(r.text)} onClick={() => void speak(0)}><strong style={{ '--len': r.text.length } as CSSProperties}><mark className="rhyme">{r.text}</mark></strong><span className="note"><Icon name="sound" /> {t.newRhyme}</span></button>}
         <button className="round step next" type="button" aria-label={t.nextWord} disabled={at === r.words.length} onClick={() => show(at + 1)}><Icon name="next" /></button>
       </div>

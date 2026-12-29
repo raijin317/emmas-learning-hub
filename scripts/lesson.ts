@@ -1,11 +1,16 @@
 /* npm run lesson:kit -- <subject> <program> [how many lessons]: what to know before writing lessons.
    npm run lesson:read -- <file> [more files]: takes the words and pictures out of Word, Excel and PowerPoint files.
-   Both only help with writing; neither touches the lessons or the database. */
+   npm run lesson:words -- <rhymes of the lesson> <word> [more words]: which words a child can spell in that lesson.
+   npm run lesson:art -- <picture> [cover:name] [scene:name] [grid:name]: draws them on one sheet, to look at.
+   npm run lesson:look -- <lesson>: the screens of a lesson that was played, side by side.
+   They only help with writing; none touches the lessons or the database. */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
 import { loadLibrary } from './library/load.ts';
 import { kit } from './lesson/kit.ts';
+import { lookAtArt, lookAtLesson } from './lesson/look.ts';
 import { OFFICE, readOffice } from './lesson/office.ts';
+import { sortWords } from './lesson/words.ts';
 
 const OUT = 'library/_inbox/_read', DIRECT = ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.pdf', '.txt', '.md', '.csv'];
 const [command, ...args] = process.argv.slice(2);
@@ -33,5 +38,11 @@ try {
     console.log(kit(loadLibrary(), args[0]!, args[1]!, count));
   } else if (command === 'read' && args.length) {
     for (const path of args) try { readFile(path); } catch (error) { console.error(`✗ ${path}\n    ${(error as Error).message}`); process.exitCode = 1; }
-  } else { console.error('Dùng: npm run lesson:kit -- <môn> <chương trình> [số bài], hoặc npm run lesson:read -- <file>'); process.exitCode = 1; }
+  } else if (command === 'words' && args.length >= 2) {
+    const rhymes = loadLibrary().programs.find(p => p.subject === 'vietnamese' && p.program.id === 'pre-primary')?.program.reading?.rhymes;
+    if (!rhymes) throw new Error('Chương trình Tiền tiểu học chưa có trình tự học vần.');
+    console.log(sortWords(rhymes, args[0] === 'on-tap' ? [] : args[0]!.normalize('NFC').split(/[\s,]+/).filter(Boolean), args.slice(1)));
+  } else if (command === 'art' && args.length) await lookAtArt(args);
+  else if (command === 'look' && args.length === 1) await lookAtLesson(args[0]!);
+  else { console.error('Dùng: npm run lesson:kit -- <môn> <chương trình> [số bài]\n      npm run lesson:read -- <file>\n      npm run lesson:words -- "ai, oi, ôi" "gà mái" "còi" (bài ôn: on-tap)\n      npm run lesson:art -- <tên hình> cover:<tên> scene:<tên> grid:<tên>\n      npm run lesson:look -- <mã bài>'); process.exitCode = 1; }
 } catch (error) { console.error((error as Error).message); process.exitCode = 1; }

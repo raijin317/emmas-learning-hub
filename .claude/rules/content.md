@@ -5,7 +5,7 @@ paths:
 
 # Quy tắc nội dung bài học
 
-Áp dụng cho mọi bài trong `library/`, kể cả khi sửa một chữ. Soạn bài mới thì dùng skill `create-lesson`.
+Áp dụng cho mọi bài trong `library/`, kể cả khi sửa một chữ. Soạn bài mới thì dùng skill `create-lesson`; bài Tiếng Việt tiền tiểu học thì dùng `create-vi-pre-lesson`.
 
 ## 1. Đúng kiến thức
 - Mỗi bài một mục tiêu chính, ghi ở `objective` bằng việc bé làm được ("Tính được...", "Đọc trơn được..."), không ghi "Hiểu", "Nắm vững".
@@ -23,6 +23,7 @@ paths:
 ## 3. Giọng văn
 - Bài Toán và Tiếng Việt gọi bé là "con". Câu ngắn, một ý. Lời hướng dẫn tối đa hai câu.
 - Bài học vần: từ, cặp từ, câu chỉ dùng vần đã học. Không viết lời đánh vần ("trờ - âu - trâu") ở bất kỳ đâu, vì máy sẽ đọc lên. Lệnh kiểm tra xem mọi chỗ bé tự đọc; lời máy đọc, gợi ý của câu hỏi mở (`suggestions`) và tên huy hiệu thì không, người soạn tự xem.
+- Bài học vần: phần khởi động cho bé nghe từ chứa vần sẽ học của chính bài đó, không ôn chuyện khác.
 - Bài Tiếng Anh: mọi chữ bé thấy và nghe đều là tiếng Anh, câu dưới 10 từ. Riêng `description` và `objective` viết tiếng Việt vì phụ huynh đọc.
 - Khen việc bé làm ("Con đếm đủ rồi!"), không khen thông minh, không so sánh với bạn khác.
 - Gợi ý không chê, không dùng "sai rồi", "không đúng". Gợi ý đầu chỉ cách nghĩ, gợi ý sau cụ thể hơn, chưa đọc luôn đáp án. Lượt chơi có yêu cầu khác các lượt kia thì có `hints` riêng.

@@ -1,12 +1,14 @@
 ---
 name: create-lesson
-description: Soạn hoặc cập nhật bài học cho Emma's Learning Hub từ file (ảnh, PDF, Word, Excel, PowerPoint) hoặc từ lời mô tả, tự kiểm tra rồi đưa vào thư viện trên máy. Dùng khi người dùng muốn soạn bài, tạo bộ bài, thêm bài Toán, Tiếng Việt, Tiếng Anh, hoặc sửa nội dung bài trong library/.
+description: Soạn hoặc cập nhật bài học cho Emma's Learning Hub từ file (ảnh, PDF, Word, Excel, PowerPoint) hoặc từ lời mô tả, tự kiểm tra rồi đưa vào thư viện trên máy. Dùng khi người dùng muốn soạn bài, tạo bộ bài, thêm bài Toán, Tiếng Anh, Tiếng Việt lớp 1 trở lên, hoặc sửa nội dung bài trong library/. Riêng Tiếng Việt tiền tiểu học (học vần, "Đánh vần - tập 2") thì dùng create-vi-pre-lesson.
 argument-hint: "[môn, chương trình, chủ đề, số bài] hoặc [đường dẫn file]"
 ---
 
 # Soạn bài học
 
 Yêu cầu: $ARGUMENTS
+
+Bài Tiếng Việt tiền tiểu học (học vần): chuyển sang skill [create-vi-pre-lesson](../create-vi-pre-lesson/SKILL.md), vì bài đó cần vẽ hình riêng và có khung người dùng đã duyệt.
 
 Kết quả cần có: các bài đã đạt kiểm tra, đã chơi thử, đã có trong thư viện của phụ huynh trên máy này. Không sửa dòng code nào.
 
@@ -30,7 +32,6 @@ Kết quả cần có: các bài đã đạt kiểm tra, đã chơi thử, đã 
 
 Lệnh in ra: giới hạn của chương trình, đường đi được phép, kỹ năng, bài đã có, số thứ tự trống, từ bé đã học, vần đã học và vần học tiếp, dạng bài đã bốc thăm cho từng bài, ảnh bìa, cảnh và hình.
 - Chương trình chưa có: tạo `program.json` theo [programs.md](references/programs.md). Môn chưa có: tạo thêm `subject.json` theo cùng file đó.
-- Tiếng Việt tiền tiểu học: đọc mục "Học vần" trong [programs.md](references/programs.md). Người dùng đưa trình tự vần thì ghi vào `program.json` trước, rồi mới soạn. Người dùng đưa danh sách vần cho cả bộ thì chia thành nhiều đợt, mỗi đợt tối đa 5 bài.
 - Mỗi bài có 4–5 loại bài tập: 3 dạng luyện tập và 2 game, hoặc 4 dạng luyện tập nếu môn không có game. Dùng đúng các loại đã bốc. Loại nào không thể hiện được mục tiêu của bài (game thì xem bảng ở mục Trò chơi trong [activities.md](references/activities.md)) mới đổi sang loại dự phòng, và nói lý do khi báo cáo. Không chạy lại lệnh để bốc loại khác.
 
 ## 4. Dàn ý, chờ đồng ý
@@ -46,7 +47,7 @@ Bỏ qua bước chờ khi người dùng đã nói "làm luôn" hoặc đã duy
    ```
    Soạn từ lời kể: `"source": { "type": "description", "text": "..." }`, viết lại yêu cầu trong một câu. Phụ huynh đọc được dòng này. Ngày lấy bằng lệnh `date`.
 2. Từng bài: `library/<môn>/<chương trình>/<mã bài>/lesson.json`. Mã bài dạng `math-g1-more`: môn, lớp, chủ đề bằng tiếng Anh. `order` là số trống, bài dễ đứng trước.
-3. Dữ liệu của từng dạng hoạt động: [activities.md](references/activities.md). Tên hình: [pictures.md](references/pictures.md). Bài để xem cách trình bày: bài mới nhất cùng môn trong `library/`. Môn chưa có bài nào thì xem bài minh họa cũ, đã xóa khỏi thư viện nhưng còn trong git: `git show 2c9c8c8:library/<đường dẫn>/lesson.json`, với đường dẫn `math/grade-1/math-g1-scale`, `english/grade-1/en-g1-toys`, `vietnamese/pre-primary/vi-pre-ao` (học vần), `vietnamese/pre-primary/vi-pre-rain`, `vietnamese/grade-1/vi-g1-kite`. Chỉ xem cách trình bày, không chép lại nội dung.
+3. Dữ liệu của từng dạng hoạt động: [activities.md](references/activities.md). Tên hình: [pictures.md](references/pictures.md). Bài để xem cách trình bày: bài mới nhất cùng môn trong `library/`. Môn chưa có bài nào thì xem bài minh họa cũ, đã xóa khỏi thư viện nhưng còn trong git: `git show 2c9c8c8:library/<đường dẫn>/lesson.json`, với đường dẫn `math/grade-1/math-g1-scale`, `english/grade-1/en-g1-toys`, `vietnamese/grade-1/vi-g1-kite`. Chỉ xem cách trình bày, không chép lại nội dung.
 4. Thời lượng ghi đúng thực tế: khoảng nửa phút cho mỗi câu hỏi, 1 phút cho khởi động, mỗi lượt thẻ từ, thẻ câu, nối cặp hoặc nói với bố mẹ, 2 phút cho mỗi game và mỗi đoạn văn.
 
 ## 6. Kiểm tra

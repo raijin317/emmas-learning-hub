@@ -37,7 +37,7 @@ export function Road({ t, lang, tone, lesson, done, here, from, free, onExit, on
       <section className="ground">
         <Svg draw={Art.hills()} />
         <div className="map" style={{ height }}>
-          <Svg draw={road(pts, height, at)} />
+          <Svg draw={road(pts, height, i => i < at)} />
           {stops.map((s, i) => {
             const passed = all || done.includes(s.id), state = passed ? 'done' : i === here ? 'here' : 'later', look = LOOK[s.kind];
             return (

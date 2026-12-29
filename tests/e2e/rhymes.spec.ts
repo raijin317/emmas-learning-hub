@@ -52,3 +52,18 @@ test('the rhymes of the lesson stand out in its sentences, not in its questions'
   await expect(page.locator('.big-sentence .rhyme')).toHaveText(['âu']); await expect(page.locator('.count')).toHaveText('1 trong 2'); await page.locator('.more').click(); await expect(page.locator('.big-sentence .rhyme')).toHaveText(['âu', 'ấu', 'áo']);
   await goOn(page); await page.locator('.cta').click(); await expect(page.locator('.options .opt').first()).toBeVisible(); await expect(page.locator('.host .rhyme')).toHaveCount(0);
 });
+test('on a phone all cards of a rhyme stand in one row, a full stop stays at its word, and a gap can show a picture', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 }); await pretendVoice(page, .2);
+  const cards = { ...RHYME_STOPS[1]!, activities: [{ id: 'rhymes', type: 'rhyme-cards', instruction: { text: 'Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé.' }, rhymes: [{ text: 'oa', words: [{ text: 'hoa', image: 'flower' }, { text: 'loa', image: 'clock' }, { text: 'tòa nhà', image: 'house' }, { text: 'chìa khóa', image: 'hat' }] }] }] };
+  const read = { ...RHYME_STOPS[3]!, activities: [{ id: 'sentences', type: 'sentence-cards', instruction: { text: 'Con tự đọc nhé.' }, sentences: [{ text: 'Dâu to.', images: ['strawberry'] }] }] };
+  const gap = { ...RHYME_STOPS[4]!, activities: [{ id: 'gaps', type: 'drag-drop', instruction: { text: 'Con kéo vần nhé.' }, items: [{ id: 'gap', skill: 'vi-rhyme', before: 'd', after: '', pieces: ['âu', 'ao'], answer: 'âu', image: 'strawberry', hints: ['Con nhìn hình nhé.'] }] }] };
+  const show = Lesson.parse({ ...lesson, stops: [cards, read, gap, RHYME_STOPS[5]!] });
+  await open(page, 8, show); await page.locator('.cta').click(); await expect(page.locator('.thumb')).toHaveCount(5); await page.evaluate(() => document.fonts.ready);
+  const row = await page.locator('.thumb').evaluateAll(list => list.map(e => e.getBoundingClientRect()).map(b => ({ y: b.y, width: b.width }))); expect(new Set(row.map(b => b.y)).size, 'rows').toBe(1); expect(Math.min(...row.map(b => b.width))).toBeGreaterThanOrEqual(48); // a second row is hidden by the bar on a low screen
+  await fits(page, 'cards'); await nothingCut(page, 'cards');
+  await page.locator('.thumb').last().click(); expect(await page.locator('.face strong').evaluate(e => new Set([...e.children].map(x => Math.round(x.getBoundingClientRect().bottom))).size), 'lines of "chìa khóa"').toBe(1); // two lines push the cards down
+  await page.goto(`/student/lesson/${show.id}`); await playStop(page, show, 0); await page.locator('.cta').click();
+  expect(await page.locator('.big-sentence .keep').last().evaluate(e => { const [word, dot] = [e.children[0]!, e.children[1]!], r = document.createRange(); r.selectNodeContents(word); return dot.getBoundingClientRect().left - r.getBoundingClientRect().right; })).toBeLessThan(6);
+  await goOn(page); await page.locator('.cta').click();
+  await expect(page.locator('.host .show-pics .art')).toBeVisible(); await expect(page.locator('.egg-tray')).toHaveCount(0);
+});

@@ -35,12 +35,7 @@ Chép `subject.json` của môn gần nhất rồi đổi. `uiLanguage` là `vi`
 Thêm kỹ năng cho môn đang có: thêm một dòng vào `skills`, không đổi mã đang dùng. Ví dụ Toán lớp 2 cần `math-add-100`.
 
 ## Tiếng Việt
-**Tiền tiểu học: học vần** (người dùng yêu cầu ngày 29/12/2026): học vần → từ có vần đó → cặp từ → câu → đoạn ngắn nếu đủ từ. Website không đọc đánh vần, bé tự đánh vần; máy chỉ đọc vần và cả từ.
-- Trình tự các vần do người dùng đưa, ghi vào `reading.rhymes.order` trong `vietnamese/pre-primary/program.json`, đúng thứ tự, không dấu thanh. `reading.rhymes.known` là vần bé biết sẵn. Chưa có trình tự thì hỏi người dùng, không tự đặt.
-- Từ bài học vần đầu tiên trở đi, mọi chữ bé phải tự đọc (từ, cặp từ, câu, lựa chọn, mảnh ghép, tên trong tranh khởi động) chỉ gồm vần đã học hoặc biết sẵn. Lệnh kiểm tra báo từng tiếng vi phạm. Lời hướng dẫn, câu hỏi, gợi ý và lời khen thì máy đọc, nên không bị ràng buộc.
-- Mỗi bài 1–3 vần, và dùng lại vần của các bài trước trong cặp từ và câu. Vần dễ lẫn (ao/âu, an/ang) nên đi cùng nhau trong câu hỏi.
-- Bài ôn không cần thẻ vần, chỉ cần từ và câu gồm vần đã học.
-- Bài để xem cách trình bày: bài học vần mới nhất trong `library/`; chưa có thì `git show 2c9c8c8:library/vietnamese/pre-primary/vi-pre-ao/lesson.json`.
+**Tiền tiểu học: học vần**, dùng skill [create-vi-pre-lesson](../../create-vi-pre-lesson/SKILL.md), không soạn bằng skill này. Trình tự vần nằm ở `reading.rhymes.order` trong `vietnamese/pre-primary/program.json`, không dấu thanh; `reading.rhymes.known` là vần bé biết sẵn. Trình tự do người dùng đưa, không tự đặt.
 
 **Lớp 1** (người dùng đã duyệt, ngắn hơn chương trình của Bộ): đọc trơn từ → câu → đoạn → hiểu, không có phần học vần. Giới hạn của cả hai chương trình do lệnh `lesson:kit` in ra.
 

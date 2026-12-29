@@ -16,7 +16,7 @@ TypeScript, React + Vite (file tĩnh), Hono trên Cloudflare Workers, D1, Zod. K
 | `apps/web` | Giao diện. `src/art` là bộ hình SVG dùng chung |
 | `apps/api` | Server, đăng nhập, phân quyền. `migrations` là database |
 | `packages/content` | Schema bài học và luật kiểm tra bài |
-| `library` | Bài học, nguồn gốc duy nhất. Soạn hay sửa bài: dùng skill `create-lesson` |
+| `library` | Bài học, nguồn gốc duy nhất. Soạn hay sửa bài: dùng skill `create-lesson`; Tiếng Việt tiền tiểu học dùng `create-vi-pre-lesson` |
 | `scripts` | Lệnh chạy trên máy |
 | `tests` | Test server và test bấm thử (`tests/e2e`). Test của website dùng bộ bài cố định `tests/library`, không dùng `library` |
 | `prototype` | Bản mẫu đã duyệt, chỉ để đối chiếu giao diện, không sửa |
@@ -29,6 +29,7 @@ PowerShell trên máy này chặn `npm`, nên gõ `npm.cmd`. Trong Git Bash gõ 
 | Chạy trên máy | `npm.cmd run dev`, mở http://localhost:8787 |
 | Gia đình mẫu để đăng nhập thử | `npm.cmd run demo` (in mật khẩu một lần) |
 | Đọc file Word, Excel, PowerPoint; lấy thông tin để soạn bài | `npm.cmd run lesson:read -- <file>`, `npm.cmd run lesson:kit -- <môn> <chương trình> <số bài>` |
+| Lọc từ theo vần; xem hình vẽ; xem các màn của một bài đã chơi thử | `npm.cmd run lesson:words -- "<các vần>" "<từ>"`, `npm.cmd run lesson:art -- <tên hình>`, `npm.cmd run lesson:look -- <mã bài>` |
 | Kiểm tra bài, đưa bài vào database trên máy | `npm.cmd run library:validate`, `npm.cmd run library:sync` |
 | Lint, kiểm tra kiểu | `npm.cmd run lint`, `npm.cmd run typecheck` |
 | Test phần vừa sửa | `npm.cmd test -- <tên file>` |

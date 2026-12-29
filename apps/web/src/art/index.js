@@ -2,4 +2,5 @@
 import './cast.js';
 import './things.js';
 import './scenes.js';
+import './spelling.js';
 export { Art, Pen, road } from './art.js';

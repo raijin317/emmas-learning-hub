@@ -7,7 +7,7 @@ const t = (text: string, speech?: string) => ({ text, ...speech ? { speech } : {
 
 /** Teaches "ao" and "âu"; before that only rhymes of one letter are known. */
 export const RHYME_STOPS: Stop[] = [
-  { id: 's1', kind: 'warm-up', title: 'Nhìn tranh', icon: 'lens', activities: [{ id: 'look', type: 'picture-explore', instruction: t('Con chạm vào các chỗ sáng nhé.'), scene: 'lake', spots: [{ word: 'bà', x: 22, y: 44 }, { word: 'cá', x: 61, y: 61 }] }] },
+  { id: 's1', kind: 'warm-up', title: 'Nhìn tranh', icon: 'lens', activities: [{ id: 'look', type: 'picture-explore', instruction: t('Con chạm vào các chỗ sáng nhé.'), scene: 'lake', praise: 'Lát nữa mình gặp con trâu và quả táo.', spots: [{ word: 'bà', x: 22, y: 44 }, { word: 'cá', x: 61, y: 61 }] }] },
   { id: 's2', kind: 'learn', title: 'Học vần', icon: 'book', activities: [{ id: 'rhymes', type: 'rhyme-cards', instruction: t('Con nghe vần, rồi tự đánh vần nhé.'), praise: 'Con đã học xong hai vần!', rhymes: [
     { text: 'ao', words: [{ text: 'táo', image: 'apple' }, { text: 'sao', image: 'star' }] },
     { text: 'âu', words: [{ text: 'trâu', image: 'buffalo' }, { text: 'gấu', image: 'teddy' }, { text: 'dâu', image: 'strawberry' }] }] }] },

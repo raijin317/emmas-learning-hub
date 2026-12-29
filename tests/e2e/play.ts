@@ -89,15 +89,15 @@ const good = (page: Page) => expect(page.locator('.feedback.good')).toBeVisible(
 const hinted = (page: Page) => expect(page.locator('.feedback.hint')).toBeVisible();
 
 /** Does the task on the screen. wrong: makes a mistake first, wherever a mistake is possible. */
-export async function solve(page: Page, { activity: a, item }: Step, wrong = false) {
-  const host = page.locator('.host');
+export async function solve(page: Page, { activity: a, item }: Step, wrong = false, card?: (n: number) => Promise<void>) {
+  const host = page.locator('.host'), leaf = async (count: number, next: string) => { for (let i = 1; i <= count; i++) { await host.locator(next).click(); if (i < count) await card?.(i + 1); } }; // card: every card between the first and the last
   switch (a.type) {
     case 'tap-count': for (let i = 0; i < a.count; i++) await host.locator('button:enabled').first().click(); break;
     case 'merge-groups': await host.locator('.toy').click(); await expect(host.locator('.equation')).toContainText(String(a.a + a.b)); await expect(host.locator('.pile.sum')).toBeVisible(); break;
     case 'number-line': for (let i = 0; i < a.by; i++) await host.locator('.toy').click(); break;
     case 'picture-explore': for (let i = 0; i < a.spots.length; i++) await host.locator('.spot').nth(i).click(); break;
-    case 'word-cards': for (let i = 1; i < a.words.length; i++) await host.locator('.next').click(); break;
-    case 'rhyme-cards': for (let i = 1; i <= a.rhymes[item]!.words.length; i++) await host.locator('.next').click(); break; // hearing the words is not a condition
+    case 'word-cards': await leaf(a.words.length - 1, '.next'); break;
+    case 'rhyme-cards': await leaf(a.rhymes[item]!.words.length, '.next'); break; // hearing the words is not a condition
     case 'build-word': {
       const q = a.items[item]!, p = partsFor(q.word, q.rhymes)!;
       for (const [part, right, tiles] of [['onset', p.onset, q.onsets], ['rhyme', p.rhyme, q.rhymes], ['tone', p.tone, q.tones]] as const) {
@@ -108,7 +108,7 @@ export async function solve(page: Page, { activity: a, item }: Step, wrong = fal
       }
       await expect(host.locator('.built')).toHaveText(q.word); break;
     }
-    case 'sentence-cards': for (let i = 1; i < a.sentences.length; i++) await host.locator('.more').click(); break;
+    case 'sentence-cards': await leaf(a.sentences.length - 1, '.more'); break;
     case 'passage': break; // nothing has to be finished
     case 'choose': case 'listen-choose': {
       const q = a.items[item]!, right = q.options.findIndex(o => o.id === q.answer);
@@ -208,7 +208,7 @@ export async function playStop(page: Page, lesson: Lesson, index: number, { wron
   for (const [i, step] of steps.entries()) {
     await expect(page.locator(`.player.k-${LOOK[stop.kind]}`).getByRole('heading', { level: 1 })).toHaveText(step.ask);
     await look?.(`${index + 1}${'abcdefgh'[i]}-start`);
-    await solve(page, step, wrong);
+    await solve(page, step, wrong, look && (n => look(`${index + 1}${'abcdefgh'[i]}-card${n}`)));
     await look?.(`${index + 1}${'abcdefgh'[i]}-done`);
     await goOn(page);
   }

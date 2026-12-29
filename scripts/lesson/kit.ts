@@ -31,7 +31,7 @@ export function kit(library: Library, subjectId: string, programId: string, coun
 
   const mine = library.lessons.flatMap(l => (l.lesson?.subject === subjectId && l.lesson.program === programId ? [{ ...l, lesson: l.lesson }] : [])).sort((a, b) => a.lesson.order - b.lesson.order);
   add('BÀI ĐÃ CÓ trong chương trình này', ...(mine.length ? mine.map(l => `${l.lesson.order}. ${l.id}: ${l.lesson.title} (${l.lesson.skillTags.join(', ')})${l.issues.length ? ' [chưa đạt]' : ''}`) : ['chưa có bài nào']));
-  add('SỐ THỨ TỰ còn trống', freeOrders(mine.map(l => l.lesson.order), count + 2).join(', '));
+  const free = freeOrders(mine.map(l => l.lesson.order), count + 2); add('SỐ THỨ TỰ còn trống', free.join(', '));
   if (program?.reading) add('TỪ BÉ ĐÃ HỌC, theo thứ tự bài', ...(mine.length ? mine.map(l => `sau bài ${l.lesson.order}: ${taught(l.lesson).join(', ')}`) : ['chưa có từ nào']));
   const rhymes = program?.reading?.rhymes, learnt = [...new Set(mine.flatMap(l => (l.issues.length ? [] : rhymesOf(l.lesson))))];
   if (rhymes) add('HỌC VẦN', `biết sẵn: ${rhymes.known.join(', ')}`, `đã học: ${mine.filter(l => !l.issues.length && rhymesOf(l.lesson).length).map(l => `${rhymesOf(l.lesson).join(', ')} (bài ${l.lesson.order})`).join('; ') || 'chưa có vần nào'}`,
@@ -40,7 +40,7 @@ export function kit(library: Library, subjectId: string, programId: string, coun
   add('BỘ BÀI đã có', ...(library.sets.length ? library.sets.map(s => `${s.id}: ${s.name} (${s.createdAt})`) : ['chưa có']));
   const road = roads(program ? structureOf(subject, program) : subject.structure ?? DEFAULT_STRUCTURE)[0]!, before = mine.map(l => exercisesOf(l.lesson)), take = practicesFor(road);
   const practices = draw(rhymes ? RHYME_PRACTICES : PRACTICES, take, count, before, random), games = road.includes('game') ? draw(subject.games ?? GAMES, 2, count, before, random) : null;
-  add('DẠNG BÀI đã bốc thăm, mỗi bài 4–5 loại, ưu tiên loại lâu chưa dùng', ...practices.map((p, i) => `bài ${i + 1}: luyện tập ${p.slice(0, take).join(', ')}${games ? `; game ${games[i]!.slice(0, 2).join(' và ')}` : ''} (dự phòng: ${[...p.slice(take, take + 1), ...games ? [games[i]![2]!] : []].join(', ')})`));
+  add('DẠNG BÀI đã bốc thăm, mỗi bài 4–5 loại, ưu tiên loại lâu chưa dùng', ...practices.map((p, i) => `bài số ${free[i]}: luyện tập ${p.slice(0, take).join(', ')}${games ? `; game ${games[i]!.slice(0, 2).join(' và ')}` : ''} (dự phòng: ${[...p.slice(take, take + 1), ...games ? [games[i]![2]!] : []].join(', ')})`));
 
   const covers = new Set(library.lessons.map(l => l.lesson?.cover));
   add('ẢNH BÌA', `chưa dùng: ${Art.covers.filter(c => !covers.has(c)).join(', ') || 'không còn'}`, `đã dùng: ${Art.covers.filter(c => covers.has(c)).join(', ')}`);

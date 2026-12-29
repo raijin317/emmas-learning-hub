@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-02",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 2,
+  "status": "published",
+  "title": "Bài 2: ua, ưa",
+  "description": "Học vần ua và vần ưa quanh bức tranh \"Mưa ở hồ\": nghe tên con vật, ghép tiếng, phân biệt dưa, dừa, dứa, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-crab",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần ua và vần ưa; tự đánh vần được từ có hai vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 2, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Mưa ở hồ",
+      "icon": "raincloud",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần ua và vần ưa. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "rainlake",
+          "praise": "Con tìm đủ rồi! Cua, rùa có vần ua. Mưa, ngựa, dưa, dừa có vần ưa.",
+          "spots": [
+            {"word": "cua", "x": 44, "y": 76},
+            {"word": "rùa", "x": 23, "y": 74},
+            {"word": "mưa", "x": 56, "y": 15},
+            {"word": "ngựa", "x": 86, "y": 80},
+            {"word": "dưa", "x": 66, "y": 67},
+            {"word": "dừa", "x": 14, "y": 35}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ua và vần ưa!",
+          "rhymes": [
+            {
+              "text": "ua",
+              "words": [{"text": "cua", "image": "crab"}, {"text": "rùa", "image": "turtle"}, {"text": "đũa", "image": "chopsticks"}, {"text": "cà chua", "image": "tomato"}]
+            },
+            {
+              "text": "ưa",
+              "words": [{"text": "ngựa", "image": "horse"}, {"text": "dưa", "image": "watermelon"}, {"text": "dừa", "image": "coconut"}, {"text": "dứa", "image": "pineapple"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép tiếng, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "cua",
+              "image": "crab",
+              "onsets": ["ch", "c"],
+              "rhymes": ["ưa", "ua"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: cua."],
+              "praise": "Con ghép được tiếng cua rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "rùa",
+              "image": "turtle",
+              "onsets": ["r", "d"],
+              "rhymes": ["ua", "ưa"],
+              "tones": ["sắc", "huyền"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: rùa."],
+              "praise": "Con ghép được tiếng rùa rồi!"
+            },
+            {
+              "id": "build-3",
+              "skill": "vi-rhyme",
+              "word": "ngựa",
+              "image": "horse",
+              "onsets": ["n", "ng"],
+              "rhymes": ["ua", "ưa"],
+              "tones": ["huyền", "nặng"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: ngựa."],
+              "praise": "Con ghép được tiếng ngựa rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Ba từ này chỉ khác nhau ở dấu thanh. Con nhìn kỹ dấu rồi nối nhé."],
+          "praise": "Con phân biệt được dưa, dừa và dứa rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "dưa"}, "b": {"text": "hình quả dưa", "image": "watermelon"}, "praise": "Đúng rồi, dưa!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "dừa"}, "b": {"text": "hình quả dừa", "image": "coconut"}, "praise": "Đúng rồi, dừa!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "dứa"}, "b": {"text": "hình quả dứa", "image": "pineapple"}, "praise": "Đúng rồi, dứa!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "mưa to", "images": ["heavyrain"]},
+            {"text": "đĩa cà chua", "images": ["tomatoplate"]},
+            {"text": "Mưa to, bé có ô.", "images": ["rainkid"]},
+            {"text": "Rùa và cua đùa ở hồ.", "images": ["playmates"]},
+            {"text": "Ngựa chở dưa về nhà.", "images": ["wagon"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo vần, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ mưa nhé."},
+              "before": "m",
+              "after": "",
+              "pieces": ["ua", "ưa", "ía"],
+              "answer": "ưa",
+              "image": "heavyrain",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần ưa."],
+              "praise": "Con ghép được từ mưa rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-word",
+              "before": "Bà",
+              "after": "dứa ở chợ.",
+              "pieces": ["mưa", "mua", "múa"],
+              "answer": "mua",
+              "image": "pineapplestall",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Bà trả tiền rồi mang dứa về nhà."],
+              "praise": "Bà mua dứa ở chợ. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Cua bò ra hồ."},
+              "pieces": ["Cua", "bò", "ra", "hồ"],
+              "images": ["crab"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Cua."],
+              "praise": "Cua bò ra hồ. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Mưa ở hồ",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "rainlake",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Mưa to quá!", "Cua và rùa đùa ở hồ.", "Ngựa chở dưa về nhà."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Hôm đó trời thế nào?"},
+              "options": [
+                {"id": "a", "images": ["sun"], "label": "Hình 1"},
+                {"id": "b", "images": ["moon"], "label": "Hình 2"},
+                {"id": "c", "images": ["heavyrain"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Mưa to quá!",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, hôm đó mưa to!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Ai đùa ở hồ?"},
+              "options": [
+                {"id": "a", "images": ["crab", "turtle"], "label": "Hình 1"},
+                {"id": "b", "images": ["hen", "duck"], "label": "Hình 2"},
+                {"id": "c", "images": ["cow", "pig"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Cua và rùa đùa ở hồ.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, cua và rùa đùa ở hồ!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Ngựa chở gì về nhà?"},
+              "options": [
+                {"id": "a", "images": ["coconut"], "label": "Hình 1"},
+                {"id": "b", "images": ["watermelon"], "label": "Hình 2"},
+                {"id": "c", "images": ["pineapple"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Ngựa chở dưa về nhà.",
+              "hints": ["Con đọc lại câu cuối cùng, nhìn kỹ dấu thanh nhé."],
+              "praise": "Đúng rồi, ngựa chở dưa về nhà!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của cua",
+          "cast": ["crab", "turtle", "horse"]
+        }
+      ]
+    }
+  ]
+}

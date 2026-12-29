@@ -276,3 +276,45 @@ Cập nhật: 2026-12-29 21:14
 - Test không còn dựa vào các bài đã xóa. Test "thư viện sạch" trước đòi ít nhất 3 bài, nay đòi đọc đủ mọi file bài đang có. Bốn bài trong `tests/library` chỉ dùng cho test, không hiện trên website.
 - Đã kiểm tra: `npm run check` đạt 1 lần, 717 test và 148 test bấm thử (ít hơn trước vì không còn 15 bài để chơi thử). Đã xem trang của bé, trang chủ, thư viện và báo cáo khi thư viện trống.
 - Kết quả học bài cũ của gia đình mẫu vẫn còn trong báo cáo.
+
+## "Đánh vần - tập 2", 5 bài đầu (2026-12-29), đã xóa theo yêu cầu
+- Ghi trình tự 45 bài vào chương trình Tiền tiểu học. Soạn Bài 1 đến 5: ia oa; ua ưa; ai oi ôi; ơi ui ưi; ay ây uy. Từ, câu và bài tập do Raijin tự viết.
+- Đã kiểm tra: `library:validate` đạt 5/5; chơi thử tự động hết bài ở màn điện thoại và máy tính, 10/10 lượt; 139 test liên quan đến bài học đạt. Đã xem ảnh màn điện thoại của mọi chặng.
+- Đã sửa sau khi xem ảnh: câu xếp chữ 5 mảnh bị che, rút còn 4 mảnh; bông hoa ở mép tranh Bài 3 bị cắt, bỏ khỏi phần khởi động.
+- Chưa kiểm tra: giọng đọc thật.
+
+### Sửa theo góp ý sau khi người dùng chạy thử (2026-12-29)
+- Khởi động của cả 5 bài nay dẫn vào vần sẽ học. Bài 1, 3, 5: nghe từ rồi tìm hình. Bài 2, 4: câu đố bằng hình. Mỗi bài 3 câu, đủ mọi vần của bài. Lệnh kiểm tra bài có luật mới: khởi động thiếu từ chứa vần sẽ học thì bài không đạt.
+- Trang chủ của bé trước đây dồn bài đã học xong lên đầu và đánh số lại. Nay mỗi bài đứng yên một chỗ, giữ nguyên số, bé chọn bài nào trước cũng được. "Học ở đây" chỉ gợi ý: bài đang học dở, không có thì bài sau bài vừa học xong. Đoạn đường chỉ đổi màu vàng sau bài đã học xong.
+- Đã kiểm tra: `npm run check` đạt 1 lần, 739 test và 159 test bấm thử. Đã xem ảnh màn điện thoại của phần khởi động cả 5 bài, và trang chủ khi bé học Bài 3 trước.
+
+## "Đánh vần - tập 2", làm lại Bài 1 và Bài 2 (2026-12-29), người dùng đã nghiệm thu
+- Theo yêu cầu của người dùng, đã xóa cả 5 bài trên và gỡ khỏi website trên máy. Kết quả học cũ vẫn còn trong báo cáo.
+- Soạn mới hai bài, mỗi bài xoay quanh một cảnh. Cảnh mở đầu bài (bé chạm để nghe tên vật) và quay lại ở đoạn đọc 3 câu cuối bài, có 3 câu hỏi hiểu bài bằng hình.
+  - Bài 1 (ia, oa) "Ở nhà bà": nghe chọn từ, tìm vần, kéo thả, xếp câu.
+  - Bài 2 (ua, ưa) "Mưa ở hồ": ghép tiếng, nối từ với hình, kéo thả, xếp câu.
+- Vẽ mới 26 hình, 2 cảnh, 2 ảnh bìa trong `apps/web/src/art/spelling.js`. Mỗi từ và mỗi câu có hình đúng nội dung của nó.
+- Đổi trên website: tên trong tranh khởi động được tô vần; màn kéo thả hiện được một tranh; trên điện thoại 5 thẻ vần nằm trên một hàng; từ ngắn như "chìa khóa" không ngắt dòng; dấu câu đứng sát chữ.
+- Đổi luật kiểm tra bài: tên trong tranh khởi động được chứa vần của chính bài đó, vì bé nghe tên trước rồi chữ mới hiện. Test cũ cấm điều này, nay sửa theo yêu cầu mới về khởi động. Vần của bài sau vẫn bị chặn.
+- Đã kiểm tra: `npm run check` đạt 1 lần, 732 test và 154 test bấm thử (ít hơn trước vì thư viện bớt 3 bài). Hai bài chơi thử hết ở màn điện thoại và máy tính. Đã xem ảnh màn điện thoại của mọi chặng và vài màn máy tính.
+- Chưa kiểm tra: giọng đọc thật; iPad, iPhone, Android thật.
+
+## Skill soạn bài Tiếng Việt tiền tiểu học (2026-12-29)
+- Theo yêu cầu của người dùng, tạo skill `create-vi-pre-lesson` bằng skill-creator, lấy Bài 1 và Bài 2 đã duyệt làm chuẩn. Gồm: quy trình 7 bước, khung 8 chặng và câu mẫu (`writing.md`), cách vẽ hình và cảnh (`drawing.md`), mục lục 45 bài kèm từ cho các vần khó (`book-2.md`).
+- Skill `create-lesson` cũ nay chỉ lo Toán, Tiếng Anh, Tiếng Việt lớp 1 trở lên; gặp bài học vần thì chuyển sang skill mới.
+- Ba lệnh mới: `lesson:words` lọc từ theo vần, `lesson:art` xem hình và cảnh có kẻ phần trăm, `lesson:look` ghép ảnh các màn của một bài.
+- Vài nét vẽ dùng chung chuyển sang `art.js` để file hình sau dùng lại. Đã so từng hình trước và sau khi chuyển: giống hệt.
+- Chạy thử: một agent chưa biết gì về project soạn Bài 3 (ai, oi, ôi) theo skill, trong bản sao ở thư mục tạm, hết khoảng 11 phút. Bài đạt kiểm tra ngay lần đầu, vẽ 14 hình và 1 cảnh, sửa 2 vòng sau khi xem ảnh. Bài thử không nằm trong thư viện.
+- Sửa skill theo kết quả thử: khoảng cách giữa các chỗ chạm trong cảnh, bảng thời lượng theo số vần, cách chia dạng bài vào hai chặng, bảng bút vẽ, khung file hình chạy được. Lệnh chơi thử nay chụp mọi thẻ, không chỉ thẻ đầu và thẻ cuối.
+- Đã kiểm tra: `npm run check` đạt 1 lần, 737 test và 154 test bấm thử. Có test giữ cho mục lục, từ gợi ý, đường dẫn, tên lệnh và khung file hình trong skill luôn đúng với project.
+- Chưa thử: bài 4 vần, bài ôn tập, và sửa bài theo góp ý bằng skill này.
+
+## "Đánh vần - tập 2", Bài 3, 4, 5 (2026-12-30), chờ nghiệm thu
+- Soạn bằng skill `create-vi-pre-lesson`, mỗi bài một cảnh riêng, đúng các dạng bài tập đã bốc:
+  - Bài 3 (ai, oi, ôi) "Ở đồi cỏ": nghe chọn từ, ghép tiếng, nối từ với hình, kéo từ. Phần lớn lấy từ bản thử của skill, đã xem lại và sửa một câu hỏi.
+  - Bài 4 (ơi, ui, ưi) "Thư cho dơi": nghe chọn từ, tìm vần, nối từ với hình, xếp câu.
+  - Bài 5 (ay, ây, uy) "Ở lũy tre": ghép tiếng, tìm vần, kéo thả, xếp câu.
+- Vẽ mới 53 hình, 3 cảnh, 3 ảnh bìa trong `spelling.js`. Hàm vẽ người trong `cast.js` nay nhận thêm tư thế tay, mắt nhắm và mũ. Đã so mã băm: mọi hình cũ giữ nguyên, trừ gà mái (`hen`) được nới khung vì đuôi bị cắt mép.
+- Lỗi bắt được khi nhìn từng màn, đã sửa: câu xếp chữ có mảnh dài bị thanh nút che trên điện thoại; mặt dơi quá nhỏ ở câu hỏi vui, buồn; tên chặng dài bị ngắt dòng.
+- Đã kiểm tra: `npm run check` đạt 1 lần trong bản sao ở thư mục tạm (vì website đang mở), 746 test và 160 test bấm thử. Ba bài chơi thử hết ở màn điện thoại và máy tính, đã xem ảnh từng màn. `library:sync` đã thêm 3 bài vào database trên máy; bản dựng mới của website có đủ hình.
+- Chưa kiểm tra: giọng đọc thật; iPad, iPhone, Android thật.

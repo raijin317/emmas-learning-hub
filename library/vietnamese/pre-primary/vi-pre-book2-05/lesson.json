@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-05",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 5,
+  "status": "published",
+  "title": "Bài 5: ay, ây, uy",
+  "description": "Học vần ay, vần ây và vần uy quanh bức tranh \"Ở lũy tre\": nghe tên vật trong tranh, ghép tiếng, tìm vần, kéo từ vào câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-plane",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần ay, vần ây và vần uy; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 5, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Ở lũy tre",
+      "icon": "plane",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần ay, vần ây và vần uy. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "sewyard",
+          "praise": "Con tìm đủ rồi! Máy bay, váy có vần ay. Mây, dây có vần ây. Khuy, lũy tre có vần uy.",
+          "spots": [
+            {"word": "máy bay", "x": 20, "y": 17},
+            {"word": "váy", "x": 44, "y": 48},
+            {"word": "mây", "x": 52, "y": 14},
+            {"word": "nhảy dây", "x": 72, "y": 70},
+            {"word": "khuy", "x": 17, "y": 69},
+            {"word": "lũy tre", "x": 84, "y": 32}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ay, vần ây và vần uy!",
+          "rhymes": [
+            {
+              "text": "ay",
+              "words": [{"text": "máy bay", "image": "plane"}, {"text": "váy", "image": "dress"}, {"text": "tay", "image": "hand"}]
+            },
+            {
+              "text": "ây",
+              "words": [{"text": "mây", "image": "cloudsmile"}, {"text": "cây", "image": "tree"}, {"text": "dây", "image": "rope"}]
+            },
+            {
+              "text": "uy",
+              "words": [{"text": "khuy", "image": "button"}, {"text": "lũy tre", "image": "hedge"}, {"text": "thủy thủ", "image": "sailor"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép và tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "cây",
+              "image": "tree",
+              "onsets": ["c", "t"],
+              "rhymes": ["ay", "ây"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: cây."],
+              "praise": "Con ghép được tiếng cây rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "váy",
+              "image": "dress",
+              "onsets": ["b", "v"],
+              "rhymes": ["ây", "uy", "ay"],
+              "tones": ["sắc", "huyền"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: váy."],
+              "praise": "Con ghép được tiếng váy rồi!"
+            }
+          ]
+        },
+        {
+          "id": "pick",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "pick-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần uy?"},
+              "options": [{"id": "a", "text": "khay"}, {"id": "b", "text": "khuy"}, {"id": "c", "text": "khỉ"}],
+              "answer": "b",
+              "reveal": "button",
+              "hints": ["Vần uy có chữ u đứng trước chữ y. Con tìm trong từng từ nhé.", "Vật này nhỏ và tròn, đính ở trên váy."],
+              "praise": "Đúng rồi, khuy có vần uy!"
+            },
+            {
+              "id": "pick-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ây?"},
+              "options": [{"id": "a", "text": "mây"}, {"id": "b", "text": "máy"}, {"id": "c", "text": "mũi"}],
+              "answer": "a",
+              "reveal": "cloudsmile",
+              "hints": ["Vần ây có chữ â đứng trước chữ y. Con nhìn kỹ dấu mũ của chữ â nhé.", "Vật này trôi ở trên trời."],
+              "praise": "Đúng rồi, mây có vần ây!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "cây dừa", "images": ["palmtree"]},
+            {"text": "gà gáy", "images": ["cock"]},
+            {"text": "Máy bay bay qua mây.", "images": ["planecloud"]},
+            {"text": "Thủy thủ vẫy tay.", "images": ["ship"]},
+            {"text": "Mẹ đậy nồi xôi.", "images": ["coverpot"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo vần, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ lũy tre nhé."},
+              "before": "l",
+              "after": "tre",
+              "pieces": ["ấy", "ại", "ũy"],
+              "answer": "ũy",
+              "image": "hedge",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần uy."],
+              "praise": "Con ghép được từ lũy tre rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-word",
+              "before": "Bé gái nhảy",
+              "after": ".",
+              "pieces": ["dây", "mây", "khuy"],
+              "answer": "dây",
+              "image": "skipgirl",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Bé cầm hai đầu của vật này rồi nhảy qua."],
+              "praise": "Bé gái nhảy dây. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Cò bay về tổ."},
+              "pieces": ["Cò", "bay", "về", "tổ"],
+              "images": ["nesthome"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Cò."],
+              "praise": "Cò bay về tổ. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Ở lũy tre",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "sewyard",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Bà may váy cho bé.", "Váy có hai khuy đỏ.", "Bé nhảy dây ở lũy tre."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Ai may váy cho bé?"},
+              "options": [
+                {"id": "a", "images": ["grandma"], "label": "Hình 1"},
+                {"id": "b", "images": ["mum"], "label": "Hình 2"},
+                {"id": "c", "images": ["dad"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Bà may váy cho bé.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, bà may váy cho bé!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Váy có mấy khuy đỏ?"},
+              "options": [
+                {"id": "a", "images": ["dressthree"], "label": "Hình 1"},
+                {"id": "b", "images": ["dressone"], "label": "Hình 2"},
+                {"id": "c", "images": ["dress"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Váy có hai khuy đỏ.",
+              "hints": ["Con đọc lại câu thứ hai, rồi đếm khuy ở từng váy nhé."],
+              "praise": "Đúng rồi, váy có hai khuy đỏ!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé làm gì ở lũy tre?"},
+              "options": [
+                {"id": "a", "images": ["ballgirl"], "label": "Hình 1"},
+                {"id": "b", "images": ["skipgirl"], "label": "Hình 2"},
+                {"id": "c", "images": ["sniffgirl"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Bé nhảy dây ở lũy tre.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, bé nhảy dây ở lũy tre!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của mây",
+          "cast": ["sewgran", "plane", "skipgirl"]
+        }
+      ]
+    }
+  ]
+}

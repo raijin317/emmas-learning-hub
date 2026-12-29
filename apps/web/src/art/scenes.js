@@ -2,8 +2,7 @@
 import { Art, Pen } from './art.js';
 
 (() => {
-  const { P, LN, C, O, R, A, at } = Pen, put = Art.put;
-  const who = (name, inner) => `<g data-who="${name}">${inner}</g>`;
+  const { P, LN, C, O, R, A, at, who } = Pen, put = Art.put;
   const ground = (w, h, y, far, near) => P(`M0 ${y}Q${w * .25} ${y - 34} ${w * .5} ${y - 6}T${w} ${y - 14}V${h}H0z`, far) + P(`M0 ${y + 24}Q${w * .3} ${y - 6} ${w * .62} ${y + 18}T${w} ${y + 10}V${h}H0z`, near);
   const sky = (w, h, c) => `<path d="M0 0h${w}v${h}H0z" fill="${c}"/>`;
   const waves = (y, w, c = '#fff') => A('drift', LN(Array.from({ length: Math.ceil(w / 150) }, (_, i) => `M${i * 150 + 14} ${y + (i % 2) * 12}q13-9 26 0t26 0`).join(''), c, 4));
@@ -26,6 +25,11 @@ import { Art, Pen } from './art.js';
     'vi-g1-dinner': () => sky(160, 160, GOLD) + P('M0 112h160v50H0z', '#E8B47A') + LN('M0 114h160', '#C98A4B', 4) + put('ricebowl', 24, 32, 1),
     'vi-g1-kite': land(DAY, FAR, NEAR, () => put('cloud', 90, 22, .5) + put('kite', 28, 18, .94)),
     'vi-pre-tet': land(DAWN, '#FFD3E0', '#FFC1D3', () => put('mai', 20, 26, 1)),
+    'vi-pre-vase': () => sky(160, 160, GOLD) + P('M0 118h160v44H0z', '#FFFDF6') + LN('M0 119h160', '#FF9FBB', 6) + put('vase', 20, 24, .74) + put('caneplate', 78, 92, .48),
+    'vi-pre-crab': water('#DCE8F5', '#8FD6F2', () => put('heavyrain', 44, 6, .5) + waves(136, 160) + put('crab', 24, 66, .78)),
+    'vi-pre-elephant': land(DAY, FAR, NEAR, () => put('elephantpick', 24, 24, .8)),
+    'vi-pre-bat': land('#E6E0FD', FAR, NEAR, () => put('batletter', 10, 32, .8)),
+    'vi-pre-plane': () => sky(160, 160, DAY) + put('cloud', 96, 14, .48) + put('cloud', -6, 32, .4) + A('bob', put('plane', 14, 44, .78)) + put('cloud', 22, 102, .78),
     'en-g1-farm': land(DAY, FAR, NEAR, () => put('barn', 78, 36, .44) + put('cow', 24, 52, .82)),
     'en-g1-toys': land(GOLD, '#FFDDB8', '#FFCE9E', () => put('teddy', 30, 26, .96)),
     'en-g1-colours': land('#F1EBFE', '#D9CCF8', '#C6B4F1', () => put('palette', 22, 32, .98))

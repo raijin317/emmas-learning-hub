@@ -1,5 +1,15 @@
 {
   "id": "pre-primary", "names": { "vi": "Tiền tiểu học", "en": "Pre-primary" }, "order": 1, "ages": [5, 6], "maxMinutes": 10,
   "reading": { "words": [5, 7], "wordSyllables": 2, "sentences": [1, 3], "syllables": [10, 30], "maxNewWords": 3, "questions": [2, 4], "pictureAnswers": true,
-    "rhymes": { "known": ["a", "e", "ê", "i", "y", "o", "ô", "ơ", "u", "ư"], "order": [] } }
+    "rhymes": { "known": ["a", "e", "ê", "i", "y", "o", "ô", "ơ", "u", "ư"], "order": [
+      "ia", "oa", "ua", "ưa", "ai", "oi", "ôi", "ơi", "ui", "ưi", "ay", "ây", "uy", "ao", "eo", "au",
+      "âu", "êu", "iu", "ưu", "an", "ăn", "ân", "on", "ôn", "ơn", "en", "ên", "in", "un", "am", "ăm",
+      "âm", "em", "êm", "im", "om", "ôm", "ơm", "um", "ac", "ăc", "âc", "oc", "ôc", "uc", "ưc", "at",
+      "ăt", "ât", "et", "êt", "ot", "ôt", "ơt", "it", "ut", "ưt", "ap", "ăp", "âp", "ep", "êp", "op",
+      "ôp", "ơp", "ip", "up", "ach", "êch", "ich", "anh", "ênh", "inh", "ang", "ăng", "âng", "ong", "ông", "ung",
+      "ưng", "uê", "oe", "iên", "iêng", "iêm", "iêc", "iêp", "iêt", "iêu", "ươc", "ươi", "ươn", "ươm", "ương", "ươp",
+      "ươt", "ươu", "uôc", "uôi", "uôn", "uông", "uôm", "uôt", "uân", "uâng", "uât", "oac", "oach", "oai", "oan", "oang",
+      "oanh", "oam", "oat", "oay", "uya", "uych", "uynh", "uyt", "uyu", "uyên", "uyêt", "oăc", "oăn", "oăng", "oăm", "oen",
+      "oet", "uêch", "oong"
+    ] } }
 }

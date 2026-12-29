@@ -5,6 +5,7 @@ import { Svg } from '../../Svg.tsx';
 import { inWords } from '../numbers.ts';
 import { greet, picture, replay } from '../parts.tsx';
 import { usePlay, type Of } from './play.ts';
+import { Marked, useRhymes } from './rhymes.tsx';
 
 /** A basket holds at most 10 things; more go into a second basket. */
 const baskets = (n: number, image: string) => (n > 10 ? Art.basketOf(10, image) + Art.basketOf(n - 10, image) : Art.basketOf(n, image));
@@ -69,7 +70,7 @@ export function NumberLine({ a }: { a: Of<'number-line'> }) {
 }
 
 export function PictureExplore({ a }: { a: Of<'picture-explore'> }) {
-  const play = usePlay(), { t } = play, [found, setFound] = useState<number[]>([]), stage = useRef<HTMLDivElement>(null);
+  const play = usePlay(), { t } = play, [found, setFound] = useState<number[]>([]), stage = useRef<HTMLDivElement>(null), rhymes = useRhymes();
   const tap = (i: number) => {
     const word = a.spots[i]!.word;
     greet(stage.current, word); void play.name(word);
@@ -79,7 +80,7 @@ export function PictureExplore({ a }: { a: Of<'picture-explore'> }) {
   };
   return (
     <>
-      <div className="stage find" ref={stage}><Svg draw={Art.scene(a.scene)} />{a.spots.map((s, i) => <button key={i} type="button" className={found.includes(i) ? 'spot on' : 'spot'} style={{ left: `${s.x}%`, top: `${s.y}%` }} aria-label={found.includes(i) ? s.word : t.find} onClick={() => tap(i)}><span>{s.word}</span></button>)}</div>
+      <div className="stage find" ref={stage}><Svg draw={Art.scene(a.scene)} />{a.spots.map((s, i) => <button key={i} type="button" className={found.includes(i) ? 'spot on' : 'spot'} style={{ left: `${s.x}%`, top: `${s.y}%` }} aria-label={found.includes(i) ? s.word : t.find} onClick={() => tap(i)}><span><Marked text={s.word} rhymes={rhymes} /></span></button>)}</div>
       <p className="count">{t.spots(a.spots.length - found.length)}</p>
     </>
   );

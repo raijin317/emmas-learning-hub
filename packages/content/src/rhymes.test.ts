@@ -60,11 +60,14 @@ const gap = (before: string, answer: string, after: string, pieces = [answer, '�
 describe('a rhyme lesson is refused when', () => {
   test.each<[string, (l: Loose) => void, RegExp]>([
     ['a word does not hold the rhyme', l => { act(l, 1).rhymes[0].words[0].text = 'tháo'; act(l, 1).rhymes[0].words[1].text = 'sâu'; }, /Từ "sâu" không có vần "ao"/],
+    ['the warm-up has nothing to do with the new rhymes', l => { delete act(l, 0).praise; }, /^stops\.0: Phần khởi động chưa có từ nào chứa vần sẽ học: ao, âu\./],
+    ['the warm-up only names a rhyme, or shows a picture whose English name looks like it', l => { act(l, 0).praise = 'Hôm nay học vần âu, có quả táo.'; act(l, 0).instruction.text = 'Con trâu ở đâu?'; }, /vần sẽ học: âu\./],
     ['a word needs a rhyme that comes later', l => { act(l, 1).rhymes[0].words[0].text = 'con sáo'; }, /rhymes\.0\.words\.0: "con sáo" có vần bé chưa học: on \(con\)/],
     ['a sentence needs a rhyme that comes later', l => { act(l, 3).sentences[1].text = 'Trâu và gấu ăn táo.'; }, /sentences\.1: .*ăn/],
     ['an answer needs a rhyme that comes later', l => { act(l, 2).items[0].options[0].text = 'eo'; }, /items\.0: "eo" có vần bé chưa học: eo/],
     ['a tile needs a rhyme that comes later', l => { act(l, 2, 1).items[0].rhymes[1] = 'au'; }, /có vần bé chưa học: au/],
-    ['a word in the picture needs a rhyme that comes later', l => { act(l, 0).spots[1].word = 'táo'; }, /^stops\.0\.activities\.0\.spots\.1: "táo" có vần bé chưa học: ao/],
+    ['a word in the picture needs a rhyme that comes later', l => { act(l, 0).spots[1].word = 'cam'; }, /^stops\.0\.activities\.0\.spots\.1: "cam" có vần bé chưa học: am/],
+    ['the warm-up lets the child read a new rhyme without help', l => { l.stops[0].activities.push({ id: 'cards', type: 'word-cards', instruction: { text: 'Con đọc nhé.' }, words: [{ text: 'táo', image: 'apple' }] }); }, /^stops\.0\.activities\.1\.words\.0: "táo" có vần bé chưa học: ao/],
     ['a piece of a sentence needs a rhyme that comes later', l => { act(l, 4).items[0].pieces[2] = 'cam'; }, /am \(cam\)/],
     ['a word with a new rhyme is put together from pieces', l => { act(l, 4).items[0].pieces = ['c', 'a', 'n']; }, /"can" có vần bé chưa học: an \(can\)/],
     ['a gap inside a word makes a new rhyme', l => { l.stops[4].activities.push(gap('c', 'a', 'n')); }, /items\.0: "can" có vần bé chưa học: an \(can\)/],
@@ -86,8 +89,9 @@ describe('a rhyme lesson is refused when', () => {
     ['sentences come before the rhymes', l => { const [a, b] = [l.stops[1].activities, l.stops[3].activities]; l.stops[1].activities = b; l.stops[3].activities = a; }, /^stops\.1\.activities\.0\.sentences\.0: .*âu \(dâu\)/],
   ])('%s', (_, damage, message) => { expect(messages(damage).join('\n')).toMatch(message); });
 
+  test('in the picture of the warm-up the voice names things with the rhymes of the lesson', () => { expect(messages(l => { act(l, 0).spots.push({ word: 'táo', x: 10, y: 10 }, { word: 'trâu', x: 80, y: 10 }); delete act(l, 0).praise; })).toEqual([]); });
   test('"quyển" can be built once "uyên" is learnt, with q in front', () => {
-    const uyen = (onsets: string[]) => (l: Loose) => { act(l, 1).rhymes.push({ text: 'uyên', words: [{ text: 'thuyền', image: 'boat' }, { text: 'quyển', image: 'book' }] }); act(l, 2, 1).items.push({ ...act(l, 2, 1).items[0], id: 'build-3', word: 'quyển', image: 'book', onsets, rhymes: ['uyên', 'ao'] }); };
+    const uyen = (onsets: string[]) => (l: Loose) => { act(l, 0).praise += ' Bà chèo thuyền.'; act(l, 1).rhymes.push({ text: 'uyên', words: [{ text: 'thuyền', image: 'boat' }, { text: 'quyển', image: 'book' }] }); act(l, 2, 1).items.push({ ...act(l, 2, 1).items[0], id: 'build-3', word: 'quyển', image: 'book', onsets, rhymes: ['uyên', 'ao'] }); };
     expect(messages(uyen(['q', 'c']))).toEqual([]); expect(messages(uyen(['qu', 'c'])).join()).toMatch(/Phần âm đầu thiếu "q" nên bé không ghép được "quyển"/);
   });
   test('a gap inside a word is fine when every word it can make has a rhyme the child knows', () => { expect(messages(l => { l.stops[4].activities.push(gap('tr', 'âu', 'to', ['âu', 'ao'])); })).toEqual([]); });

@@ -303,11 +303,16 @@ function checkRhymes(lesson: Lesson, limits: NonNullable<Program['reading']>, be
     const at = order.indexOf(r), skipped = order.slice(0, Math.max(0, at)).filter(x => !known.has(x) && !here.includes(x));
     if (at < 0) say('stops', `Vần "${r}" không có trong trình tự học vần của chương trình`); else if (skipped.length) say('stops', `Vần "${r}" học sớm quá, trước đó còn vần chưa học: ${skipped.join(', ')}`);
   }
+  /* The warm-up leads into the lesson: a word with every new rhyme is heard there. "vần ia" on its own is no word. */
+  const first = lesson.stops.findIndex(s => s.kind === 'warm-up'), heard = new Set(lesson.stops.filter(s => s.kind === 'warm-up').flatMap(s => s.activities.flatMap(a => [...texts({ ...a, instruction: null })].filter(([path]) => /(^|\.)(text|speech|word|praise)$/.test(path)).flatMap(([, text]) => syllables(text).filter(x => !here.includes(x)).flatMap(rhymeNames)))));
+  const unheard = here.filter(r => !known.has(r) && !heard.has(r)); if (first >= 0 && unheard.length) say(`stops.${first}`, `Phần khởi động chưa có từ nào chứa vần sẽ học: ${unheard.join(', ')}. Bé chưa đọc được vần này, nên cho bé nghe từ rồi tìm hình, hoặc giải câu đố bằng hình`);
   lesson.stops.forEach((stop, s) => stop.activities.forEach((a, k) => {
     if (a.type === 'rhyme-cards') for (const r of a.rhymes) known.add(r.text);
+    /* In the picture of the warm-up the voice names what the child touches, so those names may already hold the rhymes of this very lesson. */
+    const may = stop.kind === 'warm-up' && a.type === 'picture-explore' ? new Set([...known, ...here]) : known;
     for (const [where, text] of readingOf(a)) {
       /* A lone "tr" in front of a gap is no syllable yet. */
-      const bad = [...new Set(syllables(text).filter(x => !(ONSETS as readonly string[]).includes(x) && !/^\d+$/.test(x) && !rhymeNames(x).some(r => known.has(r))))];
+      const bad = [...new Set(syllables(text).filter(x => !(ONSETS as readonly string[]).includes(x) && !/^\d+$/.test(x) && !rhymeNames(x).some(r => may.has(r))))];
       if (bad.length) say(`stops.${s}.activities.${k}.${where}`, `"${text}" có vần bé chưa học: ${bad.map(x => { const r = rhymeNames(x)[0]; return r && r !== x ? `${r} (${x})` : x; }).join(', ')}`);
     }
   }));

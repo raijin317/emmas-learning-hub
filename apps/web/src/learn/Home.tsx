@@ -4,7 +4,7 @@ import type { Me } from '../api.ts';
 import { Art, road } from '../art/index.js';
 import { go } from '../router.ts';
 import { Icon, Svg } from '../Svg.tsx';
-import type { HomeData, LessonInfo } from './data.ts';
+import { nextLesson, type HomeData, type LessonInfo } from './data.ts';
 import { cover, MuteButton, picture, useGreeting, usePageLanguage, useWide } from './parts.tsx';
 import { album, STARS } from './trophies.ts';
 import { say, useSilent } from './voice.ts';
@@ -24,7 +24,7 @@ export function Home({ me, data, onLogout }: { me: Me; data: HomeData; onLogout:
   const subjects = data.subjects.filter(s => data.lessons.some(l => l.subject === s.id)), sub = subjects.find(s => s.id === last.subject) ?? subjects[0]!;
   const lang = sub.uiLanguage, t = WORDS[lang], inSubject = data.lessons.filter(l => l.subject === sub.id), programs = data.programs.filter(p => p.subject === sub.id && inSubject.some(l => l.program === p.id));
   const program = programs.find(p => p.id === last.program[sub.id]) ?? programs.find(p => inSubject.some(l => l.program === p.id && !finished(l))) ?? programs[0]!;
-  const mine = inSubject.filter(l => l.program === program.id), list = [...mine.filter(finished), ...mine.filter(l => !finished(l))], nextI = list.findIndex(l => !finished(l));
+  const list = inSubject.filter(l => l.program === program.id), nextI = nextLesson(list, data); // a lesson never leaves its place, in whatever order the child takes them
   const stars = data.badges.length * STARS, cups = album(data.badges).cups, silent = useSilent(sub.speechLanguage);
   const ROW = 272, X = wide ? [50, 74, 50, 26] : [36, 64], H = list.length * ROW + 40, pts = list.map((_, k) => ({ x: X[k % X.length]!, y: k * ROW + 104 })), decor = sub.decor ?? DECOR;
   const line = nextI < 0 ? t.allDone : t.go(list[nextI]!.title);
@@ -58,7 +58,7 @@ export function Home({ me, data, onLogout }: { me: Me; data: HomeData; onLogout:
       <section className="ground" ref={ground}>
         <Svg draw={Art.hills()} /><Svg className="flyer" draw={Art.pic('butterfly')} />
         <div className="map world" style={{ height: H }}>
-          <Svg draw={road(pts, H, nextI < 0 ? list.length - 1 : nextI)} />
+          <Svg draw={road(pts, H, k => finished(list[k]!))} />
           {list.map((l, k) => {
             const n = finished(l) ? l.stops : data.open[l.id] ?? 0, { x, y } = pts[k]!, side = x >= 50 ? ['left', 'right'] as const : ['right', 'left'] as const, near = wide ? (x === 50 ? 9 : 22) : 1;
             const plant = (name: string, cls: string, top: number, where: 'left' | 'right', away: number) => <span className={`decor ${cls}`} aria-hidden="true" style={{ top, [where]: `${away}%` }}><Svg draw={picture(name)} /></span>;

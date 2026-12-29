@@ -333,7 +333,7 @@ Kiểm tra thêm: hình, cảnh, ảnh bìa phải có trong bộ hình; đề c
 
 ## 6. Soạn bài mới từ hai dạng đầu vào
 
-Việc soạn diễn ra trong **Claude Code** bằng skill `create-lesson`, không diễn ra trên website. Nhờ vậy website không cần khóa AI, không phát sinh phí và vẫn vừa gói miễn phí.
+Việc soạn diễn ra trong **Claude Code** bằng skill `create-lesson` (bài Tiếng Việt tiền tiểu học: `create-vi-pre-lesson`), không diễn ra trên website. Nhờ vậy website không cần khóa AI, không phát sinh phí và vẫn vừa gói miễn phí.
 
 ```mermaid
 flowchart LR
@@ -424,6 +424,7 @@ Một đồng cỏ có nắng, mây và con đường. Hình tròn trịa, mắt
 - **Cỏ 4 lá là dấu tiến độ chung:** bài học đầy dần từng lá, chặng đã qua và câu đúng có cỏ 4 lá. Ở phần phụ huynh, mỗi kỹ năng là một cây trong "Vườn kỹ năng": hạt (chưa đủ dữ liệu), mầm (nên luyện thêm), 3 lá (đang tiến bộ), 4 lá (đang vững). Tên mức luôn viết bằng chữ bên cạnh hình.
 - **Hình luôn nói đúng nội dung:** từ nào có hình của từ đó, phép tính có đúng số quả cam trong hình.
 - **Hình có chuyển động:** chớp mắt, vẫy tay, đung đưa. Hình ngoài màn hình thì dừng để máy yếu không bị chậm.
+- Trên con đường các bài học, mỗi bài đứng yên một chỗ và giữ nguyên số, bé chọn học bài nào trước cũng được (người dùng yêu cầu ngày 2026-12-29). Nhãn "Học ở đây" chỉ là gợi ý: bài đang học dở, không có thì bài sau bài vừa học xong. Trong một bài thì các chặng vẫn đi lần lượt.
 - Điểm đã qua có cỏ 4 lá và đoạn đường đổi sang màu vàng. Chạm vào điểm chưa tới thì bạn Cỏ nhắc nhẹ chỗ cần học trước.
 - Mọi chuyển động tắt khi máy bật chế độ giảm chuyển động.
 - Phần phụ huynh: cùng bộ hình và màu với phần học sinh, nền xanh lá rất nhạt, thẻ trắng, chữ và số liệu dễ đọc.

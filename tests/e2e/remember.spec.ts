@@ -28,6 +28,20 @@ test('leaving in the middle of a stop and coming back counts every question once
   await expect.poll(() => saved(page, VIET)).toEqual({ finished: false, done: ['s1', 's2', 's3'], answers: [['hear-1', 1], ['join-1', 0], ['join-2', 0], ['join-3', 0]] });
 });
 
+test('lessons keep their place on the road, and any of them can be chosen first', async ({ page }) => {
+  await pretendVoice(page, 1); await signInAs(page, kid[26]!); await page.locator('.isle').first().waitFor(); const TEN = 'math-g1-ten';
+  const names = [lessonOf(MATH).title, lessonOf(TEN).title], road = async (here: number) => {
+    await expect(page.locator('.isle .name')).toHaveText(names); await expect(page.locator('.isle .num')).toHaveText(['1', '2']);
+    await expect(page.locator('.isle').nth(here)).toHaveClass(/here/); await expect(page.locator('.isle.here')).toHaveCount(1); await expect(page.locator('.guide .bubble')).toContainText(names[here]!);
+  };
+  await road(0);
+  await page.locator('.land').nth(1).click(); await expect(page).toHaveURL(new RegExp(`/student/lesson/${TEN}$`)); await expect(page.locator('.trip')).toBeVisible();
+  await walk(page, TEN, 3); await page.goto('/student'); await road(1); // the guide waits where the child is studying
+  await walk(page, TEN, lessonOf(TEN).stops.length); await page.goto('/student'); await road(0); await expect(page.locator('.land').nth(1)).toHaveAccessibleName(/8 trên 8 chặng/);
+  await expect(page.locator('.road path[stroke="#FFD468"]')).toHaveCount(0); // no lesson behind the first one was walked past
+  await walk(page, MATH, lessonOf(MATH).stops.length); await page.goto('/student'); await expect(page.locator('.isle .num')).toHaveText(['1', '2']); await expect(page.locator('.isle.here')).toHaveCount(0); await expect(page.locator('.road path[stroke="#FFD468"]')).toHaveCount(1);
+});
+
 test('after a reload the child stands where it stopped', async ({ page }) => {
   await start(page, 1, MATH);
   for (let i = 0; i < 3; i++) await playStop(page, lessonOf(MATH), i);

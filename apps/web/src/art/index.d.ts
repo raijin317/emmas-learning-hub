@@ -30,4 +30,4 @@ interface ArtBook {
 export const Art: ArtBook;
 type Shape = (...args: (string | number | undefined)[]) => string;
 export const Pen: Record<'P' | 'LN' | 'C' | 'O' | 'R' | 'T' | 'at', Shape>;
-export function road(points: { x: number; y: number }[], height: number, upTo: number): string;
+export function road(points: { x: number; y: number }[], height: number, walked: (k: number) => boolean): string;

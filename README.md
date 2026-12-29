@@ -31,6 +31,7 @@ Gõ `npm.cmd` vì PowerShell trên Windows có thể chặn `npm`.
 
 Mở thư mục này bằng Claude Code rồi gõ yêu cầu, ví dụ:
 
+- `/create-vi-pre-lesson Bài 3 và Bài 4` (học vần, "Đánh vần - tập 2")
 - `/create-lesson 2 bài Tiếng Anh lớp 1 về đồ ăn`
 - `/create-lesson 3 bài Toán lớp 1 từ library/_inbox/phieu-on-tap.docx`
 

@@ -4,6 +4,8 @@ import { expect, test } from 'vitest';
 import { exercisesOf, GAMES, PRACTICES } from '#content';
 import { loadLibrary } from '../scripts/library/load.ts';
 import { draw, freeOrders, kit } from '../scripts/lesson/kit.ts';
+import { artHtml, screensOf } from '../scripts/lesson/look.ts';
+import { sortWords } from '../scripts/lesson/words.ts';
 import { rhymeLesson } from './helpers/rhymes.ts';
 import { SAMPLES } from './helpers/samples.ts';
 
@@ -28,7 +30,7 @@ test('free numbers fill the holes first', () => { expect(freeOrders([2, 3, 5], 3
 test('a reading program tells its limits and the words the child knows', () => {
   const text = kit(library, 'vietnamese', 'pre-primary');
   for (const part of ['5–7 từ mới', '10–30 tiếng, 1–3 câu', 'lựa chọn nào cũng phải có hình', '2. vi-pre-ferry: Đi đò trên hồ', 'sau bài 2: bà, bé, đò', '1, 3, 4', 'warm-up → learn → practice → read → comprehension → finish', 'by-the-lake']) expect(text).toContain(part);
-  expect(text).toMatch(/bài 1: luyện tập (choose|listen-choose|drag-drop|match|order|build-word)(, [a-z-]+){3} \(dự phòng: [a-z-]+\)/); expect(text).not.toContain('game'); // this subject has none
+  expect(text).toMatch(/bài số \d+: luyện tập (choose|listen-choose|drag-drop|match|order|build-word)(, [a-z-]+){3} \(dự phòng: [a-z-]+\)/); expect(text).not.toContain('game'); // this subject has none
 });
 test('a program with rhymes tells which are known, which come next, and lets lessons build words', () => {
   const library = loadLibrary(SAMPLES), program = library.programs.find(p => p.program.id === 'pre-primary' && p.subject === 'vietnamese')!.program, base = library.lessons.find(l => l.id === 'vi-pre-ferry')!;
@@ -40,13 +42,13 @@ test('a program with rhymes tells which are known, which come next, and lets les
   expect(kit(library, 'vietnamese', 'grade-1', 5)).not.toMatch(/HỌC VẦN|build-word/);
 });
 test('a program with games gets as many draws as lessons, 5 kinds each; a cover in use is not offered as free', () => {
-  const text = kit(library, 'math', 'grade-1', 2, () => 0), rows = [...text.matchAll(/bài \d: luyện tập ([^;\n]+); game (\S+) và (\S+) \(dự phòng: ([^)]+)\)/g)], used = new Set(library.lessons.filter(l => l.lesson!.subject === 'math').flatMap(l => exercisesOf(l.lesson!)));
+  const text = kit(library, 'math', 'grade-1', 2, () => 0), rows = [...text.matchAll(/bài số \d: luyện tập ([^;\n]+); game (\S+) và (\S+) \(dự phòng: ([^)]+)\)/g)], used = new Set(library.lessons.filter(l => l.lesson!.subject === 'math').flatMap(l => exercisesOf(l.lesson!)));
   expect(rows).toHaveLength(2); for (const r of rows) expect(r[1]!.split(', ')).toHaveLength(3);
   for (const g of rows.flatMap(r => [r[2]!, r[3]!])) expect([...used]).not.toContain(g); // there are games no lesson has used yet
   expect(kit(library, 'english', 'grade-1', 9)).not.toContain('balance-scale'); expect(text).toMatch(/chưa dùng: [^\n]*math-g1-more/); expect(text).not.toMatch(/chưa dùng: [^\n]*math-g1-market/);
 });
 test('a program that does not exist yet says how to start it; a subject that does not exist is refused', () => {
-  expect(kit(library, 'math', 'grade-2')).toMatch(/grade-2: CHƯA CÓ[\s\S]*program\.json[\s\S]*DẠNG BÀI đã bốc thăm[^\n]*\n\s+bài 1: luyện tập .*; game /);
+  expect(kit(library, 'math', 'grade-2')).toMatch(/grade-2: CHƯA CÓ[\s\S]*program\.json[\s\S]*DẠNG BÀI đã bốc thăm[^\n]*\n\s+bài số 1: luyện tập .*; game /);
   expect(() => kit(library, 'physics', 'grade-1')).toThrow(/Chưa có môn "physics".*math/);
 });
 test('the commands answer in Vietnamese and fail when they cannot help', () => {
@@ -55,4 +57,23 @@ test('the commands answer in Vietnamese and fail when they cannot help', () => {
   expect(run('kit', 'math', 'grade-1', 'x')).toMatchObject({ status: 1, text: expect.stringContaining('từ 1 đến 20') });
   expect(run('read', 'missing.docx', 'README.md')).toMatchObject({ status: 1, text: expect.stringMatching(/đọc thẳng file này[\s\S]*Không thấy file này|Không thấy file này[\s\S]*đọc thẳng file này/) });
   expect(run('read', 'package.json').text).toContain('Chưa đọc được loại file .json'); expect(run()).toMatchObject({ status: 1 });
+});
+
+const ORDER = { known: ['a', 'o', 'e'], order: ['ia', 'oa', 'ai', 'oi', 'uôi', 'uyên'] };
+test('words are sorted by the rhyme of the lesson they hold, and what comes later is held back', () => {
+  expect(sortWords(ORDER, ['ai', 'oi'], ['gà mái', 'cái còi', 'hoa', 'nải chuối', 'Bé có mía.', 'xyz'])).toBe([
+    'DÙNG ĐƯỢC', '  ai (2): gà mái, cái còi', '  oi (1): cái còi', '  chỉ có vần cũ: hoa, Bé có mía.',
+    'CHƯA DÙNG ĐƯỢC', '  nải chuối: "chuối" có vần uôi, lúc đó bé chưa học', '  xyz: "xyz" không tách được thành âm đầu và vần'].join('\n'));
+  expect(sortWords(ORDER, [], ['chuối', 'quyển'])).toBe('DÙNG ĐƯỢC\n  mọi vần: chuối, quyển'); // a lesson that repeats
+  expect(sortWords(ORDER, ['ia'], ['hoa'])).toContain('ia (0): chưa có từ nào'); expect(() => sortWords(ORDER, ['iu'], ['rìu'])).toThrow('iu');
+});
+test('pictures, covers and scenes can be put on one sheet, a scene with the percentages for its spots', () => {
+  const html = artHtml(['key', 'cover:vi-pre-vase', 'scene:kitchen', 'grid:kitchen']); expect(html.match(/<figure/g)).toHaveLength(4); expect(html.match(/<svg/g)).toHaveLength(6); // a picture is shown big and small, a cover square and round
+  expect(html.match(/>50<\/i>/g)).toHaveLength(2); for (const wrong of ['keey', 'cover:key', 'scene:key', 'photo:key']) expect(() => artHtml([wrong])).toThrow(wrong);
+});
+test('the screens of a lesson come in the order of the lesson, the question before the answer', () => {
+  const files = ['1a-done', '1a-start', '0-road', '2a-start', '2a-done', '2a-card3', '2a-card2', '2b-start'].map(n => `lesson-vi-x-375-${n}.png`);
+  expect(screensOf('vi-x', [...files, 'lesson-vi-x-1440-1a-done.png', 'lesson-vi-x-1440-1a-start.png', 'lesson-vi-xy-375-0-road.png'])).toEqual([
+    { name: 'sheet-vi-x-375-1.png', height: 640, files: ['0-road', '1a-start', '1a-done', '2a-start', '2a-card2', '2a-card3'].map(n => `lesson-vi-x-375-${n}.png`) },
+    { name: 'sheet-vi-x-375-2.png', height: 640, files: ['lesson-vi-x-375-2a-done.png', 'lesson-vi-x-375-2b-start.png'] }, { name: 'sheet-vi-x-1440-1.png', height: 380, files: ['lesson-vi-x-1440-1a-done.png'] }]);
 });
