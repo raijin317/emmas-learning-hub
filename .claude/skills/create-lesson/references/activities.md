@@ -100,8 +100,17 @@ Từ lạ trong câu và đoạn đọc ghi ở `newWords`, tối đa 3 từ: `{
 | `load-the-boat`, `mode: "pick"` | nghe rồi chọn từ, con vật, đồ vật có hình | mọi bài mà bé phải thấy chữ hoặc số trên món, vì món chỉ hiện hình |
 | `lantern-pairs` | nối phép tính với kết quả, từ với hình, số với số | cặp có hai cách nối đều đúng |
 | `bridge-builder` | sắp thứ tự số, xếp từ thành câu, nghe rồi xếp | thứ tự không rõ ràng |
+| `market-stall` | đếm và lấy đúng số lượng, thêm cho đủ; nghe tên đồ vật kèm số | so sánh, quy luật; món không có hình |
+| `sort-baskets` | phân loại vào 2–3 nhóm: bé hơn và lớn hơn 5, chẵn và lẻ, con vật và đồ chơi | món thuộc được hai nhóm |
+| `treasure-path` | quy luật, đếm thêm, đếm lùi, các ô cùng kết quả, các từ cùng nhóm | câu hỏi chỉ có một bước |
+| `odd-one-out` | nhận ra điểm chung, nói lý do | nhóm mà món nào cũng có thể coi là khác |
+| `balance-scale` | hai bên bằng nhau, thêm và bớt trong phạm vi 10. Chỉ dùng cho Toán | số lớn hơn 10 |
+| `missing-piece` | dãy số, phép tính thiếu một số, chữ cái còn thiếu của từ, câu thiếu một từ ngắn | câu dài, từ quá 8 chữ |
+| `catch-by-ear` | nghe số, nghe từ, nghe phép tính rồi tìm kết quả | nội dung bắt buộc phải nhìn thấy đề |
 
-Cả ba game giữ nguyên thứ tự lựa chọn đã viết, trừ tấm ván và hàng đèn dưới thì web xáo trộn. Đặt món đúng ở vị trí khác nhau giữa các lượt.
+Thuyền chở hàng và quầy hàng giữ nguyên thứ tự món đã viết, nên đặt món đúng ở vị trí khác nhau giữa các lượt. Các game khác thì web xáo trộn.
+
+Chữ trên ô, toa tàu, bong bóng ≤ 8 ký tự; trên thẻ "lạc đàn" ≤ 12; trên thẻ xếp giỏ ≤ 16. Món có `image` thì bé chỉ thấy hình, chữ là lời đọc. Mọi game theo lượt đều nhận `hints` riêng cho từng lượt.
 
 Chở thuyền, đúng 3 lượt. `mode: "sum"`: chọn các rổ cộng lại đúng `goal`, 3–6 rổ; nhiều cách chọn đều được. `mode: "pick"`: chọn đúng các món trong `goal`.
 ```json
@@ -124,6 +133,60 @@ Bắc cầu, đúng 3 lượt, mỗi lượt 3–6 tấm ván, mỗi tấm ≤ 1
   { "id": "bridge-1", "skill": "math-compare", "prompt": { "text": "Xếp số từ bé đến lớn" }, "pieces": ["2", "4", "7"] },
   { "id": "bridge-2", "skill": "math-compare", "prompt": { "text": "Xếp số từ bé đến lớn" }, "pieces": ["1", "3", "6", "9"] },
   { "id": "bridge-3", "skill": "math-compare", "prompt": { "text": "Bây giờ xếp số từ lớn đến bé" }, "pieces": ["10", "8", "5"], "hints": ["Con tìm số lớn nhất và đặt trước nhé."] }
+] }
+```
+Quầy hàng, đúng 3 lượt, 2–4 món. `want` là số khách cần, 0 là món không mua; cả lượt tối đa 10 món. `customer` là hình người mua. Đề phải nói đủ món và số, hoặc đủ để bé tính ra số cần lấy.
+```json
+{ "id": "stall", "type": "game", "template": "market-stall", "instruction": { "text": "Con lấy đúng món khách cần nhé." }, "hints": ["Con nghe lại xem khách cần mấy quả nhé."], "items": [
+  { "id": "stall-1", "skill": "math-count", "customer": "mum", "prompt": { "text": "Cô mua 3 quả cam nhé." }, "goods": [{ "text": "quả cam", "image": "orange", "want": 3 }, { "text": "quả dâu", "image": "strawberry", "want": 0 }] },
+  { "id": "stall-2", "skill": "math-count", "customer": "grandma", "prompt": { "text": "Bà mua 2 quả xoài và 4 quả dâu." }, "goods": [{ "text": "quả dâu", "image": "strawberry", "want": 4 }, { "text": "quả cam", "image": "orange", "want": 0 }, { "text": "quả xoài", "image": "mango", "want": 2 }] },
+  { "id": "stall-3", "skill": "math-add", "customer": "kidhat", "prompt": { "text": "Cháu có 4 quả bưởi rồi. Cháu cần đủ 6 quả." }, "goods": [{ "text": "quả bưởi", "image": "pomelo", "want": 2 }, { "text": "quả xoài", "image": "mango", "want": 0 }], "hints": ["Con đếm tiếp từ 4 đến 6 nhé."] }
+] }
+```
+Xếp vào giỏ, 2–3 giỏ (tên ≤ 20 ký tự), 6–9 món. Mỗi món thuộc đúng một giỏ, giỏ nào cũng có món. Web đưa từng món ra theo thứ tự ngẫu nhiên.
+```json
+{ "id": "sort", "type": "game", "template": "sort-baskets", "instruction": { "text": "Con xếp mỗi số vào đúng giỏ nhé." }, "hints": ["Con so số trên thẻ với số 5 nhé."], "baskets": [{ "id": "less", "text": "Bé hơn 5" }, { "id": "more", "text": "Lớn hơn 5" }], "items": [
+  { "id": "sort-1", "skill": "math-compare", "thing": { "text": "3" }, "basket": "less" }, { "id": "sort-2", "skill": "math-compare", "thing": { "text": "8" }, "basket": "more" }, { "id": "sort-3", "skill": "math-compare", "thing": { "text": "2 + 2" }, "basket": "less", "hint": "Hai cộng hai bằng mấy nhỉ?" },
+  { "id": "sort-4", "skill": "math-compare", "thing": { "text": "10" }, "basket": "more" }, { "id": "sort-5", "skill": "math-compare", "thing": { "text": "1" }, "basket": "less" }, { "id": "sort-6", "skill": "math-compare", "thing": { "text": "6" }, "basket": "more" }
+] }
+```
+Tìm đường, đúng 3 lượt, mỗi lượt 3–4 bước. Mỗi bước một ô đúng (`right`) và 1–2 ô sai (`wrong`). `start` là ô bé đứng lúc đầu, không bắt buộc. Đề "từ bé đến lớn" thì ô sai phải sai thứ tự; muốn bé đếm thêm thì viết rõ "Đếm thêm 2".
+```json
+{ "id": "path", "type": "game", "template": "treasure-path", "instruction": { "text": "Con tìm đường tới kho báu nhé." }, "hints": ["Con đọc lại các ô đã đi qua nhé."], "items": [
+  { "id": "path-1", "skill": "math-pattern", "prompt": { "text": "Đếm thêm 2" }, "start": { "text": "2" }, "steps": [{ "right": { "text": "4" }, "wrong": [{ "text": "3" }, { "text": "5" }] }, { "right": { "text": "6" }, "wrong": [{ "text": "7" }] }, { "right": { "text": "8" }, "wrong": [{ "text": "7" }, { "text": "9" }] }] },
+  { "id": "path-2", "skill": "math-add", "prompt": { "text": "Đi qua các ô bằng 7" }, "steps": [{ "right": { "text": "5 + 2" }, "wrong": [{ "text": "5 + 3" }] }, { "right": { "text": "3 + 4" }, "wrong": [{ "text": "3 + 3" }] }, { "right": { "text": "6 + 1" }, "wrong": [{ "text": "6 + 2" }] }] },
+  { "id": "path-3", "skill": "math-pattern", "prompt": { "text": "Cam, dâu xen kẽ" }, "start": { "text": "quả cam", "image": "orange" }, "steps": [{ "right": { "text": "quả dâu", "image": "strawberry" }, "wrong": [{ "text": "quả cam", "image": "orange" }] }, { "right": { "text": "quả cam", "image": "orange" }, "wrong": [{ "text": "quả dâu", "image": "strawberry" }] }, { "right": { "text": "quả dâu", "image": "strawberry" }, "wrong": [{ "text": "quả cam", "image": "orange" }] }] }
+] }
+```
+Ai lạc đàn, đúng 3 lượt, 3–5 món. `odd` là chữ của món khác nhóm. Tìm xong thì bé chọn lý do: `reasons` 2–3 câu, mỗi câu ≤ 60 ký tự, `reason` là câu đúng.
+```json
+{ "id": "odd", "type": "game", "template": "odd-one-out", "instruction": { "text": "Bạn nào đi lạc? Con chạm vào bạn đó nhé." }, "hints": ["Con xem các bạn còn lại giống nhau ở điểm nào nhé."], "items": [
+  { "id": "odd-1", "skill": "math-shape", "prompt": { "text": "Món nào khác các món kia?" }, "things": [{ "text": "quả cam", "image": "orange" }, { "text": "gấu bông", "image": "teddy" }, { "text": "quả xoài", "image": "mango" }], "odd": "gấu bông", "reasons": ["Vì đó là đồ chơi", "Vì đó là quả"], "reason": "Vì đó là đồ chơi" },
+  { "id": "odd-2", "skill": "math-add", "prompt": { "text": "Phép tính nào có kết quả khác?" }, "things": [{ "text": "2 + 3" }, { "text": "4 + 1" }, { "text": "3 + 3" }], "odd": "3 + 3", "reasons": ["Vì bằng 6, còn lại bằng 5", "Vì bằng 5, còn lại bằng 6"], "reason": "Vì bằng 6, còn lại bằng 5" },
+  { "id": "odd-3", "skill": "math-compare", "prompt": { "text": "Số nào khác các số kia?" }, "things": [{ "text": "1" }, { "text": "9" }, { "text": "2" }, { "text": "3" }], "odd": "9", "reasons": ["Vì số đó lớn hơn 5", "Vì số đó bé hơn 5"], "reason": "Vì số đó lớn hơn 5" }
+] }
+```
+Cân thăng bằng, đúng 3 lượt. `left` 1–2 rổ đứng yên, tổng tối đa 10. `right` là số có sẵn ở bên phải, khác tổng bên trái. Cân chỉ nghiêng khi bé bấm "Cân thử".
+```json
+{ "id": "scale", "type": "game", "template": "balance-scale", "instruction": { "text": "Con thêm hoặc bớt cam ở bên phải để cân thăng bằng nhé." }, "hints": ["Con đếm bên trái trước nhé."], "items": [
+  { "id": "scale-1", "skill": "math-count", "prompt": { "text": "Bên trái có một rổ cam" }, "image": "orange", "unit": "quả cam", "left": [5], "right": 2 },
+  { "id": "scale-2", "skill": "math-add", "prompt": { "text": "Bên trái có hai rổ cam" }, "image": "orange", "unit": "quả cam", "left": [3, 4], "right": 0 },
+  { "id": "scale-3", "skill": "math-add", "prompt": { "text": "Bên phải đang nhiều quá" }, "image": "orange", "unit": "quả cam", "left": [2, 4], "right": 9 }
+] }
+```
+Mảnh còn thiếu, đúng 3 lượt. `cells` là 3–6 toa viết đủ, `gap` là toa bị giấu (đếm từ 0), `others` là 1–3 mảnh sai. `image` là hình minh họa cho cả đoàn tàu, ví dụ hình con bò cho "c o w".
+```json
+{ "id": "train", "type": "game", "template": "missing-piece", "instruction": { "text": "Con tìm toa tàu còn thiếu nhé." }, "hints": ["Con đọc các toa từ trái sang phải nhé."], "items": [
+  { "id": "train-1", "skill": "math-pattern", "prompt": { "text": "Số nào còn thiếu?" }, "cells": [{ "text": "2" }, { "text": "4" }, { "text": "6" }, { "text": "8" }], "gap": 2, "others": [{ "text": "5" }, { "text": "7" }] },
+  { "id": "train-2", "skill": "math-add", "prompt": { "text": "Phép tính còn thiếu số nào?" }, "cells": [{ "text": "6" }, { "text": "+" }, { "text": "3" }, { "text": "=" }, { "text": "9" }], "gap": 2, "others": [{ "text": "2" }, { "text": "4" }] },
+  { "id": "train-3", "skill": "math-pattern", "prompt": { "text": "Toa nào còn thiếu?" }, "cells": [{ "text": "quả cam", "image": "orange" }, { "text": "quả dâu", "image": "strawberry" }, { "text": "quả cam", "image": "orange" }, { "text": "quả dâu", "image": "strawberry" }], "gap": 3, "others": [{ "text": "quả cam", "image": "orange" }] }
+] }
+```
+Nghe và chạm, 4–6 món đang bay (`things`), 4–6 lượt nghe. `prompt` **không hiện ra**, máy chỉ đọc. `answer` là chữ của món đúng; không hỏi một món hai lần liền nhau.
+```json
+{ "id": "catch", "type": "game", "template": "catch-by-ear", "instruction": { "text": "Con nghe rồi chạm đúng bong bóng nhé." }, "hints": ["Con bấm nghe lại một lần nữa nhé."], "things": [{ "text": "3" }, { "text": "5" }, { "text": "7" }, { "text": "10" }], "items": [
+  { "id": "catch-1", "skill": "math-count", "prompt": { "text": "Số bảy" }, "answer": "7" }, { "id": "catch-2", "skill": "math-add", "prompt": { "text": "2 + 3" }, "answer": "5", "hint": "Hai thêm ba nữa là mấy nhỉ?" },
+  { "id": "catch-3", "skill": "math-count", "prompt": { "text": "Số ba" }, "answer": "3" }, { "id": "catch-4", "skill": "math-count", "prompt": { "text": "Số mười" }, "answer": "10" }
 ] }
 ```
 

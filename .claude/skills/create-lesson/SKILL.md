@@ -28,12 +28,12 @@ Kết quả cần có: các bài đã đạt kiểm tra, đã chơi thử, đã 
 ## 3. Lấy thông tin để soạn
 `npm run lesson:kit -- <môn> <chương trình> <số bài>`
 
-Lệnh in ra: giới hạn của chương trình, đường đi được phép, kỹ năng, bài đã có, số thứ tự trống, từ bé đã học, hai game đã bốc thăm cho từng bài, ảnh bìa, cảnh và hình.
+Lệnh in ra: giới hạn của chương trình, đường đi được phép, kỹ năng, bài đã có, số thứ tự trống, từ bé đã học, dạng bài đã bốc thăm cho từng bài, ảnh bìa, cảnh và hình.
 - Chương trình chưa có: tạo `program.json` theo [programs.md](references/programs.md). Môn chưa có: tạo thêm `subject.json` theo cùng file đó.
-- Dùng đúng hai game đã bốc. Game không thể hiện được mục tiêu của bài (xem bảng ở mục Trò chơi trong [activities.md](references/activities.md)) thì mới dùng game dự phòng, và nói lý do khi báo cáo. Không chạy lại lệnh để bốc game khác.
+- Mỗi bài có 4–5 loại bài tập: 3 dạng luyện tập và 2 game, hoặc 4 dạng luyện tập nếu môn không có game. Dùng đúng các loại đã bốc. Loại nào không thể hiện được mục tiêu của bài (game thì xem bảng ở mục Trò chơi trong [activities.md](references/activities.md)) mới đổi sang loại dự phòng, và nói lý do khi báo cáo. Không chạy lại lệnh để bốc loại khác.
 
 ## 4. Dàn ý, chờ đồng ý
-Trình bảng: mã bài, tên bài, mục tiêu, kỹ năng, các chặng, game. Kèm giả định đã chọn. Rồi chờ người dùng đồng ý.
+Trình bảng: mã bài, tên bài, mục tiêu, kỹ năng, các chặng, các loại bài tập và game. Kèm giả định đã chọn. Rồi chờ người dùng đồng ý.
 Bỏ qua bước chờ khi người dùng đã nói "làm luôn" hoặc đã duyệt danh sách bài từ trước.
 
 **Trùng mã bài** với bài đang có: hỏi người dùng muốn cập nhật bài cũ hay tạo bài mới. Không tự ghi đè.

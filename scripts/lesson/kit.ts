@@ -1,12 +1,19 @@
 /* Everything a person or Claude needs to know before writing a lesson for one program. Used by the create-lesson skill. */
-import { GAMES, roads, structureOf, taught } from '#content';
+import { DEFAULT_STRUCTURE, exercisesOf, GAMES, PRACTICES, roads, structureOf, taught, type StopKind } from '#content';
 import { Art } from '#art';
 import type { Library } from '../library/load.ts';
 
-/** Two games for each lesson, drawn by lot. The third one is there in case a drawn one cannot carry the lesson. */
-export function drawGames(count: number, random: () => number = Math.random): (typeof GAMES)[number][][] {
-  return Array.from({ length: count }, () => { const left = [...GAMES]; return Array.from({ length: GAMES.length }, () => left.splice(Math.floor(random() * left.length), 1)[0]!); });
+/** Draws by lot, for every new lesson. What was used longest ago comes first, so the lessons take turns with everything they can use.
+    before: what each earlier lesson used, the newest last. Returns all of them, in the order in which to take them. */
+export function draw<T extends string>(pool: readonly T[], take: number, count: number, before: readonly (readonly string[])[] = [], random: () => number = Math.random): T[][] {
+  const used = [...before];
+  return Array.from({ length: count }, () => {
+    const row = pool.map(x => ({ x, last: used.findLastIndex(u => u.includes(x)), lot: random() })).sort((a, b) => a.last - b.last || a.lot - b.lot).map(r => r.x);
+    used.push(row.slice(0, take)); return row;
+  });
 }
+/** How many kinds of practice a lesson needs next to its games, to have 4 or 5 kinds of exercise. */
+export const practicesFor = (road: readonly StopKind[]) => (road.includes('game') ? 3 : 4);
 /** The first number that is free, then the next ones. */
 export const freeOrders = (used: readonly number[], count: number) => { const free: number[] = []; for (let n = 1; free.length < count; n++) if (!used.includes(n)) free.push(n); return free; };
 
@@ -28,7 +35,9 @@ export function kit(library: Library, subjectId: string, programId: string, coun
   if (program?.reading) add('TỪ BÉ ĐÃ HỌC, theo thứ tự bài', ...(mine.length ? mine.map(l => `sau bài ${l.lesson.order}: ${taught(l.lesson).join(', ')}`) : ['chưa có từ nào']));
   add('MÃ BÀI đã dùng ở mọi môn', library.lessons.map(l => l.id).join(', '));
   add('BỘ BÀI đã có', ...library.sets.map(s => `${s.id}: ${s.name} (${s.createdAt})`));
-  if (!program || roads(structureOf(subject, program)).some(r => r.includes('game'))) add('GAME đã bốc thăm', ...drawGames(count, random).map(([a, b, spare], i) => `bài ${i + 1}: ${a} và ${b} (dự phòng: ${spare})`));
+  const road = roads(program ? structureOf(subject, program) : subject.structure ?? DEFAULT_STRUCTURE)[0]!, before = mine.map(l => exercisesOf(l.lesson)), take = practicesFor(road);
+  const practices = draw(PRACTICES, take, count, before, random), games = road.includes('game') ? draw(subject.games ?? GAMES, 2, count, before, random) : null;
+  add('DẠNG BÀI đã bốc thăm, mỗi bài 4–5 loại, ưu tiên loại lâu chưa dùng', ...practices.map((p, i) => `bài ${i + 1}: luyện tập ${p.slice(0, take).join(', ')}${games ? `; game ${games[i]!.slice(0, 2).join(' và ')}` : ''} (dự phòng: ${[...p.slice(take, take + 1), ...games ? [games[i]![2]!] : []].join(', ')})`));
 
   const covers = new Set(library.lessons.map(l => l.lesson?.cover));
   add('ẢNH BÌA', `chưa dùng: ${Art.covers.filter(c => !covers.has(c)).join(', ') || 'không còn'}`, `đã dùng: ${Art.covers.filter(c => covers.has(c)).join(', ')}`);

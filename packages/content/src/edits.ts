@@ -1,6 +1,6 @@
 /* What a parent may change in a lesson, and how a change is laid over the original. The original is never touched.
    Used by the server and by the edit page, so it only takes types from the schema: the checking library must not reach the browser. */
-import type { Activity, Lesson } from './schema.ts';
+import type { Activity, GameName, Lesson } from './schema.ts';
 
 export type Value = string | number;
 /** One thing a parent can change. */
@@ -22,6 +22,10 @@ export const NO_PATCH: Patch = { changes: {}, base: {}, hidden: [] };
 export const LONGEST = 300;
 /** The most letters that can be read on a plank of the bridge, on a small phone. */
 export const PLANK = 16;
+
+/** Games whose questions, pictures and answers belong together: only the instruction, the hints and the praise can be changed. */
+type Whole = Extract<Activity, { template: Exclude<GameName, 'load-the-boat' | 'lantern-pairs' | 'bridge-builder'> }>;
+const isWhole = (a: Activity): a is Whole => a.type === 'game' && a.template !== 'load-the-boat' && a.template !== 'lantern-pairs' && a.template !== 'bridge-builder';
 
 type At = (string | number)[];
 type Text = { text: string; speech?: string | null; audio?: string | null };
@@ -58,6 +62,10 @@ export function fieldsOf(lesson: Lesson): Field[] {
   return list;
 
   function items(a: Extract<Activity, { items: unknown }>, activity: string, start: At) {
+    if (isWhole(a)) {
+      a.items.forEach((q, n) => { const g = `${activity}/${q.id}`, at: At = [...start, 'items', n]; if ('hints' in q) lines(g, 'hints', [...at, 'hints'], 'Gợi ý khi sai', q.hints); if ('hint' in q && q.hint) add(g, 'hint', [...at, 'hint'], 'Gợi ý khi sai', q.hint, { kind: 'long', optional: true }); });
+      return;
+    }
     a.items.forEach((q, n) => {
       const g = `${activity}/${q.id}`, at: At = [...start, 'items', n];
       if ('a' in q) { // a pair; a side with a picture shows no words

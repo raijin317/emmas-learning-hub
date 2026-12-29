@@ -21,7 +21,7 @@ export function stepsOf(stop: Lesson['stops'][number]): Step[] {
       case 'choose': return a.items.map((q, i) => { const say = i ? [q.prompt] : [a.instruction, q.prompt]; return hasWords(q.prompt.text) ? one(i, q.prompt.text, say, a.instruction.text) : one(i, a.instruction.text, say); });
       case 'listen-choose': return a.items.map((q, i) => one(i, a.instruction.text, i ? [q.prompt] : [a.instruction, q.prompt]));
       case 'drag-drop': case 'order': return a.items.map((q, i) => { const ask = q.prompt ?? a.instruction; return one(i, ask.text, [ask]); });
-      case 'game': return [one(0, a.instruction.text, a.template === 'lantern-pairs' ? [a.instruction] : [a.instruction, a.items[0]!.prompt])];
+      case 'game': { const first = a.items[0]!; return [one(0, a.instruction.text, 'prompt' in first ? [a.instruction, first.prompt] : [a.instruction])]; }
       default: return [one(0, a.instruction.text, [a.instruction])];
     }
   });
@@ -36,6 +36,8 @@ export function shuffle<T>(list: readonly T[], look: (x: T) => string = String, 
   if (solved()) out.push(out.shift()!);
   return out;
 }
+/** Any order at all, also the one it had: with two tiles the right one must not always stand second. */
+export const mix = <T>(list: readonly T[], random = Math.random): T[] => list.map(x => ({ x, lot: random() })).sort((a, b) => a.lot - b.lot).map(r => r.x);
 /** Splits a text so that some words can be shown bigger: "7 quả" with "7" -> [["7", true], [" quả", false]]. */
 export function strong(text: string, words: readonly string[]): [string, boolean][] {
   if (!words.length) return [[text, false]];

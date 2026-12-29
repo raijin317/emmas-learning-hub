@@ -1,6 +1,7 @@
 /* What the library commands print, and the status line they write in each lesson file. */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { exercisesOf } from '#content';
 import type { Database } from '../../apps/api/src/db.ts';
 import { loadLibrary, type Library } from './load.ts';
 import { applySync, planSync, type ChangeKind } from './sync.ts';
@@ -12,6 +13,8 @@ export function printChecks(library: Library, { words = false } = {}): void {
   for (const l of library.lessons) {
     console.log(l.issues.length ? `\n✗ ${l.id} (${l.folder})` : `✓ ${l.id}  ${l.lesson!.title}`);
     for (const i of l.issues) console.log(`    ${i.where}: ${i.message}`);
+    const kinds = l.lesson ? exercisesOf(l.lesson) : [];
+    if (l.lesson && kinds.length < 4) console.log(`    Nhắc: bài chỉ có ${kinds.length} loại bài tập (${kinds.join(', ')}), nên có 4–5 loại`);
     if (words && l.words.length) for (const from of new Set(l.words.map(w => w.from))) console.log(`    ${from}: ${l.words.filter(w => w.from === from).map(w => w.syllable).join(', ')}`);
   }
   const bad = library.lessons.filter(l => l.issues.length).length;

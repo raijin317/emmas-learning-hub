@@ -24,6 +24,7 @@ Chỉ dùng tên trong bảng này. Cần hình chưa có: chọn từ hoặc t�
 | `ricebowl`, `rice` | bát cơm có đũa; bông lúa chín |
 | `book`, `books`, `abc`, `abacus` | sách mở, chồng sách, khối chữ ABC, bàn tính |
 | `backpack`, `palette`, `puzzle` | cặp sách, bảng màu, mảnh ghép |
+| `chest` | rương kho báu |
 | `lens`, `bubble`, `bulb`, `ear`, `gear` | kính lúp, bong bóng lời nói, bóng đèn, tai nghe, bánh răng |
 | `hat`, `scarf` | mũ rơm vành rộng; khăn đỏ |
 | `lantern`, `lanternstar` | đèn lồng tròn đỏ; đèn ông sao |

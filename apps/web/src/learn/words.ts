@@ -16,6 +16,9 @@ const VI = {
   again: 'Nghe lại', picture: 'Hình', roundOf: (i: number, n: number) => `Lượt ${i} trong ${n}`, sail: 'Cho thuyền chạy', emptyBoat: 'Con chọn hàng để xếp lên thuyền nhé.', basket: (n: number, unit: string) => `Rổ ${n} ${unit}`,
   less: (n: number, need: number, unit: string) => `Trên thuyền có ${n} ${unit}. Còn thiếu ${need} nữa.`, more: (n: number, unit: string) => `Trên thuyền có ${n} ${unit}, nhiều quá rồi. Con thử đổi một rổ ít hơn.`, full: (sum: string) => `${sum}. Vừa đủ, thuyền chạy rồi!`, sailed: 'Đủ rồi, thuyền chạy thôi!',
   plankBack: 'Tấm ván này chưa đúng chỗ. Con xem lại tấm trước nhé.', crossed: 'Cầu xong rồi, mình qua sông thôi!', bridge: 'Cây cầu', right: 'Đúng rồi!', pair: 'Đúng rồi, một cặp!',
+  give: 'Đưa hàng', myBasket: 'Giỏ hàng', emptyBasket: 'Con chạm vào món trên quầy để bỏ vào giỏ nhé.', basketFull: 'Giỏ đầy rồi. Con chạm vào món trong giỏ để bớt ra nhé.', notSold: 'Chưa đúng món khách cần.', sold: 'Đúng rồi, khách cảm ơn con!', toSort: (n: number) => `Còn ${n} thẻ`, allSorted: 'Xếp xong rồi!',
+  addOne: (unit: string) => `Thêm 1 ${unit}`, takeOne: (unit: string) => `Bớt 1 ${unit}`, weigh: 'Cân thử', leftHeavy: 'Bên trái nặng hơn.', rightHeavy: 'Bên phải nặng hơn.', bothHave: (n: number, unit: string) => `Hai bên đều có ${n} ${unit}.`, level: 'Cân thăng bằng rồi!',
+  treasure: 'Con tới kho báu rồi!', why: 'Vì sao khác nhỉ? Con chọn lý do nhé.', trainGoes: 'Đủ toa rồi, tàu chạy thôi!',
   walked: 'Đi hết đường', fixed: (n: number) => `Tự sửa được ${n} câu`, perfect: 'Đúng ngay lần đầu', newBadge: 'Huy hiệu mới', myBadge: 'Huy hiệu của con', toCup: (n: number, name: string) => `Còn ${n} huy hiệu nữa là được cúp ${name}`,
   cupNew: 'Con được cúp mới!', cupMine: 'Cúp của con', cupSay: (name: string, n: number, old: boolean) => `${old ? 'Đây là' : 'Con được'} cúp ${name}! Con đã học xong ${n} bài.`, lessonsDone: (n: number) => `Con đã học xong ${n} bài.`, great: 'Tuyệt vời!',
 };
@@ -35,6 +38,9 @@ const EN: Words = {
   again: 'Listen again', picture: 'Picture', roundOf: (i, n) => `Round ${i} of ${n}`, sail: 'Go, boat, go!', emptyBoat: 'Tap something to put it on the boat.', basket: (n, unit) => `Basket with ${n} ${unit}`,
   less: (n, need, unit) => `There are ${n} ${unit} on the boat. You need ${need} more.`, more: (n, unit) => `There are ${n} ${unit} on the boat. That is too many. Try a smaller basket.`, full: sum => `${sum}. Just right, the boat can go!`, sailed: 'Great! The boat can go now.',
   plankBack: 'This plank is not in the right place. Look at the one before it.', crossed: 'The bridge is ready. Let\'s cross!', bridge: 'The bridge', right: 'Yes!', pair: 'Yes, a pair!',
+  give: 'Here you are', myBasket: 'My basket', emptyBasket: 'Tap the things on the stall to put them in the basket.', basketFull: 'The basket is full. Tap something in it to take it out.', notSold: 'That is not what I need yet.', sold: 'Yes! Thank you very much!', toSort: n => `${n} to go`, allSorted: 'All done!',
+  addOne: unit => `Add 1 ${unit}`, takeOne: unit => `Take away 1 ${unit}`, weigh: 'Try the scale', leftHeavy: 'The left side is heavier.', rightHeavy: 'The right side is heavier.', bothHave: (n, unit) => `Both sides have ${n} ${unit}.`, level: 'The scale is level!',
+  treasure: 'You found the treasure!', why: 'Why is it different? Pick a reason.', trainGoes: 'The train is ready. Let\'s go!',
   walked: 'You walked the whole road', fixed: n => `You fixed ${n} by yourself`, perfect: 'Right the first time', newBadge: 'New badge', myBadge: 'Your badge', toCup: (n, name) => `${n} more ${n === 1 ? 'badge' : 'badges'} for the ${name} trophy`,
   cupNew: 'You won a trophy!', cupMine: 'Your trophy', cupSay: (name, n, old) => `${old ? 'This is' : 'You won'} the ${name} trophy! You finished ${n} lessons.`, lessonsDone: n => `You finished ${n} lessons.`, great: 'Hooray!',
 };

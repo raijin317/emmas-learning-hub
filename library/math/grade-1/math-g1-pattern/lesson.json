@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g1-pattern",
+  "subject": "math",
+  "program": "grade-1",
+  "setId": "tet-is-coming",
+  "order": 6,
+  "status": "draft",
+  "title": "Dãy đèn đón Tết",
+  "description": "Tìm quy luật của một dãy hình và một dãy số, rồi đi tiếp cho đúng.",
+  "cover": "math-g1plus-pattern",
+  "ages": [6, 7],
+  "objective": "Nói được thứ gì đến tiếp theo trong một dãy hình xen kẽ và một dãy số đếm thêm 2 hoặc bớt 2 trong phạm vi 10.",
+  "curriculumRef": { "source": "GDPT-2018", "text": null, "verified": false },
+  "skillTags": ["math-pattern"],
+  "durationMinutes": 14,
+  "stops": [
+    { "id": "s1", "kind": "warm-up", "title": "Đếm đèn", "icon": "lantern", "activities": [
+      { "id": "count", "type": "tap-count", "instruction": { "text": "Phố treo đèn đón Tết. Con chạm từng chiếc để đếm nhé." }, "image": "lantern", "count": 8, "praise": "Tám chiếc đèn. Phố sáng rồi!" }
+    ] },
+    { "id": "s2", "kind": "learn", "title": "Đèn xen kẽ", "icon": "lanternstar", "activities": [
+      { "id": "lamps", "type": "word-cards", "instruction": { "text": "Con nhìn hình, nghe rồi nói theo nhé." }, "praise": "Con đã biết thế nào là xen kẽ!", "words": [
+        { "text": "đèn tròn", "image": "lantern", "note": "Chiếc đèn này tròn như quả bóng." }, { "text": "đèn sao", "image": "lanternstar", "note": "Chiếc đèn này có năm cánh." }, { "text": "xen kẽ", "image": "lantern", "note": "Đèn tròn, đèn sao, rồi lại đèn tròn, đèn sao. Hai thứ thay nhau như thế là xen kẽ." }
+      ] }
+    ] },
+    { "id": "s3", "kind": "practice", "title": "Đèn nào tiếp theo?", "icon": "star", "activities": [
+      { "id": "next", "type": "choose", "instruction": { "text": "Con đọc cả dãy rồi chọn nhé." }, "items": [
+        { "id": "next-1", "skill": "math-pattern", "prompt": { "text": "Đèn tròn, đèn sao, đèn tròn. Tiếp theo là gì?" }, "options": [{ "id": "a", "images": ["lantern"], "label": "Đèn tròn" }, { "id": "b", "images": ["lanternstar"], "label": "Đèn sao" }], "answer": "b", "hints": ["Con đọc to cả dãy: tròn, sao, tròn. Rồi tới gì nhỉ?", "Sau mỗi đèn tròn luôn là một đèn khác."], "praise": "Đúng rồi. Tròn, sao, tròn, sao." },
+        { "id": "next-2", "skill": "math-pattern", "prompt": { "text": "Cam, cam, dâu, cam, cam. Tiếp theo là gì?" }, "options": [{ "id": "a", "images": ["strawberry"], "label": "Quả dâu" }, { "id": "b", "images": ["orange"], "label": "Quả cam" }, { "id": "c", "images": ["mango"], "label": "Quả xoài" }], "answer": "a", "hints": ["Lần này có hai quả cam rồi mới tới quả khác.", "Con đọc lại: cam, cam, dâu. Rồi: cam, cam..."], "praise": "Đúng rồi. Cứ hai quả cam lại có một quả dâu." }
+      ] },
+      { "id": "hang", "type": "order", "instruction": { "text": "Con treo bốn đèn xen kẽ nhau, bắt đầu từ đèn tròn nhé." }, "items": [
+        { "id": "hang-1", "skill": "math-pattern", "pieces": ["tròn", "sao", "tròn", "sao"], "images": ["lantern", "lanternstar"], "hints": ["Đèn đầu tiên là đèn tròn. Sau đèn tròn là đèn gì?"], "praise": "Tròn, sao, tròn, sao. Con treo đẹp lắm!" }
+      ] }
+    ] },
+    { "id": "s4", "kind": "learn", "title": "Đếm thêm 2", "icon": "frog", "activities": [
+      { "id": "jump", "type": "number-line", "instruction": { "text": "Ếch đứng ở số 4. Con cho ếch nhảy 2 bước để đếm thêm 2 nhé." }, "from": 4, "by": 2, "max": 10, "praise": "Ếch tới số 6. Từ 4 đếm thêm 2 là 6!" }
+    ] },
+    { "id": "s5", "kind": "practice", "title": "Số nào tiếp theo?", "icon": "star", "activities": [
+      { "id": "row", "type": "drag-drop", "instruction": { "text": "Con kéo số tiếp theo vào ô trống." }, "items": [
+        { "id": "row-1", "skill": "math-pattern", "before": "2, 4, 6,", "after": "", "pieces": ["7", "8", "9"], "answer": "8", "hints": ["Từ 2 đến 4 là thêm mấy? Từ 4 đến 6 thì sao?", "Con đếm thêm 2 từ số 6 nhé."], "praise": "Đúng rồi. Mỗi lần thêm 2: 2, 4, 6, 8." },
+        { "id": "row-2", "skill": "math-pattern", "before": "1, 3, 5,", "after": "", "pieces": ["7", "6", "8"], "answer": "7", "hints": ["Dãy này cũng thêm 2 mỗi lần đấy.", "Con đếm thêm 2 từ số 5 nhé."], "praise": "Đúng rồi. 1, 3, 5, 7." },
+        { "id": "row-3", "skill": "math-pattern", "before": "10, 8, 6,", "after": "", "pieces": ["5", "7", "4"], "answer": "4", "hints": ["Lần này các số bé dần. Mỗi lần bớt mấy nhỉ?", "Con đếm lùi 2 bước từ số 6 nhé."], "praise": "Đúng rồi. Mỗi lần bớt 2: 10, 8, 6, 4." }
+      ] }
+    ] },
+    { "id": "s6", "kind": "game", "title": "Tìm kho báu", "icon": "chest", "activities": [
+      { "id": "path", "type": "game", "template": "treasure-path", "instruction": { "text": "Con bước lên đúng ô để tới kho báu nhé." }, "hints": ["Con đọc lại các ô đã đi qua, rồi tìm ô tiếp theo nhé."], "praise": "Con theo quy luật rất giỏi!", "items": [
+        { "id": "path-1", "skill": "math-pattern", "prompt": { "text": "Đèn tròn, đèn sao xen kẽ" }, "start": { "text": "đèn tròn", "image": "lantern" }, "steps": [
+          { "right": { "text": "đèn sao", "image": "lanternstar" }, "wrong": [{ "text": "đèn tròn", "image": "lantern" }] }, { "right": { "text": "đèn tròn", "image": "lantern" }, "wrong": [{ "text": "đèn sao", "image": "lanternstar" }] }, { "right": { "text": "đèn sao", "image": "lanternstar" }, "wrong": [{ "text": "đèn tròn", "image": "lantern" }] } ] },
+        { "id": "path-2", "skill": "math-pattern", "prompt": { "text": "Đếm thêm 2" }, "start": { "text": "1" }, "steps": [
+          { "right": { "text": "3" }, "wrong": [{ "text": "2" }, { "text": "4" }] }, { "right": { "text": "5" }, "wrong": [{ "text": "4" }, { "text": "6" }] }, { "right": { "text": "7" }, "wrong": [{ "text": "8" }, { "text": "6" }] }, { "right": { "text": "9" }, "wrong": [{ "text": "8" }, { "text": "10" }] } ], "hints": ["Con đếm thêm 2 từ ô đang đứng nhé."] },
+        { "id": "path-3", "skill": "math-pattern", "prompt": { "text": "Đếm lùi 2" }, "start": { "text": "10" }, "steps": [
+          { "right": { "text": "8" }, "wrong": [{ "text": "9" }, { "text": "7" }] }, { "right": { "text": "6" }, "wrong": [{ "text": "7" }, { "text": "5" }] }, { "right": { "text": "4" }, "wrong": [{ "text": "3" }, { "text": "5" }] }, { "right": { "text": "2" }, "wrong": [{ "text": "1" }, { "text": "3" }] } ], "hints": ["Con đếm lùi 2 bước từ ô đang đứng nhé."] }
+      ] }
+    ] },
+    { "id": "s7", "kind": "game", "title": "Đoàn tàu Tết", "icon": "star", "activities": [
+      { "id": "train", "type": "game", "template": "missing-piece", "instruction": { "text": "Tàu còn thiếu một toa. Con tìm toa đó nhé." }, "hints": ["Con đọc các toa từ trái sang phải nhé."], "praise": "Tàu đón Tết đủ toa rồi!", "items": [
+        { "id": "train-1", "skill": "math-pattern", "prompt": { "text": "Toa nào còn thiếu?" }, "cells": [{ "text": "quả cam", "image": "orange" }, { "text": "quả dâu", "image": "strawberry" }, { "text": "quả cam", "image": "orange" }, { "text": "quả dâu", "image": "strawberry" }], "gap": 2, "others": [{ "text": "quả dâu", "image": "strawberry" }, { "text": "quả xoài", "image": "mango" }] },
+        { "id": "train-2", "skill": "math-pattern", "prompt": { "text": "Số nào còn thiếu?" }, "cells": [{ "text": "3" }, { "text": "5" }, { "text": "7" }, { "text": "9" }], "gap": 1, "others": [{ "text": "4" }, { "text": "6" }], "hints": ["Từ 7 đến 9 là thêm mấy? Từ 3 con cũng thêm như thế."] },
+        { "id": "train-3", "skill": "math-pattern", "prompt": { "text": "Số nào còn thiếu?" }, "cells": [{ "text": "8" }, { "text": "6" }, { "text": "4" }, { "text": "2" }], "gap": 2, "others": [{ "text": "5" }, { "text": "3" }], "hints": ["Các số bé dần. Con đếm lùi 2 từ số 6 nhé."] }
+      ] }
+    ] },
+    { "id": "s8", "kind": "finish", "title": "Về đích", "icon": "cup", "activities": [
+      { "id": "end", "type": "finish", "instruction": { "text": "Con đã về đích rồi!" }, "effort": "Đọc cả dãy trước khi chọn", "badge": "Bạn của quy luật", "cast": ["kid", "lantern", "lanternstar"] }
+    ] }
+  ]
+}

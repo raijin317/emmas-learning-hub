@@ -66,6 +66,7 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
   const templates = lesson.stops.flatMap(s => s.activities.flatMap(a => (a.type === 'game' ? [a.template] : [])));
   if (templates.length && !allowed.some(r => r.includes('game'))) say('stops', 'Chương trình này không có trò chơi');
   for (const t of repeated(templates)) say('stops', `Hai trò chơi phải khác loại, "${t}" đang dùng hai lần`);
+  for (const t of new Set(templates)) if (subject.games && !subject.games.includes(t)) say('stops', `Môn ${subject.names.vi} không dùng trò chơi "${t}". Được dùng: ${subject.games.join(', ')}`);
 
   /* ----- names and ids ----- */
   const ids = lesson.stops.flatMap(s => [s.id, ...s.activities.flatMap(a => [a.id, ...('items' in a ? a.items.map(i => i.id) : [])])]);
@@ -79,7 +80,7 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
   if (!ctx.covers.has(lesson.cover)) say('cover', `Chưa có ảnh bìa "${lesson.cover}"`);
   /* Every place where a name can stand, found by its field name, so a new activity cannot be forgotten here. */
   for (const [where, value] of texts(lesson)) {
-    if (/\.(image|icon|reveal|rower)$|\.(images|cast|owners)\.\d+$/.test(where) && !ctx.pictures.has(value)) say(where, `Chưa có hình "${value}" trong bộ hình`);
+    if (/\.(image|icon|reveal|rower|customer)$|\.(images|cast|owners)\.\d+$/.test(where) && !ctx.pictures.has(value)) say(where, `Chưa có hình "${value}" trong bộ hình`);
     if (/\.scene$/.test(where) && !ctx.scenes.has(value)) say(where, `Chưa có cảnh "${value}" trong bộ hình`);
     if (/\.audio$/.test(where) && !ctx.audio.has(value)) say(where, `Không thấy file âm thanh "${value}" trong thư mục audio của bài`);
   }
@@ -117,15 +118,27 @@ export function checkEdited(data: Lesson, english: boolean): Issue[] {
 }
 
 type Say = (where: string, message: string) => void;
+type Thing = { text: string; image?: string | null };
+/** The most letters that fit on a lantern, a tile, a wagon or a bubble, on a small phone. */
+const TILE = 8;
+/** How many things fit in the basket of the market stall. */
+const BASKET = 10;
 function checkActivity(a: Activity, at: string, say: Say) {
   /* Where a picture stands for the words, a number in the words is never seen by the child. */
-  const unseen = (where: string, things: { text: string; image?: string | null }[]) => { for (const t of things) if (t.image && /\d/.test(t.text)) say(where, `Bé chỉ thấy hình, không thấy số trong "${t.text}". Hãy bỏ hình đi hoặc dùng dạng khác`); };
+  const unseen = (where: string, things: readonly Thing[]) => { for (const t of things) if (t.image && /\d/.test(t.text)) say(where, `Bé chỉ thấy hình, không thấy số trong "${t.text}". Hãy bỏ hình đi hoặc dùng dạng khác`); };
   /* The child sees the picture when there is one; a screen reader reads the text. Neither may come twice. */
-  const pairs = (items: { a: { text: string; image?: string | null }; b: { text: string; image?: string | null } }[]) => {
+  const pairs = (items: { a: Thing; b: Thing }[]) => {
     for (const side of ['a', 'b'] as const) for (const look of [...repeated(items.map(i => i[side].text.toLowerCase())), ...repeated(items.flatMap(i => (i[side].image ? [`hình ${i[side].image}`] : [])))]) say(at, `"${look}" có ở hai cặp, bé sẽ không biết nối cặp nào`);
     unseen(at, items.flatMap(i => [i.a, i.b]));
   };
   /* The same piece may come twice ("The cow sees the cow"); the player compares what is written on it. */
+  /* Things next to each other must differ for the eye and for the ear, and fit on their tile. */
+  const apart = (where: string, things: readonly Thing[], what = 'ô', most = TILE) => {
+    for (const t of repeated(things.map(t => t.text.toLowerCase()))) say(where, `"${t}" bị lặp`);
+    for (const p of repeated(things.flatMap(t => (t.image ? [t.image] : [])))) say(where, `Hai món cùng hình "${p}" nên bé không phân biệt được`);
+    unseen(where, things);
+    for (const t of things) if (!t.image && t.text.length > most) say(where, `Chữ "${t.text}" quá dài để viết trên ${what} (tối đa ${most} ký tự), hãy dùng từ ngắn hơn`);
+  };
   const ordered = (items: { pieces: string[] }[]) => items.forEach((item, n) => { if (new Set(item.pieces).size < 2) say(`${at}.items.${n}`, 'Các mảnh giống hệt nhau nên không có gì để xếp'); });
   switch (a.type) {
     case 'choose': case 'listen-choose':
@@ -154,7 +167,7 @@ function checkActivity(a: Activity, at: string, say: Say) {
     case 'game':
       if (a.template === 'lantern-pairs') {
         pairs(a.items);
-        for (const b of a.items.flatMap(i => [i.a, i.b])) if (!b.image && b.text.length > 8) say(at, `Chữ "${b.text}" quá dài để viết trên đèn lồng (tối đa 8 ký tự), hãy dùng từ ngắn hơn`);
+        for (const b of a.items.flatMap(i => [i.a, i.b])) if (!b.image && b.text.length > TILE) say(at, `Chữ "${b.text}" quá dài để viết trên đèn lồng (tối đa ${TILE} ký tự), hãy dùng từ ngắn hơn`);
       }
       if (a.template === 'bridge-builder') for (const p of a.items.flatMap(i => i.pieces)) if (p.length > PLANK) say(at, `Chữ "${p}" quá dài để viết trên tấm ván (tối đa ${PLANK} ký tự), hãy dùng cụm từ ngắn hơn`);
       if (a.template === 'load-the-boat') a.items.forEach((item, n) => {
@@ -170,6 +183,46 @@ function checkActivity(a: Activity, at: string, say: Say) {
         }
       });
       if (a.template === 'bridge-builder') ordered(a.items);
+      if (a.template === 'market-stall') a.items.forEach((item, n) => {
+        const where = `${at}.items.${n}`, all = item.goods.reduce((sum, g) => sum + g.want, 0);
+        apart(where, item.goods);
+        if (!all) say(where, 'Khách chưa cần món nào, ít nhất một món phải có want từ 1 trở lên');
+        if (all > BASKET) say(where, `Khách cần ${all} món, giỏ chỉ vừa ${BASKET} món`);
+      });
+      if (a.template === 'sort-baskets') {
+        const ids = a.baskets.map(b => b.id);
+        for (const id of repeated(ids)) say(at, `Hai giỏ cùng mã "${id}"`);
+        for (const t of repeated(a.baskets.map(b => b.text.toLowerCase()))) say(at, `Hai giỏ cùng tên "${t}"`);
+        apart(at, a.items.map(i => i.thing), 'thẻ', PLANK); // one at a time, so there is room
+        a.items.forEach((item, n) => { if (!ids.includes(item.basket)) say(`${at}.items.${n}`, `Không có giỏ "${item.basket}"`); });
+        for (const b of a.baskets) if (!a.items.some(i => i.basket === b.id)) say(at, `Giỏ "${b.text}" không có món nào`);
+      }
+      if (a.template === 'treasure-path') a.items.forEach((item, n) => { if (item.start) apart(`${at}.items.${n}.start`, [item.start]); item.steps.forEach((s, k) => apart(`${at}.items.${n}.steps.${k}`, [s.right, ...s.wrong])); });
+      if (a.template === 'odd-one-out') a.items.forEach((item, n) => {
+        const where = `${at}.items.${n}`;
+        apart(where, item.things, 'thẻ', 12);
+        if (!item.things.some(t => t.text === item.odd)) say(where, `"${item.odd}" không nằm trong các món đang hiện`);
+        if (!item.reasons.includes(item.reason)) say(where, `Lý do đúng "${item.reason}" không nằm trong các lý do để chọn`);
+        for (const r of repeated(item.reasons)) say(where, `Hai lý do giống nhau: "${r}"`);
+      });
+      if (a.template === 'balance-scale') a.items.forEach((item, n) => {
+        const where = `${at}.items.${n}`, left = item.left.reduce((sum, x) => sum + x, 0);
+        if (left > BASKET) say(where, `Bên trái có ${left}, mỗi bên cân chỉ vừa ${BASKET}`);
+        if (left === item.right) say(where, 'Hai bên đã bằng nhau từ đầu nên bé không phải làm gì');
+      });
+      if (a.template === 'missing-piece') a.items.forEach((item, n) => {
+        const where = `${at}.items.${n}`, right = item.cells[item.gap];
+        if (!right) { say(where, `Toa còn thiếu (gap: ${item.gap}) phải từ 0 đến ${item.cells.length - 1}`); return; }
+        apart(where, [right, ...item.others], 'toa tàu');
+        for (const c of item.cells) apart(where, [c], 'toa tàu');
+      });
+      if (a.template === 'catch-by-ear') {
+        apart(at, a.things, 'bong bóng');
+        a.items.forEach((item, n) => {
+          if (!a.things.some(t => t.text === item.answer)) say(`${at}.items.${n}`, `"${item.answer}" không nằm trong các món đang bay`);
+          if (item.answer === a.items[n - 1]?.answer) say(`${at}.items.${n}`, `"${item.answer}" được hỏi hai lần liền nhau`);
+        });
+      }
   }
 }
 

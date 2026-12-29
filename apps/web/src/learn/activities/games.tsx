@@ -1,33 +1,12 @@
 /* Games. The move that wins the game is the skill of the lesson; nobody loses, a wrong try gives a hint. */
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useRef, useState, type CSSProperties } from 'react';
 import { Art } from '../../art/index.js';
 import { Svg } from '../../Svg.tsx';
-import { ListenButton, picture } from '../parts.tsx';
-import { hintFor, strong } from '../steps.ts';
-import type { Spoken } from '../voice.ts';
+import { picture } from '../parts.tsx';
+import { hintFor } from '../steps.ts';
 import { usePlay, type GameOf } from './play.ts';
 import { useOrder } from './practice.tsx';
-
-/** The next round waits until the praise has been read and the animation is over. */
-function useRounds(prompts: Spoken[], instruction: Spoken) {
-  const play = usePlay(), [round, setRound] = useState(0), live = useRef(true), lines = useRef({ prompts, instruction });
-  useEffect(() => { live.current = true; return () => { live.current = false; }; }, []);
-  useEffect(() => {
-    if (!round) return;
-    const { prompts, instruction } = lines.current;
-    play.task([instruction, prompts[round]!]); void play.speak(prompts[round]!);
-  }, [round, play]);
-  const next = useCallback(async (said: Promise<boolean>) => {
-    await Promise.all([said, new Promise(ok => setTimeout(ok, 2100))]);
-    if (!live.current) return;
-    if (round + 1 < lines.current.prompts.length) { play.clear(); setRound(round + 1); } else play.ready();
-  }, [round, play]);
-  return { round, next };
-}
-function Goal({ what, big }: { what: { text: string; speech?: string | null; audio?: string | null }; big: readonly string[] }) {
-  const play = usePlay();
-  return <div className="goal"><ListenButton label={play.t.listen} onClick={() => void play.speak(what)} /><span>{strong(what.text, big).map(([part, bold], i) => (bold ? <b key={i}>{part}</b> : part))}</span></div>;
-}
+import { Goal, useRounds } from './rounds.tsx';
 
 /* ---------- load the boat: baskets that add up to the goal, or exactly the things that were asked for ---------- */
 type Boat = GameOf<'load-the-boat'>;

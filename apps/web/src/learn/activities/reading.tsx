@@ -1,5 +1,5 @@
 /* Word -> sentence -> passage. Listening is a help, never a condition to go on. */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Art } from '../../art/index.js';
 import { Icon, Svg } from '../../Svg.tsx';
 import { greet, picture, Pics } from '../parts.tsx';
@@ -16,13 +16,13 @@ export function WordCards({ a }: { a: Of<'word-cards'> }) {
     setSeen([...seen, i]);
     if (seen.length + 1 === a.words.length) { void play.praise(a.praise ?? t.great); play.ready(); }
   };
-  const only = a.words.length === 1;
+  const only = a.words.length === 1, longest = Math.max(...word.text.split(' ').map(w => w.length)); // one long word cannot be broken over two lines
   useEffect(() => { if (only) play.ready(); }, [only, play]);
   return (
     <div className="cards">
       <div className="card">
         <button className="round step prev" type="button" aria-label={t.prevWord} disabled={at === 0} onClick={() => show(at - 1)}><Icon name="back" /></button>
-        <button className={saying ? 'face say' : 'face'} type="button" aria-label={t.hearWord(word.text)} onClick={() => void speak(at)}><Svg className="blob" draw={picture(word.image)} /><strong>{word.text}</strong>{word.note && <span className="note">{word.note}</span>}</button>
+        <button className={saying ? 'face say' : 'face'} type="button" aria-label={t.hearWord(word.text)} onClick={() => void speak(at)}><Svg className="blob" draw={picture(word.image)} /><strong className={longest > 7 ? 'long' : ''} style={{ '--len': longest } as CSSProperties}>{word.text}</strong>{word.note && <span className="note">{word.note}</span>}</button>
         <button className="round step next" type="button" aria-label={t.nextWord} disabled={at === a.words.length - 1} onClick={() => show(at + 1)}><Icon name="next" /></button>
       </div>
       <div className="thumbs">{a.words.map((w, i) => <button key={i} type="button" className={seen.includes(i) ? 'thumb seen' : 'thumb'} aria-pressed={i === at} onClick={() => show(i)}><Svg draw={picture(w.image)} /><span>{w.text}</span></button>)}</div>

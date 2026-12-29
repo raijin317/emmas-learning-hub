@@ -7,6 +7,9 @@ const Text = z.string().normalize('NFC').trim().min(1, 'Chưa có nội dung');
 const Names = z.strictObject({ vi: Text, en: Text });
 const Range = z.tuple([z.number().int().min(0), z.number().int().min(1)]).refine(([a, b]) => a <= b, 'Số đầu phải nhỏ hơn hoặc bằng số sau');
 
+export const GAMES = ['load-the-boat', 'lantern-pairs', 'bridge-builder', 'market-stall', 'sort-baskets', 'treasure-path', 'odd-one-out', 'balance-scale', 'missing-piece', 'catch-by-ear'] as const;
+export type GameName = (typeof GAMES)[number];
+
 /* ---------- subjects, programs, sets ---------- */
 export const STOP_KINDS = ['warm-up', 'learn', 'practice', 'read', 'comprehension', 'game', 'finish'] as const;
 const Kind = z.enum(STOP_KINDS);
@@ -24,6 +27,8 @@ export const Subject = z.strictObject({
   uiLanguage: z.enum(['vi', 'en']), speechLanguage: z.string().regex(/^[a-z]{2}-[A-Z]{2}$/, 'Ví dụ: vi-VN'),
   color: z.enum(['sky', 'berry', 'grass', 'sun', 'orange', 'grape']), icon: Id,
   structure: Structure.optional(),
+  /** The games this subject may use. All of them when left out. */
+  games: z.array(z.enum(GAMES)).min(2).optional(),
   /** Pictures that stand along the road of this subject. */
   decor: z.array(Id).min(1).optional(),
   skills: z.array(z.strictObject({ id: Id, label: Names })).min(1),
@@ -83,8 +88,9 @@ const SentenceCards = activity('sentence-cards', { sentences: z.array(z.strictOb
 const Passage = activity('passage', { scene: Id.nullish(), sentences: z.array(Text).min(1) });
 const OpenQuestion = activity('open-question', { suggestions: z.array(Text).nullish() });
 
-export const GAMES = ['load-the-boat', 'lantern-pairs', 'bridge-builder'] as const;
-const game = <T extends (typeof GAMES)[number], S extends z.ZodRawShape>(template: T, shape: S) => z.strictObject({ id: Id, type: z.literal('game'), template: z.literal(template), instruction: Block, praise: Text.nullish(), hints, ...shape });
+const game = <T extends GameName, S extends z.ZodRawShape>(template: T, shape: S) => z.strictObject({ id: Id, type: z.literal('game'), template: z.literal(template), instruction: Block, praise: Text.nullish(), hints, ...shape });
+/** Most games are three rounds. hints of a round replace those of the game, for a round that asks for something else (from big to small, for example). */
+const rounds = <S extends z.ZodRawShape>(name: string, shape: S) => z.array(z.strictObject({ id: Id, skill: Id, prompt: Block, ...shape, hints: hints.nullish() })).length(3, `Game ${name} cần đúng 3 lượt`);
 const Game = z.discriminatedUnion('template', [
   /* sum: the baskets on the boat must add up to the goal. pick: exactly the things named in the goal must be on the boat. */
   game('load-the-boat', { rower: Id.nullish(), items: z.array(z.discriminatedUnion('mode', [
@@ -92,8 +98,21 @@ const Game = z.discriminatedUnion('template', [
     z.strictObject({ id: Id, skill: Id, mode: z.literal('pick'), prompt: Block, goal: z.array(Text).min(1), choices: z.array(z.strictObject({ text: Text, image: Id })).min(3).max(6) }),
   ])).length(3, 'Game thuyền cần đúng 3 lượt') }),
   game('lantern-pairs', { items: z.array(Pair).min(4).max(6) }),
-  /* hints of a round replace those of the game, for a round that asks for something else (from big to small, for example). */
-  game('bridge-builder', { items: z.array(z.strictObject({ id: Id, skill: Id, prompt: Block, pieces: z.array(Text).min(3).max(6), hints: hints.nullish() })).length(3, 'Game bắc cầu cần đúng 3 lượt') }),
+  game('bridge-builder', { items: rounds('bắc cầu', { pieces: z.array(Text).min(3).max(6) }) }),
+  /* want: how many of it the customer asks for; 0 is there to be left on the shelf. */
+  game('market-stall', { items: rounds('quầy hàng', { customer: Id.nullish(), goods: z.array(z.strictObject({ text: Text, image: Id, want: z.number().int().min(0).max(10) })).min(2).max(4) }) }),
+  /* The things come one after another, in an order of the player's own. basket: the id of the basket where it belongs. */
+  game('sort-baskets', { baskets: z.array(z.strictObject({ id: Id, text: Text.max(20, 'Tên giỏ dài quá 20 chữ'), image: Id.nullish() })).min(2).max(3), items: z.array(z.strictObject({ id: Id, skill: Id, thing: Block, basket: Id, hint: Text.nullish() })).min(6).max(9) }),
+  /* Rows of tiles up to the treasure; in every row one tile is right. start: the stone where the child already stands. */
+  game('treasure-path', { items: rounds('tìm đường', { start: Block.nullish(), steps: z.array(z.strictObject({ right: Block, wrong: z.array(Block).min(1).max(2) })).min(3).max(4) }) }),
+  /* First the thing that does not belong, then why. odd is the text of that thing, reason is one of the reasons. */
+  game('odd-one-out', { items: rounds('ai lạc đàn', { things: z.array(Block).min(3).max(5), odd: Text, reasons: z.array(Text.max(60, 'Lý do dài quá 60 chữ')).min(2).max(3), reason: Text }) }),
+  /* left: one or two baskets that stay. right: how many the other side holds before the child begins. */
+  game('balance-scale', { items: rounds('cân thăng bằng', { image: Id, unit: Text, left: z.array(z.number().int().min(1).max(10)).min(1).max(2), right: z.number().int().min(0).max(10) }) }),
+  /* A train with one wagon missing. cells are complete here; gap tells which one the child has to find. image: a picture of what the train says. */
+  game('missing-piece', { items: rounds('mảnh còn thiếu', { image: Id.nullish(), cells: z.array(Block).min(3).max(6), gap: z.number().int().min(0).max(5), others: z.array(Block).min(1).max(3) }) }),
+  /* The prompt is only heard, never shown. answer is the text of one of the things that float by. */
+  game('catch-by-ear', { things: z.array(Block).min(4).max(6), items: z.array(z.strictObject({ id: Id, skill: Id, prompt: Block, answer: Text, hint: Text.nullish() })).min(4).max(6) }),
 ]);
 const Finish = activity('finish', { effort: Text, badge: Text, cast: z.array(Id).min(1).max(4) });
 
@@ -111,6 +130,8 @@ export const Lesson = z.strictObject({
   stops: z.array(z.strictObject({ id: Id, kind: Kind, title: Text.max(30, 'Tên chặng dài quá 30 chữ'), icon: Id, activities: z.array(Activity).min(1) })).min(3),
 });
 
+/** Something seen, heard or both. */
+export type Block = z.infer<typeof Block>;
 export type StopKind = z.infer<typeof Kind>;
 export type Structure = z.infer<typeof Structure>;
 export type Subject = z.infer<typeof Subject>;

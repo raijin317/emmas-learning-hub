@@ -131,9 +131,11 @@ async function pairUp(page: Page, items: { a: { text: string }; b: { text: strin
 }
 async function playGame(page: Page, a: Extract<Activity, { type: 'game' }>, wrong: boolean) {
   if (a.template === 'lantern-pairs') { await pairUp(page, a.items, '.lamp', wrong); return; }
+  if (a.template === 'sort-baskets') { await sortOut(page, a, wrong); return; }
   for (const [round, q] of a.items.entries()) {
     await expect(page.locator('.stage .count')).toContainText(String(round + 1));
     if (a.template === 'bridge-builder') await putInOrder(page, (q as { pieces: string[] }).pieces, wrong && !round);
+    else if (a.template !== 'load-the-boat') await playRound(page, a, round, wrong);
     else {
       const b = q as Extract<typeof a, { template: 'load-the-boat' }>['items'][number], crate = (name: string) => page.locator('.crates .crate', b.mode === 'sum' ? { hasText: new RegExp(`^${name}$`) } : undefined).and(b.mode === 'pick' ? page.getByRole('button', { name, exact: true }) : page.locator('.crate')).first();
       if (wrong && !round) { await page.locator('.crates .crate').first().click(); await page.locator('.run').click(); await hinted(page); await page.locator('.load .crate').first().click(); }
@@ -142,6 +144,44 @@ async function playGame(page: Page, a: Extract<Activity, { type: 'game' }>, wron
     }
     await good(page);
     await expect(page.locator('.stage .count').filter({ hasText: String(round + 1) })).toHaveCount(round + 1 < a.items.length ? 0 : 1, { timeout: 8000 });
+  }
+}
+const exactly = (page: Page, look: string, text: string) => page.locator(look).and(page.getByRole('button', { name: text, exact: true }));
+/** The things come in an order of their own, so the screen tells which one is waiting. */
+async function sortOut(page: Page, a: Extract<Activity, { template: 'sort-baskets' }>, wrong: boolean) {
+  const card = page.locator('.sort-card'), basket = page.locator('.sort-basket');
+  for (let left = a.items.length; left > 0; left--) {
+    await expect(page.locator('.stage .count')).toContainText(String(left));
+    const name = await card.getAttribute('aria-label') ?? await card.textContent(), q = a.items.find(i => i.thing.text === name)!, right = a.baskets.findIndex(b => b.id === q.basket);
+    if (wrong && left === a.items.length) { await basket.nth(right ? 0 : 1).click(); await hinted(page); }
+    await basket.nth(right).click(); await good(page);
+  }
+}
+async function playRound(page: Page, a: Exclude<Extract<Activity, { type: 'game' }>, { template: 'lantern-pairs' | 'sort-baskets' | 'bridge-builder' | 'load-the-boat' }>, round: number, wrong: boolean) {
+  const first = wrong && !round;
+  switch (a.template) {
+    case 'market-stall': {
+      const { goods } = a.items[round]!, run = page.locator('.run');
+      if (first) { const g = goods.find(x => x.want !== 1)!; await exactly(page, '.ware', g.text).click(); await run.click(); await hinted(page); await page.locator('.in-basket').click(); await expect(page.locator('.in-basket')).toHaveCount(0); }
+      for (const g of goods) for (let i = 0; i < g.want; i++) await exactly(page, '.ware', g.text).click();
+      await run.click(); break;
+    }
+    case 'treasure-path': for (const s of a.items[round]!.steps) { if (first && s === a.items[round]!.steps[0]) { await exactly(page, '.now .stone', s.wrong[0]!.text).click(); await hinted(page); } await exactly(page, '.now .stone', s.right.text).click(); } break;
+    case 'odd-one-out': {
+      const q = a.items[round]!;
+      if (first) { await exactly(page, '.odd-card', q.things.find(t => t.text !== q.odd)!.text).click(); await hinted(page); }
+      await exactly(page, '.odd-card', q.odd).click();
+      if (first) { await exactly(page, '.reason', q.reasons.find(r => r !== q.reason)!).click(); await hinted(page); }
+      await exactly(page, '.reason', q.reason).click(); break;
+    }
+    case 'balance-scale': {
+      const q = a.items[round]!, total = q.left.reduce((x, y) => x + y, 0), run = page.locator('.run');
+      if (first) { await run.click(); await hinted(page); }
+      for (let n = q.right; n !== total; n += n < total ? 1 : -1) await page.locator('.hands .sun').nth(n < total ? 1 : 0).click();
+      await run.click(); break;
+    }
+    case 'missing-piece': { const q = a.items[round]!; if (first) { await exactly(page, '.word-tile', q.others[0]!.text).click(); await hinted(page); } await exactly(page, '.word-tile', q.cells[q.gap]!.text).click(); break; }
+    case 'catch-by-ear': { const q = a.items[round]!; if (first) { await exactly(page, '.floating', a.things.find(t => t.text !== q.answer)!.text).click(); await hinted(page); } await exactly(page, '.floating', q.answer).click(); break; }
   }
 }
 function sumUp(choices: number[], goal: number): string[] {

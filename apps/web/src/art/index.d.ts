@@ -21,8 +21,11 @@ interface ArtBook {
   /** 1 to 10 things over a basket. */
   basketOf(n: number, name?: string): string;
   wicker(): string;
+  emptyBasket(): string;
   wave(): string;
   lamp(): string;
+  engine(): string;
+  scalePost(): string;
 }
 export const Art: ArtBook;
 type Shape = (...args: (string | number | undefined)[]) => string;

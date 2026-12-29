@@ -5,8 +5,10 @@ import { Art } from '../art/index.js';
 import { Icon, Svg } from '../Svg.tsx';
 import { FinishLine } from './activities/finish.tsx';
 import { BridgeBuilder, LoadTheBoat } from './activities/games.tsx';
+import { CatchByEar, MissingPiece, OddOneOut, TreasurePath } from './activities/games-road.tsx';
+import { BalanceScale, MarketStall, SortBaskets } from './activities/games-shop.tsx';
 import { MergeGroups, NumberLine, PictureExplore, TapCount } from './activities/learn.tsx';
-import { PlayContext, type Play, type Won } from './activities/play.ts';
+import { PlayContext, type Of, type Play, type Won } from './activities/play.ts';
 import { Choose, DragDrop, OpenQuestion, Order, Pairs } from './activities/practice.tsx';
 import { Passage, SentenceCards, WordCards } from './activities/reading.tsx';
 import { Heading, ListenButton, MuteButton, picture } from './parts.tsx';
@@ -14,6 +16,20 @@ import { stepsOf, type Step } from './steps.ts';
 import { say, sayAll, stop as hush, type Spoken } from './voice.ts';
 import { LOOK, type Words } from './words.ts';
 
+function Game({ a }: { a: Of<'game'> }) {
+  switch (a.template) {
+    case 'load-the-boat': return <LoadTheBoat a={a} />;
+    case 'lantern-pairs': return <Pairs a={a} lamps />;
+    case 'bridge-builder': return <BridgeBuilder a={a} />;
+    case 'market-stall': return <MarketStall a={a} />;
+    case 'sort-baskets': return <SortBaskets a={a} />;
+    case 'treasure-path': return <TreasurePath a={a} />;
+    case 'odd-one-out': return <OddOneOut a={a} />;
+    case 'balance-scale': return <BalanceScale a={a} />;
+    case 'missing-piece': return <MissingPiece a={a} />;
+    case 'catch-by-ear': return <CatchByEar a={a} />;
+  }
+}
 function Show({ activity: a, item }: { activity: Activity; item: number }) {
   switch (a.type) {
     case 'tap-count': return <TapCount a={a} />;
@@ -29,7 +45,7 @@ function Show({ activity: a, item }: { activity: Activity; item: number }) {
     case 'match': return <Pairs a={a} />;
     case 'open-question': return <OpenQuestion a={a} />;
     case 'finish': return <FinishLine a={a} />;
-    case 'game': return a.template === 'load-the-boat' ? <LoadTheBoat a={a} /> : a.template === 'bridge-builder' ? <BridgeBuilder a={a} /> : <Pairs a={a} lamps />;
+    case 'game': return <Game a={a} />;
   }
 }
 

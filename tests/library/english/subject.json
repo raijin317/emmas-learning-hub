@@ -6,6 +6,7 @@
   "speechLanguage": "en-US",
   "color": "grass",
   "icon": "abc",
+  "games": ["load-the-boat", "lantern-pairs", "bridge-builder", "market-stall", "sort-baskets", "treasure-path", "odd-one-out", "missing-piece", "catch-by-ear"],
   "decor": ["barn", "sheep", "hay", "tree", "pig", "daisy"],
   "skills": [
     { "id": "en-vocab", "label": { "vi": "Từ vựng tiếng Anh", "en": "Words" } },

@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 18:19 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 18:55 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -11,11 +11,11 @@ Yêu cầu và các lựa chọn: docs/PLAN.md mục 14, "Phase 6". Thiết kế
 
 | Lát | Nội dung | Trạng thái |
 |---|---|---|
-| 6.1 | Schema, luật kiểm tra, tính lại phép tính cho 7 game; lesson:kit bốc thăm dạng bài và game theo môn | Đang làm |
-| 6.2 | Giao diện: market-stall, sort-baskets, balance-scale | |
-| 6.3 | Giao diện: treasure-path, odd-one-out, missing-piece, catch-by-ear | |
-| 6.4 | Bài minh họa 7 game trong library/ và tests/library | |
-| 6.5 | Học vần: dạng rhyme-cards và build-word, tô nổi vần, luật "chỉ dùng vần đã học", trình tự vần trong program.json, một bài minh họa, cập nhật skill | |
+| 6.1 | Schema, luật kiểm tra, tính lại phép tính cho 7 game; lesson:kit bốc thăm dạng bài và game theo môn | Xong |
+| 6.2 | Giao diện: market-stall, sort-baskets, balance-scale | Xong |
+| 6.3 | Giao diện: treasure-path, odd-one-out, missing-piece, catch-by-ear | Xong |
+| 6.4 | Bài minh họa 7 game trong library/ và tests/library | Xong |
+| 6.5 | Học vần: dạng rhyme-cards và build-word, tô nổi vần, luật "chỉ dùng vần đã học", trình tự vần trong program.json, một bài minh họa, cập nhật skill | Đang làm |
 | 6.6 | Xóa và khôi phục bài trên website: bảng mới removed_lessons (migration mới) | |
 | 6.7 | npm run check 2 lần, root-reviewer tối đa 2 vòng, ảnh chụp, sổ sách, báo cáo | |
 

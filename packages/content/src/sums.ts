@@ -91,6 +91,38 @@ function toTake(text: string, names: readonly string[]): string[] | null {
   return said && said.length === new Set(said).size && said.every(t => names.includes(t)) ? said : null;
 }
 
+/* The name of a basket, or what a path asks for, that says exactly which numbers belong there. */
+const RULES: [RegExp, (n: number, than: number) => boolean][] = [
+  [/^(các )?(số )?(bé hơn|nhỏ hơn|less than|smaller than|<) (\d+)$/iu, (n, than) => n < than], [/^(các )?(số )?(lớn hơn|more than|bigger than|greater than|>) (\d+)$/iu, (n, than) => n > than],
+  [/^(các )?(ô |phép tính )?(có )?(kết quả )?(là |bằng |equals? |makes? |= )(\d+)$/iu, (n, than) => Math.abs(n - than) < 1e-9], [/^(các )?(số chẵn|even( numbers?)?)$/iu, n => n % 2 === 0], [/^(các )?(số lẻ|odd( numbers?)?)$/iu, n => n % 2 === 1],
+];
+/** "Bé hơn 5" -> a test for numbers. null when the words say anything else. */
+function ruleOf(text: string): ((n: number) => boolean) | null {
+  const plain = text.trim().replace(/^(con )?(hãy )?(đi (qua|theo) |follow |step on )(các ô (có )?|the )?/iu, '').replace(/( nhé)?[\s.!:]*$/iu, '');
+  for (const [words, fits] of RULES) { const m = words.exec(plain); if (m) { const than = Number(/\d+/.exec(plain)?.[0]); return n => fits(n, than); } }
+  return null;
+}
+const COUNT = ['', 'một|one|an?', 'hai|two', 'ba|three', 'bốn|four', 'năm|five', 'sáu|six', 'bảy|seven', 'tám|eight', 'chín|nine', 'mười|ten'];
+const POLITE = /(?<!\p{L})(cho|bán|lấy|đưa|giúp|mua|muốn|cần|xin|với|và|nhé|nha|ạ|ơi|hãy|cô|bác|bà|ông|mẹ|bố|chú|cháu|con|bé|em|anh|chị|tôi|mình|chào|hello|hi|please|can|could|may|i|we|have|want|need|would|like|give|get|me|us|and|some|the|thank|thanks|you|to|buy)(?!\p{L})/giu;
+/** What a customer asks for, when the whole sentence is nothing but an order: "Cho cô 3 quả cam và 2 quả dâu nhé." */
+function ordered(text: string, goods: readonly string[]): Map<string, number> | null {
+  const wants = new Map<string, number>(); let rest = ` ${text} `;
+  for (const name of [...goods].sort((a, b) => b.length - a.length)) {
+    const said = new RegExp(`(?<![\\p{L}\\d])(\\d+|${COUNT.filter(Boolean).join('|')})\\s+${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(es|s)?(?!\\p{L})`, 'giu'), found = [...rest.matchAll(said)];
+    if (found.length > 1) return null;
+    if (found[0]) { const word = found[0][1]!.toLowerCase(); wants.set(name, /\d/.test(word) ? Number(word) : COUNT.findIndex(c => c && new RegExp(`^(${c})$`).test(word))); }
+    rest = rest.replace(said, ' ');
+  }
+  return wants.size && !/[\p{L}\d]/u.test(rest.replace(POLITE, ' ')) ? wants : null;
+}
+/** The number that carries on a row of equal steps: 2, 4, _, 8. null when the others do not make one, or are too few to tell. */
+function between(cells: readonly (number | null)[], gap: number): number | null {
+  const told = cells.flatMap((v, i) => (v !== null && i !== gap ? [[i, v] as const] : []));
+  if (told.length < 3 || told.length !== cells.length - 1) return null;
+  const [[i, v], [k, w]] = [told[0]!, told[1]!], step = (w - v) / (k - i);
+  return Number.isInteger(step) && step && told.every(([n, x]) => x === v + (n - i) * step) ? v + (gap - i) * step : null;
+}
+
 export function checkSums(lesson: Lesson): Issue[] {
   const issues: Issue[] = [], say = (where: string, message: string) => { issues.push({ where, message }); };
   const answers = (where: string, ask: string, right: string, others: string[]) => {
@@ -121,10 +153,26 @@ export function checkSums(lesson: Lesson): Issue[] {
     for (const { x, sums } of off) if (sums === 1 && !leftOver(`${x.a.text} = ${x.b.text}`)) say(where, `"${x.a.text}" không bằng "${x.b.text}"`);
     if (!off.length) all.forEach((p, i) => { all.slice(i + 1).forEach(o => { if ((p.sums || o.sums) && same(p.a, p.b) && same(p.a, o.b)) say(where, `"${p.x.a.text}" nối với "${o.x.b.text}" cũng đúng, bé sẽ không biết nối cặp nào`); }); });
   };
+  const direction = (ask: string) => {
+    const up = /từ (số )?(bé|nhỏ|ít)[\p{L}\s]* (đến|tới) (số )?(lớn|nhiều)|tăng dần|(small|few|low)\p{L}* to (big|large|great|most|high)/iu.test(ask), down = /từ (số )?(lớn|nhiều)[\p{L}\s]* (đến|tới) (số )?(bé|nhỏ|ít)|giảm dần|(big|large|great|most|high)\p{L}* to (small|few|low|least)/iu.test(ask);
+    return up === down ? null : up ? 'up' as const : 'down' as const;
+  };
   const sorted = (where: string, ask: string, pieces: string[]) => {
-    const up = /từ (số )?(bé|nhỏ|ít)[\p{L}\s]* (đến|tới) (số )?(lớn|nhiều)|tăng dần|(small|few|low)\p{L}* to (big|large|great|most|high)/iu.test(ask), down = /từ (số )?(lớn|nhiều)[\p{L}\s]* (đến|tới) (số )?(bé|nhỏ|ít)|giảm dần|(big|large|great|most|high)\p{L}* to (small|few|low|least)/iu.test(ask), values = bare(pieces).map(worth);
-    if (up === down || values.includes(null)) return;
+    const way = direction(ask), up = way === 'up', values = bare(pieces).map(worth);
+    if (!way || values.includes(null)) return;
     if (!values.every((v, i) => !i || (up ? v! > values[i - 1]! : v! < values[i - 1]!))) say(where, `Đề yêu cầu xếp ${up ? 'từ bé đến lớn' : 'từ lớn đến bé'} nhưng các số là ${pieces.join(', ')}`);
+  };
+  /* A path of numbers: from small to big, or every tile with the same result. */
+  const path = (where: string, ask: string, start: string | null, steps: { right: string; wrong: string[] }[]) => {
+    const rule = ruleOf(ask), way = /đếm|kế tiếp|liền|count|next/iu.test(ask) ? null : direction(ask);
+    if (rule) steps.forEach((s, k) => {
+      const value = worth(s.right); if (value === null) return;
+      if (!rule(value)) say(`${where}.steps.${k}`, `Ô đúng "${s.right}" không hợp với đề "${ask}"`);
+      for (const w of s.wrong) { const other = worth(w); if (other !== null && rule(other)) say(`${where}.steps.${k}`, `Ô "${w}" cũng hợp với đề, bé sẽ không biết đi ô nào`); }
+    });
+    if (!way) return;
+    sorted(where, ask, [...(start ? [start] : []), ...steps.map(s => s.right)]);
+    steps.forEach((s, k) => { const before = worth(k ? steps[k - 1]!.right : start ?? ''), after = worth(steps[k + 1]?.right ?? ''); if (before === null) return; for (const w of s.wrong) { const value = worth(w); if (value !== null && (way === 'up' ? value > before && (after === null || value < after) : value < before && (after === null || value > after))) say(`${where}.steps.${k}`, `Ô "${w}" cũng đúng thứ tự, bé sẽ không biết đi ô nào`); } });
   };
   const one = (a: Activity, at: string) => {
     const told = numbers(a.instruction.text);
@@ -165,12 +213,38 @@ export function checkSums(lesson: Lesson): Issue[] {
             for (const t of goal) if (!take.includes(t)) say(where, `Thuyền phải chở cả "${t}" nhưng đề không nhắc tới`);
           }
         });
+        if (a.template === 'market-stall') a.items.forEach((q, n) => {
+          const wants = ordered(q.prompt.text, q.goods.map(g => g.text)); if (!wants) return;
+          for (const g of q.goods) if ((wants.get(g.text) ?? 0) !== g.want) say(`${at}.items.${n}`, `Khách nói ${wants.get(g.text) ?? 0} "${g.text}" nhưng want ghi ${g.want}`);
+        });
+        if (a.template === 'sort-baskets') {
+          const rules = a.baskets.map(b => ({ ...b, rule: ruleOf(b.text) }));
+          a.items.forEach((q, n) => {
+            const value = q.thing.image ? null : worth(q.thing.text), own = rules.find(b => b.id === q.basket); if (value === null || !own?.rule) return;
+            if (!own.rule(value)) say(`${at}.items.${n}`, `"${q.thing.text}" không thuộc giỏ "${own.text}"`);
+            else for (const b of rules) if (b !== own && b.rule?.(value)) say(`${at}.items.${n}`, `"${q.thing.text}" cũng hợp với giỏ "${b.text}"`);
+          });
+        }
+        if (a.template === 'treasure-path') a.items.forEach((q, n) => { path(`${at}.items.${n}`, q.prompt.text, q.start?.text ?? null, q.steps.map(s => ({ right: s.right.text, wrong: s.wrong.map(w => w.text) }))); });
+        if (a.template === 'missing-piece') a.items.forEach((q, n) => {
+          const where = `${at}.items.${n}`, right = q.cells[q.gap]; if (!right || [...q.cells, ...q.others].some(c => c.image)) return;
+          const others = q.others.map(o => o.text), next = between(q.cells.map(c => (/^\d+$/.test(c.text) ? Number(c.text) : null)), q.gap);
+          answers(where, q.cells.map((c, i) => (i === q.gap ? '…' : c.text)).join(' '), right.text, others);
+          if (next === null || next === Number(right.text)) return;
+          if (others.includes(String(next))) say(where, `Dãy số đều nhau thì toa còn thiếu là ${next}, không phải "${right.text}"`);
+          else if (q.gap && q.gap < q.cells.length - 1) say(where, `Toa đúng "${right.text}" không hợp với dãy số, phải là ${next}`);
+        });
+        if (a.template === 'catch-by-ear') a.items.forEach((q, n) => {
+          const where = `${at}.items.${n}`, others = a.things.map(t => t.text).filter(t => t !== q.answer), said = q.prompt.text.toLowerCase();
+          answers(where, q.prompt.text, q.answer, others);
+          for (const o of others) if (o.toLowerCase() === said) say(where, `Máy đọc "${q.prompt.text}" nhưng đáp án là "${q.answer}"`);
+        });
     }
   };
   lesson.stops.forEach((stop, s) => stop.activities.forEach((a, k) => { one(a, `stops.${s}.activities.${k}`); }));
   /* Praise, hints, cards and stories. A question and what a child has to choose from may be wrong on purpose. */
   for (const [where, value] of texts(lesson)) {
-    if (/\.items\.\d+\.(prompt|options|before|after|pieces|choices|a|b)(\.|$)/.test(where) || MISTAKE.test(value)) continue;
+    if (/\.items\.\d+\.(prompt|options|before|after|pieces|choices|a|b|goods|thing|start|steps|things|odd|reasons?|cells|others)(\.|$)|\.(things|baskets)\.\d+\./.test(where) || MISTAKE.test(value)) continue;
     for (const sentence of value.split(/(?<=[\p{L}\d)"”][.?!]+)\s+/u)) if (!MAYBE.test(sentence) && !/\?\s*$/.test(sentence)) for (const { line } of lines(sentence)) if (isWrong(line)) say(where, `Phép tính sai: ${line}`);
   }
   return issues;

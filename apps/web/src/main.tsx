@@ -7,6 +7,7 @@ import '@fontsource/nunito/600.css';
 import '@fontsource/nunito/700.css';
 import '@fontsource/nunito/800.css';
 import './styles/kid.css';
+import './styles/games.css';
 import './styles/parent.css';
 import './styles/motion.css';
 import './styles/app.css';

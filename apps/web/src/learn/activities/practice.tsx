@@ -37,19 +37,20 @@ export function Choose({ a, q }: { a: Asked; q: Asked['items'][number] }) {
   );
 }
 
-/** Can be dragged onto the target, or just tapped. */
-function Piece({ children, disabled, gone, target, onPlace }: { children: ReactNode; disabled: boolean; gone: boolean; target: () => Element | null; onPlace: () => void }) {
+/** Can be dragged onto one of the targets, or just tapped. */
+export function Piece({ children, disabled = false, look = '', targets, onPlace, onTap, ...rest }: { children: ReactNode; disabled?: boolean; look?: string; targets: () => (Element | null | undefined)[]; onPlace: (target: number) => void; onTap: () => void; 'aria-label'?: string }) {
   const from = useRef<{ x: number; y: number; moved: boolean } | null>(null), [shift, setShift] = useState<[number, number] | null>(null), dragged = useRef(false);
   const end = (e: PointerEvent, drop: boolean) => {
     const start = from.current; from.current = null; setShift(null); dragged.current = !!start?.moved;
-    const box = target()?.getBoundingClientRect(), near = 30;
-    if (drop && start?.moved && box && e.clientX > box.left - near && e.clientX < box.right + near && e.clientY > box.top - near && e.clientY < box.bottom + near) onPlace();
+    if (!drop || !start?.moved) return;
+    const near = 30, over = (box: DOMRect, room: number) => e.clientX > box.left - room && e.clientX < box.right + room && e.clientY > box.top - room && e.clientY < box.bottom + room, boxes = targets().map(x => x?.getBoundingClientRect());
+    const exact = boxes.findIndex(b => b && over(b, 0)), at = exact >= 0 ? exact : boxes.findIndex(b => b && over(b, near)); if (at >= 0) onPlace(at);
   };
   return (
-    <button type="button" className={`piece ${gone ? 'gone' : ''} ${shift ? 'drag' : ''}`} disabled={disabled} style={shift ? { transform: `translate(${shift[0]}px, ${shift[1]}px) scale(1.06)` } : undefined}
+    <button {...rest} type="button" className={`piece ${look} ${shift ? 'drag' : ''}`} disabled={disabled} style={shift ? { transform: `translate(${shift[0]}px, ${shift[1]}px) scale(1.06)` } : undefined}
       onPointerDown={e => { if (disabled) return; from.current = { x: e.clientX, y: e.clientY, moved: false }; dragged.current = false; e.currentTarget.setPointerCapture(e.pointerId); }}
       onPointerMove={e => { const s = from.current; if (!s) return; const x = e.clientX - s.x, y = e.clientY - s.y; if (Math.hypot(x, y) > 8) s.moved = true; if (s.moved) setShift([x, y]); }}
-      onPointerUp={e => end(e, true)} onPointerCancel={e => end(e, false)} onClick={() => { if (!dragged.current) onPlace(); dragged.current = false; }}>{children}</button>
+      onPointerUp={e => end(e, true)} onPointerCancel={e => end(e, false)} onClick={() => { if (!dragged.current) onTap(); dragged.current = false; }}>{children}</button>
   );
 }
 export function DragDrop({ a, q }: { a: Of<'drag-drop'>; q: Of<'drag-drop'>['items'][number] }) {
@@ -62,7 +63,7 @@ export function DragDrop({ a, q }: { a: Of<'drag-drop'>; q: Of<'drag-drop'>['ite
     <>
       {q.image && total > 0 && <div className="egg-tray" aria-hidden="true" style={{ '--n': Math.min(total, 10) } as object}>{Array.from({ length: total }, (_, i) => <span key={i} className={i < have ? '' : placed === null ? 'empty' : 'full'} style={i >= have && placed !== null ? { animationDelay: `${(i - have) * .16}s` } : undefined}><Svg draw={picture(q.image!)} /></span>)}</div>}
       <p className={`equation ${hasWords(q.before + q.after) || roomy(q.pieces) ? 'long' : ''}`}>{q.before} <span ref={slot} className={placed === null ? 'slot' : 'slot filled'} aria-label={placed === null ? t.emptySlot : undefined}>{placed !== null && q.pieces[placed]}</span> {q.after}</p>
-      <div className={`tray${roomy(q.pieces)}`}>{q.pieces.map((p, i) => <Piece key={i} disabled={placed !== null} gone={placed === i} target={() => slot.current} onPlace={() => place(i)}>{p}</Piece>)}</div>
+      <div className={`tray${roomy(q.pieces)}`}>{q.pieces.map((p, i) => <Piece key={i} disabled={placed !== null} look={placed === i ? 'gone' : ''} targets={() => [slot.current]} onPlace={() => place(i)} onTap={() => place(i)}>{p}</Piece>)}</div>
     </>
   );
 }

@@ -5,7 +5,8 @@ import { withRound, type HomeData } from './data.ts';
 import { aloud, inWords } from './numbers.ts';
 import { newWordsIn, split } from './reading.ts';
 import { finish, newRound, pass } from './round.ts';
-import { hintFor, shuffle, stepsOf, strong } from './steps.ts';
+import { hintFor, mix, shuffle, stepsOf, strong } from './steps.ts';
+import { gameOf, VI_GAMES } from '../../../../tests/helpers/games.ts';
 
 const lessons = loadLibrary().lessons.flatMap(l => l.lesson ?? []), samples = loadLibrary(SAMPLES).lessons.map(l => l.lesson!), lesson = (id: string) => samples.find(l => l.id === id)!, steps = (id: string, stop: string) => stepsOf(lesson(id).stops.find(s => s.id === stop)!);
 const said = (list: ReturnType<typeof steps>) => list.map(s => s.say.map(x => (typeof x === 'string' ? x : x.speech ?? x.text)));
@@ -26,6 +27,10 @@ describe('screens of a stop', () => {
   });
   test('different activities in one stop follow each other', () => { expect(steps('vi-pre-ferry', 's3').map(s => s.key)).toEqual(['hear.0', 'join.0']); });
   test('the boat reads its first task together with the instruction', () => { expect(said(steps('en-g1-farm', 's6'))).toEqual([['Listen and put the right animals on the boat.', 'Take the duck and the pig.']]); });
+  test('a game in rounds reads its first task, and one without a question reads only the instruction', () => {
+    const lines = (name: Parameters<typeof gameOf>[1]) => said(stepsOf({ id: 's', kind: 'game', title: 'x', icon: 'star', activities: [gameOf(VI_GAMES, name)] }));
+    expect(lines('treasure-path')).toEqual([['Con tìm đường tới kho báu nhé.', 'Đếm thêm 2']]); expect(lines('catch-by-ear')).toEqual([['Con nghe rồi chạm đúng bong bóng nhé.', 'Số bảy']]); expect(lines('sort-baskets')).toEqual([['Con xếp mỗi thẻ vào đúng giỏ nhé.']]);
+  });
   test('the lanterns read the instruction only', () => { for (const [id, stop] of [['en-g1-farm', 's7'], ['math-g1-market', 's7']] as const) expect(steps(id, stop).map(s => s.say.length)).toEqual([1]); });
   test('a question of a drag or an order screen may have its own words', () => {
     const own = steps('math-g1-ten', 's5').filter(s => s.activity.type === 'drag-drop'), items = own.flatMap(s => ('items' in s.activity ? [s.activity.items[s.item] as { prompt?: { text: string } }] : []));
@@ -41,6 +46,9 @@ describe('helpers', () => {
       expect(mixed, `${list}`).not.toEqual(list); expect([...mixed].sort()).toEqual([...list].sort());
     }
     expect(shuffle(['x', 'x'])).toEqual(['x', 'x']);
+  });
+  test('two tiles come in any order, so the right one is not always the second', () => {
+    expect(new Set(Array.from({ length: 200 }, () => mix(['a', 'b']).join('')))).toEqual(new Set(['ab', 'ba'])); expect(mix([4, 2, 3, 1]).sort()).toEqual([1, 2, 3, 4]);
   });
   test('the important words of a task stand out', () => {
     expect(strong('Thuyền chở vừa đúng 7 quả cam, không phải 17', ['7'])).toEqual([['Thuyền chở vừa đúng ', false], ['7', true], [' quả cam, không phải 17', false]]);
