@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 15:45 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 16:55 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -17,7 +17,7 @@ Cập nhật: 2026-12-29 15:45 | Ghi bởi: Raijin
 | 5.1b | lesson:read đọc Word, Excel, PowerPoint; lesson:kit in thông tin để soạn; sums.ts tính lại phép tính trong bài | XONG, đã thử với file do Office thật tạo ra |
 | 5.1c | .claude/rules/content.md, .claude/skills/create-lesson | XONG |
 | 5.2 | Sáu bài mẫu. Từ file, giao root-builder làm theo skill: math-g1-scale, en-g1-colours. Từ mô tả, Raijin làm: math-g1-more, en-g1-toys, vi-pre-rain, vi-g1-kite | XONG, đã đưa vào database trên máy |
-| 5.3 | Test toàn luồng (tests/e2e/whole.spec.ts, có server và thư viện riêng ở cổng 8789): XONG. Tài liệu đã cập nhật (trừ PROGRESS). Toàn bộ test bấm thử đạt 119/119. root-reviewer vòng 1 chưa đạt (2 lỗi chặn trong sums.ts), đã sửa hết trừ N3 chờ người dùng. Còn: root-reviewer vòng 2; npm run check 2 lần liên tiếp trên bản cuối; báo cáo. Deploy chính thức: CHƯA được duyệt | Đang làm |
+| 5.3 | Test toàn luồng (tests/e2e/whole.spec.ts, có server và thư viện riêng ở cổng 8789): XONG. Tài liệu đã cập nhật (trừ PROGRESS). Toàn bộ test bấm thử đạt 119/119. root-reviewer vòng 1 chưa đạt (2 lỗi chặn trong sums.ts), đã sửa hết trừ N3 chờ người dùng, đã commit 3a9a0b7. Đang chạy: root-reviewer vòng 2 (vòng cuối). Còn: sửa lỗi vòng 2 nếu có; npm run check 2 lần liên tiếp trên bản cuối; báo cáo. Deploy chính thức: CHƯA được duyệt | Đang làm |
 
 ## Đã xong
 Phase 1, 2, 3 và 4. Chi tiết và kết quả kiểm tra ở docs/PROGRESS.md.
