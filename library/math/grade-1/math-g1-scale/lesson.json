@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g1-scale",
+  "subject": "math",
+  "program": "grade-1",
+  "setId": "tet-is-coming",
+  "order": 5,
+  "status": "published",
+  "title": "Cân hàng ngày Tết",
+  "description": "So sánh hai số trong phạm vi 10 bằng các dấu lớn hơn, bé hơn và bằng.",
+  "cover": "math-g1-scale",
+  "ages": [6, 7],
+  "objective": "So sánh được hai số trong phạm vi 10 và dùng đúng các dấu >, <, =.",
+  "curriculumRef": { "source": "GDPT-2018", "text": "Nhận biết được cách so sánh, xếp thứ tự các số trong phạm vi 100 (ở các nhóm có không quá 4 số).", "verified": false },
+  "skillTags": ["math-compare"],
+  "durationMinutes": 12,
+  "stops": [
+    { "id": "s1", "kind": "warm-up", "title": "Đếm xoài", "icon": "mango", "activities": [
+      { "id": "count", "type": "tap-count", "instruction": { "text": "Sắp đến Tết, bà mua xoài ở chợ. Con chạm từng quả để đếm giúp bà nhé." }, "image": "mango", "count": 8, "praise": "Tám quả xoài. Con đếm đủ rồi!" }
+    ] },
+    { "id": "s2", "kind": "learn", "title": "Ba dấu so sánh", "icon": "scale", "activities": [
+      { "id": "signs", "type": "word-cards", "instruction": { "text": "Con nghe rồi đọc to theo nhé. Miệng rộng của dấu quay về số lớn hơn." }, "praise": "Con đã đọc đủ ba dấu rồi!", "words": [
+        { "text": "1 < 3", "image": "twobaskets", "note": "1 bé hơn 3" },
+        { "text": "3 > 1", "image": "twobaskets", "note": "3 lớn hơn 1" },
+        { "text": "1 = 1", "image": "scale", "note": "1 bằng 1, cân thăng bằng" }
+      ] }
+    ] },
+    { "id": "s3", "kind": "practice", "title": "Cân hai rổ quả", "icon": "star", "activities": [
+      { "id": "weigh", "type": "choose", "instruction": { "text": "Bà đặt hai rổ quả lên hai bên cân. Con đếm rồi chọn dấu đúng nhé." }, "items": [
+        { "id": "weigh-1", "skill": "math-compare", "prompt": { "text": "7 … 4", "speech": "Bảy lớn hơn, bé hơn hay bằng bốn?" }, "groups": { "image": "orange", "counts": [7, 4] },
+          "options": [{ "id": "a", "text": ">" }, { "id": "b", "text": "<" }, { "id": "c", "text": "=" }], "answer": "a",
+          "hints": ["Con đếm số quả ở từng rổ nhé. Rổ nào nhiều quả hơn?", "Miệng rộng của dấu quay về rổ nhiều quả hơn."], "praise": "Đúng rồi. Bảy lớn hơn bốn, cân nghiêng về rổ 7 quả." },
+        { "id": "weigh-2", "skill": "math-compare", "prompt": { "text": "5 … 5", "speech": "Năm lớn hơn, bé hơn hay bằng năm?" }, "groups": { "image": "pomelo", "counts": [5, 5] },
+          "options": [{ "id": "a", "text": ">" }, { "id": "b", "text": "<" }, { "id": "c", "text": "=" }], "answer": "c",
+          "hints": ["Con đếm số quả ở từng rổ nhé. Có rổ nào nhiều hơn không?", "Hai rổ có cùng số quả thì cân thăng bằng. Con nhớ lại dấu ở thẻ có cái cân nhé."], "praise": "Đúng rồi. Năm bằng năm nên cân thăng bằng." },
+        { "id": "weigh-3", "skill": "math-compare", "prompt": { "text": "3 … 8", "speech": "Ba lớn hơn, bé hơn hay bằng tám?" }, "groups": { "image": "mango", "counts": [3, 8] },
+          "options": [{ "id": "a", "text": ">" }, { "id": "b", "text": "<" }, { "id": "c", "text": "=" }], "answer": "b",
+          "hints": ["Con đếm số quả ở từng rổ nhé. Rổ nào ít quả hơn?", "Rổ bên phải nhiều quả hơn. Miệng rộng của dấu quay về bên nào?"], "praise": "Đúng rồi. Ba bé hơn tám, cân nghiêng về rổ 8 quả." }
+      ] }
+    ] },
+    { "id": "s4", "kind": "learn", "title": "Số đứng sau", "icon": "frog", "activities": [
+      { "id": "hop", "type": "number-line", "instruction": { "text": "Ếch đang ở lá sen số 5. Con cho ếch nhảy tới số 9 nhé!" }, "from": 5, "by": 4, "max": 10, "praise": "Sáu, bảy, tám, chín. Số 9 đứng sau số 5 nên 9 lớn hơn 5." }
+    ] },
+    { "id": "s5", "kind": "practice", "title": "Cân bánh mứt", "icon": "star", "activities": [
+      { "id": "fill", "type": "drag-drop", "instruction": { "text": "Con kéo dấu đúng vào ô trống." }, "items": [
+        { "id": "fill-1", "skill": "math-compare", "prompt": { "text": "Bên trái cân có 4 cái bánh, bên phải có 9 cái. Con kéo dấu đúng vào ô trống nhé." }, "before": "4", "after": "9", "pieces": [">", "=", "<"], "answer": "<",
+          "hints": ["Con đếm từ 4 đến 9. Số nào được đếm sau?", "Số đếm sau thì lớn hơn. Miệng rộng của dấu quay về số đó."], "praise": "Bốn bé hơn chín. Cân nghiêng về bên phải." },
+        { "id": "fill-2", "skill": "math-compare", "prompt": { "text": "Bên trái cân có 10 quả quýt, bên phải có 8 quả. Con kéo dấu đúng vào ô trống nhé." }, "before": "10", "after": "8", "pieces": ["=", ">", "<"], "answer": ">",
+          "hints": ["Con đếm từ 1 đến 10. Số nào được đếm sau, 10 hay 8?", "Số đếm sau thì lớn hơn. Miệng rộng của dấu quay về số đó."], "praise": "Mười lớn hơn tám. Cân nghiêng về bên trái." },
+        { "id": "fill-3", "skill": "math-compare", "prompt": { "text": "Bên trái cân có 6 hộp mứt, bên phải có 7 hộp. Con kéo dấu đúng vào ô trống nhé." }, "before": "6", "after": "7", "pieces": ["<", ">", "="], "answer": "<",
+          "hints": ["Hai số này đứng cạnh nhau. Con đếm xem số nào đứng sau nhé.", "Hơn nhau một hộp thì cân vẫn nghiêng. Miệng rộng của dấu quay về số lớn hơn."], "praise": "Sáu bé hơn bảy. Hơn nhau một hộp mà con vẫn nhận ra!" }
+      ] },
+      { "id": "tell", "type": "open-question", "instruction": { "text": "Con kể cho bố mẹ nghe: nhà mình có mấy người, mấy cái bát? Số nào lớn hơn?" }, "suggestions": ["Có 4 người, 6 cái bát. 6 lớn hơn 4."], "praise": "Con đã so sánh hai số ở nhà mình rồi!" }
+    ] },
+    { "id": "s6", "kind": "game", "title": "Bắc cầu", "icon": "house", "activities": [
+      { "id": "bridge", "type": "game", "template": "bridge-builder", "instruction": { "text": "Bé mang quà Tết sang nhà bà. Con xếp các tấm ván để làm cầu nhé." }, "hints": ["Con tìm số bé nhất và đặt trước nhé.", "Con đếm từ 1 đến 10. Số nào được đếm trước thì đứng trước."], "praise": "Bé mang quà tới nhà bà rồi!", "items": [
+        { "id": "bridge-1", "skill": "math-compare", "prompt": { "text": "Xếp số từ bé đến lớn" }, "pieces": ["2", "6", "9"] },
+        { "id": "bridge-2", "skill": "math-compare", "prompt": { "text": "Xếp số từ bé đến lớn" }, "pieces": ["1", "4", "7", "8"] },
+        { "id": "bridge-3", "skill": "math-compare", "prompt": { "text": "Bây giờ xếp số từ lớn đến bé" }, "pieces": ["10", "7", "5", "3"], "hints": ["Con tìm số lớn nhất và đặt trước nhé.", "Con đếm lùi từ 10 về 1. Số nào được đếm trước thì đứng trước."] }
+      ] }
+    ] },
+    { "id": "s7", "kind": "game", "title": "Thắp đèn đón Tết", "icon": "lantern", "activities": [
+      { "id": "lamps", "type": "game", "template": "lantern-pairs", "instruction": { "text": "Mỗi đèn ở trên có hai số. Con nối đèn đó với số lớn hơn để thắp sáng nhé." }, "hints": ["Con đếm từ 1 đến 10. Số nào được đếm sau thì lớn hơn."], "praise": "Cả dãy đèn đã sáng. Con ghép đủ 4 cặp!", "items": [
+        { "id": "lamp-1", "skill": "math-compare", "a": { "text": "6 … 9", "speech": "Sáu và chín" }, "b": { "text": "9", "speech": "Chín" }, "praise": "9 lớn hơn 6. Hai đèn sáng rồi!", "hint": "Đèn này có số 6 và số 9. Con đếm xem số nào đứng sau nhé." },
+        { "id": "lamp-2", "skill": "math-compare", "a": { "text": "8 … 4", "speech": "Tám và bốn" }, "b": { "text": "8", "speech": "Tám" }, "praise": "8 lớn hơn 4. Hai đèn sáng rồi!", "hint": "Đèn này có số 8 và số 4. Con đếm xem số nào đứng sau nhé." },
+        { "id": "lamp-3", "skill": "math-compare", "a": { "text": "4 … 6", "speech": "Bốn và sáu" }, "b": { "text": "6", "speech": "Sáu" }, "praise": "6 lớn hơn 4. Hai đèn sáng rồi!", "hint": "Đèn này có số 4 và số 6. Con đếm xem số nào đứng sau nhé." },
+        { "id": "lamp-4", "skill": "math-compare", "a": { "text": "4 … 3", "speech": "Bốn và ba" }, "b": { "text": "4", "speech": "Bốn" }, "praise": "4 lớn hơn 3. Hai đèn sáng rồi!", "hint": "Đèn này có số 4 và số 3. Con đếm xem số nào đứng sau nhé." }
+      ] }
+    ] },
+    { "id": "s8", "kind": "finish", "title": "Nhận huy hiệu", "icon": "cup", "activities": [
+      { "id": "end", "type": "finish", "instruction": { "text": "Con đã về đích rồi!" }, "effort": "Giúp bà cân hàng Tết", "badge": "Bạn của cái cân", "cast": ["grandma", "scale", "kid"] }
+    ] }
+  ]
+}

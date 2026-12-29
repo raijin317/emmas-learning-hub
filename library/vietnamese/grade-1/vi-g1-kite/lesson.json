@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-g1-kite",
+  "subject": "vietnamese",
+  "program": "grade-1",
+  "setId": "rain-and-sun",
+  "order": 1,
+  "status": "published",
+  "title": "Chiếc diều của Bin",
+  "description": "Đọc 10 từ, một đoạn văn 6 câu về buổi thả diều rồi trả lời câu hỏi.",
+  "cover": "vi-g1-kite",
+  "ages": [6, 7],
+  "objective": "Đọc trơn được 10 từ, một đoạn văn 6 câu và trả lời được câu hỏi về các chi tiết trong đoạn.",
+  "curriculumRef": { "source": "GDPT-2018", "text": "Hỏi và trả lời được những câu hỏi đơn giản liên quan đến các chi tiết được thể hiện tường minh.", "verified": false },
+  "skillTags": ["vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 13,
+  "newWords": [
+    { "text": "và", "note": "và: nối hai người, hai vật với nhau. Bin và chị Na." },
+    { "text": "bay lên cao", "note": "bay lên cao: bay từ dưới thấp lên phía trời." },
+    { "text": "trên", "note": "trên: ở chỗ cao hơn. Diều bay trên cây tre." }
+  ],
+  "stops": [
+    { "id": "s1", "kind": "warm-up", "title": "Đếm diều", "icon": "kite", "activities": [
+      { "id": "count", "type": "tap-count", "instruction": { "text": "Chiều nay nhiều bạn thả diều. Con chạm từng chiếc diều để đếm nhé." }, "image": "kite", "count": 6, "praise": "Sáu chiếc diều. Con đếm đủ rồi!" }
+    ] },
+    { "id": "s2", "kind": "learn", "title": "Đọc từ", "icon": "book", "activities": [
+      { "id": "words", "type": "word-cards", "instruction": { "text": "Con nghe rồi đọc to theo từng từ nhé." }, "praise": "Con đã đọc được 5 từ!", "words": [
+        { "text": "Bin", "image": "kid", "note": "tên bạn nhỏ trong bài" }, { "text": "chị Na", "image": "girl", "note": "chị của Bin" }, { "text": "thả diều", "image": "kite", "note": "cầm dây cho diều bay" }, { "text": "cây tre", "image": "bamboo" }, { "text": "đồng lúa", "image": "rice", "note": "ruộng rộng trồng lúa" }
+      ] }
+    ] },
+    { "id": "s3", "kind": "practice", "title": "Tìm từ", "icon": "star", "activities": [
+      { "id": "hear", "type": "listen-choose", "instruction": { "text": "Con nghe rồi chọn từ đúng nhé." }, "items": [
+        { "id": "hear-1", "skill": "vi-word", "prompt": { "text": "Con nghe thấy từ nào?", "speech": "đồng lúa" }, "options": [{ "id": "a", "text": "cây tre" }, { "id": "b", "text": "đồng lúa" }, { "id": "c", "text": "thả diều" }], "answer": "b", "reveal": "rice",
+          "hints": ["Con nghe lại nhé. Từ này nói về nơi có nhiều bông lúa.", "Con nhìn chữ đầu tiên. Từ này bắt đầu bằng chữ đ."], "praise": "Đúng rồi, đây là từ \"đồng lúa\"." }
+      ] },
+      { "id": "join", "type": "match", "instruction": { "text": "Con nối từ với hình nhé." }, "hints": ["Con đọc lại từ rồi nhìn từng hình nhé."], "praise": "Con đã nối đúng cả 4 từ!", "items": [
+        { "id": "join-1", "skill": "vi-word", "a": { "text": "cây tre" }, "b": { "text": "hình cây tre", "image": "bamboo" }, "praise": "Đúng rồi, đây là \"cây tre\".", "hint": "Con đọc lại từ \"cây tre\" rồi nhìn từng hình nhé." },
+        { "id": "join-2", "skill": "vi-word", "a": { "text": "chị Na" }, "b": { "text": "hình chị Na", "image": "girl" }, "praise": "Đúng rồi, đây là \"chị Na\".", "hint": "Con đọc lại từ \"chị Na\" rồi nhìn từng hình nhé." },
+        { "id": "join-3", "skill": "vi-word", "a": { "text": "thả diều" }, "b": { "text": "hình chiếc diều", "image": "kite" }, "praise": "Đúng rồi, đây là \"thả diều\".", "hint": "Con đọc lại từ \"thả diều\" rồi nhìn từng hình nhé." },
+        { "id": "join-4", "skill": "vi-word", "a": { "text": "Bin" }, "b": { "text": "hình Bin", "image": "kid" }, "praise": "Đúng rồi, đây là \"Bin\".", "hint": "Con đọc lại từ \"Bin\" rồi nhìn từng hình nhé." }
+      ] }
+    ] },
+    { "id": "s4", "kind": "learn", "title": "Từ mới và câu", "icon": "bubble", "activities": [
+      { "id": "more", "type": "word-cards", "instruction": { "text": "Con đọc thêm 5 từ nữa nhé." }, "praise": "Con đã đọc đủ 10 từ!", "words": [
+        { "text": "con trâu", "image": "buffalo" }, { "text": "chuồn chuồn", "image": "dragonfly" }, { "text": "đám mây", "image": "cloud" }, { "text": "nhìn", "image": "lens", "note": "dùng mắt để xem" }, { "text": "vui", "image": "orangeface", "note": "miệng cười là đang vui" }
+      ] },
+      { "id": "sentences", "type": "sentence-cards", "instruction": { "text": "Con nghe từng câu rồi đọc theo nhé." }, "praise": "Con đã đọc xong 3 câu!", "sentences": [
+        { "text": "Bin và chị Na thả diều.", "images": ["kid", "girl", "kite"] }, { "text": "Con trâu nhìn diều.", "images": ["buffalo", "kite"] }, { "text": "Diều bay cao, nhìn đám mây.", "images": ["kite", "cloud"] }
+      ] }
+    ] },
+    { "id": "s5", "kind": "practice", "title": "Ghép câu", "icon": "star", "activities": [
+      { "id": "fill", "type": "drag-drop", "instruction": { "text": "Con kéo từ đúng vào ô trống." }, "items": [
+        { "id": "fill-1", "skill": "vi-sentence", "prompt": { "text": "Con kéo từ đúng vào ô trống.", "speech": "Con trâu làm gì? Con kéo từ đúng vào ô trống." }, "before": "Con trâu", "after": "diều.", "pieces": ["trên", "nhìn", "và"], "answer": "nhìn",
+          "hints": ["Ô trống cần một từ chỉ việc con trâu làm.", "Con trâu dùng mắt để xem diều."], "praise": "Con trâu nhìn diều. Con ghép đúng rồi!" },
+        { "id": "fill-2", "skill": "vi-sentence", "prompt": { "text": "Con kéo từ đúng vào ô trống.", "speech": "Diều bay ở đâu? Con kéo từ đúng vào ô trống." }, "before": "Diều bay", "after": "cây tre.", "pieces": ["trên", "vui", "và"], "answer": "trên",
+          "hints": ["Con đọc thử cả câu với từng từ, xem câu nào nghe xuôi tai.", "Diều ở chỗ cao hơn cây tre."], "praise": "Diều bay trên cây tre. Con ghép đúng rồi!" }
+      ] },
+      { "id": "order", "type": "order", "instruction": { "text": "Con xếp các từ thành câu nhé." }, "items": [
+        { "id": "order-1", "skill": "vi-sentence", "prompt": { "text": "Con xếp các từ thành câu \"Chuồn chuồn bay lên\" nhé." }, "pieces": ["Chuồn chuồn", "bay", "lên"], "images": ["dragonfly"], "hints": ["Gần được rồi. Con nghe lại câu và xếp tiếp nhé: Chuồn chuồn bay lên."], "praise": "Chuồn chuồn bay lên. Con xếp đúng rồi!" },
+        { "id": "order-2", "skill": "vi-sentence", "prompt": { "text": "Bây giờ con xếp câu \"Bin và chị Na thả diều\" nhé." }, "pieces": ["Bin", "và", "chị Na", "thả", "diều"], "images": ["kid", "girl", "kite"], "hints": ["Gần được rồi. Con nghe lại câu và xếp tiếp nhé: Bin và chị Na thả diều."], "praise": "Bin và chị Na thả diều. Con xếp đúng rồi!" }
+      ] }
+    ] },
+    { "id": "s6", "kind": "read", "title": "Đọc đoạn", "icon": "kite", "activities": [
+      { "id": "passage", "type": "passage", "instruction": { "text": "Con nghe cả đoạn, rồi thử tự đọc nhé." }, "sentences": ["Bin và chị Na thả diều.", "Diều bay lên cao, trên cây tre, trên đồng lúa.", "Con trâu nhìn diều.", "Chuồn chuồn bay lên nhìn diều.", "Diều bay cao, nhìn đám mây.", "Bin vui, chị Na vui."] }
+    ] },
+    { "id": "s7", "kind": "comprehension", "title": "Hiểu bài", "icon": "bulb", "activities": [
+      { "id": "quiz", "type": "choose", "instruction": { "text": "Con nhớ lại đoạn vừa đọc rồi chọn nhé." }, "items": [
+        { "id": "quiz-1", "skill": "vi-detail", "prompt": { "text": "Ai thả diều?" }, "options": [{ "id": "a", "text": "Bà và mẹ", "images": ["grandma", "mum"] }, { "id": "b", "text": "Bin và chị Na", "images": ["kid", "girl"] }, { "id": "c", "text": "Bin và bố", "images": ["kid", "dad"] }], "answer": "b",
+          "hints": ["Con đọc lại câu này nhé."], "quote": "Bin và chị Na thả diều.", "praise": "Đúng rồi, Bin và chị Na thả diều." },
+        { "id": "quiz-2", "skill": "vi-detail", "prompt": { "text": "Diều bay trên cây gì?" }, "options": [{ "id": "a", "text": "Cây tre", "images": ["bamboo"] }, { "id": "b", "text": "Cây cam", "images": ["orangetree"] }, { "id": "c", "text": "Cây đa", "images": ["tree"] }], "answer": "a",
+          "hints": ["Con đọc lại câu này nhé."], "quote": "Diều bay lên cao, trên cây tre, trên đồng lúa.", "praise": "Đúng rồi, diều bay trên cây tre." },
+        { "id": "quiz-3", "skill": "vi-detail", "prompt": { "text": "Con gì bay lên nhìn diều?" }, "options": [{ "id": "a", "text": "Con trâu", "images": ["buffalo"] }, { "id": "b", "text": "Con bướm", "images": ["butterfly"] }, { "id": "c", "text": "Chuồn chuồn", "images": ["dragonfly"] }], "answer": "c",
+          "hints": ["Con đọc lại câu này nhé."], "quote": "Chuồn chuồn bay lên nhìn diều.", "praise": "Đúng rồi, chuồn chuồn bay lên nhìn diều." },
+        { "id": "quiz-4", "skill": "vi-detail", "prompt": { "text": "Diều bay cao và nhìn thấy gì?" }, "options": [{ "id": "a", "text": "Mặt trăng", "images": ["moon"] }, { "id": "b", "text": "Đám mây", "images": ["cloud"] }, { "id": "c", "text": "Ngôi sao", "images": ["star"] }], "answer": "b",
+          "hints": ["Con đọc lại câu này nhé."], "quote": "Diều bay cao, nhìn đám mây.", "praise": "Đúng rồi, diều nhìn đám mây." }
+      ] },
+      { "id": "tell", "type": "open-question", "instruction": { "text": "Con kể cho bố mẹ nghe: con thích thả diều ở đâu, với ai?" }, "suggestions": ["Con thích thả diều với bố ở bãi cỏ rộng, xa dây điện."], "praise": "Con kể rõ lắm!" }
+    ] },
+    { "id": "s8", "kind": "finish", "title": "Nhận huy hiệu", "icon": "cup", "activities": [
+      { "id": "end", "type": "finish", "instruction": { "text": "Con đã về đích rồi!" }, "effort": "Đọc được đoạn văn 6 câu", "badge": "Bạn thả diều", "cast": ["kid", "kite", "girl"] }
+    ] }
+  ]
+}

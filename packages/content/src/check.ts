@@ -118,9 +118,12 @@ export function checkEdited(data: Lesson, english: boolean): Issue[] {
 
 type Say = (where: string, message: string) => void;
 function checkActivity(a: Activity, at: string, say: Say) {
+  /* Where a picture stands for the words, a number in the words is never seen by the child. */
+  const unseen = (where: string, things: { text: string; image?: string | null }[]) => { for (const t of things) if (t.image && /\d/.test(t.text)) say(where, `Bé chỉ thấy hình, không thấy số trong "${t.text}". Hãy bỏ hình đi hoặc dùng dạng khác`); };
   /* The child sees the picture when there is one; a screen reader reads the text. Neither may come twice. */
   const pairs = (items: { a: { text: string; image?: string | null }; b: { text: string; image?: string | null } }[]) => {
     for (const side of ['a', 'b'] as const) for (const look of [...repeated(items.map(i => i[side].text.toLowerCase())), ...repeated(items.flatMap(i => (i[side].image ? [`hình ${i[side].image}`] : [])))]) say(at, `"${look}" có ở hai cặp, bé sẽ không biết nối cặp nào`);
+    unseen(at, items.flatMap(i => [i.a, i.b]));
   };
   /* The same piece may come twice ("The cow sees the cow"); the player compares what is written on it. */
   const ordered = (items: { pieces: string[] }[]) => items.forEach((item, n) => { if (new Set(item.pieces).size < 2) say(`${at}.items.${n}`, 'Các mảnh giống hệt nhau nên không có gì để xếp'); });
@@ -160,6 +163,8 @@ function checkActivity(a: Activity, at: string, say: Say) {
           const names = item.choices.map(c => c.text);
           for (const g of item.goal) if (!names.includes(g)) say(where, `Đề cần "${g}" nhưng không có để chọn`);
           for (const c of [...repeated(names), ...repeated(item.goal)]) say(where, `"${c}" bị lặp`);
+          for (const c of repeated(item.choices.map(c => c.image))) say(where, `Hai món cùng hình "${c}" nên bé không phân biệt được`);
+          unseen(where, item.choices);
           if (item.goal.length === item.choices.length) say(where, 'Đề cần tất cả món nên bé không phải chọn');
         }
       });

@@ -9,3 +9,6 @@ export const LEARNERS = Array.from({ length: 46 }, (_, i) => ({ username: `hoc${
 /** A family of its own for every test of the parent area. The children have no lessons yet. */
 export const HOMES = Array.from({ length: 25 }, (_, i) => ({ parent: { username: `nha${i}.thu`, password: 'chi-de-thu', name: 'Mẹ Sen' }, kids: [{ username: `sen${i}.thu`, password: '4821', name: 'Sen', age: 6, avatar: 'butterfly' }, { username: `cuoi${i}.thu`, password: '4821', name: 'Cuội', age: 5, avatar: 'buffalo' }] as const }));
 export const GUESSED_KID = { username: 'tom.thu', password: '4821', name: 'Tôm' };
+/** The site of whole.spec.ts: it has a server, a database and a library of its own, because it changes the library while the site is running. */
+export const WHOLE = { port: 8789, state: '.wrangler/whole', library: '.wrangler/whole/library' };
+export const WHOLE_HOME = HOMES[0]!;

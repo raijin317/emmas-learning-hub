@@ -100,6 +100,7 @@ export async function solve(page: Page, { activity: a, item }: Step, wrong = fal
     case 'passage': break; // nothing has to be finished
     case 'choose': case 'listen-choose': {
       const q = a.items[item]!, right = q.options.findIndex(o => o.id === q.answer);
+      if (q.groups) await expect(host.locator('.ask-pic .op')).toHaveCount(q.prompt.text.includes('+') ? q.groups.counts.length - 1 : 0); // baskets to compare are not added up
       if (wrong) { await host.locator('.opt').nth(right ? 0 : 1).click(); await hinted(page); }
       await host.locator('.opt').nth(right).click(); break;
     }
@@ -154,9 +155,9 @@ export async function playStop(page: Page, lesson: Lesson, index: number, { wron
   await page.locator('.cta').click();
   for (const [i, step] of steps.entries()) {
     await expect(page.locator(`.player.k-${LOOK[stop.kind]}`).getByRole('heading', { level: 1 })).toHaveText(step.ask);
-    await look?.(`${index + 1}${'abc'[i]}-start`);
+    await look?.(`${index + 1}${'abcdefgh'[i]}-start`);
     await solve(page, step, wrong);
-    await look?.(`${index + 1}${'abc'[i]}-done`);
+    await look?.(`${index + 1}${'abcdefgh'[i]}-done`);
     await goOn(page);
   }
 }

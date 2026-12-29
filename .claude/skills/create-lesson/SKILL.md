@@ -30,7 +30,7 @@ Kết quả cần có: các bài đã đạt kiểm tra, đã chơi thử, đã 
 
 Lệnh in ra: giới hạn của chương trình, đường đi được phép, kỹ năng, bài đã có, số thứ tự trống, từ bé đã học, hai game đã bốc thăm cho từng bài, ảnh bìa, cảnh và hình.
 - Chương trình chưa có: tạo `program.json` theo [programs.md](references/programs.md). Môn chưa có: tạo thêm `subject.json` theo cùng file đó.
-- Dùng đúng hai game đã bốc. Game không thể hiện được mục tiêu của bài thì mới dùng game dự phòng, và nói lý do khi báo cáo. Không chạy lại lệnh để bốc game khác.
+- Dùng đúng hai game đã bốc. Game không thể hiện được mục tiêu của bài (xem bảng ở mục Trò chơi trong [activities.md](references/activities.md)) thì mới dùng game dự phòng, và nói lý do khi báo cáo. Không chạy lại lệnh để bốc game khác.
 
 ## 4. Dàn ý, chờ đồng ý
 Trình bảng: mã bài, tên bài, mục tiêu, kỹ năng, các chặng, game. Kèm giả định đã chọn. Rồi chờ người dùng đồng ý.
@@ -41,12 +41,12 @@ Bỏ qua bước chờ khi người dùng đã nói "làm luôn" hoặc đã duy
 ## 5. Viết bài
 1. Bộ bài: `library/_sets/<mã-bộ>.json`. Mỗi lần soạn là một bộ mới.
    ```json
-   { "id": "tet-is-coming", "name": "Sắp đến Tết", "createdAt": "2026-12-29", "source": { "type": "file", "files": ["phieu-on-tap.docx"] } }
+   { "id": "ten-bo-bai", "name": "Tên bộ bài", "createdAt": "2027-01-15", "source": { "type": "file", "files": ["ten-file.docx"] } }
    ```
    Soạn từ lời kể: `"source": { "type": "description", "text": "..." }`, viết lại yêu cầu trong một câu. Phụ huynh đọc được dòng này. Ngày lấy bằng lệnh `date`.
 2. Từng bài: `library/<môn>/<chương trình>/<mã bài>/lesson.json`. Mã bài dạng `math-g1-more`: môn, lớp, chủ đề bằng tiếng Anh. `order` là số trống, bài dễ đứng trước.
-3. Dữ liệu của từng dạng hoạt động: [activities.md](references/activities.md). Tên hình: [pictures.md](references/pictures.md). Cách trình bày file: xem một bài cùng môn đang có.
-4. Thời lượng ghi đúng thực tế: khoảng 1 phút cho mỗi câu hoặc thẻ câu, 2 phút cho mỗi game.
+3. Dữ liệu của từng dạng hoạt động: [activities.md](references/activities.md). Tên hình: [pictures.md](references/pictures.md). Bài để xem cách trình bày: Toán `math-g1-scale`, Tiếng Anh `en-g1-toys`, Tiếng Việt `vi-pre-rain` và `vi-g1-kite`.
+4. Thời lượng ghi đúng thực tế: khoảng nửa phút cho mỗi câu hỏi, 1 phút cho khởi động, mỗi lượt thẻ từ, thẻ câu, nối cặp hoặc nói với bố mẹ, 2 phút cho mỗi game và mỗi đoạn văn.
 
 ## 6. Kiểm tra
 1. `npm run library:validate`. Bài lỗi thì sửa theo lý do in ra. Bài Tiếng Việt: đọc cả bảng từ in dưới tên bài.
@@ -56,6 +56,7 @@ Bỏ qua bước chờ khi người dùng đã nói "làm luôn" hoặc đã duy
    - [ ] Mỗi gợi ý hợp với đúng câu của nó và chưa đọc luôn đáp án.
    - [ ] Lời khen nói đúng việc vừa làm, đúng con số.
    - [ ] Hình đúng với chữ. Câu nghe không lộ đáp án.
+   - [ ] Nhìn màn hình là đủ để trả lời: chữ, số cần thiết đều hiện ra, không bị hình thay mất.
    - [ ] Không chép từ tài liệu, không có thông tin riêng.
 3. Chơi thử tự động, chỉ các bài vừa soạn: `npm run e2e -- lessons.spec -g "<mã bài 1>|<mã bài 2>"`. Lệnh chơi hết bài ở màn điện thoại và máy tính, trả lời sai trước rồi mới đúng.
 4. Xem ảnh chụp `test-results/look/lesson-<mã bài>-375-*.png`, ít nhất các chặng có hình hoặc chữ dài.

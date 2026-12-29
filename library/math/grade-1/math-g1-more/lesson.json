@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g1-more",
+  "subject": "math",
+  "program": "grade-1",
+  "setId": "play-corner",
+  "order": 1,
+  "status": "published",
+  "title": "Rổ nào nhiều hơn?",
+  "description": "So sánh hai rổ quả: nhiều hơn, ít hơn hay bằng nhau.",
+  "cover": "math-g1-more",
+  "ages": [6, 7],
+  "objective": "So sánh được hai nhóm đồ vật trong phạm vi 10 bằng cách đếm, nói được nhóm nào nhiều hơn, ít hơn hoặc bằng nhau.",
+  "curriculumRef": { "source": "GDPT-2018", "text": "Nhận biết được cách so sánh, xếp thứ tự các số trong phạm vi 100 (ở các nhóm có không quá 4 số).", "verified": false },
+  "skillTags": ["math-compare"],
+  "durationMinutes": 12,
+  "stops": [
+    { "id": "s1", "kind": "warm-up", "title": "Hái xoài", "icon": "mango", "activities": [
+      { "id": "count", "type": "tap-count", "instruction": { "text": "Na ra vườn hái xoài. Con chạm từng quả để đếm giúp Na nhé." }, "image": "mango", "count": 6, "praise": "Sáu quả xoài. Con đếm đủ rồi!" }
+    ] },
+    { "id": "s2", "kind": "learn", "title": "Nhiều và ít", "icon": "twobaskets", "activities": [
+      { "id": "words", "type": "word-cards", "instruction": { "text": "Con nhìn hình, nghe rồi nói theo nhé." }, "praise": "Con đã biết nói nhiều hơn, ít hơn và bằng nhau!", "words": [
+        { "text": "nhiều hơn", "image": "twobaskets", "note": "Rổ to bên phải nhiều cam hơn." }, { "text": "ít hơn", "image": "twobaskets", "note": "Rổ nhỏ bên trái ít cam hơn." }, { "text": "bằng nhau", "image": "scale", "note": "Mỗi bên cân có một quả, hai bên bằng nhau." }
+      ] }
+    ] },
+    { "id": "s3", "kind": "practice", "title": "Nhìn hai rổ", "icon": "star", "activities": [
+      { "id": "look", "type": "choose", "instruction": { "text": "Con nhìn hai rổ rồi chọn nhé." }, "items": [
+        { "id": "look-1", "skill": "math-compare", "prompt": { "text": "Rổ nào nhiều cam hơn?" }, "groups": { "image": "orange", "counts": [5, 3] },
+          "options": [{ "id": "a", "text": "Rổ bên trái" }, { "id": "b", "text": "Rổ bên phải" }, { "id": "c", "text": "Hai rổ bằng nhau" }], "answer": "a",
+          "hints": ["Con ghép mỗi quả ở rổ này với một quả ở rổ kia. Rổ nào còn thừa quả?", "Con đếm từng rổ nhé. Khi đếm từ 1, số nào đếm sau thì nhiều hơn."], "praise": "Đúng rồi. 5 quả nhiều hơn 3 quả." },
+        { "id": "look-2", "skill": "math-compare", "prompt": { "text": "Hai rổ dâu này thế nào?" }, "groups": { "image": "strawberry", "counts": [7, 7] },
+          "options": [{ "id": "a", "text": "Rổ bên trái nhiều hơn" }, { "id": "b", "text": "Rổ bên phải nhiều hơn" }, { "id": "c", "text": "Hai rổ bằng nhau" }], "answer": "c",
+          "hints": ["Con đếm từng rổ rồi nói hai số cho bố mẹ nghe nhé.", "Con ghép mỗi quả ở rổ này với một quả ở rổ kia. Có rổ nào còn thừa quả không?"], "praise": "Đúng rồi. Rổ nào cũng có 7 quả, hai rổ bằng nhau." },
+        { "id": "look-3", "skill": "math-compare", "prompt": { "text": "Rổ nào ít xoài hơn?" }, "groups": { "image": "mango", "counts": [9, 8] },
+          "options": [{ "id": "a", "text": "Rổ bên trái" }, { "id": "b", "text": "Rổ bên phải" }, { "id": "c", "text": "Hai rổ bằng nhau" }], "answer": "b",
+          "hints": ["Hai rổ gần giống nhau. Con đếm thật chậm từng rổ nhé.", "Khi đếm từ 1, số nào đếm trước thì ít hơn."], "praise": "Đúng rồi. 8 quả ít hơn 9 quả." }
+      ] }
+    ] },
+    { "id": "s4", "kind": "learn", "title": "Rổ của Na, rổ của Bin", "icon": "strawberry", "activities": [
+      { "id": "na", "type": "tap-count", "instruction": { "text": "Đây là dâu của Na. Con đếm xem Na có mấy quả nhé." }, "image": "strawberry", "count": 7, "praise": "Na có bảy quả dâu. Con nhớ số này nhé!" },
+      { "id": "bin", "type": "tap-count", "instruction": { "text": "Còn đây là dâu của Bin. Con đếm tiếp nhé." }, "image": "strawberry", "count": 9, "praise": "Bin có chín quả. Đếm bảy, tám, rồi mới tới chín, nên Bin có nhiều dâu hơn Na." }
+    ] },
+    { "id": "s5", "kind": "practice", "title": "Chọn từ đúng", "icon": "star", "activities": [
+      { "id": "fill", "type": "drag-drop", "instruction": { "text": "Con kéo từ đúng vào ô trống." }, "items": [
+        { "id": "fill-1", "skill": "math-compare", "prompt": { "text": "Bin có 9 quả dâu, Na có 7 quả. Con kéo từ đúng vào ô trống." }, "before": "9 quả", "after": "7 quả", "pieces": ["ít hơn", "nhiều hơn", "bằng"], "answer": "nhiều hơn",
+          "hints": ["Con đếm từ 1 đến 10. Số 7 và số 9, số nào đếm sau?", "Số đếm sau thì nhiều hơn số đếm trước."], "praise": "Đúng rồi. 9 quả nhiều hơn 7 quả." },
+        { "id": "fill-2", "skill": "math-compare", "prompt": { "text": "Bà có 4 quả bưởi, chị có 10 quả. Con kéo từ đúng vào ô trống." }, "before": "4 quả", "after": "10 quả", "pieces": ["nhiều hơn", "bằng", "ít hơn"], "answer": "ít hơn",
+          "hints": ["Con đếm từ 1 đến 10. Số 4 và số 10, số nào đếm trước?", "Số đếm trước thì ít hơn số đếm sau."], "praise": "Đúng rồi. 4 quả ít hơn 10 quả." },
+        { "id": "fill-3", "skill": "math-compare", "prompt": { "text": "Na có 6 quả cam, Bin cũng có 6 quả. Con kéo từ đúng vào ô trống." }, "before": "6 quả", "after": "6 quả", "pieces": ["bằng", "ít hơn", "nhiều hơn"], "answer": "bằng",
+          "hints": ["Con nhìn hai số ở hai bên ô trống. Hai số có khác nhau không?", "Hai bạn đều có 6 quả, không ai thừa quả nào."], "praise": "Đúng rồi. 6 quả bằng 6 quả." }
+      ] },
+      { "id": "tell", "type": "open-question", "instruction": { "text": "Con nhìn quanh nhà rồi kể cho bố mẹ nghe: thứ gì nhiều hơn, thứ gì ít hơn?" }, "suggestions": ["Nhà mình có nhiều bát hơn đĩa."], "praise": "Con quan sát kĩ lắm!" }
+    ] },
+    { "id": "s6", "kind": "game", "title": "Thắp đèn lồng", "icon": "lantern", "activities": [
+      { "id": "lamps", "type": "game", "template": "lantern-pairs", "instruction": { "text": "Con nối mỗi số ở trên với số nhiều hơn nó 1 đơn vị." }, "hints": ["Con đọc số ở trên rồi đếm thêm một số nữa nhé."], "praise": "Cả dãy đèn đã sáng. Con ghép đủ 4 cặp!", "items": [
+        { "id": "lamp-1", "skill": "math-compare", "a": { "text": "2", "speech": "Hai" }, "b": { "text": "3", "speech": "Ba" }, "praise": "3 nhiều hơn 2 một đơn vị. Hai đèn sáng rồi!", "hint": "Con đọc số 2 rồi đếm thêm một số nữa nhé." },
+        { "id": "lamp-2", "skill": "math-compare", "a": { "text": "4", "speech": "Bốn" }, "b": { "text": "5", "speech": "Năm" }, "praise": "5 nhiều hơn 4 một đơn vị. Hai đèn sáng rồi!", "hint": "Con đọc số 4 rồi đếm thêm một số nữa nhé." },
+        { "id": "lamp-3", "skill": "math-compare", "a": { "text": "6", "speech": "Sáu" }, "b": { "text": "7", "speech": "Bảy" }, "praise": "7 nhiều hơn 6 một đơn vị. Hai đèn sáng rồi!", "hint": "Con đọc số 6 rồi đếm thêm một số nữa nhé." },
+        { "id": "lamp-4", "skill": "math-compare", "a": { "text": "9", "speech": "Chín" }, "b": { "text": "10", "speech": "Mười" }, "praise": "10 nhiều hơn 9 một đơn vị. Hai đèn sáng rồi!", "hint": "Con đọc số 9 rồi đếm thêm một số nữa nhé." }
+      ] }
+    ] },
+    { "id": "s7", "kind": "game", "title": "Bắc cầu", "icon": "house", "activities": [
+      { "id": "bridge", "type": "game", "template": "bridge-builder", "instruction": { "text": "Na mang quả sang nhà bà. Con xếp các tấm ván để làm cầu nhé." }, "hints": ["Con tìm số quả ít nhất và đặt trước nhé.", "Con đếm từ 1 đến 10. Số nào đếm trước thì ít hơn."], "praise": "Na mang quả tới nhà bà rồi!", "items": [
+        { "id": "bridge-1", "skill": "math-compare", "prompt": { "text": "Xếp từ ít quả đến nhiều quả" }, "pieces": ["2 quả", "5 quả", "8 quả"] },
+        { "id": "bridge-2", "skill": "math-compare", "prompt": { "text": "Xếp từ ít quả đến nhiều quả" }, "pieces": ["6 quả", "7 quả", "9 quả"] },
+        { "id": "bridge-3", "skill": "math-compare", "prompt": { "text": "Bây giờ xếp từ nhiều quả đến ít quả" }, "pieces": ["10 quả", "8 quả", "4 quả"], "hints": ["Con tìm số quả nhiều nhất và đặt trước nhé.", "Con đếm lùi từ 10 về 1. Số nào đếm trước thì nhiều hơn."] }
+      ] }
+    ] },
+    { "id": "s8", "kind": "finish", "title": "Nhận huy hiệu", "icon": "cup", "activities": [
+      { "id": "end", "type": "finish", "instruction": { "text": "Con đã về đích rồi!" }, "effort": "So sánh được hai rổ quả", "badge": "Người chọn rổ giỏi", "cast": ["girl", "basket", "kid"] }
+    ] }
+  ]
+}

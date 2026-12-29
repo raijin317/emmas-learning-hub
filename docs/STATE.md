@@ -16,8 +16,8 @@ Cập nhật: 2026-12-29 15:45 | Ghi bởi: Raijin
 | 5.1a | Test dùng bộ bài cố định riêng (tests/library); test chơi hết mọi bài trong library/ (tests/e2e/lessons.spec.ts) | XONG |
 | 5.1b | lesson:read đọc Word, Excel, PowerPoint; lesson:kit in thông tin để soạn; sums.ts tính lại phép tính trong bài | XONG, đã thử với file do Office thật tạo ra |
 | 5.1c | .claude/rules/content.md, .claude/skills/create-lesson | XONG |
-| 5.2 | Sáu bài mẫu. Từ file, giao root-builder làm theo skill: math-g1-scale, en-g1-colours. Từ mô tả, Raijin làm: math-g1-more, en-g1-toys, vi-pre-rain, vi-g1-kite | Đang làm |
-| 5.3 | Test toàn luồng, thẩm định. Deploy chính thức: CHƯA được duyệt | Chưa |
+| 5.2 | Sáu bài mẫu. Từ file, giao root-builder làm theo skill: math-g1-scale, en-g1-colours. Từ mô tả, Raijin làm: math-g1-more, en-g1-toys, vi-pre-rain, vi-g1-kite | XONG, đã đưa vào database trên máy |
+| 5.3 | Test toàn luồng (tests/e2e/whole.spec.ts, có server và thư viện riêng ở cổng 8789): XONG. Còn: cập nhật PLAN, README, CLAUDE.md, PROGRESS; npm run check 2 lần; root-reviewer; báo cáo. Deploy chính thức: CHƯA được duyệt | Đang làm |
 
 ## Đã xong
 Phase 1, 2, 3 và 4. Chi tiết và kết quả kiểm tra ở docs/PROGRESS.md.

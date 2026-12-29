@@ -36,7 +36,7 @@ Gộp hai nhóm, chỉ dùng cho phép cộng. `owners` là hai người đứng
 ```json
 { "id": "merge", "type": "merge-groups", "instruction": { "text": "Mẹ có 4 quả, bé có 2 quả. Gộp lại thì có mấy quả?" }, "image": "mango", "owners": ["mum", "kid"], "a": 4, "b": 2, "praise": "Bốn thêm hai là sáu." }
 ```
-Ếch nhảy trên tia số, luôn nhảy tới. `max` 5–20; lá sen hiện 11 số.
+Ếch nhảy trên tia số, luôn nhảy tới. Màn hình luôn hiện phép cộng tương ứng, ví dụ "5 + 3 = ?", nên chỉ dùng khi phép cộng đó không làm bé rối. `max` 5–20; lá sen hiện 11 số.
 ```json
 { "id": "hop", "type": "number-line", "instruction": { "text": "Ếch ở lá sen số 5. Con cho ếch nhảy thêm 3 bước nhé!" }, "from": 5, "by": 3, "max": 10, "praise": "Sáu, bảy, tám. Tám đứng sau năm." }
 ```
@@ -54,6 +54,8 @@ Thẻ câu: mỗi thẻ đúng một câu, 1–3 hình.
 ```
 
 ## Luyện tập
+
+Lựa chọn và mảnh kéo thả hiện đúng thứ tự đã viết, nên tự đổi vị trí đáp án đúng giữa các câu. Mảnh của `order` và hàng dưới của `match` thì web xáo trộn.
 
 Chọn đáp án, 2–4 lựa chọn. Câu hỏi bằng chữ thì `prompt.text` thành tiêu đề; phép tính thì hiện lớn dưới lời hướng dẫn. `groups` vẽ 1–3 rổ (mỗi rổ 1–10), có dấu cộng ở giữa khi đề là phép cộng. `reveal` là hình hiện ra khi đúng. Lựa chọn chỉ có hình thì cần `label`.
 ```json
@@ -75,7 +77,7 @@ Xếp thứ tự, 2–8 mảnh, viết theo thứ tự đúng; web tự xáo tr�
 ```json
 { "id": "order", "type": "order", "instruction": { "text": "Con xếp các từ thành câu \"Bé có nón\" nhé." }, "items": [{ "id": "order-1", "skill": "vi-sentence", "pieces": ["Bé", "có", "nón"], "images": ["kid", "hat"], "hints": ["Con nghe lại câu và xếp tiếp nhé: Bé có nón."], "praise": "Bé có nón. Con xếp đúng rồi!" }] }
 ```
-Nói với bố mẹ, không chấm. Thường đứng cuối một chặng Luyện tập hoặc Hiểu bài.
+Nói với bố mẹ, không chấm. Thường đứng cuối một chặng Luyện tập hoặc Hiểu bài. Nên có một gợi ý: hai gợi ý đẩy nút "Con nói xong rồi" xuống dưới màn điện thoại.
 ```json
 { "id": "tell", "type": "open-question", "instruction": { "text": "Con kể cho bố mẹ nghe: trời mưa con mang gì?" }, "suggestions": ["Con mang áo mưa."] }
 ```
@@ -92,6 +94,15 @@ Từ lạ trong câu và đoạn đọc ghi ở `newWords`, tối đa 3 từ: `{
 
 ## Trò chơi
 
+| Game | Hợp với | Không hợp với |
+|---|---|---|
+| `load-the-boat`, `mode: "sum"` | cộng các nhóm | so sánh, sắp thứ tự |
+| `load-the-boat`, `mode: "pick"` | nghe rồi chọn từ, con vật, đồ vật có hình | mọi bài mà bé phải thấy chữ hoặc số trên món, vì món chỉ hiện hình |
+| `lantern-pairs` | nối phép tính với kết quả, từ với hình, số với số | cặp có hai cách nối đều đúng |
+| `bridge-builder` | sắp thứ tự số, xếp từ thành câu, nghe rồi xếp | thứ tự không rõ ràng |
+
+Cả ba game giữ nguyên thứ tự lựa chọn đã viết, trừ tấm ván và hàng đèn dưới thì web xáo trộn. Đặt món đúng ở vị trí khác nhau giữa các lượt.
+
 Chở thuyền, đúng 3 lượt. `mode: "sum"`: chọn các rổ cộng lại đúng `goal`, 3–6 rổ; nhiều cách chọn đều được. `mode: "pick"`: chọn đúng các món trong `goal`.
 ```json
 { "id": "boat", "type": "game", "template": "load-the-boat", "rower": "grandma", "instruction": { "text": "Con chọn đúng món để thuyền chạy nhé." }, "hints": ["Con nghe lại đề rồi nhìn từng món nhé."], "items": [
@@ -100,14 +111,14 @@ Chở thuyền, đúng 3 lượt. `mode: "sum"`: chọn các rổ cộng lại �
   { "id": "boat-3", "skill": "math-add", "mode": "sum", "prompt": { "text": "Thuyền chở vừa đúng 9 quả cam" }, "image": "orange", "unit": "quả cam", "goal": 9, "choices": [6, 3, 5, 1] }
 ] }
 ```
-Thắp đèn theo cặp, 4–6 cặp. Chữ trên đèn ≤ 8 ký tự.
+Thắp đèn theo cặp, 4–6 cặp. Chữ trên đèn ≤ 8 ký tự. Nên dùng 4 cặp với chữ tối đa 5 ký tự: nhiều hơn thì màn điện thoại phải cuộn.
 ```json
 { "id": "lamps", "type": "game", "template": "lantern-pairs", "instruction": { "text": "Con nối hai đèn cùng nghĩa nhé." }, "hints": ["Con đọc lại từng đèn nhé."], "items": [
   { "id": "lamp-1", "skill": "math-add", "a": { "text": "3 + 2" }, "b": { "text": "5" } }, { "id": "lamp-2", "skill": "math-add", "a": { "text": "4 + 4" }, "b": { "text": "8" } },
   { "id": "lamp-3", "skill": "math-add", "a": { "text": "1 + 5" }, "b": { "text": "6" } }, { "id": "lamp-4", "skill": "math-add", "a": { "text": "7 + 2" }, "b": { "text": "9" } }
 ] }
 ```
-Bắc cầu, đúng 3 lượt, mỗi lượt 3–6 tấm ván, mỗi tấm ≤ 16 ký tự. Lượt có yêu cầu khác thì phải có `hints` riêng.
+Bắc cầu, đúng 3 lượt, mỗi lượt 3–6 tấm ván, mỗi tấm ≤ 16 ký tự. Từ 4 tấm mà tổng quá 18 ký tự thì cầu xếp thành hai hàng trên điện thoại. Lượt có yêu cầu khác thì phải có `hints` riêng.
 ```json
 { "id": "bridge", "type": "game", "template": "bridge-builder", "instruction": { "text": "Con xếp các tấm ván để làm cầu nhé." }, "hints": ["Con tìm số bé nhất và đặt trước nhé."], "items": [
   { "id": "bridge-1", "skill": "math-compare", "prompt": { "text": "Xếp số từ bé đến lớn" }, "pieces": ["2", "4", "7"] },
