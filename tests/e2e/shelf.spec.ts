@@ -82,6 +82,13 @@ test('lessons are removed one by one or together, leave the children, and can be
   await page.goto('/parent/lesson/vi-pre-ferry'); await expect(page.getByRole('alert')).toContainText('Không tìm thấy');
 });
 
+test('a question about a lesson knows who has it, also when that arrives after it was opened', async ({ page }) => {
+  await parentIn(page, HOMES[27]!.parent); const list = (await api(page, 'GET', '/parent/students')).students as { id: string }[]; await api(page, 'POST', '/parent/assignments', { lessons: ['math-g1-market'], students: list.map(k => k.id) });
+  let arrive = () => {}; const slow = new Promise<void>(done => { arrive = done; }); await page.route('**/api/parent/library', async route => { await slow; await route.continue(); });
+  await library(page); await page.getByRole('button', { name: 'Xóa bài Phiên chợ của bà' }).click(); const ask = page.getByRole('dialog'); await expect(ask).toContainText('khôi phục được'); await expect(ask).not.toContainText('đang có bài này');
+  arrive(); await expect(ask).toContainText('Sen và Cuội đang có bài này và sẽ không thấy bài nữa.');
+});
+
 for (const [width, height] of [[375, 667], [768, 1024], [1440, 900], [320, 568]] as const) {
   test(`removing lessons fits a ${width}px screen`, async ({ page }) => {
     const { parent } = HOMES[26]!; await page.setViewportSize({ width, height }); await parentIn(page, parent); await api(page, 'POST', '/parent/lessons/remove', { lessons: ['math-g1-ten', 'en-g1-farm'] });

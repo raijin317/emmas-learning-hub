@@ -127,7 +127,7 @@ test('the road was left open on a second device: starting there goes on where th
   const tablet = await browser.newContext({ reducedMotion: 'reduce' }), two = await tablet.newPage(), tab = await context.newPage();
   await start(two, 22, MATH); await pretendVoice(tab); await tab.goto(`/student/lesson/${MATH}`); await expect(tab.locator('.trip')).toBeVisible();
   for (let i = 0; i < 3; i++) await playStop(page, lessonOf(MATH), i);
-  const before = await saved(page, MATH); expect(before.done).toEqual(['s1', 's2', 's3']);
+  await expect.poll(async () => (await saved(page, MATH)).done).toEqual(['s1', 's2', 's3']); const before = await saved(page, MATH); // the last stop may still be on its way to the server
   await expect(two.locator('.stop.done')).toHaveCount(0); await playStop(two, lessonOf(MATH), 0);
   await expect(two.locator('.stop.done')).toHaveCount(3); expect(await saved(two, MATH)).toEqual(before); // nothing is lost, and the road knows
   await playStop(two, lessonOf(MATH), 3); await expect.poll(async () => (await saved(page, MATH)).done).toEqual(['s1', 's2', 's3', 's4']);

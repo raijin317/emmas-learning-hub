@@ -72,8 +72,9 @@ function Card({ lesson: l, picked, onPick, onGive, onRemove }: { lesson: ShelfLe
 }
 
 export function Library() {
-  const { shelf, kids, filters: asked, setFilters } = useFamily(), filters = offered(shelf.lessons, asked), [chosen, setChosen] = useState<readonly string[]>([]), [giving, setGiving] = useState<readonly ShelfLesson[] | null>(null), [removing, setRemoving] = useState<readonly ShelfLesson[] | null>(null);
-  const list = shownLessons(shelf.lessons, filters), picked = shelf.lessons.filter(l => chosen.includes(l.id)), all = list.length > 0 && list.every(l => chosen.includes(l.id));
+  const { shelf, kids, filters: asked, setFilters } = useFamily(), filters = offered(shelf.lessons, asked), [chosen, setChosen] = useState<readonly string[]>([]), [asking, setAsking] = useState<{ what: 'give' | 'remove'; ids: readonly string[] } | null>(null);
+  const list = shownLessons(shelf.lessons, filters), picked = shelf.lessons.filter(l => chosen.includes(l.id)), about = shelf.lessons.filter(l => asking?.ids.includes(l.id)), // looked up each time: who has the lesson may only arrive while the question is open
+     all = list.length > 0 && list.every(l => chosen.includes(l.id));
   const change = (more: Partial<Filters>) => setFilters({ ...filters, ...more });
   const choice = (key: keyof Filters, label: string, options: React.ReactNode) => <label>{label}<select value={filters[key]} onChange={e => change({ [key]: e.target.value })}><option value="">Tất cả</option>{options}</select></label>;
   const subjects = shelf.subjects.filter(s => !filters.subject || s.id === filters.subject), inSubject = shelf.lessons.filter(l => !filters.subject || l.subject === filters.subject), programs = shelf.programs.filter(p => inSubject.some(l => l.subject === p.subject && l.program === p.id));
@@ -88,12 +89,12 @@ export function Library() {
         {choice('status', 'Trạng thái', <><option value="new">Mới</option><option value="none">Chưa thêm cho bạn nào</option>{kids.map(k => <optgroup key={k.id} label={k.name}><option value={`+${k.id}`}>Đã thêm cho {k.name}</option><option value={`-${k.id}`}>Chưa thêm cho {k.name}</option></optgroup>)}</>)}
       </div>
       <div className="list-head"><label className="pick"><input type="checkbox" checked={all} disabled={!list.length} onChange={() => setChosen(all ? chosen.filter(id => !list.some(l => l.id === id)) : [...new Set([...chosen, ...list.map(l => l.id)])])} aria-label={`Chọn cả ${list.length} bài đang hiện`} /> {list.length} bài</label></div>
-      <ul className="lib">{list.length ? list.map(l => <Card key={l.id} lesson={l} picked={chosen.includes(l.id)} onPick={() => setChosen(chosen.includes(l.id) ? chosen.filter(id => id !== l.id) : [...chosen, l.id])} onGive={() => setGiving([l])} onRemove={() => setRemoving([l])} />)
+      <ul className="lib">{list.length ? list.map(l => <Card key={l.id} lesson={l} picked={chosen.includes(l.id)} onPick={() => setChosen(chosen.includes(l.id) ? chosen.filter(id => id !== l.id) : [...chosen, l.id])} onGive={() => setAsking({ what: 'give', ids: [l.id] })} onRemove={() => setAsking({ what: 'remove', ids: [l.id] })} />)
         : <li className="empty"><Svg className="lens" draw={Art.pic('lens')} /><div>{shelf.lessons.length ? <><p>Không có bài nào khớp bộ lọc.</p><button className="p-btn small" type="button" onClick={() => setFilters(NO_FILTERS)}>Bỏ hết bộ lọc</button></> : <p>Thư viện chưa có bài nào.</p>}</div></li>}</ul>
-      {picked.length > 0 && <div className="bulk"><span role="status">Đã chọn {picked.length} bài</span><button className="p-btn small" type="button" onClick={() => setChosen([])}>Bỏ chọn</button><button className="p-btn small" type="button" onClick={() => setRemoving(picked)}>Xóa bài</button><button className="p-btn sun" type="button" onClick={() => setGiving(picked)}>Thêm cho học sinh</button></div>}
+      {picked.length > 0 && <div className="bulk"><span role="status">Đã chọn {picked.length} bài</span><button className="p-btn small" type="button" onClick={() => setChosen([])}>Bỏ chọn</button><button className="p-btn small" type="button" onClick={() => setAsking({ what: 'remove', ids: chosen })}>Xóa bài</button><button className="p-btn sun" type="button" onClick={() => setAsking({ what: 'give', ids: chosen })}>Thêm cho học sinh</button></div>}
       {shelf.removed.length > 0 && <Removed />}
-      {removing && <Remove lessons={removing} onClose={() => setRemoving(null)} onDone={() => { setChosen(chosen.filter(id => !removing.some(l => l.id === id))); setRemoving(null); }} />}
-      {giving && <Give lessons={giving} onClose={() => setGiving(null)} onDone={() => { setGiving(null); setChosen([]); }} />}
+      {about.length > 0 && (asking!.what === 'give' ? <Give lessons={about} onClose={() => setAsking(null)} onDone={() => { setAsking(null); setChosen([]); }} />
+        : <Remove lessons={about} onClose={() => setAsking(null)} onDone={() => { setAsking(null); setChosen(chosen.filter(id => !asking!.ids.includes(id))); }} />)}
     </>
   );
 }
