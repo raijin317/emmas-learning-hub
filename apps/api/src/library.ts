@@ -3,6 +3,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import type { LessonSet, Program, Subject } from '#content';
 import { body, notFound, type App } from './app.ts';
+import { asSeen, Edit, keepEdit, lessonForParent, restore, saveEdit } from './edits.ts';
 
 /** How long a lesson counts as new. */
 const NEW = 14 * 24 * 60 * 60_000;
@@ -17,8 +18,9 @@ export const library = new Hono<App>()
       db.prepare('SELECT subject_id AS subject, config_json AS json FROM programs ORDER BY sort_order').all<{ subject: string; json: string }>(),
       db.prepare('SELECT id, name, created_at AS createdAt, source_json AS source FROM lesson_sets ORDER BY created_at DESC, id').all<{ id: string; name: string; createdAt: string; source: string }>(),
       db.prepare(`SELECT id, subject_id AS subject, program_id AS program, set_id AS "set", title, content_json ->> '$.description' AS description, content_json ->> '$.cover' AS cover,
-        content_json ->> '$.durationMinutes' AS minutes, content_json -> '$.skillTags' AS skills, first_published_at > ?1 AS fresh FROM lessons l WHERE status = 'published'
-        ORDER BY (SELECT s.sort_order FROM subjects s WHERE s.id = l.subject_id), (SELECT p.sort_order FROM programs p WHERE p.subject_id = l.subject_id AND p.id = l.program_id), l.sort_order, l.id`).bind(Date.now() - NEW).all<{ id: string; skills: string; fresh: number }>(),
+        content_json ->> '$.durationMinutes' AS minutes, content_json -> '$.skillTags' AS skills, first_published_at > ?1 AS fresh,
+        e.patch_json AS patch, CASE WHEN e.patch_json IS NOT NULL THEN content_json END AS json, l.version > e.base_version AS updated FROM lessons l LEFT JOIN lesson_edits e ON e.lesson_id = l.id AND e.family_id = ?2 WHERE status = 'published'
+        ORDER BY (SELECT s.sort_order FROM subjects s WHERE s.id = l.subject_id), (SELECT p.sort_order FROM programs p WHERE p.subject_id = l.subject_id AND p.id = l.program_id), l.sort_order, l.id`).bind(Date.now() - NEW, familyId).all<{ id: string; skills: string; fresh: number; patch: string | null; json: string | null; updated: number | null }>(),
       db.prepare('SELECT a.lesson_id AS lesson, a.student_id AS kid FROM students s JOIN assignments a ON a.student_id = s.id WHERE s.family_id = ?1 ORDER BY s.created_at, s.rowid').bind(familyId).all<{ lesson: string; kid: string }>(),
     ]);
     const kids: Record<string, string[]> = {}; for (const g of given.results) (kids[g.lesson] ??= []).push(g.kid);
@@ -26,13 +28,28 @@ export const library = new Hono<App>()
       subjects: subjects.results.map(s => { const { id, names, color, icon, uiLanguage, speechLanguage, decor, skills } = JSON.parse(s.json) as Subject; return { id, names, color, icon, uiLanguage, speechLanguage, decor, skills: skills.map(k => ({ id: k.id, name: k.label.vi })) }; }),
       programs: programs.results.map(p => { const { id, names } = JSON.parse(p.json) as Program; return { subject: p.subject, id, name: names.vi }; }),
       sets: sets.results.map(s => ({ ...s, source: JSON.parse(s.source) as LessonSet['source'] })),
-      lessons: lessons.results.map(l => ({ ...l, skills: JSON.parse(l.skills) as string[], fresh: !!l.fresh, kids: kids[l.id] ?? [] })),
+      lessons: lessons.results.map(({ patch, json, updated, ...l }) => {
+        const seen = json && asSeen(json, patch);
+        return { ...l, ...(seen ? { title: seen.title, description: seen.description } : {}), skills: JSON.parse(l.skills) as string[], fresh: !!l.fresh, edited: !!seen, /** The original was improved after the family changed it. */ updated: !!updated, kids: kids[l.id] ?? [] };
+      }),
     });
   })
   .get('/lessons/:id', async c => {
-    const found = await c.env.DB.prepare(`SELECT content_json AS json, version FROM lessons WHERE id = ?1 AND status = 'published'`).bind(c.req.param('id')).first<{ json: string; version: number }>();
-    return found ? c.json({ lesson: JSON.parse(found.json), version: found.version }) : notFound(c);
+    const found = await lessonForParent(c.env.DB, c.get('who').familyId, c.req.param('id'));
+    return found ? c.json(found) : notFound(c);
   })
+  .put('/lessons/:id/edit', async c => {
+    const { data, refuse } = await body(c, Edit); if (refuse) return refuse;
+    const r = await saveEdit(c.env.DB, c.get('who').familyId, c.req.param('id'), data);
+    return r.ok ? c.json(r) : r.error === 'not-found' ? notFound(c) : c.json(r, r.error === 'bad-edit' ? 400 : 409);
+  })
+  .post('/lessons/:id/edit/keep', async c => {
+    const { data, refuse } = await body(c, Edit.pick({ version: true })); if (refuse) return refuse;
+    const r = await keepEdit(c.env.DB, c.get('who').familyId, c.req.param('id'), data.version);
+    return r.ok ? c.json(r) : r.error === 'not-found' ? notFound(c) : c.json(r, 409);
+  })
+  /* Back to the original, whatever its version is. */
+  .delete('/lessons/:id/edit', async c => { const r = await restore(c.env.DB, c.get('who').familyId, c.req.param('id')); return r.meta.changes ? c.json({ ok: true }) : notFound(c); })
   /* Every lesson for every child. What a child already has stays as it is. */
   .post('/assignments', async c => {
     const { data, refuse } = await body(c, Giving); if (refuse) return refuse;

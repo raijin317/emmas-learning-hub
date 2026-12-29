@@ -37,10 +37,10 @@ function Card({ lesson: l, picked, onPick, onGive }: { lesson: ShelfLesson; pick
     <li className={picked ? 'picked' : ''}>
       <div className="lib-pic"><Cover name={l.cover} /></div>{l.fresh && <span className="new-tag">Mới</span>}
       <label className="pick"><input type="checkbox" checked={picked} onChange={onPick} aria-label={`Chọn bài ${l.title}`} /></label>
-      <div className="info"><h2>{l.title}</h2><p>{l.description}</p><p className="meta"><span className={`p-tag tone-${sub.color}`}><Pic name={sub.icon} />{sub.names.vi}</span> {program.name}, {l.minutes} phút</p>
+      <div className="info"><h2>{l.title}</h2><p>{l.description}</p><p className="meta"><span className={`p-tag tone-${sub.color}`}><Pic name={sub.icon} />{sub.names.vi}</span> {program.name}, {l.minutes} phút {l.edited && <span className="p-tag">Đã sửa</span>}</p>
         <p className="meta">Bộ "{set.name}". {set.source.type === 'file' ? `Soạn từ tài liệu: ${set.source.files.join(', ')}` : 'Soạn từ mô tả'}</p></div>
       <div className="given">{owners.length ? owners.map(k => <span key={k.id} className="kidchip"><i><Pic name={k.avatar} /></i>{k.name}<button type="button" disabled={busy} aria-label={`Bỏ bài ${l.title} của ${k.name}`} onClick={() => void take(k)}><Icon name="close" /></button></span>) : <span className="sub">Chưa thêm cho bạn nào</span>}{message && <p className="error" role="alert">{message}</p>}</div>
-      <div className="acts"><button className="p-btn small" type="button" aria-label={`Xem trước ${l.title}`} onClick={() => go(`/parent/lesson/${l.id}`)}><Icon name="play" /> Xem trước</button><button className="p-btn small sky" type="button" aria-label={`Thêm ${l.title} cho...`} onClick={onGive}><Icon name="plus" /> Thêm cho...</button></div>
+      <div className="acts"><button className="p-btn small" type="button" aria-label={`Xem trước ${l.title}`} onClick={() => go(`/parent/lesson/${l.id}`)}><Icon name="play" /> Xem trước</button><button className="p-btn small sky" type="button" aria-label={`Thêm ${l.title} cho...`} onClick={onGive}><Icon name="plus" /> Thêm cho...</button><button className={`p-btn small ${l.updated ? 'sun' : ''}`} type="button" aria-label={`${l.updated ? 'Chọn bản muốn dùng của' : 'Sửa bài'} ${l.title}`} onClick={() => go(`/parent/edit/${l.id}`)}>{l.updated ? 'Bài gốc có bản mới' : 'Sửa bài'}</button></div>
     </li>
   );
 }

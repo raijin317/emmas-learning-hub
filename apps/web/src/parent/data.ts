@@ -6,7 +6,7 @@ import type { SubjectInfo } from '../learn/data.ts';
 export interface Kid { id: string; name: string; age: number; ageAt: number; avatar: string; username: string; status: 'active' | 'locked'; lessons: number }
 
 export interface ShelfSubject extends Omit<SubjectInfo, 'names'> { names: { vi: string; en: string }; skills: { id: string; name: string }[] }
-export interface ShelfLesson { id: string; subject: string; program: string; set: string; title: string; description: string; cover: string; minutes: number; skills: string[]; /** First published less than two weeks ago. */ fresh: boolean; /** The children who have it. */ kids: string[] }
+export interface ShelfLesson { id: string; subject: string; program: string; set: string; title: string; description: string; cover: string; minutes: number; skills: string[]; /** First published less than two weeks ago. */ fresh: boolean; /** The children who have it. */ kids: string[]; /** The family has its own version. */ edited: boolean; /** The original was improved after the family changed it, and the parent has not chosen yet. */ updated: boolean }
 export interface Shelf { subjects: ShelfSubject[]; programs: { subject: string; id: string; name: string }[]; sets: { id: string; name: string; createdAt: string; source: { type: 'file'; files: string[] } | { type: 'description'; text: string } }[]; lessons: ShelfLesson[] }
 
 /** What the library shows. status: new, none (nobody has it), +child (has it), -child (does not have it yet). */
@@ -42,6 +42,7 @@ export function explain({ error, message, minutes }: Failure): string {
     case 'too-many-students': return 'Mỗi gia đình có tối đa 12 tài khoản học sinh.';
     case 'wrong-password': return 'Mật khẩu hiện tại chưa đúng.';
     case 'too-many': return `Đã thử sai nhiều lần. Vui lòng chờ ${minutes} phút rồi thử lại.`;
+    case 'lesson-changed': return 'Bài gốc vừa có bản mới. Bạn mở lại trang này để chọn bản muốn dùng nhé.';
     case 'not-found': return 'Không tìm thấy mục này nữa. Bạn tải lại trang nhé.';
     case 'offline': return 'Không kết nối được. Vui lòng kiểm tra mạng rồi thử lại.';
     default: return 'Có lỗi ở máy chủ. Vui lòng thử lại sau.';

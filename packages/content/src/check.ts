@@ -101,6 +101,17 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
   return { lesson, issues };
 }
 
+/** A lesson a parent has changed: the child must still be able to solve it. Pictures, skills and the road come from the original, which was checked before. */
+export function checkEdited(data: Lesson, english: boolean): Issue[] {
+  /* The website stores a lesson without its status, and names recordings by their content instead of by file. */
+  const { data: lesson, issues } = parse(Lesson, JSON.parse(JSON.stringify({ ...data, status: 'published' }), (key, value: unknown) => (key === 'audio' && value ? 'recording.mp3' : value)));
+  if (!lesson) return issues;
+  const found: Issue[] = [], say: Say = (where, message) => { found.push({ where, message }); };
+  lesson.stops.forEach((stop, s) => stop.activities.forEach((a, k) => checkActivity(a, `stops.${s}.activities.${k}`, say)));
+  if (english) for (const [where, value] of texts({ title: lesson.title, stops: lesson.stops })) if (looksVietnamese(value)) say(where, `Bé học bài này bằng tiếng Anh nên không dùng chữ tiếng Việt: "${value}"`);
+  return found;
+}
+
 type Say = (where: string, message: string) => void;
 function checkActivity(a: Activity, at: string, say: Say) {
   /* The child sees the picture when there is one; a screen reader reads the text. Neither may come twice. */

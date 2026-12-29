@@ -121,7 +121,7 @@ describe('bringing lessons into the database', () => {
     const kid = await createStudent(s.db, SECRET, { familyId, username: 'be-a', name: 'Bé', age: 6, avatar: 'turtle', password: '4821' }), id = 'math-g1-market';
     await s.db.batch([
       s.db.prepare('INSERT INTO assignments VALUES (?1, ?2, ?3, 1)').bind(kid, id, parent),
-      s.db.prepare(`INSERT INTO lesson_edits VALUES (?1, ?2, 1, '{"title":"Chợ"}', NULL, 1)`).bind(familyId, id),
+      s.db.prepare(`INSERT INTO lesson_edits VALUES (?1, ?2, 1, '{"changes":{"title#text":"Chợ"},"base":{"title#text":"Phiên chợ của bà"},"hidden":[]}', NULL, 1)`).bind(familyId, id),
       s.db.prepare(`INSERT INTO study_sessions VALUES ('x', ?1, ?2, 1, 's3', '{}', 60, 1, 2, 3)`).bind(kid, id),
       s.db.prepare(`INSERT INTO answers VALUES ('x', 'add-1', 'math-add', 'practice', 1, 0, 0, 1)`),
       s.db.prepare('INSERT INTO badges VALUES (?1, ?2, 2)').bind(kid, id),

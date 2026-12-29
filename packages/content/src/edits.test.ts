@@ -1,0 +1,78 @@
+import { describe, expect, test } from 'vitest';
+import { loadLibrary } from '../../../scripts/library/load.ts';
+import { applyPatch, conflictsOf, fieldsOf, hidesAll, isEmpty, keepPatch, makePatch, type Patch, type Value } from './edits.ts';
+import type { Lesson } from './schema.ts';
+import { checkEdited, scoredItems } from './index.ts';
+
+const all = loadLibrary().lessons.map(l => l.lesson!), of = (id: string) => structuredClone(all.find(l => l.id === id)!), MATH = () => of('math-g1-market');
+const edit = (l: Lesson, changes: Record<string, Value>, hidden: string[] = []) => applyPatch(l, makePatch(l, changes, hidden));
+const at = (l: Lesson, stop: string, item?: string) => { const a = l.stops.find(s => s.id === stop)!.activities[0]!; return (item && 'items' in a ? a.items.find(i => i.id === item) : a) as Record<string, any>; }; // eslint-disable-line @typescript-eslint/no-explicit-any
+
+describe('every lesson of the library', () => {
+  test.each(all.map(l => [l.id, l] as const))('%s: keys are unique, and every field shows what the lesson says', (_id, l) => {
+    const fields = fieldsOf(l); expect(new Set(fields.map(f => f.key)).size).toBe(fields.length);
+    for (const f of fields) { const v = f.at.reduce<unknown>((x, k) => (x as Record<string | number, unknown>)?.[k], l); const pieces = (f.at.slice(0, -1).reduce<unknown>((x, k) => (x as Record<string | number, unknown>)[k], l) as { pieces?: string[] }).pieces; expect(f.kind === 'pick' && pieces ? String(pieces.indexOf(v as string)) : v ?? '', f.key).toBe(f.value); }
+  });
+  test.each(all.map(l => [l.id, l] as const))('%s: every single field can be changed by itself and nothing else moves', (_id, l) => {
+    const before = JSON.stringify(l);
+    for (const f of fieldsOf(l)) {
+      const value: Value = f.kind === 'number' ? (f.value === f.max ? Number(f.value) - 1 : Number(f.value) + 1) : f.kind === 'pick' ? f.options!.find(o => o.value !== f.value)!.value : 'Chữ mới';
+      const after = edit(l, { [f.key]: value }), again = fieldsOf(after).find(x => x.key === f.key)!;
+      expect(again.value, f.key).toBe(value);
+      const others = (x: Lesson) => fieldsOf(x).filter(y => y.key !== f.key).map(y => [y.key, y.value]); expect(others(after), f.key).toEqual(others(l));
+    }
+    expect(JSON.stringify(l)).toBe(before);
+  });
+  test.each(all.map(l => [l.id, l] as const))('%s: without changes it is the original', (_id, l) => { expect(edit(l, {})).toEqual(l); expect(edit(l, Object.fromEntries(fieldsOf(l).map(f => [f.key, f.value])))).toEqual(l); expect(isEmpty(makePatch(l, Object.fromEntries(fieldsOf(l).map(f => [f.key, f.value])), []))).toBe(true); });
+});
+
+test('a question gets new words and another right answer', () => {
+  const l = edit(MATH(), { 's3/add/add-1#prompt': ' 4 + 2 = ? ', 's3/add/add-1#prompt.speech': 'Bốn cộng hai bằng mấy?', 's3/add/add-1#groups.0': 4, 's3/add/add-1#answer': 'a' });
+  expect(at(l, 's3', 'add-1')).toMatchObject({ prompt: { text: '4 + 2 = ?', speech: 'Bốn cộng hai bằng mấy?' }, groups: { counts: [4, 2] }, answer: 'a' }); expect(checkEdited(l, false)).toEqual([]);
+});
+test('an emptied spoken form is gone, so the voice reads what is written', () => { expect(at(edit(MATH(), { 's3/add/add-1#prompt.speech': '' }), 's3', 'add-1').prompt).toEqual({ text: '5 + 2 = ?' }); });
+test('the answer of a gap follows its piece', () => {
+  expect(at(edit(MATH(), { 's5/fill/fill-1#pieces.1': '5' }), 's5', 'fill-1')).toMatchObject({ pieces: ['2', '5', '4'], answer: '5' });
+  expect(at(edit(MATH(), { 's5/fill/fill-1#answer': '2', 's5/fill/fill-1#pieces.2': '7' }), 's5', 'fill-1')).toMatchObject({ pieces: ['2', '3', '7'], answer: '7' });
+});
+test('a recording with the old words is dropped with them, and only there', () => {
+  const l = MATH(); at(l, 's1').instruction.audio = 'a.mp3'; at(l, 's2').instruction.audio = 'b.mp3';
+  const e = edit(l, { 's1/pick#instruction': 'Con đếm cam nhé.' }); expect([at(e, 's1').instruction, at(e, 's2').instruction.audio]).toEqual([{ text: 'Con đếm cam nhé.' }, 'b.mp3']);
+});
+test('a lesson as the website stores it passes: no status, recordings named by their content', () => {
+  for (const l of all) { const stored = structuredClone(l) as Partial<Lesson> & Pick<Lesson, 'stops'>; delete stored.status; stored.stops[0]!.activities[0]!.instruction.audio = 'f'.repeat(64); expect(checkEdited(stored as Lesson, l.subject === 'english')).toEqual([]); }
+});
+describe('hiding', () => {
+  test('a hidden activity takes its stop along, its questions keep their ids', () => {
+    const l = edit(MATH(), {}, ['s6/boat', 's7/lamps']); expect(l.stops.map(s => s.id)).toEqual(['s1', 's2', 's3', 's4', 's5', 's8']); expect(scoredItems(l).map(i => i.id)).toEqual(['add-1', 'fill-1']);
+  });
+  test('the finish line cannot be hidden, and something is always left', () => {
+    const l = MATH(), every = l.stops.flatMap(s => s.activities.map(a => `${s.id}/${a.id}`));
+    expect(makePatch(l, {}, [...every, 'khong/co']).hidden).not.toContain('s8/end'); expect(makePatch(l, {}, ['khong/co']).hidden).toEqual([]);
+    expect([hidesAll(l, every), hidesAll(l, every.slice(1))]).toEqual([true, false]); expect(edit(l, {}, every).stops).toHaveLength(8); expect(edit(l, {}, every.slice(1)).stops.map(s => s.id)).toEqual(['s1', 's8']);
+  });
+});
+test.each<[string, string, Record<string, Value>, RegExp]>([
+  ['an empty question', 'math-g1-market', { 's3/add/add-1#prompt': '' }, /Chưa có nội dung/], ['a title that is too long', 'math-g1-market', { 'title#text': 'a'.repeat(41) }, /40/], ['two answers that look the same', 'math-g1-market', { 's3/add/add-1#options.a': '7' }, /giống hệt/],
+  ['a boat that can never be full', 'math-g1-market', { 's6/boat/boat-1#goal': 100 }, /Không có cách nào/], ['a frog that jumps off the line', 'math-g1-market', { 's4/hop#by': 9 }, /tia số/], ['two pairs with the same answer', 'math-g1-market', { 's7/lamps/lamp-1#b': '8' }, /hai cặp/], ['Vietnamese in an English lesson', 'en-g1-farm', { 's3/hear#instruction': 'Nghe rồi chọn con vật' }, /tiếng Việt/], ['a listening question without words', 'en-g1-farm', { 's3/hear/hear-1#prompt.speech': '' }, /Chưa có nội dung|speech/],
+])('%s is noticed', (_name, id, changes, why) => { const l = of(id), issues = checkEdited(edit(l, changes), id.startsWith('en-')); expect(issues.map(i => i.message).join()).toMatch(why); expect(fieldsOf(l).some(f => f.at.join('.').startsWith(issues[0]!.where) || issues[0]!.where.startsWith(f.at.slice(0, 4).join('.')))).toBe(true); });
+
+describe('when the original gets a new version', () => {
+  const changes = { 'title#text': 'Chợ nhà mình', 's3/add/add-1#prompt': 'Bà có mấy quả?', 's5/fill#instruction': 'Con điền số nhé.' }, ok = (l: Lesson) => !checkEdited(l, false).length;
+  const mine = (): Patch => makePatch(MATH(), changes, ['s7/lamps']);
+  test('changes stay when their question is the same, even when other questions were added before it', () => {
+    const next = MATH(); next.stops[1]!.title = 'Tên khác'; next.description = 'Mô tả mới'; const items = (next.stops[2]!.activities[0]! as { items: { id: string }[] }).items; items.unshift({ ...structuredClone(items[0]!), id: 'add-0' });
+    expect(conflictsOf(next, mine())).toEqual([]); const l = applyPatch(next, mine());
+    expect([l.title, l.description, at(l, 's3', 'add-1').prompt.text, at(l, 's3', 'add-0').prompt.text, at(l, 's5').instruction.text]).toEqual(['Chợ nhà mình', 'Mô tả mới', 'Bà có mấy quả?', '5 + 2 = ?', 'Con điền số nhé.']); expect(l.stops.some(s => s.id === 's7')).toBe(false);
+  });
+  test('a question that is different now shows its new original until the parent decides', () => {
+    const next = MATH(); at(next, 's3', 'add-1').hints[0] = 'Gợi ý mới'; next.title = 'Tên mới';
+    expect(conflictsOf(next, mine()).sort()).toEqual(['s3/add/add-1', 'title']); const l = applyPatch(next, mine()); expect([l.title, at(l, 's3', 'add-1').prompt.text, at(l, 's5').instruction.text]).toEqual(['Tên mới', '5 + 2 = ?', 'Con điền số nhé.']);
+    const kept = keepPatch(next, mine(), ok), after = applyPatch(next, kept.patch); expect(kept.dropped).toEqual([]); expect(conflictsOf(next, kept.patch)).toEqual([]);
+    expect([after.title, at(after, 's3', 'add-1').prompt.text, at(after, 's3', 'add-1').hints[0]]).toEqual(['Chợ nhà mình', 'Bà có mấy quả?', 'Gợi ý mới']);
+  });
+  test('changes to a question that is gone, or that would make a riddle without an answer, are dropped and named', () => {
+    const next = MATH(); next.stops = next.stops.filter(s => s.id !== 's3'); expect(applyPatch(next, mine()).title).toBe('Chợ nhà mình'); const kept = keepPatch(next, mine(), ok); expect(kept.dropped).toEqual(['s3/add/add-1']); expect(Object.keys(kept.patch.changes).sort()).toEqual(['s5/fill#instruction', 'title#text']);
+    const goal = makePatch(MATH(), { 's6/boat/boat-1#goal': 11 }, []), other = MATH(); at(other, 's6', 'boat-1').choices = [2, 2, 3]; at(other, 's6', 'boat-1').goal = 5; expect(keepPatch(other, goal, ok)).toEqual({ patch: { changes: {}, base: {}, hidden: [] }, dropped: ['s6/boat/boat-1'] });
+  });
+});
