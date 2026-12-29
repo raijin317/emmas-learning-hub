@@ -1,8 +1,18 @@
 /* What the React version needs on top of the approved prototype styles. */
 .svg { display: contents !important; } /* the wrapper of a drawing never has a box of its own */
 .lamps > .svg > .scene { position: absolute; inset: 0; height: 100%; } .lamp > .svg > * { grid-area: 1 / 1; }
-.par.solo { grid-template-columns: minmax(0, 1fr); } .par.solo main { margin: 0 auto; }
-.p-row { display: flex; align-items: center; gap: 20px; }
+
+/* ---------- parent area ---------- */
+.p-row { display: flex; align-items: center; gap: 20px; } .animal { display: block; width: 48px; height: 48px; } .animal .art { width: 100%; height: 100%; } .par .sub + .p-form { margin-top: 14px; }
+.leave { border: 0; background: none; } .profile { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 24px; } .profile .p-face { background: var(--tint, #E8F8E2); } .profile .acts { justify-content: flex-end; padding: 0; } .profile h2 .p-tag { margin-left: 6px; background: #FFE3CC; }
+.p-form { display: grid; gap: 14px; } .p-form .field, .p-form .pin { margin: 0; } .field small { color: var(--soft-ink); font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.par input:not([type=checkbox], [type=radio]) { width: 100%; min-height: 50px; padding: 0 14px; border: 2px solid #A9C9A3; border-radius: 18px; background: #fff; font-size: 16.5px; font-weight: 700; } .par .error { min-height: 0; margin: 0; color: #A9480F; font-weight: 700; line-height: 1.4; } .par .error:empty { display: none; }
+.p-form .acts { justify-content: flex-end; padding: 4px 0 6px; } .par .give { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; } .give h2 { margin-bottom: 14px; text-wrap: balance; }
+.pin { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 10px; } .pin .p-btn { margin-top: 27px; }
+.avatars { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 8px; margin: 0; padding: 0; border: 0; } .avatars legend { margin-bottom: 4px; padding: 0; font-size: 15px; font-weight: 700; } .avatars label { position: relative; display: grid; place-items: center; height: 64px; border: 4px solid transparent; border-radius: 22px; background: #F0F9EA; cursor: pointer; } .avatars input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .avatars label:has(:checked) { border-color: #3F9A4B; background: #DDF5D5; } .avatars label:has(:focus-visible) { outline: 4px solid var(--ink); outline-offset: 2px; }
+.ticket { display: grid; gap: 14px; } .ticket dl { display: grid; gap: 10px; margin: 0; } .ticket dl div { padding: 10px 20px 12px; border-radius: 24px; background: #FFF4D2; } .ticket dt { font-size: 15px; font-weight: 700; color: var(--soft-ink); } .ticket dd { margin: 0; font: 800 30px/1.2 var(--head); letter-spacing: .02em; overflow-wrap: anywhere; user-select: all; } .ticket .acts { justify-content: flex-end; padding: 0; }
+@media (max-width: 820px) { .profile { grid-template-columns: auto minmax(0, 1fr); } .profile .acts { grid-column: 1 / -1; justify-content: flex-start; } }
+@media (max-width: 600px) { .profile { gap: 12px 14px; } .profile .acts .p-btn { flex: 1 1 auto; } .p-row { gap: 14px; } .par .give { padding: 20px 16px; } }
 
 /* ---------- student area ---------- */
 .no-voice { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; margin: 16px auto 0; padding: 10px 22px; border-radius: 24px; background: #FFF0C4; font-weight: 700; font-size: 18px; line-height: 1.35; }

@@ -1,14 +1,9 @@
 /* A child studies from the first stop to the badge. */
 import { expect, type Page } from '@playwright/test';
 import { LEARNERS } from './accounts.ts';
-import { lessonOf, playStop, pretendVoice, signInAs, test, wordsOf } from './play.ts';
+import { fits, lessonOf, playStop, pretendVoice, signInAs, test, wordsOf } from './play.ts';
 
 const openLesson = async (page: Page, id: string) => { await page.goto(`/student/lesson/${id}`); await expect(page.locator('.trip')).toBeVisible(); };
-const fits = async (page: Page, name: string) => {
-  await page.evaluate(() => document.fonts.ready);
-  const r = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('a, button:enabled')].map(e => ({ text: e.getAttribute('aria-label') ?? e.textContent, b: e.getBoundingClientRect(), hidden: getComputedStyle(e).visibility === 'hidden' })).filter(x => !x.hidden && (x.b.width < 47.5 || x.b.height < 47.5)).map(x => `${x.text} ${Math.round(x.b.width)}x${Math.round(x.b.height)}`) }));
-  expect.soft(r, name).toEqual({ wide: 0, small: [] });
-};
 
 const SIZES = [[375, 667], [768, 1024], [1440, 900], [320, 568]] as const, LESSONS = ['math-g1-market', 'vi-pre-ferry', 'en-g1-farm', 'math-g1-ten'];
 for (const [n, id] of LESSONS.entries()) for (const [k, [width, height]] of SIZES.entries()) {

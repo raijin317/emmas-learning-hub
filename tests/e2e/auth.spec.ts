@@ -110,7 +110,7 @@ for (const [w, height] of [[375, 667], [768, 1024], [1440, 900], [320, 568]] as 
     await page.setViewportSize({ width: w, height });
     const look = async (name: string) => {
       await page.evaluate(() => document.fonts.ready);
-      const r = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('a, button, input')].map(e => ({ text: e.textContent, b: e.getBoundingClientRect() })).filter(x => x.b.width < 48 || x.b.height < 48).map(x => `${x.text} ${x.b.width}x${x.b.height}`) }));
+      const r = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('a, button, input')].filter(e => e.checkVisibility()).map(e => ({ text: e.textContent, b: e.getBoundingClientRect() })).filter(x => x.b.width < 48 || x.b.height < 48).map(x => `${x.text} ${x.b.width}x${x.b.height}`) }));
       await page.screenshot({ path: `test-results/look/${w}-${name}.png`, fullPage: true });
       expect(r, name).toEqual({ wide: 0, small: [] });
     };

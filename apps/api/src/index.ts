@@ -3,12 +3,10 @@ import { Hono, type MiddlewareHandler } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
+import { COOKIE, cookieOptions, type App } from './app.ts';
 import { login, logout, SESSION_DAYS, whoIs, type Role, type Who } from './auth.ts';
-import type { Env } from './db.ts';
+import { parent } from './parent.ts';
 import { openLesson, Round, RoundId, saveRound, studentHome } from './study.ts';
-
-type App = { Bindings: Env; Variables: { who: Who } };
-const COOKIE = 'sid', cookieOptions = { httpOnly: true, secure: true, sameSite: 'Lax', path: '/' } as const;
 
 /* A page on another website must not be able to act for a signed-in family. */
 const ownPagesOnly: MiddlewareHandler<App> = async (c, next) => {
@@ -29,21 +27,6 @@ const only = (role: Role): MiddlewareHandler<App> => async (c, next) => {
   if (c.get('who').role !== role) return c.json({ error: 'forbidden' }, 403);
   await next();
 };
-
-const parent = new Hono<App>().use('*', only('parent'))
-  .get('/students', async c => {
-    const { results } = await c.env.DB.prepare(`SELECT s.id, s.name, s.age, s.avatar, s.username, s.status, count(l.id) AS lessons
-      FROM students s LEFT JOIN assignments a ON a.student_id = s.id LEFT JOIN lessons l ON l.id = a.lesson_id AND l.status = 'published' WHERE s.family_id = ?1 GROUP BY s.id ORDER BY s.created_at`).bind(c.get('who').familyId).all();
-    return c.json({ students: results });
-  })
-  .get('/students/:id', async c => {
-    const student = await c.env.DB.prepare('SELECT id, name, age, avatar, username, status FROM students WHERE id = ?1 AND family_id = ?2').bind(c.req.param('id'), c.get('who').familyId).first();
-    if (!student) return c.json({ error: 'not-found' }, 404);
-    const { results } = await c.env.DB.prepare(`SELECT l.id, l.title, json_extract(l.content_json, '$.cover') AS cover, l.subject_id AS subject, l.program_id AS program, l.status
-      FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id
-      WHERE s.id = ?1 AND s.family_id = ?2 ORDER BY l.subject_id, l.program_id, l.sort_order`).bind(c.req.param('id'), c.get('who').familyId).all();
-    return c.json({ student, lessons: results });
-  });
 
 const student = new Hono<App>().use('*', only('student'))
   .get('/home', async c => c.json(await studentHome(c.env.DB, c.get('who'))))
@@ -85,6 +68,7 @@ app.get('/audio/:hash', async c => {
   if (!file) return c.json({ error: 'not-found' }, 404);
   return c.body(new Uint8Array(file.bytes).buffer, 200, { 'Content-Type': file.mime, 'Cache-Control': 'private, max-age=31536000, immutable' });
 });
+app.use('/parent/*', only('parent'));
 app.route('/parent', parent);
 app.route('/student', student);
 

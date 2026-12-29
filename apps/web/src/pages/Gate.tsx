@@ -1,17 +1,13 @@
 /* The front door: who is coming in, and signing in. */
-import { useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from 'react';
+import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { call, type Failure, type Me } from '../api.ts';
 import { Art } from '../art/index.js';
 import { rememberedKids, rememberKid } from '../kids.ts';
-import { go } from '../router.ts';
+import { Link } from '../Link.tsx';
 import { Icon, Pic, Svg } from '../Svg.tsx';
 
 export function Gate({ children }: { children: ReactNode }) {
   return <div className="kid gate tone-sky"><Svg draw={Art.sky() + Art.meadow()} /><main>{children}</main></div>;
-}
-function Link({ to, className, children }: { to: string; className: string; children: ReactNode }) {
-  const open = (e: MouseEvent) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(to); };
-  return <a href={to} className={className} onClick={open}>{children}</a>;
 }
 
 export function RolePicker() {

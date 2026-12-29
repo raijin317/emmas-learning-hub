@@ -8,7 +8,7 @@ export const cleanUsername = (text: string) => text.normalize('NFC').trim().toLo
 const username = z.string().transform(cleanUsername).pipe(z.string().regex(/^[a-z0-9._-]{2,30}$/, 'Tên đăng nhập gồm 2–30 chữ không dấu, số, dấu chấm hoặc gạch ngang'));
 const name = z.string().trim().min(1, 'Chưa có tên').max(40, 'Tên dài quá 40 chữ');
 export const NewParent = z.object({ familyId: z.string().min(1), username, displayName: name, password: z.string().min(6, 'Mật khẩu phụ huynh cần ít nhất 6 ký tự').max(100) });
-export const NewStudent = z.object({ familyId: z.string().min(1), username, name, age: z.number().int().min(3).max(15), avatar: z.string().min(1).max(30), password: z.string().min(4, 'Mật khẩu của bé cần ít nhất 4 ký tự').max(100) });
+export const NewStudent = z.object({ familyId: z.string().min(1), username, name, age: z.number('Chưa chọn tuổi').int().min(3).max(15), avatar: z.string().min(1).max(30), password: z.string().min(4, 'Mật khẩu của bé cần ít nhất 4 ký tự').max(100) });
 
 export async function createFamily(db: Database, familyName: string): Promise<string> {
   const id = crypto.randomUUID();

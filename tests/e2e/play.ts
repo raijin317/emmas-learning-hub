@@ -47,7 +47,20 @@ export async function signInAs(page: Page, who: { username: string; password: st
   await page.getByLabel('Tên đăng nhập').fill(who.username);
   await page.getByLabel('Mật khẩu').fill(who.password);
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
-  await expect(page.locator('.kid.home')).toBeVisible();
+  await expect(page.getByRole('button', { name: /^(Thoát|Exit)$/ })).toBeVisible();
+}
+export async function parentIn(page: Page, who: { username: string; password: string }) {
+  await page.goto('/login/parent');
+  await page.getByLabel('Tên đăng nhập').fill(who.username);
+  await page.getByLabel('Mật khẩu').fill(who.password);
+  await page.getByRole('button', { name: 'Đăng nhập' }).click();
+  await expect(page.locator('.par nav')).toBeVisible();
+}
+/** Nothing sticks out of the screen, and every button is big enough for a finger. */
+export async function fits(page: Page, name: string) {
+  await page.evaluate(() => document.fonts.ready);
+  const r = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('a, button:enabled, select, summary, input:not([type=radio], [type=checkbox]), label:has([type=radio], [type=checkbox])')].map(e => ({ text: e.getAttribute('aria-label') ?? e.textContent, b: e.getBoundingClientRect(), hidden: getComputedStyle(e).visibility === 'hidden' || !e.checkVisibility() })).filter(x => !x.hidden && (x.b.width < 47.5 || x.b.height < 47.5)).map(x => `${x.text} ${Math.round(x.b.width)}x${Math.round(x.b.height)}`) }));
+  expect.soft(r, name).toEqual({ wide: 0, small: [] });
 }
 export const goOn = (page: Page) => page.locator('.go').click();
 const good = (page: Page) => expect(page.locator('.feedback.good')).toBeVisible();
