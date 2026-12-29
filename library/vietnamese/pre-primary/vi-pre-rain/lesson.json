@@ -26,7 +26,7 @@
       ] }
     ] },
     { "id": "s2", "kind": "learn", "title": "Đọc từ", "icon": "book", "activities": [
-      { "id": "words", "type": "word-cards", "instruction": { "text": "Mây đen kéo tới rồi! Con nghe rồi đọc to theo từng từ nhé." }, "praise": "Con đã đọc đủ 7 từ!", "words": [
+      { "id": "words", "type": "word-cards", "instruction": { "text": "Mây kéo tới rồi! Con nghe rồi đọc to theo từng từ nhé." }, "praise": "Con đã đọc đủ 7 từ!", "words": [
         { "text": "mây", "image": "cloud" }, { "text": "mưa", "image": "raincloud", "note": "mưa rơi từ mây" }, { "text": "nhà", "image": "house" }, { "text": "mẹ", "image": "mum" }, { "text": "mũ", "image": "hat" }, { "text": "gà", "image": "hen" }, { "text": "vịt", "image": "duck" }
       ] }
     ] },

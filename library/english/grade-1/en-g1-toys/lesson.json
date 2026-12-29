@@ -16,7 +16,7 @@
   "durationMinutes": 12,
   "stops": [
     { "id": "s1", "kind": "warm-up", "title": "Count the teddies", "icon": "teddy", "activities": [
-      { "id": "count", "type": "tap-count", "instruction": { "text": "Look at the toy shelf! Tap and count the teddies." }, "image": "teddy", "count": 5, "praise": "Five teddies. Good counting!" }
+      { "id": "count", "type": "tap-count", "instruction": { "text": "Look at all the teddies! Tap and count them." }, "image": "teddy", "count": 5, "praise": "Five teddies. Good counting!" }
     ] },
     { "id": "s2", "kind": "learn", "title": "Say the names", "icon": "ear", "activities": [
       { "id": "words", "type": "word-cards", "instruction": { "text": "Listen, then say each word out loud." }, "praise": "You can name 5 toys!", "words": [
@@ -26,7 +26,7 @@
     { "id": "s3", "kind": "practice", "title": "Listen and find", "icon": "star", "activities": [
       { "id": "hear", "type": "listen-choose", "instruction": { "text": "Listen. Which toy is it?" }, "items": [
         { "id": "hear-1", "skill": "en-listen", "prompt": { "text": "Which toy is it?", "speech": "kite" }, "options": [{ "id": "a", "images": ["boaticon"], "label": "Picture 1" }, { "id": "b", "images": ["teddy"], "label": "Picture 2" }, { "id": "c", "images": ["kite"], "label": "Picture 3" }], "answer": "c",
-          "hints": ["Listen again. You can play with it on a windy day.", "It flies in the sky and it has a tail."], "praise": "Yes! It is a kite." },
+          "hints": ["Listen again. You can play with it on a windy day.", "It flies in the sky. It has a tail."], "praise": "Yes! It is a kite." },
         { "id": "hear-2", "skill": "en-listen", "prompt": { "text": "Which toy is it?", "speech": "puzzle" }, "options": [{ "id": "a", "images": ["puzzle"], "label": "Picture 1" }, { "id": "b", "images": ["lanternstar"], "label": "Picture 2" }, { "id": "c", "images": ["kite"], "label": "Picture 3" }], "answer": "a",
           "hints": ["Listen again. You need many pieces to make a picture.", "Look for one blue piece."], "praise": "Yes! It is a puzzle." },
         { "id": "hear-3", "skill": "en-listen", "prompt": { "text": "Which toy is it?", "speech": "boat" }, "options": [{ "id": "a", "images": ["puzzle"], "label": "Picture 1" }, { "id": "b", "images": ["boaticon"], "label": "Picture 2" }, { "id": "c", "images": ["teddy"], "label": "Picture 3" }], "answer": "b",
@@ -60,7 +60,7 @@
       ] }
     ] },
     { "id": "s7", "kind": "game", "title": "Light the lanterns", "icon": "lantern", "activities": [
-      { "id": "lamps", "type": "game", "template": "lantern-pairs", "instruction": { "text": "Match the word with the picture to light the lanterns." }, "hints": ["Say the word again, then look at the pictures."], "praise": "All the lanterns are on. You matched 4 pairs!", "items": [
+      { "id": "lamps", "type": "game", "template": "lantern-pairs", "instruction": { "text": "Match the words and pictures to light the lanterns." }, "hints": ["Say the word again, then look at the pictures."], "praise": "All the lanterns are on. You matched 4 pairs!", "items": [
         { "id": "lamp-1", "skill": "en-vocab", "a": { "text": "boat" }, "b": { "text": "picture of a boat", "image": "boaticon" }, "praise": "Yes, boat! Two lanterns are on.", "hint": "Say the word again: boat. Then look at the pictures." },
         { "id": "lamp-2", "skill": "en-vocab", "a": { "text": "teddy" }, "b": { "text": "picture of a teddy", "image": "teddy" }, "praise": "Yes, teddy! Two lanterns are on.", "hint": "Say the word again: teddy. Then look at the pictures." },
         { "id": "lamp-3", "skill": "en-vocab", "a": { "text": "kite" }, "b": { "text": "picture of a kite", "image": "kite" }, "praise": "Yes, kite! Two lanterns are on.", "hint": "Say the word again: kite. Then look at the pictures." },

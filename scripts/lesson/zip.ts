@@ -42,17 +42,21 @@ const plain = (text: string) => text.replace(/&(?:#x([0-9a-f]{1,6})|#(\d{1,7})|(
 /** Only what Office writes: tags, attributes and text. Document types and their entities are ignored, so a file cannot pull in another one. */
 export function xml(text: string): Tag {
   const root: Tag = { name: '', attrs: {}, kids: [] }, open = [root];
-  for (const m of text.matchAll(/<!--[\s\S]*?-->|<!\[CDATA\[([\s\S]*?)\]\]>|<[?!][^>]*>|<\/([^\s>]+)\s*>|<([^\s/>]+)([^>]*?)(\/?)>|([^<]+)/g)) {
-    const [, cdata, end, start, attrs, selfClosed, words] = m, top = open.at(-1)!, closing = end?.replace(/^x:/, ''), name = start?.replace(/^x:/, ''); // some programs write <x:row> for <row>
-    if (cdata !== undefined) top.kids.push(cdata);
-    else if (words !== undefined) top.kids.push(plain(words));
-    else if (closing) { if (open.length > 1 && top.name === closing) open.pop(); }
-    else if (name) {
-      const tag: Tag = { name, attrs: {}, kids: [] };
-      for (const a of attrs!.matchAll(/([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) tag.attrs[a[1]!] = plain(a[2] ?? a[3] ?? '');
-      top.kids.push(tag);
-      if (!selfClosed && open.push(tag) > MAX_DEPTH) throw broken();
-    }
+  /* Every character is looked at once or twice, however odd the file is. What never ends makes the file a broken one. */
+  let at = 0;
+  const upTo = (mark: string, from: number) => { const end = text.indexOf(mark, from); if (end < 0) throw broken(); at = end + mark.length; return text.slice(from, end); };
+  while (at < text.length) {
+    const top = open.at(-1)!;
+    if (text[at] !== '<') { const next = text.indexOf('<', at), end = next < 0 ? text.length : next; top.kids.push(plain(text.slice(at, end))); at = end; continue; }
+    if (text.startsWith('<!--', at)) { upTo('-->', at + 4); continue; }
+    if (text.startsWith('<![CDATA[', at)) { top.kids.push(upTo(']]>', at + 9)); continue; }
+    const inside = upTo('>', at + 1), name = /^\/?([^\s/]+)/.exec(inside)?.[1]?.replace(/^x:/, ''); // some programs write <x:row> for <row>
+    if (!name || /^[?!]/.test(inside)) continue;
+    if (inside.startsWith('/')) { if (open.length > 1 && top.name === name) open.pop(); continue; }
+    const tag: Tag = { name, attrs: {}, kids: [] };
+    for (const a of inside.matchAll(/(?<![^\s"'])([^\s="']+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) tag.attrs[a[1]!] = plain(a[2] ?? a[3] ?? '');
+    top.kids.push(tag);
+    if (!inside.endsWith('/') && open.push(tag) > MAX_DEPTH) throw broken();
   }
   return root;
 }

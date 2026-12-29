@@ -57,7 +57,7 @@ Thẻ câu: mỗi thẻ đúng một câu, 1–3 hình.
 
 Lựa chọn và mảnh kéo thả hiện đúng thứ tự đã viết, nên tự đổi vị trí đáp án đúng giữa các câu. Mảnh của `order` và hàng dưới của `match` thì web xáo trộn.
 
-Chọn đáp án, 2–4 lựa chọn. Câu hỏi bằng chữ thì `prompt.text` thành tiêu đề; phép tính thì hiện lớn dưới lời hướng dẫn. `groups` vẽ 1–3 rổ (mỗi rổ 1–10), có dấu cộng ở giữa khi đề là phép cộng. `reveal` là hình hiện ra khi đúng. Lựa chọn chỉ có hình thì cần `label`.
+Chọn đáp án, 2–4 lựa chọn. Câu hỏi bằng chữ thì `prompt.text` thành tiêu đề; phép tính thì hiện lớn dưới lời hướng dẫn. `groups` vẽ 1–3 rổ (mỗi rổ 1–10). Đề có dấu "+" thì mọi rổ được cộng với nhau trên màn hình, nên chỉ vẽ một vế của phép tính. `reveal` là hình hiện ra khi đúng. Lựa chọn chỉ có hình thì cần `label`.
 ```json
 { "id": "more", "type": "choose", "instruction": { "text": "Con nhìn hai rổ rồi chọn nhé." }, "items": [{ "id": "more-1", "skill": "math-compare", "prompt": { "text": "6 … 4", "speech": "Sáu so với bốn thì thế nào?" }, "groups": { "image": "orange", "counts": [6, 4] }, "options": [{ "id": "a", "text": ">" }, { "id": "b", "text": "<" }, { "id": "c", "text": "=" }], "answer": "a", "hints": ["Rổ nào còn quả khi con ghép từng đôi một?", "Miệng rộng của dấu quay về số lớn hơn."], "praise": "Đúng rồi, 6 lớn hơn 4." }] }
 ```
@@ -65,7 +65,7 @@ Nghe rồi chọn: như `choose`. Câu nào cũng phải có `prompt.speech`; `p
 ```json
 { "id": "hear", "type": "listen-choose", "instruction": { "text": "Listen. Which one is it?" }, "items": [{ "id": "hear-1", "skill": "en-listen", "prompt": { "text": "Which one is it?", "speech": "kite" }, "options": [{ "id": "a", "images": ["kite"], "label": "Picture 1" }, { "id": "b", "images": ["boat"], "label": "Picture 2" }], "answer": "a", "hints": ["Listen again. It flies in the wind."], "praise": "Yes! It is a kite." }] }
 ```
-Kéo thả vào chỗ trống, 2–5 mảnh, mỗi mảnh ≤ 40 ký tự. `have` và `total` vẽ khay còn thiếu. `prompt` riêng khi mỗi câu cần lời khác nhau.
+Kéo thả vào chỗ trống, 2–5 mảnh, mỗi mảnh nên dưới 40 ký tự. Lời hỏi phải nằm trong `prompt.text`, vì bé có thể tắt tiếng. `have` và `total` vẽ khay còn thiếu. `prompt` riêng khi mỗi câu cần lời khác nhau.
 ```json
 { "id": "fill", "type": "drag-drop", "instruction": { "text": "Con kéo số còn thiếu vào ô trống." }, "items": [{ "id": "fill-1", "skill": "math-add", "before": "6 +", "after": "= 9", "pieces": ["2", "3", "4"], "answer": "3", "image": "orange", "have": 6, "total": 9, "hints": ["Con đếm tiếp từ 6 đến 9 nhé."], "praise": "Sáu thêm ba là chín." }] }
 ```
@@ -111,7 +111,7 @@ Chở thuyền, đúng 3 lượt. `mode: "sum"`: chọn các rổ cộng lại �
   { "id": "boat-3", "skill": "math-add", "mode": "sum", "prompt": { "text": "Thuyền chở vừa đúng 9 quả cam" }, "image": "orange", "unit": "quả cam", "goal": 9, "choices": [6, 3, 5, 1] }
 ] }
 ```
-Thắp đèn theo cặp, 4–6 cặp. Chữ trên đèn ≤ 8 ký tự. Nên dùng 4 cặp với chữ tối đa 5 ký tự: nhiều hơn thì màn điện thoại phải cuộn.
+Thắp đèn theo cặp, 4–6 cặp. Chữ trên đèn ≤ 8 ký tự. Nên dùng 4 cặp với chữ tối đa 6 ký tự: nhiều hơn thì màn điện thoại phải cuộn.
 ```json
 { "id": "lamps", "type": "game", "template": "lantern-pairs", "instruction": { "text": "Con nối hai đèn cùng nghĩa nhé." }, "hints": ["Con đọc lại từng đèn nhé."], "items": [
   { "id": "lamp-1", "skill": "math-add", "a": { "text": "3 + 2" }, "b": { "text": "5" } }, { "id": "lamp-2", "skill": "math-add", "a": { "text": "4 + 4" }, "b": { "text": "8" } },

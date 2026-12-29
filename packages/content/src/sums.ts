@@ -1,4 +1,5 @@
-/* Does the maths again, so a lesson with a wrong answer never reaches a child. Only looks at what is written in numbers and signs. */
+/* Does the maths again, so a lesson with a wrong answer never reaches a child. Only looks at what is written in numbers and signs,
+   and only judges a line of maths that is there from its first to its last sign: a right lesson that is refused does more harm than a check that says nothing. */
 import type { Activity, Lesson } from './schema.ts';
 import type { Issue } from './check.ts';
 import { texts } from './text.ts';
@@ -22,55 +23,119 @@ export function holds(text: string): boolean | null {
   return sides.slice(1).every((right, i) => { const left = sides[i]!, gap = left - right!, same = Math.abs(gap) < 1e-9; return parts[i * 2 + 1] === '=' ? same : !same && (parts[i * 2 + 1] === '<' ? gap < 0 : gap > 0); });
 }
 
-const BLANK = /\?|…|\.{3}|_+/g, isSum = (text: string) => /\d\s*[-+−–×x÷:/]\s*\d/.test(text), numbers = (text: string) => (text.match(/\d+/g) ?? []).map(Number);
-/** 4 and 4 are only told when 4 is said twice. */
-const both = (told: readonly number[], a: number, b: number) => told.includes(a) && told.toSpliced(told.indexOf(a), 1).includes(b);
-const FILLED = /(?<![\d.,/:])\d+(?:\s*[-+−–×÷:/]\s*\d+)*\s*[=<>]\s*\d+(?:\s*[-+−–×÷:/]\s*\d+)*(?![\d/]|[.,:]\d|\s*[-+−–×÷:/=<>]\s*[\d?…_(])/g;
+const BLANK = /\?|…|\.{3}|_+|□/g, isSum = (text: string) => /\d\s*[-+−–×x÷:/]\s*[\d(]/.test(text), numbers = (text: string) => (text.match(/\d+/g) ?? []).map(Number);
+/* As much maths as stands together. A colon counts between two spaces only: in "Câu 3: 5 + 2" it is not a sign. */
+const RUN = /(?:[-\d+−–×÷/=<>()?…_□]|[^\S\n]|(?<=\d)[.,:](?=\d)|(?<=\s):(?=\s)|\.{3}|(?<![\p{L}\d])x(?![\p{L}\d]))+/gu;
+/* Words that carry a sum on: "5 quả thêm 3 = 8", "17 : 5 = 3 dư 2", "10 = 1 chục", "8 = 5 và 3". What stands next to them is only a part of it. */
+const BEFORE = /(?<!phép\s)(?<!\p{L})(thêm|bớt|cộng|trừ|nhân|chia|lần|nhóm|plus|minus|times|more|less)\s*$/iu, AFTER = /^[\s("”']*(dư|chục|trăm|nghìn|triệu|đôi|tá|cặp|lần|nhóm|thêm|bớt|cộng|trừ|nhân|chia|(là )?sai|(là )?(chưa|không)|plus|minus|times|tens?|hundreds?|pairs?|groups?|dozens?|left|remainder|is (wrong|false|not)|%)(?!\p{L})/iu;
+const JOINED = /(?<!\p{L})(và|với|and|with)\s*$/iu, JOINS = /^\s*(và|với|and|with)(?!\p{L})/iu;
+interface Line { line: string; before: string; after: string }
+function* lines(text: string): Generator<Line> {
+  for (const m of text.matchAll(RUN)) {
+    const before = text.slice(0, m.index), after = text.slice(m.index + m[0].length), line = m[0].replace(/^[\s)]+|[\s(]+$/g, '').replace(/^\(([^()]*[=<>][^()]*)\)$/, '$1');
+    if (!/\d/.test(line) || BEFORE.test(before) || AFTER.test(after)) continue;
+    const sides = line.split(/[=<>]/);
+    if (JOINED.test(before) && !isSum(sides[0]!) || JOINS.test(after) && !isSum(sides[0]!)) continue;
+    yield { line, before, after };
+  }
+}
+const CALL = /^\s*((con|em|bé|hãy|tính|nhẩm|what|is|how|much|calculate|work|out)[\s:,]*)*$/iu;
+/** The line of maths a question asks about, with its one empty place written as "?". null when there is none, or more than one. */
+function asked(text: string): string | null {
+  const plain = text.replace(/(…|\.{3}|_+|□)\s*\?/g, '?').replace(/\s*bằng\s+(mấy|bao nhiêu)\s*\?*/giu, ' = ?').replace(/(\d)\s+(cộng|plus)\s+(?=\d)/giu, '$1 + ').replace(/(\d)\s+(trừ|minus)\s+(?=\d)/giu, '$1 - ');
+  const found = [...lines(plain)].flatMap(({ line: whole, before, after }) => {
+    const line = whole.replace(/(\d)\?+$/, '$1'), blanks = line.match(BLANK)?.length ?? 0;
+    if (blanks === 1) return [line.replace(BLANK, '?')];
+    if (!blanks && /=$/.test(line)) return [`${line} ?`];
+    return !blanks && !/[=<>]/.test(line) && isSum(line) && CALL.test(before) && /^[\s?.!]*$/.test(after) ? [`${line} = ?`] : [];
+  });
+  return found.length === 1 ? found[0]! : null;
+}
+/** "7 quả", "6 quả" -> "7", "6", when all of them count the same thing. */
+function bare(list: string[]): string[] {
+  const found = list.map(t => /^\s*(\d+)\s+(\p{L}[\p{L} ]*?)\s*$/u.exec(t));
+  return found.every(f => f && f[2] === found[0]![2] && !AFTER.test(f[2]!)) ? found.map(f => f![1]!) : list;
+}
+/** How many of the numbers that were told belong to the picture. 4 and 4 only count when 4 is said twice. */
+const known = (told: readonly number[], real: number[]) => { const left = [...real]; return told.filter(n => { const at = left.indexOf(n); if (at >= 0) left.splice(at, 1); return at >= 0; }).length; };
+/** Whether these numbers stand in this order in the list, perhaps with others between them. */
+const inOrder = (few: readonly number[], list: readonly number[]) => { let at = 0; return few.every(n => { at = list.indexOf(n, at) + 1; return at > 0; }); };
+const TRUTH = /(?<!\p{L})(đúng|sai|right|wrong|correct|incorrect|true|false)(?!\p{L})/iu, FALSE = /(?<!\p{L})(sai|(không|chưa) đúng|wrong|incorrect|false|not (right|correct|true))(?!\p{L})/iu, YES = /^(đúng|true|right|correct)$/iu, NO = /^(sai|false|wrong|incorrect)$/iu;
 
 export function checkSums(lesson: Lesson): Issue[] {
-  const issues: Issue[] = [], say = (where: string, message: string) => { issues.push({ where, message }); };
-  /** fill: the line of maths when this answer is put in. */
-  const answers = (where: string, right: string, others: string[], fill: (answer: string) => string) => {
-    if (holds(fill(right)) === false) say(where, `Đáp án "${right}" không đúng: ${fill(right)}`);
-    else if (holds(fill(right))) for (const o of others) if (holds(fill(o))) say(where, `"${o}" cũng đúng, câu hỏi chỉ được có một đáp án: ${fill(o)}`);
+  const issues: Issue[] = [], say = (where: string, message: string) => { issues.push({ where, message }); }, silent: string[] = [];
+  const answers = (where: string, ask: string, right: string, others: string[]) => {
+    const line = asked(ask); if (!line) return;
+    const [first, ...rest] = bare([right, ...others]), fill = (x: string) => line.replace('?', () => x);
+    if (holds(fill(first!)) === false) say(where, `Đáp án "${right}" không đúng: ${fill(first!)}`);
+    else if (holds(fill(first!))) rest.forEach((x, i) => { if (holds(fill(x))) say(where, `"${others[i]}" cũng đúng, câu hỏi chỉ được có một đáp án: ${fill(x)}`); });
+  };
+  /* "Phép tính nào đúng?", and "5 + 2 = 8. Đúng hay sai?" */
+  const truth = (where: string, ask: string, right: string, others: string[]) => {
+    const all = [right, ...others].map(holds), said = [...lines(ask)].map(l => holds(l.line)).filter(h => h !== null);
+    if (!all.includes(null)) {
+      const wanted = FALSE.test(ask) ? false : TRUTH.test(ask) ? true : all[0]!;
+      if (all[0] !== wanted) say(where, `Đáp án "${right}" ${wanted ? 'là phép tính sai' : 'lại là phép tính đúng'}`);
+      else others.forEach((o, i) => { if (all[i + 1] === wanted) say(where, `"${o}" cũng ${wanted ? 'đúng' : 'sai'}, câu hỏi chỉ được có một đáp án`); });
+    } else if (said.length === 1 && (YES.test(right) || NO.test(right)) && YES.test(right) !== said[0]) say(where, `Đáp án "${right}" không đúng với phép tính trong đề`);
   };
   const pairs = (where: string, items: { a: { text: string }; b: { text: string } }[]) => items.forEach((x, i) => items.forEach((y, k) => {
-    const left = worth(x.a.text), right = worth(y.b.text);
+    const left = worth(x.a.text), right = worth(bare([y.b.text])[0]!);
     if (left === null || right === null || !(isSum(x.a.text) || isSum(y.b.text))) return;
     const same = Math.abs(left - right) < 1e-9;
     if (i === k && !same) say(where, `"${x.a.text}" không bằng "${y.b.text}"`);
     if (i < k && same) say(where, `"${x.a.text}" nối với "${y.b.text}" cũng đúng, bé sẽ không biết nối cặp nào`);
   }));
   const sorted = (where: string, ask: string, pieces: string[]) => {
-    const up = /từ (bé|nhỏ)[\p{L}\s]* (đến|tới) lớn|small\p{L}* to (big|large)/iu.test(ask), down = /từ lớn[\p{L}\s]* (đến|tới) (bé|nhỏ)|(big|large)\p{L}* to small/iu.test(ask), values = pieces.map(worth);
+    const up = /từ (bé|nhỏ|ít)[\p{L}\s]* (đến|tới) (lớn|nhiều)|tăng dần|(small|few|low)\p{L}* to (big|large|great|most|high)/iu.test(ask), down = /từ (lớn|nhiều)[\p{L}\s]* (đến|tới) (bé|nhỏ|ít)|giảm dần|(big|large|great|most|high)\p{L}* to (small|few|low|least)/iu.test(ask), values = bare(pieces).map(worth);
     if (up === down || values.includes(null)) return;
     if (!values.every((v, i) => !i || (up ? v! > values[i - 1]! : v! < values[i - 1]!))) say(where, `Đề yêu cầu xếp ${up ? 'từ bé đến lớn' : 'từ lớn đến bé'} nhưng các số là ${pieces.join(', ')}`);
   };
   const one = (a: Activity, at: string) => {
     switch (a.type) {
       case 'choose': case 'listen-choose': a.items.forEach((q, n) => {
-        const where = `${at}.items.${n}`, ask = q.prompt.text, option = (id: string) => q.options.find(o => o.id === id)?.text ?? '';
-        if (ask.match(BLANK)?.length !== 1 || /\p{L}{2}/u.test(ask)) return;
-        answers(where, option(q.answer), q.options.filter(o => o.id !== q.answer).map(o => o.text ?? ''), x => ask.replace(BLANK, x));
-        if (q.groups && q.groups.counts.some((c, i) => c !== numbers(ask)[i])) say(where, `Hình vẽ ${q.groups.counts.join(', ')} nhưng đề ghi ${ask}`);
+        const where = `${at}.items.${n}`, ask = q.prompt.text, right = q.options.find(o => o.id === q.answer)?.text ?? '', others = q.options.filter(o => o.id !== q.answer).map(o => o.text ?? '');
+        answers(where, ask, right, others); truth(where, ask, right, others);
+        if (TRUTH.test(ask) || YES.test(right) || NO.test(right)) silent.push(`${where}.prompt.`);
+        const line = asked(ask); if (!q.groups || !line) return;
+        /* Baskets show one side of a sum, or both numbers of a comparison. With a "+" in the question every basket is added up on the screen. */
+        const filled = line.replace('?', () => bare([right])[0]!), sides = ask.includes('+') ? filled.split(/[=<>]/) : [filled];
+        if (holds(filled) && !sides.some(side => inOrder(q.groups!.counts, numbers(side)))) say(where, `Hình vẽ ${q.groups.counts.join(', ')} nhưng đề ghi ${ask}`);
       }); break;
       case 'drag-drop': a.items.forEach((q, n) => {
-        const where = `${at}.items.${n}`, fill = (x: string) => `${q.before} ${x} ${q.after}`.trim();
-        answers(where, q.answer, q.pieces.filter(p => p !== q.answer), fill);
-        const plus = /^(\d+) \+ … = (\d+)$/.exec(fill('…'));
-        if (plus && q.have != null && (q.have !== Number(plus[1]) || q.total !== Number(plus[2]))) say(where, `Khay vẽ ${q.have} trên ${q.total} nhưng phép tính là ${fill('…')}`);
+        const where = `${at}.items.${n}`, ask = `${q.before} … ${q.after}`.trim();
+        answers(where, ask, q.answer, q.pieces.filter(p => p !== q.answer));
+        const plus = /^(\d+) \+ … = (\d+)$/.exec(ask);
+        if (plus && q.have != null && (q.have !== Number(plus[1]) || q.total !== Number(plus[2]))) say(where, `Khay vẽ ${q.have} trên ${q.total} nhưng phép tính là ${ask}`);
       }); break;
       case 'match': pairs(at, a.items); break;
       case 'order': a.items.forEach((q, n) => { sorted(`${at}.items.${n}`, (q.prompt ?? a.instruction).text, q.pieces); }); break;
-      case 'merge-groups': { const told = numbers(a.instruction.text); if (told.length && !both(told, a.a, a.b)) say(at, `Lời hướng dẫn nói ${told.join(', ')} nhưng hình là ${a.a} và ${a.b}`); break; }
-      case 'number-line': { const told = numbers(a.instruction.text), end = a.from + a.by; if (told.length && !both(told, a.from, a.by) && !both(told, a.from, end)) say(at, `Lời hướng dẫn nói ${told.join(', ')} nhưng ếch đi từ ${a.from}, nhảy ${a.by} bước tới ${end}`); break; }
+      case 'merge-groups': { const told = numbers(a.instruction.text); if (told.length > 1 && known(told, [a.a, a.b, a.a + a.b]) < 2) say(at, `Lời hướng dẫn nói ${told.join(', ')} nhưng hình là ${a.a} và ${a.b}`); break; }
+      case 'number-line': { const told = numbers(a.instruction.text), end = a.from + a.by; if (told.length && known(told, [a.from, a.by, end]) < Math.min(told.length, 2)) say(at, `Lời hướng dẫn nói ${told.join(', ')} nhưng ếch đi từ ${a.from}, nhảy ${a.by} bước tới ${end}`); break; }
       case 'game':
         if (a.template === 'lantern-pairs') pairs(at, a.items);
         if (a.template === 'bridge-builder') a.items.forEach((q, n) => { sorted(`${at}.items.${n}`, q.prompt.text, q.pieces); });
+        if (a.template === 'load-the-boat') a.items.forEach((q, n) => {
+          const where = `${at}.items.${n}`;
+          if (q.mode === 'sum') {
+            const told = numbers(q.prompt.text), { goal } = q;
+            if (told.length && !told.includes(goal) && !told.some((x, i) => told.some((y, k) => i !== k && (x + y === goal || x - y === goal)))) say(where, `Đề nói ${told.join(', ')} nhưng thuyền chỉ chạy khi chở đúng ${goal}`);
+          } else if (!/(?<!\p{L})(không|đừng|trừ|not|except|but|don't)(?!\p{L})/iu.test(q.prompt.text)) {
+            let ask = ` ${q.prompt.text.toLowerCase()} `;
+            for (const { text } of q.choices.toSorted((x, y) => y.text.length - x.text.length)) {
+              const name = new RegExp(`(?<!\\p{L})${text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '\\$&')}(?!\\p{L})`, 'gu'), said = ask.replace(name, ' | ');
+              if (said !== ask && !q.goal.includes(text)) say(where, `Đề nhắc tới "${text}" nhưng "${text}" không nằm trong các món phải chở`);
+              ask = said;
+            }
+          }
+        });
     }
   };
   lesson.stops.forEach((stop, s) => stop.activities.forEach((a, k) => { one(a, `stops.${s}.activities.${k}`); }));
-  /* Praise, hints and descriptions. */
-  for (const [where, value] of texts(lesson)) for (const [line] of value.matchAll(FILLED)) if (holds(line) === false) say(where, `Phép tính sai: ${line}`);
+  /* Praise, hints, cards and stories. What a child has to choose from may be wrong on purpose. */
+  for (const [where, value] of texts(lesson)) {
+    if (/\.items\.\d+\.(options|before|after|pieces|choices|a|b)(\.|$)/.test(where) || silent.some(s => where.startsWith(s))) continue;
+    for (const { line } of lines(value)) if (holds(line) === false) say(where, `Phép tính sai: ${line}`);
+  }
   return issues;
 }

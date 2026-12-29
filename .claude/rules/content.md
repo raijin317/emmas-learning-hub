@@ -40,7 +40,7 @@ paths:
 - Câu nghe (`listen-choose`) không để lộ đáp án trong `instruction`, `label` hay gợi ý đầu.
 
 ## 6. Câu hỏi
-- Mỗi kỹ năng chính có ít nhất 4 câu trong phần Luyện tập và Hiểu bài. Báo cáo cần 8 câu từ hai bài mới kết luận được.
+- Mỗi kỹ năng chính có ít nhất 4 câu trong phần Luyện tập và Hiểu bài. Toán và Tiếng Anh: kỹ năng có trong phần Luyện tập đều là chính. Tiếng Việt: `vi-word` và kỹ năng đọc hiểu là chính, `vi-sentence` có thể ít hơn. Báo cáo cần 8 câu từ hai bài mới kết luận được.
 - Vị trí đáp án đúng thay đổi giữa các câu. Đáp án nhiễu là lỗi bé hay mắc, không phải đáp án vô lý.
 - Độ khó tăng dần trong bài. Game chỉ dùng kiến thức đã học trong chính bài đó.
 - Câu hỏi mở (`open-question`) không chấm và không vào báo cáo.

@@ -70,6 +70,7 @@ describe('a lesson is refused when', () => {
     ['the boat needs everything', 'eng', l => { act(l, 5).items[0].goal = ['cow', 'duck', 'hen', 'pig']; }, /không phải chọn/],
     ['two things for the boat look the same', 'eng', l => { act(l, 5).items[0].choices[0].image = act(l, 5).items[0].choices[1].image; }, /Hai món cùng hình/],
     ['a number is hidden behind a picture on the boat', 'eng', l => { act(l, 5).items[0].choices[0].text = '3 cows'; act(l, 5).items[0].goal = [act(l, 5).items[0].choices[1].text]; }, /không thấy số trong "3 cows"/],
+    ['a number is hidden behind the picture of an answer', 'eng', l => { act(l, 2).items[0].options[0] = { id: act(l, 2).items[0].options[0].id, images: ['cow'], label: '3 brown cows' }; }, /không thấy số trong "3 brown cows"/],
     ['a number is hidden behind the picture of a pair', 'eng', l => { act(l, 6).items[0].b.text = '3 cows'; }, /không thấy số trong "3 cows"/],
     ['the boat offers the same thing twice', 'eng', l => { act(l, 5).items[0].choices[0] = { text: 'hen', image: 'cow' }; }, /"hen" bị lặp/],
     ['two pairs show the same picture', 'eng', l => { act(l, 6).items[1].b.image = 'cow'; }, /"hình cow" có ở hai cặp/],

@@ -50,7 +50,7 @@ Bỏ qua bước chờ khi người dùng đã nói "làm luôn" hoặc đã duy
 
 ## 6. Kiểm tra
 1. `npm run library:validate`. Bài lỗi thì sửa theo lý do in ra. Bài Tiếng Việt: đọc cả bảng từ in dưới tên bài.
-2. Đọc lại từng bài như một bé đang học, theo danh sách:
+2. Đọc lại từng bài như một bé đang học, theo danh sách. Lệnh trên chỉ tính lại được phép tính viết bằng số và dấu. Số viết bằng chữ, câu hỏi nhìn hình ("Rổ nào nhiều hơn?") và số hình phải đếm thì tự đối chiếu:
    - [ ] Từng đáp án đúng, và chỉ có một đáp án đúng.
    - [ ] Chính tả, dấu câu, xưng hô.
    - [ ] Mỗi gợi ý hợp với đúng câu của nó và chưa đọc luôn đáp án.
@@ -58,10 +58,12 @@ Bỏ qua bước chờ khi người dùng đã nói "làm luôn" hoặc đã duy
    - [ ] Hình đúng với chữ. Câu nghe không lộ đáp án.
    - [ ] Nhìn màn hình là đủ để trả lời: chữ, số cần thiết đều hiện ra, không bị hình thay mất.
    - [ ] Không chép từ tài liệu, không có thông tin riêng.
-3. Chơi thử tự động, chỉ các bài vừa soạn: `npm run e2e -- lessons.spec -g "<mã bài 1>|<mã bài 2>"`. Lệnh chơi hết bài ở màn điện thoại và máy tính, trả lời sai trước rồi mới đúng.
+3. Chơi thử tự động, chỉ các bài vừa soạn, trong Git Bash: `npm run e2e -- lessons.spec -g "<mã bài 1>|<mã bài 2>"`. PowerShell hiểu nhầm dấu `|`, nên ở đó phải chạy từng bài một. Lệnh chơi hết bài ở màn điện thoại và máy tính, trả lời sai trước rồi mới đúng.
 4. Xem ảnh chụp `test-results/look/lesson-<mã bài>-375-*.png`, ít nhất các chặng có hình hoặc chữ dài.
 
-Sửa quá 3 vòng mà bài vẫn chưa đạt: để bài ở dạng nháp và báo lý do.
+Lý do in ra mà vô lý với bài đang đúng: không sửa bài cho hợp với lệnh, báo người dùng.
+
+Sửa quá 3 vòng mà bài vẫn chưa đạt: để bài ở dạng nháp và báo lý do. Còn bài nháp thì `npm run check` báo đỏ ở test "the library in this project is clean"; đó là lời nhắc, website không bị ảnh hưởng.
 
 ## 7. Đưa vào thư viện và báo cáo
 `npm run library:sync` đưa bài vào database trên máy này. Bài đạt tự thành `published`; bài lỗi ở lại `draft`, phụ huynh không thấy.

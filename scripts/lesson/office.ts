@@ -12,6 +12,8 @@ class File {
   readonly notes = new Set<string>();
   readonly pictures = new Map<string, Buffer>();
   private readonly parts: Map<string, () => Buffer>;
+  /** The name of every picture by its place in the file: one picture may be on many pages, and two may have the same name. */
+  private readonly seen = new Map<string, string>();
   constructor(bytes: Buffer) { this.parts = unzip(bytes); }
   has(name: string) { return this.parts.has(name); }
   read(name: string): Tag { const part = this.parts.get(name); return part ? xml(part().toString('utf8').replace(/^\uFEFF/, '')) : { name: '', attrs: {}, kids: [] }; }
@@ -23,10 +25,12 @@ class File {
   picture(link: Link | undefined): string {
     if (!link) return '';
     if (link.outside) { this.notes.add('Có hình nằm trên mạng, không nằm trong file. Raijin không tải hình đó.'); return '[Hình trên mạng, chưa xem được]'; }
-    const name = posix.basename(link.target).replace(/[^\w.-]/g, '_'), part = this.parts.get(link.target);
+    const part = this.parts.get(link.target), old = this.seen.get(link.target), plain = posix.basename(link.target).replace(/[^\w.-]/g, '_');
     if (!part) return '';
+    if (old) return `[Hình: ${old}]`;
+    const name = this.pictures.has(plain) ? `${this.pictures.size + 1}-${plain}` : plain;
     if (!VIEWABLE.includes(extname(name).toLowerCase())) { this.notes.add(`Hình ${name} thuộc loại không xem được ở đây. Hãy lưu file thành PDF rồi đưa lại để xem hình này.`); return `[Hình ${name}, chưa xem được]`; }
-    this.pictures.set(name, part());
+    this.pictures.set(name, part()); this.seen.set(link.target, name);
     return `[Hình: ${name}]`;
   }
   /** Charts and diagrams are drawn by Office, so there is no picture of them in the file. */
@@ -45,7 +49,7 @@ function styled(runs: { text: string; bold: boolean; under: boolean; marked: boo
   const joined: typeof runs = [];
   for (const r of runs) { const last = joined.at(-1); if (last && last.bold === r.bold && last.under === r.under && last.marked === r.marked) last.text += r.text; else joined.push({ ...r }); }
   return joined.map(r => {
-    const [, before = '', core = '', after = ''] = /^(\s*)([\s\S]*?)(\s*)$/.exec(r.text)!;
+    const core = r.text.trim(), at = r.text.indexOf(core), before = r.text.slice(0, at), after = r.text.slice(at + core.length);
     if (!core) return r.text;
     let t = core; if (r.under) t = `<u>${t}</u>`; if (r.marked) t = `<mark>${t}</mark>`; if (r.bold) t = `**${t}**`;
     return before + t + after;
@@ -140,7 +144,7 @@ function excel(file: File): string {
   /* A cell may hold several pieces of text; rPh is only the way to say it in Japanese. */
   const joined = (tag: Tag): string => tag.kids.map(k => (typeof k === 'string' || k.name === 'rPh' ? '' : k.name === 't' ? words(k) : joined(k))).join('');
   const shared = all(file.read('xl/sharedStrings.xml'), 'si').map(joined), styles = file.read('xl/styles.xml');
-  const custom = new Map(all(styles, 'numFmt').map(f => [Number(f.attrs.numFmtId), (f.attrs.formatCode ?? '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '')]));
+  const custom = new Map(all(styles, 'numFmt').map(f => [Number(f.attrs.numFmtId), (f.attrs.formatCode ?? '').slice(0, 300).replace(/"[^"]*"|\[[^\]]*\]|\\./g, '')]));
   const xfs = first(styles, 'cellXfs'), isDate = (xfs ? all(xfs, 'xf') : []).map(x => { const id = Number(x.attrs.numFmtId); return DATES.has(id) || /[dmyhs]/i.test(custom.get(id) ?? ''); });
   const shift = ['1', 'true'].includes(first(root, 'workbookPr')?.attrs.date1904 ?? '') ? 1462 : 0;
   const value = (c: Tag): string => {
@@ -153,7 +157,7 @@ function excel(file: File): string {
       case 'str': case 'd': return text;
     }
     if (text === '' || !Number.isFinite(Number(text))) return text;
-    if (!isDate[Number(c.attrs.s ?? 0)]) return String(Number(Number(text).toPrecision(15)));
+    if (!isDate[Number(c.attrs.s ?? 0)] || Number(text) < 0 || Number(text) >= 2_958_466) return String(Number(Number(text).toPrecision(15))); // Excel knows no day after the year 9999
     file.notes.add('Có ô kiểu ngày tháng. Excel hay tự đổi phân số như 3/4 thành ngày, hãy hỏi lại người đưa file.');
     return `[ngày ${new Date(Math.round((Number(text) + shift - 25569) * 86_400_000)).toISOString().replace(/T00:00:00.*|\.000Z/, '').replace('T', ' ')}]`;
   };

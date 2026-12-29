@@ -118,7 +118,7 @@ export function Pairs({ a, lamps = false }: { a: Matching; lamps?: boolean }) {
       {lamps && <Svg draw={Art.lamp()} />}{block.image ? <Pics names={[block.image]} /> : <span>{block.text}</span>}</button>;
   })}</div>;
   /* What does not fit in one row: pairs stand side by side on the left and the right, lanterns hang in more rows. */
-  const chars = Math.max(1, ...a.items.flatMap(i => [i.a, i.b]).map(b => (b.image ? 1 : b.text.length))), n = a.items.length, crowded = n > 4 || n * chars > (lamps ? 20 : 15);
+  const chars = Math.max(1, ...a.items.flatMap(i => [i.a, i.b]).map(b => (b.image ? 1 : b.text.length))), n = a.items.length, crowded = n > 4 || n * chars > (lamps ? 24 : 15);
   return <div className={`pairs ${lamps ? 'stage lamps' : ''} ${crowded ? 'crowded' : ''}`} style={{ '--chars': chars, '--cols': n > 4 ? 3 : 2 } as CSSProperties}>{lamps && <Svg draw={Art.scene('night')} />}{row('a', a.items.map((_, i) => i))}{row('b', order)}</div>;
 }
 
