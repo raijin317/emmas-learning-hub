@@ -2,7 +2,6 @@
 
 Chưa được duyệt, chưa nằm trong phase nào.
 
-- Giới hạn số lần sai mật khẩu theo ngày. Mật khẩu 4 số với 5 lần thử mỗi 15 phút cho phép đoán khoảng 480 lần mỗi ngày.
 - Đăng nhập bằng mật khẩu hình cho bé chưa biết chữ.
 - Học hoàn toàn không cần mạng.
 - Phụ huynh thu âm ngay trên trang "Giọng đọc" cho từ máy đọc sai, thay vì gửi file.

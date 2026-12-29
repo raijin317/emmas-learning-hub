@@ -8,8 +8,8 @@ Cập nhật: 2026-12-29 09:05
 | 1. Kế hoạch và prototype | **Xong, bạn duyệt ngày 2026-12-28** |
 | 2. Nền tảng | **Lát 2.1 đến 2.4 xong, bạn duyệt ngày 2026-12-28.** Lát 2.5 (deploy thử) chờ bạn đồng ý riêng |
 | 3. Giao diện học sinh | **Lát 3.1 đến 3.6 xong, bạn nghiệm thu ngày 2026-12-29** |
-| 4. Giao diện phụ huynh | **Lát 4.1 đến 4.5 xong, chờ bạn nghiệm thu** |
-| 5. Skill create-lesson và 6 bài mẫu | Chưa bắt đầu |
+| 4. Giao diện phụ huynh | **Lát 4.1 đến 4.5 xong, bạn nghiệm thu ngày 2026-12-29** |
+| 5. Skill create-lesson và 6 bài mẫu | Đang làm |
 | Sau Phase 5: 7 khuôn game còn lại | Chưa bắt đầu |
 
 ## Quyết định đã chốt (2026-12-27)
@@ -75,6 +75,9 @@ Cập nhật: 2026-12-29 09:05
 - Học hết bài Toán ở cả ba cỡ: cúp thứ hai được trao. Học lại, xem trước, thoát giữa chừng, tải lại trang: không trao trùng, không mất cúp.
 - Bài Tiếng Việt ở 375px, thêm bài, thêm nhiều bài, xem trước, giọng đọc: vẫn chạy như trước.
 
+### Chốt thêm ngày 2026-12-29
+- **Không giới hạn số lần đoán mật khẩu theo ngày.** Vẫn giữ bước đã có: sai 5 lần trong 15 phút thì tạm khóa đăng nhập 15 phút.
+
 ## Phase 1 đã làm
 - `docs/PLAN.md`: kế hoạch đầy đủ. Đầu file có bảng thay đổi vòng 1, mục 15 là những điều cần duyệt.
 - `prototype/`: thiết kế lại phần học sinh; phần phụ huynh đổi màu, thêm trang Giọng đọc và nguồn soạn bài; thêm trang so sánh font.
@@ -98,8 +101,8 @@ Cập nhật: 2026-12-29 09:05
 - Font lấy từ Google Fonts khi có mạng. Bản thật sẽ chứa font trong website.
 
 ## Việc tiếp theo
-1. Bạn nghiệm thu Phase 4.
-2. Phase 5 (skill create-lesson và 6 bài mẫu), hoặc lát 2.5 (deploy thử) nếu bạn đồng ý riêng.
+1. Phase 5: skill create-lesson và 6 bài mẫu.
+2. Lát 2.5 (deploy thử) khi bạn đồng ý riêng.
 
 ## Phase 2 (2026-12-28)
 - **2.1 Khung project:** React, Hono, D1 chạy trên máy như trên Cloudflare; CLAUDE.md, PROCESS.md.
