@@ -20,7 +20,7 @@ Ký hiệu: `[cần duyệt]` là chỗ bạn cần quyết định, `[cần ki�
 | Bạn yêu cầu | Thêm hoặc sửa | Tình trạng |
 |---|---|---|
 | Trophies | Trang "Tủ cúp" của bé, màn nhận cúp cuối bài; sao, huy hiệu và cúp là một hệ thống ([mục 12](#cúp-huy-hiệu-và-sao)) | Có trong prototype |
-| Bốn trang phụ huynh | Trang chủ (mới); Các con (từ Tổng quan, thêm quản lý hồ sơ); Thư viện; Cài đặt (từ Giọng đọc, thêm tài khoản) | Cả bốn trang có trong prototype. Quản lý hồ sơ và tài khoản làm ở Phase 4 |
+| Bốn trang phụ huynh | Trang chủ (mới); Các con (từ Tổng quan, thêm quản lý hồ sơ); Thư viện; Cài đặt (từ Giọng đọc, thêm tài khoản) | Cả bốn trang có trong prototype. Quản lý hồ sơ và tài khoản đã làm ở Phase 4 |
 | Giao diện phụ huynh như trang tham khảo | Menu bên trái, nút nổi, font Baloo 2 và Nunito (đủ dấu tiếng Việt). Font phần học sinh không đổi | Có ở cả bốn trang, màu sắc theo vòng 3 |
 | Hình chibi | Vẽ hình kiểu chibi Việt Nam | Xong ở vòng 3 |
 
@@ -146,6 +146,27 @@ emmas-learning-hub/
 - **Học xong bài:** trình duyệt báo `finished` khi bé tới chặng cuối. Bài được thêm chặng lúc bé đang học thì bé vẫn nhận cúp.
 - **Mạng treo:** mỗi yêu cầu chờ tối đa 12 giây. Chuyển màn chỉ chờ lưu tối đa 2,5 giây, phần chưa lưu được gửi sau.
 - **Anh chị em dùng chung máy:** mỗi lượt gửi kèm mã của bé. Bé khác đang đăng nhập thì server từ chối (mã 409 `other-child`), kết quả chờ đến khi đúng bé đó đăng nhập lại. Phụ huynh đăng nhập ở tab khác thì trang của bé chuyển sang trang phụ huynh, kết quả cũng được giữ lại.
+
+### Địa chỉ trên server cho phần phụ huynh
+Mọi địa chỉ bắt đầu bằng `/api/parent` và chỉ thấy dữ liệu của gia đình đang đăng nhập.
+
+| Địa chỉ | Việc |
+|---|---|
+| `GET`, `POST /students` | Danh sách bé, thêm bé (tối đa 12) |
+| `PUT /students/:id`, `/password`, `/status`, `/voice` | Sửa hồ sơ, đặt lại mật khẩu, tạm khóa hoặc mở khóa, giọng đọc |
+| `GET /library`, `GET /lessons/:id` | Thư viện; một bài kèm bản gốc và bản sửa |
+| `POST /assignments`, `DELETE /students/:id/lessons/:lesson` | Thêm một hay nhiều bài cho một hay nhiều bé, bỏ thêm |
+| `PUT`, `DELETE /lessons/:id/edit`, `POST /lessons/:id/edit/keep` | Lưu bản sửa, khôi phục bản gốc, giữ bản sửa khi bài gốc có bản mới |
+| `GET /reports` | Báo cáo của mọi bé trong gia đình |
+| `GET`, `PUT /account`, `PUT /account/password` | Tên hiển thị và mật khẩu của phụ huynh |
+
+Raijin tự chọn ở Phase 4 (bạn đổi lúc nào cũng được):
+- **Nhãn "Mới":** bài mới có trong thư viện chưa quá 14 ngày.
+- **Bản sửa dùng chung cho cả gia đình,** không tách theo từng bé.
+- **Bài gốc có bản mới mà phụ huynh chưa chọn:** bé thấy bản mới kèm những chỗ sửa còn khớp. Câu nào bản mới cũng đổi thì bé thấy chữ của bản mới.
+- **Giọng đọc** lưu theo từng bé và từng loại máy (Windows, iPad...), vì mỗi loại máy có giọng khác nhau. Tốc độ dùng chung cho mọi máy của bé đó.
+- **Bỏ bài của bé:** kết quả và huy hiệu vẫn giữ, thêm lại thì học tiếp.
+- **Báo cáo:** chỉ xét kết quả trong 180 ngày gần nhất. Thời gian học chia theo ngày của máy phụ huynh đang xem.
 
 ### Bảo mật
 - Mỗi yêu cầu lấy vai trò và gia đình từ phiên đăng nhập ở server, không tin dữ liệu trình duyệt gửi lên. Truy vấn nào về học sinh cũng kèm điều kiện `family_id`.
@@ -493,7 +514,7 @@ Từ đã dạy lấy thẳng từ các thẻ từ của bài, nên không phả
 | Dưới 60% | Nên luyện thêm |
 
 - **Xu hướng:** so 10 câu gần nhất với 10 câu trước đó; chênh từ 15 điểm phần trăm mới ghi "tăng" hoặc "giảm". Thiếu 20 câu thì không kết luận.
-- **Thời gian học:** chỉ tính khi bé còn thao tác hoặc đang nghe đọc; ngừng 60 giây thì dừng đếm.
+- **Thời gian học:** chỉ tính khi bé còn thao tác hoặc đang nghe đọc; ngừng 60 giây thì dừng đếm. Từ lát 4.5, `state_json.time` ghi số giây theo từng giờ để vẽ biểu đồ 7 ngày; lượt học cũ hơn thì tính hết vào giờ bắt đầu.
 - **Bài gợi ý:** bài chưa thêm, cùng chương trình, có kỹ năng đang "Nên luyện thêm"; sau đó đến kỹ năng "Đang tiến bộ".
 - **Sao:** 1 sao hoàn thành bài, 1 sao đi hết các điểm luyện tập, 1 sao cho cố gắng (tự sửa được câu sai, hoặc đúng từ lần đầu). Bé nào học hết bài cũng đủ 3 sao.
 - Không so sánh các bé với nhau. Không chấm việc đọc thành tiếng.
@@ -545,7 +566,7 @@ Ngưỡng 80%, 60% và tối thiểu 8 câu đã được bạn duyệt ngày 20
 |---|---|---|
 | 2. Nền tảng | ✓ 2.1 Khởi tạo project, CLAUDE.md · ✓ 2.2 Database, script tạo phụ huynh · ✓ 2.3 Đăng nhập, phân quyền · ✓ 2.4 Schema, validate, đồng bộ · 2.5 Deploy thử với dữ liệu giả, `library:publish` | Lớn |
 | 3. Học sinh | ✓ 3.1 Con đường bài học, điểm dừng, lưu tiến độ · ✓ 3.2 Năm dạng luyện tập và các dạng học Toán · ✓ 3.3 Giọng đọc · ✓ 3.4 Đọc từ, đọc câu · ✓ 3.5 Đọc đoạn văn, đọc hiểu · ✓ 3.6 Ba khuôn game | Lớn |
-| 4. Phụ huynh | 4.1 Quản lý học sinh · 4.2 Thư viện, thêm bài · 4.3 Sửa bài, khôi phục · 4.4 Giọng đọc · 4.5 Báo cáo | Lớn |
+| 4. Phụ huynh | ✓ 4.1 Quản lý học sinh · ✓ 4.2 Thư viện, thêm bài · ✓ 4.3 Sửa bài, khôi phục · ✓ 4.4 Giọng đọc · ✓ 4.5 Báo cáo | Lớn |
 | 5. Nội dung | 5.1 Rule nội dung, skill create-lesson, thử cả hai dạng đầu vào · 5.2 Sáu bài mẫu · 5.3 Test toàn luồng, deploy chính thức | Vừa đến lớn |
 | Sau Phase 5 | Bảy khuôn game còn lại | Vừa |
 

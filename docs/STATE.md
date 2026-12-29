@@ -1,9 +1,9 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 07:47 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 07:55 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
-- Giai đoạn: Phase 4 (khu phụ huynh) | Trạng thái: 5 lát đã xong, ĐANG KIỂM TRA CUỐI PHASE (npm run check 2 lần, tấn công thử mọi địa chỉ server, chụp màn hình, root-reviewer). Phase 1, 2 (2.1 đến 2.4) và 3 đã được nghiệm thu; Phase 3 nghiệm thu 2026-12-29
+- Giai đoạn: Phase 4 (khu phụ huynh) | Trạng thái: 5 lát đã xong, ĐANG KIỂM TRA CUỐI PHASE. Đã xong: npm run check lượt 1 (366 test, 93 test bấm thử), tấn công thử 697 lượt không lọt, xem ảnh chụp. Còn: root-reviewer (tối đa 2 vòng), sửa lỗi, npm run check 2 lần liên tiếp trên bản cuối, ghi PROGRESS và PROJECTS.md. Phase 1, 2 (2.1 đến 2.4) và 3 đã được nghiệm thu; Phase 3 nghiệm thu 2026-12-29
 - Người dùng chưa cho số hạn mức: làm từng lát, commit và ghi STATE sau mỗi lát
 
 ## Phase 4: cách làm (không đổi cấu trúc database, không thêm thư viện)
