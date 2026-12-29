@@ -36,8 +36,8 @@ export function kit(library: Library, subjectId: string, programId: string, coun
   const rhymes = program?.reading?.rhymes, learnt = [...new Set(mine.flatMap(l => (l.issues.length ? [] : rhymesOf(l.lesson))))];
   if (rhymes) add('HỌC VẦN', `biết sẵn: ${rhymes.known.join(', ')}`, `đã học: ${mine.filter(l => !l.issues.length && rhymesOf(l.lesson).length).map(l => `${rhymesOf(l.lesson).join(', ')} (bài ${l.lesson.order})`).join('; ') || 'chưa có vần nào'}`,
     rhymes.order.length ? `học tiếp theo trình tự: ${rhymes.order.filter(r => !learnt.includes(r) && !rhymes.known.includes(r)).slice(0, 3 * (count + 1)).join(', ') || 'đã hết trình tự'}` : 'trình tự: chưa có. Người dùng sẽ đưa danh sách; ghi vào reading.rhymes.order trong program.json');
-  add('MÃ BÀI đã dùng ở mọi môn', library.lessons.map(l => l.id).join(', '));
-  add('BỘ BÀI đã có', ...library.sets.map(s => `${s.id}: ${s.name} (${s.createdAt})`));
+  add('MÃ BÀI đã dùng ở mọi môn', library.lessons.map(l => l.id).join(', ') || 'chưa có');
+  add('BỘ BÀI đã có', ...(library.sets.length ? library.sets.map(s => `${s.id}: ${s.name} (${s.createdAt})`) : ['chưa có']));
   const road = roads(program ? structureOf(subject, program) : subject.structure ?? DEFAULT_STRUCTURE)[0]!, before = mine.map(l => exercisesOf(l.lesson)), take = practicesFor(road);
   const practices = draw(rhymes ? RHYME_PRACTICES : PRACTICES, take, count, before, random), games = road.includes('game') ? draw(subject.games ?? GAMES, 2, count, before, random) : null;
   add('DẠNG BÀI đã bốc thăm, mỗi bài 4–5 loại, ưu tiên loại lâu chưa dùng', ...practices.map((p, i) => `bài ${i + 1}: luyện tập ${p.slice(0, take).join(', ')}${games ? `; game ${games[i]!.slice(0, 2).join(' và ')}` : ''} (dự phòng: ${[...p.slice(take, take + 1), ...games ? [games[i]![2]!] : []].join(', ')})`));

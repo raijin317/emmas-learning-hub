@@ -1,6 +1,6 @@
 # Tiến độ: Emma's Learning Hub
 
-Cập nhật: 2026-12-29 21:00
+Cập nhật: 2026-12-29 21:14
 
 | Phase | Trạng thái |
 |---|---|
@@ -269,3 +269,10 @@ Cập nhật: 2026-12-29 21:00
 ### Chờ người dùng
 - Trình tự các vần cho tiền tiểu học. Trước khi có, vần một chữ, âm đầu và dấu thanh được coi là bé đã biết.
 - Mục lục và nội dung bài chính thức.
+
+## Xóa các bài nháp, thử nghiệm (2026-12-29)
+- Theo yêu cầu của bạn, đã xóa 15 bài minh họa và 6 bộ bài trong `library/`, và gỡ khỏi database trên máy. Môn, chương trình và kỹ năng vẫn giữ để soạn bài chính thức.
+- `library:sync` nhận thư viện trống khi gõ thêm `--empty`; không gõ thì lệnh dừng và không gỡ gì. Khi không còn bài nào để gỡ, `npm run dev` và `npm run demo` chạy như thường.
+- Test không còn dựa vào các bài đã xóa. Test "thư viện sạch" trước đòi ít nhất 3 bài, nay đòi đọc đủ mọi file bài đang có. Bốn bài trong `tests/library` chỉ dùng cho test, không hiện trên website.
+- Đã kiểm tra: `npm run check` đạt 1 lần, 717 test và 148 test bấm thử (ít hơn trước vì không còn 15 bài để chơi thử). Đã xem trang của bé, trang chủ, thư viện và báo cáo khi thư viện trống.
+- Kết quả học bài cũ của gia đình mẫu vẫn còn trong báo cáo.

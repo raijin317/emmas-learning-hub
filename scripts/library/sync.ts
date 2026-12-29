@@ -24,11 +24,15 @@ function pack({ lesson, folder }: LoadedLesson) {
   return { json, hash: sha(json), audio: [...audio.values()] };
 }
 
-/** Compares the library with a database. Nothing is written until the statements are run. */
-export async function planSync(db: Database, library: Library, now = Date.now()): Promise<Plan> {
+/** Compares the library with a database. Nothing is written until the statements are run.
+    A library without any lesson takes them all off the website, so that has to be asked for with "empty", unless there is nothing to take off. */
+export async function planSync(db: Database, library: Library, now = Date.now(), { empty = false } = {}): Promise<Plan> {
   const good = library.lessons.filter(l => l.lesson && !l.issues.length);
-  if (!good.length) throw new Error('Không có bài nào đạt nên không đồng bộ, để không gỡ nhầm bài đang có.');
   const { results } = await db.prepare('SELECT id, title, content_hash AS hash, version, status FROM lessons ORDER BY id').all<{ id: string; title: string; hash: string; version: number; status: string }>();
+  if (!good.length) {
+    const none = !library.lessons.length && library.subjects.length > 0;
+    if (!none || (!empty && results.some(r => r.status === 'published'))) throw new Error(`Không có bài nào đạt nên không đồng bộ, để không gỡ nhầm bài đang có.${none ? ' Muốn gỡ hết bài khỏi website: npm run library:sync -- --empty' : ''}`);
+  }
   const stored = new Map(results.map(r => [r.id, r])), inLibrary = new Set(library.lessons.flatMap(l => [l.id, l.ownId]));
   const plan: Plan = { changes: [], same: 0, kept: [...new Set(library.lessons.filter(l => l.issues.length).flatMap(l => [l.id, l.ownId]))].filter((id): id is string => id !== null && stored.get(id)?.status === 'published' && !good.some(g => g.id === id)), statements: [] };
   const write = (sql: string, ...values: Parameters<Statement['bind']>) => { plan.statements.push(db.prepare(sql).bind(...values)); };

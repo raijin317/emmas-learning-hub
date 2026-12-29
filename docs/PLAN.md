@@ -217,7 +217,7 @@ erDiagram
 
 Hai quy tắc giữ kết quả an toàn:
 1. **Cập nhật bài** chỉ thay `content_json` và tăng `version`. Việc gán, tiến độ, kết quả và bản sửa nằm ở bảng khác nên không bị động tới. `answers` giữ bản sao `skill_tag`, nên báo cáo cũ vẫn đúng khi bài đổi.
-2. **Gỡ bài khỏi `library/`** chỉ đổi `status` thành `withdrawn`. Không có lệnh nào xóa kết quả học.
+2. **Gỡ bài khỏi `library/`** chỉ đổi `status` thành `withdrawn`. Không có lệnh nào xóa kết quả học. Thư viện không còn bài nào thì phải gõ `npm run library:sync -- --empty` mới gỡ hết, để không gỡ nhầm.
 
 Khi bài đổi lúc bé đang học dở: giữ các chặng đã xong, học lại chặng hiện tại theo bản mới.
 

@@ -46,7 +46,7 @@ Bỏ qua bước chờ khi người dùng đã nói "làm luôn" hoặc đã duy
    ```
    Soạn từ lời kể: `"source": { "type": "description", "text": "..." }`, viết lại yêu cầu trong một câu. Phụ huynh đọc được dòng này. Ngày lấy bằng lệnh `date`.
 2. Từng bài: `library/<môn>/<chương trình>/<mã bài>/lesson.json`. Mã bài dạng `math-g1-more`: môn, lớp, chủ đề bằng tiếng Anh. `order` là số trống, bài dễ đứng trước.
-3. Dữ liệu của từng dạng hoạt động: [activities.md](references/activities.md). Tên hình: [pictures.md](references/pictures.md). Bài để xem cách trình bày: Toán `math-g1-scale`, Tiếng Anh `en-g1-toys`, Tiếng Việt `vi-pre-ao` (học vần), `vi-pre-rain` và `vi-g1-kite`.
+3. Dữ liệu của từng dạng hoạt động: [activities.md](references/activities.md). Tên hình: [pictures.md](references/pictures.md). Bài để xem cách trình bày: bài mới nhất cùng môn trong `library/`. Môn chưa có bài nào thì xem bài minh họa cũ, đã xóa khỏi thư viện nhưng còn trong git: `git show 2c9c8c8:library/<đường dẫn>/lesson.json`, với đường dẫn `math/grade-1/math-g1-scale`, `english/grade-1/en-g1-toys`, `vietnamese/pre-primary/vi-pre-ao` (học vần), `vietnamese/pre-primary/vi-pre-rain`, `vietnamese/grade-1/vi-g1-kite`. Chỉ xem cách trình bày, không chép lại nội dung.
 4. Thời lượng ghi đúng thực tế: khoảng nửa phút cho mỗi câu hỏi, 1 phút cho khởi động, mỗi lượt thẻ từ, thẻ câu, nối cặp hoặc nói với bố mẹ, 2 phút cho mỗi game và mỗi đoạn văn.
 
 ## 6. Kiểm tra

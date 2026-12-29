@@ -1,7 +1,7 @@
 /* The sample lessons, copied to a throwaway folder, checked and brought into a throwaway database. */
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { createFamily, createParent, createStudent } from '../apps/api/src/accounts.ts';
 import { loadLibrary } from '../scripts/library/load.ts';
@@ -22,7 +22,11 @@ interface Row { id: string; version: number; status: string; title: string; firs
 const row = (id: string) => s.db.prepare('SELECT * FROM lessons WHERE id = ?1').bind(id).first<Row>();
 
 describe('checking the folders', () => {
-  test('the library in this project is clean', () => { const l = loadLibrary(); expect(l.problems).toEqual([]); expect(l.lessons.flatMap(x => x.issues)).toEqual([]); expect(l.lessons.length).toBeGreaterThanOrEqual(3); });
+  test('the library in this project is clean', () => {
+    const l = loadLibrary(), files = readdirSync('library', { recursive: true, encoding: 'utf8' }).filter(f => basename(f) === 'lesson.json' && !f.startsWith('_'));
+    expect(l.problems).toEqual([]); expect(l.lessons.flatMap(x => x.issues)).toEqual([]);
+    expect(l.subjects.length).toBeGreaterThanOrEqual(3); expect(l.lessons).toHaveLength(files.length); // every lesson is looked at; there may be none yet
+  });
   test('a lesson id in two folders is refused in both', () => {
     cpSync(join(root, MATH), join(root, 'english/grade-1/math-g1-market'), { recursive: true });
     const twins = loadLibrary(root).lessons.filter(l => l.id === 'math-g1-market');
@@ -198,6 +202,20 @@ describe('bringing lessons into the database', () => {
     for (const f of ['math', 'vietnamese', 'english']) rmSync(join(root, f), { recursive: true });
     await expect(sync()).rejects.toThrow(/Không có bài nào đạt/);
     expect((await row('math-g1-market'))?.status).toBe('published');
+  });
+  test('the last lesson is gone: they are taken off only when that is asked for, and come back with the files', async () => {
+    await sync();
+    for (const f of ['math', 'vietnamese', 'english']) for (const p of readdirSync(join(root, f), { recursive: true, encoding: 'utf8' }).filter(x => basename(x) === 'lesson.json')) rmSync(join(root, f, dirname(p)), { recursive: true });
+    await expect(sync()).rejects.toThrow(/library:sync -- --empty/); expect((await row('math-g1-market'))?.status).toBe('published');
+    const plan = await planSync(s.db, loadLibrary(root), undefined, { empty: true }); await applySync(s.db, plan);
+    expect(plan.changes.map(c => c.kind)).toEqual(Array(ALL).fill('withdrawn')); expect((await row('math-g1-market'))?.status).toBe('withdrawn');
+    expect((await sync()).changes).toEqual([]); // nothing is left to take off, so the site can be started as usual
+    cpSync(SAMPLES, root, { recursive: true }); expect((await sync()).changes.map(c => c.kind)).toEqual(Array(ALL).fill('restored'));
+  });
+  test('a library with only broken lessons takes nothing off, whatever is asked for', async () => {
+    await sync();
+    for (const f of ['math', 'vietnamese', 'english']) for (const p of readdirSync(join(root, f), { recursive: true, encoding: 'utf8' }).filter(x => basename(x) === 'lesson.json')) writeFileSync(join(root, f, p), '{');
+    await expect(planSync(s.db, loadLibrary(root), undefined, { empty: true })).rejects.toThrow(/Không có bài nào đạt/); expect((await row('math-g1-market'))?.status).toBe('published');
   });
   test('either everything is written or nothing is', async () => {
     const plan = await planSync(s.db, loadLibrary(root));

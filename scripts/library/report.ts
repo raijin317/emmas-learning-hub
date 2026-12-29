@@ -34,11 +34,11 @@ export function writeStatus(library: Library): void {
 
 const KINDS: Record<ChangeKind, string> = { added: 'Thêm', updated: 'Sửa', restored: 'Đưa trở lại', withdrawn: 'Gỡ khỏi website, giữ kết quả học' };
 /** Checks the library, then brings it into the database on this computer. */
-export async function syncLocal(db: Database, root?: string): Promise<Library> {
+export async function syncLocal(db: Database, root?: string, options?: { empty: boolean }): Promise<Library> {
   const library = loadLibrary(root);
   printChecks(library);
   writeStatus(library);
-  const plan = await planSync(db, library);
+  const plan = await planSync(db, library, undefined, options);
   await applySync(db, plan);
   for (const c of plan.changes) console.log(`  ${KINDS[c.kind]}: ${c.id}  ${c.title}`);
   for (const id of plan.kept) console.log(`  Giữ bản cũ vì bản mới chưa đạt: ${id}`);

@@ -40,7 +40,7 @@ Thêm kỹ năng cho môn đang có: thêm một dòng vào `skills`, không đ�
 - Từ bài học vần đầu tiên trở đi, mọi chữ bé phải tự đọc (từ, cặp từ, câu, lựa chọn, mảnh ghép, tên trong tranh khởi động) chỉ gồm vần đã học hoặc biết sẵn. Lệnh kiểm tra báo từng tiếng vi phạm. Lời hướng dẫn, câu hỏi, gợi ý và lời khen thì máy đọc, nên không bị ràng buộc.
 - Mỗi bài 1–3 vần, và dùng lại vần của các bài trước trong cặp từ và câu. Vần dễ lẫn (ao/âu, an/ang) nên đi cùng nhau trong câu hỏi.
 - Bài ôn không cần thẻ vần, chỉ cần từ và câu gồm vần đã học.
-- Bài để xem cách trình bày: `vi-pre-ao`.
+- Bài để xem cách trình bày: bài học vần mới nhất trong `library/`; chưa có thì `git show 2c9c8c8:library/vietnamese/pre-primary/vi-pre-ao/lesson.json`.
 
 **Lớp 1** (người dùng đã duyệt, ngắn hơn chương trình của Bộ): đọc trơn từ → câu → đoạn → hiểu, không có phần học vần. Giới hạn của cả hai chương trình do lệnh `lesson:kit` in ra.
 

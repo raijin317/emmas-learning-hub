@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 21:00 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 21:14 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -20,7 +20,7 @@ Yêu cầu và các lựa chọn: docs/PLAN.md mục 14, "Phase 6". Thiết kế
 | 6.7 | npm run check đạt 2 lần liên tiếp (735 test, 178 test bấm thử); root-reviewer vòng 2 ĐẠT; sổ sách | Xong |
 
 ## Đã xong
-Phase 1 đến 6, đã nghiệm thu. Chi tiết và kết quả kiểm tra ở docs/PROGRESS.md.
+Phase 1 đến 6, đã nghiệm thu. Ngày 2026-12-29 đã xóa cả 15 bài minh họa theo yêu cầu: thư viện đang trống, chờ bài chính thức. Lấy lại bài cũ: git, commit 2c9c8c8. Chi tiết và kết quả kiểm tra ở docs/PROGRESS.md.
 
 ## Nếu bị ngắt giữa chừng
 - Commit ổn định gần nhất: xem git log, commit mới nhất
@@ -28,6 +28,6 @@ Phase 1 đến 6, đã nghiệm thu. Chi tiết và kết quả kiểm tra ở d
 
 ## Đang chờ người dùng
 - Trình tự các vần cho tiền tiểu học; mục lục và nội dung bài chính thức (sau khi website hoàn thiện)
-- Bài nháp: người dùng không chọn nới test, giữ tests/library.test.ts như cũ (mọi bài trong library/ phải đạt). Ngày 2026-12-29 library/ không có bài nháp. Gặp bài nháp thì hỏi người dùng trước khi xóa
+- Bài nháp: người dùng không chọn nới test, giữ tests/library.test.ts như cũ (mọi bài trong library/ phải đạt). Gặp bài nháp thì hỏi người dùng trước khi xóa
 - Push lên GitHub: người dùng tự làm, Raijin không push
 - Lát 2.5 (deploy thử): người dùng chọn CHƯA LÀM ngày 2026-12-29, không tự bắt đầu. Khi làm cần tài khoản Cloudflare và người dùng đồng ý riêng. Việc phải làm: tạo D1, khóa bí mật, library:publish, giới hạn số lần gọi /api/login

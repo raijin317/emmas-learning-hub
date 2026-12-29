@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { loadLibrary } from '../../../../scripts/library/load.ts';
-import { SAMPLES } from '../../../../tests/helpers/samples.ts';
+import { everyKind as lessons, samples } from '../../../../tests/helpers/lessons.ts';
 import { withRound, type HomeData } from './data.ts';
 import { aloud, inWords } from './numbers.ts';
 import { newWordsIn, split } from './reading.ts';
@@ -8,7 +7,7 @@ import { finish, newRound, pass } from './round.ts';
 import { hintFor, mix, shuffle, stepsOf, strong } from './steps.ts';
 import { gameOf, VI_GAMES } from '../../../../tests/helpers/games.ts';
 
-const lessons = loadLibrary().lessons.flatMap(l => l.lesson ?? []), samples = loadLibrary(SAMPLES).lessons.map(l => l.lesson!), lesson = (id: string) => samples.find(l => l.id === id)!, steps = (id: string, stop: string) => stepsOf(lesson(id).stops.find(s => s.id === stop)!);
+const lesson = (id: string) => samples.find(l => l.id === id)!, steps = (id: string, stop: string) => stepsOf(lesson(id).stops.find(s => s.id === stop)!);
 const said = (list: ReturnType<typeof steps>) => list.map(s => s.say.map(x => (typeof x === 'string' ? x : x.speech ?? x.text)));
 
 describe('screens of a stop', () => {

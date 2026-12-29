@@ -1,15 +1,15 @@
 import { describe, expect, test } from 'vitest';
-import { loadLibrary } from '../../../scripts/library/load.ts';
-import { SAMPLES } from '../../../tests/helpers/samples.ts';
+import { everyKind as all, samples } from '../../../tests/helpers/lessons.ts';
 import { applyPatch, conflictsOf, fieldsOf, hidesAll, isEmpty, keepPatch, makePatch, type Patch, type Value } from './edits.ts';
 import type { Lesson } from './schema.ts';
-import { checkEdited, scoredItems } from './index.ts';
+import { checkEdited, exercisesOf, GAMES, RHYME_PRACTICES, scoredItems } from './index.ts';
 
-const all = loadLibrary().lessons.flatMap(l => l.lesson ?? []), samples = loadLibrary(SAMPLES).lessons.map(l => l.lesson!), of = (id: string) => structuredClone(samples.find(l => l.id === id)!), MATH = () => of('math-g1-market');
+const of = (id: string) => structuredClone(samples.find(l => l.id === id)!), MATH = () => of('math-g1-market');
 const edit = (l: Lesson, changes: Record<string, Value>, hidden: string[] = []) => applyPatch(l, makePatch(l, changes, hidden));
 const at = (l: Lesson, stop: string, item?: string) => { const a = l.stops.find(s => s.id === stop)!.activities[0]!; return (item && 'items' in a ? a.items.find(i => i.id === item) : a) as Record<string, any>; }; // eslint-disable-line @typescript-eslint/no-explicit-any
 
-describe('every lesson of the library', () => {
+describe('every lesson, with every kind of activity', () => {
+  test('no kind is left out', () => { const kinds = new Set<string>(all.flatMap(exercisesOf)); expect([...RHYME_PRACTICES, ...GAMES].filter(k => !kinds.has(k))).toEqual([]); });
   test.each(all.map(l => [l.id, l] as const))('%s: keys are unique, and every field shows what the lesson says', (_id, l) => {
     const fields = fieldsOf(l); expect(new Set(fields.map(f => f.key)).size).toBe(fields.length);
     for (const f of fields) { const v = f.at.reduce<unknown>((x, k) => (x as Record<string | number, unknown>)?.[k], l); const pieces = (f.at.slice(0, -1).reduce<unknown>((x, k) => (x as Record<string | number, unknown>)[k], l) as { pieces?: string[] }).pieces; expect(f.kind === 'pick' && pieces ? String(pieces.indexOf(v as string)) : v ?? '', f.key).toBe(f.value); }
