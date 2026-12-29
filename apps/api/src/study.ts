@@ -94,10 +94,14 @@ export async function saveRound(db: Database, who: Who, sent: string, input: z.o
   const wrong = now - input.sentAt, shift = Math.abs(wrong) < 60_000 ? 0 : wrong, clamp = (t: number, from: number) => Math.min(now, Math.max(from, t + shift));
   const startedAt = began ?? clamp(input.startedAt, now - MONTH), at = clamp(input.at, startedAt), complete = input.finished || lesson.stops.every(s => passed.has(s.id)); // a stop that was added on the way does not take the badge away
   /* Older rounds only know how long they took, so that time belongs to the hour they began. */
-  const spent: Spent = old?.spent ?? (seconds ? { [BEFORE]: { [Math.floor(startedAt / HOUR)]: seconds } } : {}), add = (sitting: string, hour: number, how: (n: number) => number) => { const hours = spent[sitting] ??= {}; hours[hour] = how(hours[hour] ?? 0); };
-  if (input.spent) for (const [sitting, hours] of Object.entries(input.spent)) for (const [hour, n] of Object.entries(hours)) add(sitting, Math.floor(clamp((Number(hour) + 0.5) * HOUR, startedAt) / HOUR), was => Math.max(was, Math.min(n, 3600)));
-  else if (input.seconds > sum(spent)) { const more = input.seconds - sum(spent); add(BEFORE, Math.floor(at / HOUR), was => was + more); }
-  for (const sitting of Object.keys(spent).filter(k => k !== BEFORE).slice(0, -SITTINGS)) { for (const [hour, n] of Object.entries(spent[sitting]!)) add(BEFORE, Number(hour), was => was + n); delete spent[sitting]; }
+  const spent: Spent = old?.spent ?? (seconds ? { [BEFORE]: { [Math.floor(startedAt / HOUR)]: seconds } } : {}), add = (hours: Record<string, number>, hour: number, n: number) => { hours[hour] = (hours[hour] ?? 0) + n; };
+  /* A message always holds the whole sitting so far, so it takes the place of the one before. Merging hour by hour would count twice: a wrong clock puts the same seconds into another hour when it is corrected again. */
+  if (input.spent) for (const [sitting, hours] of Object.entries(input.spent)) {
+    const mine: Record<string, number> = {}, from = Math.min(startedAt, clamp(input.startedAt, now - MONTH)); // the open round of another device may be younger than this work
+    for (const [hour, n] of Object.entries(hours)) add(mine, Math.floor(clamp((Number(hour) + 0.5) * HOUR, from) / HOUR), Math.min(n, 3600));
+    if (sum({ mine }) >= sum({ was: spent[sitting] ?? {} })) spent[sitting] = mine; // a smaller one was only late
+  } else if (input.seconds > sum(spent)) add(spent[BEFORE] ??= {}, Math.floor(at / HOUR), input.seconds - sum(spent));
+  for (const sitting of Object.keys(spent).filter(k => k !== BEFORE).slice(0, -SITTINGS)) { for (const [hour, n] of Object.entries(spent[sitting]!)) add(spent[BEFORE] ??= {}, Number(hour), n); delete spent[sitting]; }
   const state: State = { stop: lesson.stops.some(s => s.id === input.stop) ? input.stop : null, done, tries, spent, ...(also.length ? { also } : {}) };
   await db.batch([
     db.prepare(`INSERT INTO study_sessions (id, student_id, lesson_id, lesson_version, stop_id, state_json, active_seconds, started_at, completed_at, stars) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)

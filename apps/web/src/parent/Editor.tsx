@@ -102,7 +102,7 @@ function Editing({ id, slot, opened, back, reload, catchUp }: { id: string; slot
     if (hidesAll(original, draft.hidden)) { show([{ where: null, message: 'Cần giữ lại ít nhất một hoạt động ngoài chặng về đích.' }]); return; }
     setBusy(true); setTroubles([]); setMessage('');
     const r = await call<{ edited: boolean }>('PUT', `/parent/lessons/${id}/edit`, { version, seen: edit?.at ?? null, changes: patch.changes, hidden: patch.hidden });
-    if (r.ok) { drafts.delete(slot); await refresh(); await reload(); setBusy(false); toast(r.edited ? 'Đã lưu bản sửa. Các con sẽ học bản này.' : 'Bài đang giống bản gốc'); then?.(); return; }
+    if (r.ok) { drafts.delete(slot); await refresh(); const fresh = await reload(); setBusy(false); if (fresh || then) toast(r.edited ? 'Đã lưu bản sửa. Các con sẽ học bản này.' : 'Bài đang giống bản gốc'); else setMessage('Đã lưu, nhưng trang chưa tải lại được vì mất kết nối. Khi có mạng, bạn tải lại trang để thấy bản mới nhất.'); then?.(); return; }
     if (r.error === 'edited-elsewhere' || r.error === 'lesson-changed') { if (!await catchUp()) { setBusy(false); setMessage('Bài này vừa được sửa ở nơi khác nhưng trang chưa tải được bản đó. Bạn bấm Lưu lại nhé.'); } return; }
     setBusy(false);
     const issues = (r as Failure & { issues?: Trouble[] }).issues; if (issues) show(issues); else setMessage(explain(r));

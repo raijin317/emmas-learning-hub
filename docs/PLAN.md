@@ -514,7 +514,7 @@ Từ đã dạy lấy thẳng từ các thẻ từ của bài, nên không phả
 | Dưới 60% | Nên luyện thêm |
 
 - **Xu hướng:** so 10 câu gần nhất với 10 câu trước đó; chênh từ 15 điểm phần trăm mới ghi "tăng" hoặc "giảm". Thiếu 20 câu thì không kết luận.
-- **Thời gian học:** chỉ tính khi bé còn thao tác hoặc đang nghe đọc; ngừng 60 giây thì dừng đếm. Từ lát 4.5, `state_json.spent` ghi số giây theo từng lần mở bài rồi theo từng giờ, để vẽ biểu đồ 7 ngày và để hai máy học cùng lượt được cộng đủ, không đếm đôi. Lượt học cũ hơn thì tính hết vào giờ bắt đầu.
+- **Thời gian học:** chỉ tính khi bé còn thao tác hoặc đang nghe đọc; ngừng 60 giây thì dừng đếm. Từ lát 4.5, `state_json.spent` ghi số giây theo từng lần mở bài rồi theo từng giờ, để vẽ biểu đồ 7 ngày và để hai máy học cùng lượt được cộng đủ, không đếm đôi (mỗi lần gửi thay cả phần của lần mở bài đó). Lượt học cũ hơn thì tính hết vào giờ bắt đầu.
 - **Bài gợi ý:** bài chưa thêm, cùng chương trình, có kỹ năng đang "Nên luyện thêm"; sau đó đến kỹ năng "Đang tiến bộ".
 - **Sao:** 1 sao hoàn thành bài, 1 sao đi hết các điểm luyện tập, 1 sao cho cố gắng (tự sửa được câu sai, hoặc đúng từ lần đầu). Bé nào học hết bài cũng đủ 3 sao.
 - Không so sánh các bé với nhau. Không chấm việc đọc thành tiếng.

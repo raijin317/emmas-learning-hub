@@ -31,6 +31,11 @@ test('a question gets new words and another right answer', () => {
   expect(at(l, 's3', 'add-1')).toMatchObject({ prompt: { text: '4 + 2 = ?', speech: 'Bốn cộng hai bằng mấy?' }, groups: { counts: [4, 2] }, answer: 'a' }); expect(checkEdited(l, false)).toEqual([]);
 });
 test('an emptied spoken form is gone, so the voice reads what is written', () => { expect(at(edit(MATH(), { 's3/add/add-1#prompt.speech': '' }), 's3', 'add-1').prompt).toEqual({ text: '5 + 2 = ?' }); });
+test('an answer that is read in its own way: those words can be changed too, or left out', () => {
+  const l = MATH(), a = at(l, 's3', 'add-1').options[0]; a.speech = 'sáu'; const key = `s3/add/add-1#options.${a.id}`, first = (x: Lesson) => at(x, 's3', 'add-1').options[0];
+  expect(fieldsOf(l).find(f => f.key === `${key}.speech`)).toMatchObject({ label: 'Lựa chọn A: lời đọc', value: 'sáu', optional: true, reads: key }); expect(first(edit(l, { [key]: '9', [`${key}.speech`]: 'chín' }))).toEqual({ ...a, text: '9', speech: 'chín' });
+  const plain = first(edit(l, { [key]: '9', [`${key}.speech`]: '' })); expect(plain.text).toBe('9'); expect(plain).not.toHaveProperty('speech');
+});
 test('the answer of a gap follows its piece', () => {
   expect(at(edit(MATH(), { 's5/fill/fill-1#pieces.1': '5' }), 's5', 'fill-1')).toMatchObject({ pieces: ['2', '5', '4'], answer: '5' });
   expect(at(edit(MATH(), { 's5/fill/fill-1#answer': '2', 's5/fill/fill-1#pieces.2': '7' }), 's5', 'fill-1')).toMatchObject({ pieces: ['2', '3', '7'], answer: '7' });
@@ -66,6 +71,20 @@ describe('when the original gets a new version', () => {
   });
   test('a change to another pair does not get in the way', () => {
     const l = MATH(), mine = makePatch(l, { 's7/lamps/lamp-1#b': '50' }, []), next = MATH(); (next.stops[6]!.activities[0] as { items: { b: { text: string } }[] }).items[2]!.b.text = '60'; expect(conflictsOf(next, mine)).toEqual([]);
+  });
+  test('new pictures or a shorter number line are a different question too, although a parent cannot change them', () => {
+    const farm = of('en-g1-farm'), heard = makePatch(farm, { 's3/hear/hear-1#prompt.speech': 'hen', 's3/hear/hear-1#answer': at(farm, 's3', 'hear-1').options.at(-1).id }, []), drawn = of('en-g1-farm'); at(drawn, 's3', 'hear-1').options.at(-1).images = ['cat'];
+    expect(conflictsOf(farm, heard)).toEqual([]); expect(conflictsOf(drawn, heard)).toEqual(['s3/hear/hear-1']); expect(at(applyPatch(drawn, heard), 's3', 'hear-1')).toEqual(at(drawn, 's3', 'hear-1'));
+    const hop = makePatch(MATH(), { 's4/hop#by': 4, 'title#text': 'Chợ nhà mình' }, ['s4/hop']), short = MATH(); at(short, 's4').max = 9; expect(conflictsOf(short, hop)).toEqual(['s4/hop']);
+    const kept = keepPatch(short, hop, ok); expect(kept.dropped).toEqual(['s4/hop']); expect(kept.patch).toMatchObject({ changes: { 'title#text': 'Chợ nhà mình' }, hidden: ['s4/hop'] }); // also while it is hidden, because it comes back with one tap
+  });
+  test('a new recording or another skill name asks nothing; an edit from before this was looked at still counts', () => {
+    const next = MATH(), item = at(next, 's3', 'add-1'); item.prompt.audio = 'a'.repeat(64); item.skill = 'math-sub'; expect(conflictsOf(next, mine())).toEqual([]);
+    const old = mine(); for (const k of Object.keys(old.base)) if (k.endsWith('#*')) delete old.base[k]; expect(conflictsOf(MATH(), old)).toEqual([]);
+  });
+  test('changes that fit one by one but not together: what does not fit is dropped, the rest stays', () => {
+    const p = makePatch(MATH(), { 's3/add/add-1#prompt': 'Bà có mấy quả?', 's5/fill#instruction': 'Con điền số nhé.' }, []), text = (l: Lesson) => at(l, 's3', 'add-1').prompt.text + at(l, 's5').instruction.text;
+    const kept = keepPatch(MATH(), p, l => text(l) !== 'Bà có mấy quả?Con điền số nhé.'); expect(kept.dropped).toEqual(['s5/fill']); expect(Object.keys(kept.patch.changes)).toEqual(['s3/add/add-1#prompt']);
   });
   const changes = { 'title#text': 'Chợ nhà mình', 's3/add/add-1#prompt': 'Bà có mấy quả?', 's5/fill#instruction': 'Con điền số nhé.' }, ok = (l: Lesson) => !checkEdited(l, false).length;
   const mine = (): Patch => makePatch(MATH(), changes, ['s7/lamps']);

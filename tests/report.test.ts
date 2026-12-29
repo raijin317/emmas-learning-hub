@@ -4,6 +4,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 import { scoredItems } from '#content';
 import { createFamily, createParent, createStudent } from '../apps/api/src/accounts.ts';
 import { judge, reports, type Report } from '../apps/api/src/report.ts';
+import { saveRound } from '../apps/api/src/study.ts';
 import { loadLibrary } from '../scripts/library/load.ts';
 import { applySync, planSync } from '../scripts/library/sync.ts';
 import { SECRET, startServer } from './helpers/server.ts';
@@ -115,6 +116,19 @@ describe('time', () => {
   test('a tablet with a wrong clock: the hours move with it', async () => {
     const wrong = 5 * DAY, began = Date.now() - 2 * HOUR; await put(randomUUID(), { sentAt: Date.now() - wrong, startedAt: began - wrong, at: began - wrong, seconds: 40, done: ['s1'], spent: { ffffffff: { [later(1) - 5 * 24]: 40 } } });
     expect((await of()).hours).toEqual({ [later(1)]: 40 });
+  });
+  test.each([20, 30, 90, -40, 0])('a clock that is %s minutes wrong: sending every minute counts nothing twice', async off => {
+    const began = Math.floor(Date.now() / HOUR) * HOUR - 5 * HOUR + 35 * 60_000, id = randomUUID(), hours: Record<number, number> = {}, who = { id: ids.a1!, familyId: family.a!, role: 'student' as const, name: 'a1', avatar: null };
+    for (let m = 1; m <= 50; m++) { const now = began + m * 60_000, device = now + off * 60_000, hour = Math.floor((device - 1) / HOUR); hours[hour] = (hours[hour] ?? 0) + 60; await saveRound(s.db, who, id, { child: ids.a1!, lesson: MATH, sentAt: device, finished: false, startedAt: began + off * 60_000, at: device, seconds: m * 60, stop: 's1', done: ['s1'], tries: {}, answers: [], spent: { gggggggg: hours } }, now); }
+    expect(await seconds()).toEqual([3000]);
+  });
+  test('an older message that comes late takes nothing away', async () => {
+    const id = randomUUID(), began = Date.now() - 3 * HOUR, body = { startedAt: began, at: began, seconds: 90 }; await put(id, { ...body, spent: { hhhhhhhh: { [later(2)]: 60, [later(1)]: 30 } } }); await put(id, { ...body, spent: { hhhhhhhh: { [later(2)]: 50 } } }); expect((await of()).hours).toEqual({ [later(2)]: 60, [later(1)]: 30 });
+  });
+  test('what was studied without a connection before another device began a round keeps its own hours', async () => {
+    const one = randomUUID(), now = Date.now(); await put(one, { startedAt: now - 5000, at: now, seconds: 5, spent: { iiiiiiii: { [later(0)]: 5 } } });
+    const late = { startedAt: now - 5 * HOUR, at: now - 3 * HOUR, seconds: 1200, done: ['s1'], spent: { jjjjjjjj: { [later(5)]: 600, [later(4)]: 600 } } }; for (let i = 0; i < 2; i++) expect((await put(randomUUID(), late)).data.id).toBe(one);
+    expect((await of()).hours).toEqual({ [later(5)]: 600, [later(4)]: 600, [later(0)]: 5 }); expect(await seconds()).toEqual([1205]);
   });
   test('two rounds in one hour are added up; a round from before the hours were kept counts for the hour it began', async () => {
     const at = NOW - 2 * DAY, hour = Math.floor(at / HOUR);

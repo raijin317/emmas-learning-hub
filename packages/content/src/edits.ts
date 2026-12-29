@@ -15,7 +15,7 @@ export interface Field {
 }
 export interface Patch {
   /** Field key -> the words of the parent. */ changes: Record<string, Value>;
-  /** The original of every field in the groups that were changed. */ base: Record<string, Value>;
+  /** The original of every field in the groups that were changed, and under group#* what else belongs to it. */ base: Record<string, Value>;
   /** Activities the child does not see, as stop/activity. */ hidden: string[];
 }
 export const NO_PATCH: Patch = { changes: {}, base: {}, hidden: [] };
@@ -94,6 +94,14 @@ function put(root: unknown, at: At, value: unknown) {
 }
 const groupsOf = (keys: Iterable<string>) => new Set([...keys].map(k => k.split('#')[0]!));
 
+/** Group -> what it shows besides its fields: pictures, the length of a number line. Words that went with one picture may not go with another.
+    A recording and the name of the skill are left out, because they never change what a question means. */
+function restsOf(original: Lesson, fields: readonly Field[]): Map<string, string> {
+  const bare = structuredClone(original), rests = new Map<string, string>(), text = (x: object) => JSON.stringify(x, (k, v: unknown) => (k === 'audio' || k === 'skill' ? undefined : v));
+  for (const f of fields) put(bare, f.at, null);
+  for (const s of bare.stops) for (const a of s.activities) { rests.set(`${s.id}/${a.id}`, text({ ...a, items: undefined })); if ('items' in a) for (const q of a.items) rests.set(`${s.id}/${a.id}/${q.id}`, text(q)); }
+  return rests;
+}
 /** The changed pairs that would look like another pair of the same activity, so the child could not tell them apart. */
 function lookalikes(original: Lesson, changes: Patch['changes'], left: ReadonlySet<string>): string[] {
   const found = new Set<string>();
@@ -105,10 +113,10 @@ function lookalikes(original: Lesson, changes: Patch['changes'], left: ReadonlyS
 }
 /** The groups a parent changed that are different in this version of the original, or gone, or do not go together with it any more. */
 export function conflictsOf(original: Lesson, patch: Patch): string[] {
-  const now = new Map(fieldsOf(original).map(f => [f.key, f]));
+  const fields = fieldsOf(original), now = new Map(fields.map(f => [f.key, f])), rests = restsOf(original, fields);
   const all = new Set([...groupsOf(Object.keys(patch.changes))].filter(g => {
-    const then = Object.entries(patch.base).filter(([k]) => k.startsWith(`${g}#`));
-    return then.length !== [...now.values()].filter(f => f.group === g).length || then.some(([k, v]) => now.get(k)?.value !== v);
+    const rest = patch.base[`${g}#*`], then = Object.entries(patch.base).filter(([k]) => k.startsWith(`${g}#`) && k !== `${g}#*`);
+    return (rest !== undefined && rest !== rests.get(g)) || then.length !== [...now.values()].filter(f => f.group === g).length || then.some(([k, v]) => now.get(k)?.value !== v);
   }));
   for (let more; (more = lookalikes(original, patch.changes, all)).length;) more.forEach(g => all.add(g)); // leaving one out brings its old words back, which may meet another one
   return [...all];
@@ -137,23 +145,24 @@ export function applyPatch(original: Lesson, patch: Patch, left: ReadonlySet<str
 
 /** Keeps only real changes, together with the original they were made for. */
 export function makePatch(original: Lesson, changes: Record<string, Value>, hidden: readonly string[]): Patch {
-  const fields = fieldsOf(original), clean = (v: Value) => (typeof v === 'string' ? v.normalize('NFC').trim() : v), real = fields.filter(f => Object.hasOwn(changes, f.key) && clean(changes[f.key]!) !== f.value), groups = new Set(real.map(f => f.group));
+  const fields = fieldsOf(original), clean = (v: Value) => (typeof v === 'string' ? v.normalize('NFC').trim() : v), real = fields.filter(f => Object.hasOwn(changes, f.key) && clean(changes[f.key]!) !== f.value), groups = new Set(real.map(f => f.group)), rests = groups.size ? restsOf(original, fields) : new Map<string, string>();
   const all = new Set(original.stops.flatMap(s => s.activities.flatMap(a => (a.type === 'finish' ? [] : [`${s.id}/${a.id}`]))));
-  return { changes: Object.fromEntries(real.map(f => [f.key, clean(changes[f.key]!)])), base: Object.fromEntries(fields.filter(f => groups.has(f.group)).map(f => [f.key, f.value])), hidden: [...new Set(hidden)].filter(id => all.has(id)) };
+  return { changes: Object.fromEntries(real.map(f => [f.key, clean(changes[f.key]!)])), base: Object.fromEntries([...fields.filter(f => groups.has(f.group)).map(f => [f.key, f.value]), ...[...rests].filter(([g]) => groups.has(g)).map(([g, rest]) => [`${g}#*`, rest])]), hidden: [...new Set(hidden)].filter(id => all.has(id)) };
 }
 export const isEmpty = (p: Patch) => !Object.keys(p.changes).length && !p.hidden.length;
 /** At least one activity besides the finish line has to stay. */
 export const hidesAll = (original: Lesson, hidden: readonly string[]) => original.stops.every(s => s.activities.every(a => a.type === 'finish' || hidden.includes(`${s.id}/${a.id}`)));
 
 /** After the original was improved and the parent chose to keep the own version: every change is laid over the new original wherever its place still exists.
-    passes: tells whether a lesson can still be solved. What does not fit any more is dropped and named. */
+    passes: tells whether a lesson can still be solved, hidden questions included. What does not fit any more is dropped and named. */
 export function keepPatch(original: Lesson, patch: Patch, passes: (lesson: Lesson) => boolean): { patch: Patch; dropped: string[] } {
   const conflicts = conflictsOf(original, patch), known = new Set(fieldsOf(original).map(f => f.key)), dropped: string[] = [];
-  const of = (group: string) => Object.entries(patch.changes).filter(([k]) => k.startsWith(`${group}#`));
-  const changes = Object.fromEntries(Object.entries(patch.changes).filter(([k]) => !conflicts.includes(k.split('#')[0]!)));
-  for (const g of conflicts) {
+  const of = (group: string) => Object.entries(patch.changes).filter(([k]) => k.startsWith(`${group}#`)), fits = (changes: Record<string, Value>) => passes(applyPatch(original, makePatch(original, changes, []), new Set()));
+  const changes = Object.fromEntries(Object.entries(patch.changes).filter(([k]) => !conflicts.includes(k.split('#')[0]!))), alone = fits(changes) ? [] : [...groupsOf(Object.keys(changes))];
+  if (alone.length) for (const k of Object.keys(changes)) delete changes[k]; // they do not go together: one after another shows which one is in the way
+  for (const g of [...alone, ...conflicts]) {
     const mine = of(g).filter(([k]) => known.has(k)), next = { ...changes, ...Object.fromEntries(mine) };
-    if (mine.length === of(g).length && passes(applyPatch(original, makePatch(original, next, patch.hidden), new Set()))) Object.assign(changes, next); else dropped.push(g);
+    if (mine.length === of(g).length && fits(next)) Object.assign(changes, next); else dropped.push(g);
   }
   return { patch: makePatch(original, changes, patch.hidden), dropped };
 }

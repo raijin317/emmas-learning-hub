@@ -58,6 +58,9 @@ test('two devices change one lesson: nothing gets lost', async ({ page, browser 
   await save(page); await expect(page.getByText('Trang đã gộp phần đó với phần bạn đang sửa')).toBeVisible(); await expect(name(page)).toHaveValue('Chợ nhà mình'); await expect(about(page)).toHaveValue('Bài học buổi tối'); await expect(page.getByText('Có thay đổi chưa lưu')).toBeVisible();
   await save(page); await told(page, 'Đã lưu bản sửa. Các con sẽ học bản này.'); await expect(page.getByText('Đang khác bản gốc 3 chỗ')).toBeVisible(); await expect(page.getByText('Trang đã gộp phần đó')).toHaveCount(0);
   expect((await api(page, 'GET', `/parent/lessons/${MATH}`)).edit).toMatchObject({ changes: { 'title#text': 'Chợ nhà mình', 'description#text': 'Bài học buổi tối', 's3/add/add-1#options.a': '5' } });
+  /* Saved, but the connection is gone before the page has read it back. */
+  await page.route(`**/api/parent/lessons/${MATH}`, r => r.abort('internetdisconnected')); await name(page).fill('Chợ quê'); await save(page); await expect(page.getByRole('alert')).toContainText('Đã lưu, nhưng trang chưa tải lại được'); await page.unroute(`**/api/parent/lessons/${MATH}`);
+  await save(page); await expect(page.getByText('Đang khác bản gốc 3 chỗ')).toBeVisible(); await expect(name(page)).toHaveValue('Chợ quê'); // pressing again does no harm
 });
 
 test('the original gets better while a parent is typing: the unsaved words stay', async ({ page }) => {

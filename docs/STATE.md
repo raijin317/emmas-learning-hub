@@ -19,7 +19,7 @@ Cập nhật: 2026-12-29 08:31 | Ghi bởi: Raijin
 | 4.4 Giọng đọc từng bé | XONG 2026-12-29 |
 | 4.5 Báo cáo, trang chủ phụ huynh | XONG 2026-12-29 |
 
-### Thẩm định vòng 1 (2026-12-29): CHƯA ĐẠT. Đã sửa cả 15 lỗi và 2 nghi ngờ, mỗi lỗi có test. Commit ee6dd37: 386 test, 98 test bấm thử đạt; tấn công thử 709 lượt không lọt. ĐANG CHẠY vòng 2 (vòng cuối) từ 2026-12-29; bước tiếp: sửa lỗi vòng 2 nếu có, npm run check 2 lần liên tiếp, ghi PROGRESS và PROJECTS.md
+### Thẩm định vòng 1 (2026-12-29): CHƯA ĐẠT. Đã sửa cả 15 lỗi và 2 nghi ngờ, mỗi lỗi có test. Commit ee6dd37: 386 test, 98 test bấm thử đạt; tấn công thử 709 lượt không lọt. Vòng 2 (vòng cuối): ĐẠT, thêm 2 lỗi nên sửa và 2 lỗi nhỏ, đã sửa cả 4 kèm test. Bước tiếp: npm run check 2 lần liên tiếp, ghi PROGRESS và PROJECTS.md
 - Chặn: 1 hai máy cùng sửa một bài thì mất phần sửa trước; 2 ẩn rồi khôi phục chặng làm mất dấu đã học
 - Nên sửa: 3 thông báo lẫn tiếng Anh; 4 chọn giọng nhanh cho hai bé; 5 bản gốc mới tạo hai cặp nối trùng; 6 lượt học cũ mất phút trên biểu đồ
 - Nhỏ: 7 học hai máy đếm thiếu phút; 8 học không mạng qua nửa đêm; 9 câu tóm tắt khi quá 180 ngày; 10 nút × hẹp khi tên dài; 11 đóng hộp khi đang tạo tài khoản; 12 bài gốc đổi khi đang gõ; 13 mảnh kéo thả dài tràn ô; 14 lọc bộ bài không theo môn; 15 tên 40 chữ viết liền làm tràn ngang
