@@ -1,14 +1,14 @@
 # Tiến độ: Emma's Learning Hub
 
-Cập nhật: 2026-12-29 00:59
+Cập nhật: 2026-12-29 09:05
 
 | Phase | Trạng thái |
 |---|---|
 | 0. Làm rõ | Xong |
 | 1. Kế hoạch và prototype | **Xong, bạn duyệt ngày 2026-12-28** |
 | 2. Nền tảng | **Lát 2.1 đến 2.4 xong, bạn duyệt ngày 2026-12-28.** Lát 2.5 (deploy thử) chờ bạn đồng ý riêng |
-| 3. Giao diện học sinh | **Lát 3.1 đến 3.6 xong, chờ bạn nghiệm thu** |
-| 4. Giao diện phụ huynh | Chưa bắt đầu |
+| 3. Giao diện học sinh | **Lát 3.1 đến 3.6 xong, bạn nghiệm thu ngày 2026-12-29** |
+| 4. Giao diện phụ huynh | **Lát 4.1 đến 4.5 xong, chờ bạn nghiệm thu** |
 | 5. Skill create-lesson và 6 bài mẫu | Chưa bắt đầu |
 | Sau Phase 5: 7 khuôn game còn lại | Chưa bắt đầu |
 
@@ -98,8 +98,8 @@ Cập nhật: 2026-12-29 00:59
 - Font lấy từ Google Fonts khi có mạng. Bản thật sẽ chứa font trong website.
 
 ## Việc tiếp theo
-1. Bạn duyệt 7 thư viện chạy trên website thật (PLAN.md mục 14, phần "Cần cài ở Phase 2").
-2. Phase 2, lát 2.1: khởi tạo project.
+1. Bạn nghiệm thu Phase 4.
+2. Phase 5 (skill create-lesson và 6 bài mẫu), hoặc lát 2.5 (deploy thử) nếu bạn đồng ý riêng.
 
 ## Phase 2 (2026-12-28)
 - **2.1 Khung project:** React, Hono, D1 chạy trên máy như trên Cloudflare; CLAUDE.md, PROCESS.md.
@@ -151,3 +151,36 @@ Cập nhật: 2026-12-29 00:59
 ### Chưa kiểm tra
 - Giọng tiếng Việt thật (bản Edge do công cụ test mở không có), chất lượng giọng, iPad, iPhone, Android, và Cloudflare thật.
 - Máy sai giờ trong lúc mất mạng rồi tự chỉnh lại đúng trước khi gửi: server không biết giờ từng sai nên có thể ghi sai giờ học.
+
+## Phase 4: khu phụ huynh (2026-12-29)
+
+### Đã làm
+- **Các con:** thêm bé, sửa hồ sơ, đặt lại mật khẩu, tạm khóa và mở lại. Mật khẩu mới chỉ hiện một lần.
+- **Thư viện:** nhãn "Mới", bộ lọc theo môn, chương trình, kỹ năng, bộ bài, trạng thái; xem trước không lưu gì; thêm một hay nhiều bài cho một hay nhiều bé, không trùng; bỏ bài thì kết quả vẫn còn.
+- **Sửa bài:** tên, mô tả, lời hướng dẫn, câu hỏi, đáp án, gợi ý, ẩn hoặc hiện từng hoạt động. Bản sửa chỉ dùng trong gia đình, có nút khôi phục bản gốc. Bài gốc có bản mới thì phụ huynh chọn dùng bản nào.
+- **Giọng đọc:** giọng và tốc độ riêng cho từng bé, theo từng loại máy.
+- **Báo cáo và trang chủ:** bài đã học, thời gian học, tỷ lệ đúng lần đầu, số lần thử lại, vườn kỹ năng, xu hướng, bài gợi ý. Game tính riêng. Dưới 8 câu, hoặc chỉ từ một bài, thì ghi "Chưa đủ dữ liệu".
+- Không đổi cấu trúc database, không thêm thư viện. Bỏ địa chỉ `GET /parent/students/:id` vì không trang nào dùng.
+
+### Đã kiểm tra
+- root-reviewer vòng 1: **chưa đạt**, 2 lỗi chặn, 4 lỗi nên sửa, 9 lỗi nhỏ và 2 điểm nghi ngờ. Đã sửa hết, mỗi lỗi có test. Hai lỗi chặn là:
+  - hai máy cùng sửa một bài thì máy lưu sau xóa phần của máy lưu trước. Nay trang gộp hai phần rồi để phụ huynh lưu;
+  - ẩn rồi hiện lại một chặng làm bé mất dấu đã học.
+- root-reviewer vòng 2: **đạt**, không còn lỗi chặn. Có thêm 2 lỗi hiếm gặp nên sửa và 2 lỗi nhỏ, đã sửa cả 4:
+  - bài gốc đổi hình hoặc tia số mà không hỏi phụ huynh;
+  - máy có đồng hồ sai bị đếm đôi thời gian học;
+  - máy học lúc mất mạng bị mất bớt phút khi máy khác đã mở lượt mới;
+  - thiếu test cho lời đọc riêng của đáp án.
+- Phần sửa sau vòng 2 **chưa có thẩm định độc lập lần 3**, vì quy trình giới hạn 2 vòng. Raijin chạy lại script của người thẩm định: cả ba lỗi về code đều hết.
+- Trên bản cuối, `npm run check` đạt 2 lần liên tiếp: 397 test, 98 test bấm thử.
+- Tấn công thử từ ngoài vào mọi địa chỉ của server: 709 lượt, không lượt nào lọt. Lần thử đầu lọt 1 lượt: gửi nhiều yêu cầu cùng lúc thì vượt được giới hạn 12 bé mỗi gia đình. Đã sửa và có test.
+- Ảnh chụp ở 320, 375, 768 và 1440px: không tràn ngang, nút từ 48px, không từ ngắn nào bị ngắt đôi, kể cả khi tên bé dài 40 chữ viết liền.
+- Ba test cũ được sửa, không phải nới lỏng: một test so cả thời gian chạy của database nên lúc đạt lúc không; một test đăng nhập tìm tiêu đề cũ của trang chủ; một bước của bộ lọc đổi theo cách lọc mới.
+
+### Chưa kiểm tra
+- Giọng tiếng Việt thật, iPad, iPhone, Android, và Cloudflare thật.
+- Báo cáo với dữ liệu học thật trong nhiều ngày: 4 bài mẫu chỉ có 2 đến 4 câu cho mỗi kỹ năng, nên báo cáo sẽ hay ghi "Chưa đủ dữ liệu" cho tới khi có thêm bài ở Phase 5.
+
+### Giới hạn đã biết
+- Bấm "Khôi phục bản gốc" thì bỏ mọi chỗ sửa của bài, kể cả phần máy khác vừa lưu. Hộp thoại có hỏi lại nhưng không nói riêng về máy khác.
+- Tấm ván cầu nhận tối đa 16 ký tự. Cụm từ thật thì vừa; 16 chữ "W" viết liền thì vẫn tràn ở màn 375px.
