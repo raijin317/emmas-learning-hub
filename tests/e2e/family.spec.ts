@@ -95,7 +95,7 @@ for (const [width, height] of [[375, 667], [768, 1024], [1440, 900], [320, 568]]
   test(`managing the family fits a ${width}px screen`, async ({ page }) => {
     await page.setViewportSize({ width, height }); await parentIn(page, HOMES[3]!.parent);
     const look = async (name: string) => { await fits(page, name); await page.screenshot({ path: `test-results/look/family-${width}-${name}.png`, fullPage: !await page.locator('dialog[open]').count() }); };
-    await expect(page.getByRole('heading', { name: 'Sen, 6 tuổi' })).toBeVisible(); await look('1-home');
+    await expect(page.getByRole('article', { name: 'Sen' })).toBeVisible(); await look('1-home');
     await menu(page, 'Các con'); await expect(profile(page)).toBeVisible(); await look('2-children');
     await page.getByRole('button', { name: 'Thêm bé' }).click(); await page.getByLabel('Tên của bé').fill('Bảo Ngọc'); await look('3-add'); await page.keyboard.press('Escape');
     await page.getByRole('button', { name: 'Đặt lại mật khẩu' }).click(); await look('4-password'); await page.getByRole('button', { name: 'Đóng' }).click();

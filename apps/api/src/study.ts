@@ -39,7 +39,7 @@ export async function studentHome(db: Database, who: Who) {
   };
 }
 
-interface State { stop: string | null; done: string[]; tries: Record<string, number>; /** Ids of rounds that were begun elsewhere and went on in this one. */ also?: string[] }
+interface State { stop: string | null; done: string[]; tries: Record<string, number>; /** Hour since 1970 -> seconds studied in it, for the time per day in the reports. */ time?: Record<string, number>; /** Ids of rounds that were begun elsewhere and went on in this one. */ also?: string[] }
 export async function openLesson(db: Database, who: Who, lessonId: string) {
   const lesson = await db.prepare(`SELECT l.content_json AS json, l.version, e.patch_json AS patch FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id ${EDIT}
     WHERE ${ME} AND l.id = ?3 AND l.status = 'published'`).bind(who.id, who.familyId, lessonId).first<{ json: string; version: number; patch: string | null }>();
@@ -70,14 +70,14 @@ const MONTH = 30 * 24 * 60 * 60_000;
     What an answer is about comes from the lesson, never from the browser. Returns null when this child may not write here, otherwise the round that now holds the work.
     A child has one open round of a lesson at a time. The page may have been open on a second device since before the first one began; what is done there goes on in the open round and never hides it. */
 export async function saveRound(db: Database, who: Who, sent: string, input: z.output<typeof Round>, now = Date.now()): Promise<{ id: string; done: string[] } | null> {
-  const found = await db.prepare(`SELECT l.content_json AS json, l.version, e.patch_json AS patch, o.student_id AS owner, o.lesson_id AS lesson, o.state_json AS state, o.started_at AS startedAt, o.completed_at AS completedAt
+  const found = await db.prepare(`SELECT l.content_json AS json, l.version, e.patch_json AS patch, o.student_id AS owner, o.lesson_id AS lesson, o.state_json AS state, o.started_at AS startedAt, o.completed_at AS completedAt, o.active_seconds AS seconds
     FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id ${EDIT} LEFT JOIN study_sessions o ON o.id = ?4 WHERE ${ME} AND l.id = ?3`)
-    .bind(who.id, who.familyId, input.lesson, sent).first<{ json: string; version: number; patch: string | null; owner: string | null; lesson: string | null; state: string | null; startedAt: number | null; completedAt: number | null }>();
+    .bind(who.id, who.familyId, input.lesson, sent).first<{ json: string; version: number; patch: string | null; owner: string | null; lesson: string | null; state: string | null; startedAt: number | null; completedAt: number | null; seconds: number | null }>();
   if (!found || (found.owner && (found.owner !== who.id || found.lesson !== input.lesson))) return null;
   const lesson = asSeen(found.json, found.patch), items = new Map(scoredItems(JSON.parse(found.json) as Lesson).map(i => [i.id, i])); // an answer still counts when its question was hidden meanwhile
-  const others = found.owner ? [] : (await db.prepare(`SELECT o.id, o.state_json AS state, o.started_at AS startedAt, o.completed_at AS completedAt FROM students s JOIN study_sessions o ON o.student_id = s.id
-    WHERE ${ME} AND o.lesson_id = ?3 ORDER BY o.started_at DESC, o.completed_at IS NULL LIMIT 20`).bind(who.id, who.familyId, input.lesson).all<{ id: string; state: string; startedAt: number; completedAt: number | null }>()).results;
-  const into = others.find(o => (JSON.parse(o.state) as State).also?.includes(sent)) ?? others.slice(0, 1).find(o => !o.completedAt), { state: was, startedAt: began, completedAt } = into ?? found, id = into?.id ?? sent;
+  const others = found.owner ? [] : (await db.prepare(`SELECT o.id, o.state_json AS state, o.started_at AS startedAt, o.completed_at AS completedAt, o.active_seconds AS seconds FROM students s JOIN study_sessions o ON o.student_id = s.id
+    WHERE ${ME} AND o.lesson_id = ?3 ORDER BY o.started_at DESC, o.completed_at IS NULL LIMIT 20`).bind(who.id, who.familyId, input.lesson).all<{ id: string; state: string; startedAt: number; completedAt: number | null; seconds: number }>()).results;
+  const into = others.find(o => (JSON.parse(o.state) as State).also?.includes(sent)) ?? others.slice(0, 1).find(o => !o.completedAt), { state: was, startedAt: began, completedAt, seconds: spent } = into ?? found, id = into?.id ?? sent;
   if (completedAt) return { id, done: lesson.stops.map(s => s.id) }; // an older message that arrives after the finish has nothing to add
 
   const old: State | null = was ? JSON.parse(was) : null, also = [...new Set([...old?.also ?? [], ...(id === sent ? [] : [sent])])].slice(-20);
@@ -86,7 +86,9 @@ export async function saveRound(db: Database, who: Who, sent: string, input: z.o
   /* The clock of a tablet can be wrong. How wrong shows when it sends, and every time is moved by that much; less than a minute is only the way through the network. All times stay between a month ago and now. */
   const wrong = now - input.sentAt, shift = Math.abs(wrong) < 60_000 ? 0 : wrong, clamp = (t: number, from: number) => Math.min(now, Math.max(from, t + shift));
   const startedAt = began ?? clamp(input.startedAt, now - MONTH), at = clamp(input.at, startedAt), complete = input.finished || done.length === lesson.stops.length; // a stop that was added on the way does not take the badge away
-  const state: State = { stop: lesson.stops.some(s => s.id === input.stop) ? input.stop : null, done, tries, ...(also.length ? { also } : {}) };
+  /* The seconds since the last message belong to the hour the child was studying in. */
+  const time = { ...old?.time }, more = input.seconds - (spent ?? 0), hour = Math.floor(at / 3_600_000); if (more > 0) time[hour] = (time[hour] ?? 0) + more;
+  const state: State = { stop: lesson.stops.some(s => s.id === input.stop) ? input.stop : null, done, tries, time, ...(also.length ? { also } : {}) };
   await db.batch([
     db.prepare(`INSERT INTO study_sessions (id, student_id, lesson_id, lesson_version, stop_id, state_json, active_seconds, started_at, completed_at, stars) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
       ON CONFLICT (id) DO UPDATE SET lesson_version = ?4, stop_id = ?5, state_json = ?6, active_seconds = max(active_seconds, ?7), completed_at = ?9, stars = ?10 WHERE student_id = ?2 AND completed_at IS NULL`)

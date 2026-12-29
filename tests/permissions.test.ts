@@ -40,8 +40,8 @@ describe('every closed address', () => {
 test('a parent sees only the children of the same family', async () => {
   const list = await s.call('GET', '/parent/students', { cookie: cookie['parent-a'] });
   expect((list.data.students as { id: string }[]).map(x => x.id)).toEqual([ids['kid-a']]);
-  expect((await s.call('GET', `/parent/students/${ids['kid-a']}`, { cookie: cookie['parent-a'] })).status).toBe(200);
-  const other = await s.call('GET', `/parent/students/${ids['kid-b']}`, { cookie: cookie['parent-a'] }), missing = await s.call('GET', '/parent/students/khong-co', { cookie: cookie['parent-a'] });
+  expect(Object.keys((await s.call('GET', '/parent/reports', { cookie: cookie['parent-a'] })).data.reports as object)).toEqual([ids['kid-a']]);
+  const lock = (id: string) => s.call('PUT', `/parent/students/${id}/status`, { cookie: cookie['parent-a'], body: { status: 'locked' } }), other = await lock(ids['kid-b']!), missing = await lock('khong-co');
   expect([other.status, other.data]).toEqual([404, { error: 'not-found' }]);
   expect([missing.status, missing.data]).toEqual([other.status, other.data]);
 });
@@ -58,12 +58,10 @@ test('lessons are listed and counted per child: not a brother or sister, not ano
     const names = (r: { data: Record<string, unknown> }) => (r.data.lessons as { id: string }[]).map(l => l.id).sort();
     expect(names(await s.call('GET', '/student/home', { cookie: cookie['kid-a'] }))).toEqual(['l1']);
     expect(names(await s.call('GET', '/student/home', { cookie: cookie['kid-b'] }))).toEqual(['l2', 'l3']);
-    const detail = await s.call('GET', `/parent/students/${ids['kid-a']}`, { cookie: cookie['parent-a'] });
-    expect(detail.data.lessons).toMatchObject([{ id: 'l1', status: 'published', cover: 'c' }, { id: 'old', status: 'withdrawn' }]);
-    expect(names(await s.call('GET', `/parent/students/${sibling}`, { cookie: cookie['parent-a'] }))).toEqual(['l2']);
+    expect(names(await s.call('GET', '/student/home', { cookie: await s.signIn('student', 'be-a2', '4821') }))).toEqual(['l2']);
     const counts = async (p: string) => ((await s.call('GET', '/parent/students', { cookie: cookie[p] })).data.students as { lessons: number }[]).map(x => x.lessons);
     expect([await counts('parent-a'), await counts('parent-b')]).toEqual([[1, 1], [2]]);
-  } finally { await s.db.batch(['DELETE FROM assignments', 'DELETE FROM lessons', 'DELETE FROM lesson_sets', 'DELETE FROM programs', 'DELETE FROM subjects', `DELETE FROM students WHERE username = 'be-a2'`].map(q => s.db.prepare(q))); }
+  } finally { await s.db.batch(['DELETE FROM sessions WHERE user_id IN (SELECT id FROM students WHERE username = \'be-a2\')', 'DELETE FROM assignments', 'DELETE FROM lessons', 'DELETE FROM lesson_sets', 'DELETE FROM programs', 'DELETE FROM subjects', `DELETE FROM students WHERE username = 'be-a2'`].map(q => s.db.prepare(q))); }
 });
 test('a very large request is refused', async () => {
   expect((await s.call('POST', '/login', { body: { role: 'parent', username: 'me-a', password: 'x'.repeat(70 * 1024) } })).status).toBe(413);
@@ -73,7 +71,7 @@ test('a family sent by the browser is ignored', async () => {
   expect((r.data.students as { id: string }[]).map(x => x.id)).toEqual([ids['kid-a']]);
 });
 test('no answer ever contains a password, salt or hash', async () => {
-  for (const [who, path] of [['parent-a', '/me'], ['parent-a', '/parent/students'], ['parent-a', `/parent/students/${ids['kid-a']}`], ['kid-a', '/me'], ['kid-a', '/student/home']] as const)
+  for (const [who, path] of [['parent-a', '/me'], ['parent-a', '/parent/students'], ['parent-a', '/parent/reports'], ['parent-a', '/parent/library'], ['kid-a', '/me'], ['kid-a', '/student/home']] as const)
     expect(JSON.stringify((await s.call('GET', path, { cookie: cookie[who] })).data)).not.toMatch(/password|salt|hash|family/i);
 });
 test('another website cannot act for a signed-in family', async () => {

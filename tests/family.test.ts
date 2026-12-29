@@ -59,9 +59,9 @@ test('a locked child is out at once and comes back with everything when unlocked
   expect((await ask('PUT', `/students/${id}/status`, { status: 'gone' })).status).toBe(400);
 });
 test('a parent cannot change a child of another family, and cannot tell whether it exists', async () => {
-  const id = await add({}, 'b'), before = await s.db.prepare('SELECT * FROM students').all();
+  const id = await add({}, 'b'), rows = async () => (await s.db.prepare('SELECT * FROM students').all()).results, before = await rows();
   for (const [path, body] of [['', { ...BI, name: 'Đổi' }], ['/password', { password: '0000' }], ['/status', { status: 'locked' }]] as const) for (const kid of [id, 'khong-co']) { const r = await ask('PUT', `/students/${kid}${path}`, body); expect([r.status, r.data], path).toEqual([404, { error: 'not-found' }]); }
-  expect(await s.db.prepare('SELECT * FROM students').all()).toEqual(before); expect((await enter('bi', '4821')).status).toBe(200);
+  expect(await rows()).toEqual(before); expect((await enter('bi', '4821')).status).toBe(200);
   expect(await kids()).toEqual([]);
 });
 

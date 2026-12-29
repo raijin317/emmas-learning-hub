@@ -3,8 +3,9 @@ import { createContext, useContext, useEffect, useRef, useState, type FormEvent,
 import { call, type Me } from '../api.ts';
 import { Pic } from '../Svg.tsx';
 import { explain, type Filters, type Kid, type Shelf } from './data.ts';
+import type { Report } from './report.ts';
 
-export interface Family { me: Me; kids: Kid[]; shelf: Shelf; filters: Filters; setFilters: (f: Filters) => void; /** Loads everything again after a change. */ refresh: () => Promise<void>; toast: (text: string) => void; onMe: (me: Me) => void }
+export interface Family { me: Me; kids: Kid[]; shelf: Shelf; /** Id of the child -> report. Only loaded on the pages that show it. */ reports: Record<string, Report> | null; filters: Filters; setFilters: (f: Filters) => void; /** Loads everything again after a change. */ refresh: () => Promise<void>; toast: (text: string) => void; onMe: (me: Me) => void }
 const Shared = createContext<Family | null>(null);
 export const FamilyProvider = Shared.Provider;
 export const useFamily = () => useContext(Shared)!;

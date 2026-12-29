@@ -4,6 +4,7 @@ import { go } from '../router.ts';
 import { Icon, Pic } from '../Svg.tsx';
 import { ageIsOld, type Kid } from './data.ts';
 import { KidForm, LockForm, PasswordForm } from './KidForms.tsx';
+import { Hero, KidReport } from './KidReport.tsx';
 import { KidPicker, useFamily, useSend } from './ui.tsx';
 
 function Profile({ kid }: { kid: Kid }) {
@@ -23,12 +24,12 @@ function Profile({ kid }: { kid: Kid }) {
 }
 
 export function Children({ id }: { id: string }) {
-  const { kids } = useFamily(), [adding, setAdding] = useState(false), kid = kids.find(k => k.id === id) ?? kids[0];
+  const { kids, reports } = useFamily(), [adding, setAdding] = useState(false), kid = kids.find(k => k.id === id) ?? kids[0], report = kid && reports?.[kid.id];
   const show = (to: string) => go(`/parent/children/${to}`);
   return (
     <>
       <div className="head"><h1>Các con</h1><button className="p-btn main" type="button" onClick={() => setAdding(true)}><Icon name="plus" /> Thêm bé</button></div>
-      {kid ? <><KidPicker kids={kids} chosen={kid.id} onPick={show} /><Profile key={kid.id} kid={kid} /></> : <p className="p-card">Gia đình chưa có tài khoản học sinh. Bấm "Thêm bé" để tạo tài khoản đầu tiên.</p>}
+      {kid ? <><KidPicker kids={kids} chosen={kid.id} onPick={show} />{report && <Hero kid={kid} report={report} />}<Profile key={kid.id} kid={kid} />{report ? <KidReport key={`report ${kid.id}`} kid={kid} report={report} /> : <p role="status">Đang tải báo cáo…</p>}</> : <p className="p-card">Gia đình chưa có tài khoản học sinh. Bấm "Thêm bé" để tạo tài khoản đầu tiên.</p>}
       {adding && <KidForm onClose={() => setAdding(false)} onAdded={show} />}
     </>
   );

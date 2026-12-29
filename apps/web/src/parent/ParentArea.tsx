@@ -11,6 +11,7 @@ import { explain, NO_FILTERS, type Kid, type Shelf } from './data.ts';
 import { Home } from './Home.tsx';
 import { Library } from './Library.tsx';
 import { Preview } from './Preview.tsx';
+import type { Report } from './report.ts';
 import { Settings } from './Settings.tsx';
 import { FamilyProvider } from './ui.tsx';
 
@@ -19,14 +20,15 @@ const TOAST = 3500;
 
 export function ParentArea({ me, path, onLogout, onMe }: { me: Me; path: string; onLogout: () => Promise<void>; onMe: (me: Me) => void }) {
   const [, , page = '', id = '', stopId] = path.split('/'), preview = page === 'lesson' && id !== '', known = preview || (page === 'edit' && id !== '') || PAGES.some(p => p[0] === page);
-  const [data, setData] = useState<{ kids: Kid[]; shelf: Shelf } | null>(null), [filters, setFilters] = useState(NO_FILTERS), last = useRef('/parent/library'), [failed, setFailed] = useState(''), [note, setNote] = useState(''), live = useRef(true), timer = useRef(0);
+  const [data, setData] = useState<{ kids: Kid[]; shelf: Shelf; reports: Record<string, Report> | null } | null>(null), [filters, setFilters] = useState(NO_FILTERS), last = useRef('/parent/library'), [failed, setFailed] = useState(''), [note, setNote] = useState(''), live = useRef(true), timer = useRef(0);
   const toast = useCallback((text: string) => { setNote(text); clearTimeout(timer.current); timer.current = window.setTimeout(() => setNote(''), TOAST); }, []);
+  const reporting = page === '' || page === 'children';
   const refresh = useCallback(async () => {
     setFailed('');
-    const [kids, shelf] = await Promise.all([call<{ students: Kid[] }>('GET', '/parent/students'), call<Shelf>('GET', '/parent/library')]);
+    const [kids, shelf, report] = await Promise.all([call<{ students: Kid[] }>('GET', '/parent/students'), call<Shelf>('GET', '/parent/library'), reporting ? call<{ reports: Record<string, Report> }>('GET', '/parent/reports') : null]);
     if (!live.current) return;
-    if (kids.ok && shelf.ok) setData({ kids: kids.students, shelf }); else setFailed(explain(kids.ok ? shelf as Failure : kids));
-  }, []);
+    if (kids.ok && shelf.ok && report?.ok !== false) setData(old => ({ kids: kids.students, shelf, reports: report ? report.reports : old?.reports ?? null })); else setFailed(explain([kids, shelf, report].find(r => r?.ok === false) as Failure));
+  }, [reporting]);
   useEffect(() => { live.current = true; return () => { live.current = false; clearTimeout(timer.current); }; }, []);
   useEffect(() => { void refresh(); }, [page, refresh]); // every page starts with what is true now
   useEffect(() => { if (!known) go('/parent', true); }, [known]);

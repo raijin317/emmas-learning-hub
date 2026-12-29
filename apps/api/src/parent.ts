@@ -7,6 +7,7 @@ import { createStudent, NewParent, NewStudent, setPassword } from './accounts.ts
 import { body, COOKIE, cookieOptions, notFound, PLATFORMS, voicesOf, type App, type VoiceRow } from './app.ts';
 import { login, SESSION_DAYS } from './auth.ts';
 import { library } from './library.ts';
+import { reports } from './report.ts';
 
 const MAX_KIDS = 12;
 const Profile = z.object({ name: NewStudent.shape.name, age: NewStudent.shape.age, avatar: z.enum(AVATARS), username: NewStudent.shape.username }), Newcomer = Profile.extend({ password: NewStudent.shape.password });
@@ -29,14 +30,8 @@ export const parent = new Hono<App>()
     try { return c.json({ ok: true, id: await createStudent(c.env.DB, c.env.AUTH_SECRET, { ...data, familyId }) }); }
     catch (error) { if (taken(error)) return c.json({ error: 'username-taken' }, 409); throw error; }
   })
-  .get('/students/:id', async c => {
-    const student = await c.env.DB.prepare('SELECT id, name, age, avatar, username, status FROM students WHERE id = ?1 AND family_id = ?2').bind(c.req.param('id'), c.get('who').familyId).first();
-    if (!student) return notFound(c);
-    const { results } = await c.env.DB.prepare(`SELECT l.id, l.title, json_extract(l.content_json, '$.cover') AS cover, l.subject_id AS subject, l.program_id AS program, l.status
-      FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id
-      WHERE s.id = ?1 AND s.family_id = ?2 ORDER BY l.subject_id, l.program_id, l.sort_order`).bind(c.req.param('id'), c.get('who').familyId).all();
-    return c.json({ student, lessons: results });
-  })
+  /* How every child of the family is doing: id of the child -> report. */
+  .get('/reports', async c => c.json({ reports: await reports(c.env.DB, c.get('who').familyId) }))
   .put('/students/:id', async c => {
     const { data, refuse } = await body(c, Profile); if (refuse) return refuse;
     try {
