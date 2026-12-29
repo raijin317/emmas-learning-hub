@@ -61,7 +61,7 @@ test('next time the child taps a face and only types the password', async ({ pag
 test('a parent sees the children of the family', async ({ page }) => {
   await signIn(page, 'parent', PARENT);
   await expect(page.getByRole('heading', { name: 'Chào Mẹ Thử' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Bi, 6 tuổi' })).toBeVisible();
+  await expect(page.getByRole('article', { name: 'Bi', exact: true })).toBeVisible();
   await expect(page.getByText('đang tạm khóa')).toHaveCount(1);
   await page.goto('/student');
   await expect(page).toHaveURL(/\/parent$/);
@@ -117,6 +117,6 @@ for (const [w, height] of [[375, 667], [768, 1024], [1440, 900], [320, 568]] as 
     await page.goto('/'); await expect(page.getByRole('link', { name: /Học sinh/ })).toBeVisible(); await look('1-door');
     await signIn(page, 'student', KID); await expect(page.locator('.isle')).toHaveCount(2); await look('3-student');
     await page.getByRole('button', { name: 'Thoát' }).click(); await expect(page.getByRole('button', { name: 'Bi', exact: true })).toBeVisible(); await look('2-login');
-    await signIn(page, 'parent', PARENT); await expect(page.getByRole('heading', { name: 'Bi, 6 tuổi' })).toBeVisible(); await look('4-parent');
+    await signIn(page, 'parent', PARENT); await expect(page.getByRole('article', { name: 'Bi', exact: true })).toBeVisible(); await look('4-parent');
   });
 }

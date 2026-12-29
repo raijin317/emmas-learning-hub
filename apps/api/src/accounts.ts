@@ -23,10 +23,13 @@ export async function createParent(db: Database, secret: string | undefined, inp
   return id;
 }
 
-export async function createStudent(db: Database, secret: string | undefined, input: z.input<typeof NewStudent>): Promise<string> {
+export class FamilyFull extends Error {}
+/** most: how many children the family may have. The database counts while it writes, so many requests at once cannot get past it. */
+export async function createStudent(db: Database, secret: string | undefined, input: z.input<typeof NewStudent>, most = 1000): Promise<string> {
   const s = NewStudent.parse(input), id = crypto.randomUUID(), salt = randomCode(16), now = Date.now();
-  await db.prepare('INSERT INTO students (id, family_id, name, age, age_updated_at, avatar, username, password_salt, password_hash, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?5)')
-    .bind(id, s.familyId, s.name, s.age, now, s.avatar, s.username, salt, await hashPassword(secret, salt, s.password)).run();
+  const r = await db.prepare(`INSERT INTO students (id, family_id, name, age, age_updated_at, avatar, username, password_salt, password_hash, created_at)
+    SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?5 WHERE (SELECT count(*) FROM students WHERE family_id = ?2) < ?10`).bind(id, s.familyId, s.name, s.age, now, s.avatar, s.username, salt, await hashPassword(secret, salt, s.password), most).run();
+  if (!r.meta.changes) throw new FamilyFull();
   return id;
 }
 

@@ -34,6 +34,10 @@ test('a username that is taken is refused, also when it belongs to another famil
   for (const r of [await ask('POST', '/students', BI), await ask('PUT', `/students/${mine}`, { ...BI, username: 'BI' })]) expect([r.status, r.data]).toEqual([409, { error: 'username-taken' }]);
   expect(await kids()).toMatchObject([{ username: 'na' }]);
 });
+test('twenty requests at once do not make the family bigger than 12', async () => {
+  const all = await Promise.all(Array.from({ length: 20 }, (_, i) => ask('POST', '/students', { ...BI, username: `dong${i}` })));
+  expect([all.filter(r => r.status === 200).length, all.filter(r => r.status === 409 && r.data.error === 'too-many-students').length, (await kids()).length]).toEqual([12, 8, 12]);
+});
 test('a family has room for 12 children', async () => {
   for (let i = 0; i < 12; i++) await add({ username: `be${i}` });
   expect((await ask('POST', '/students', BI)).data).toEqual({ error: 'too-many-students' }); expect((await ask('POST', '/students', BI, 'b')).status).toBe(200);

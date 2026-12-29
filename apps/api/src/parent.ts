@@ -3,7 +3,7 @@ import { Hono } from 'hono';
 import { setCookie } from 'hono/cookie';
 import { z } from 'zod';
 import { AVATARS } from '#content';
-import { createStudent, NewParent, NewStudent, setPassword } from './accounts.ts';
+import { createStudent, FamilyFull, NewParent, NewStudent, setPassword } from './accounts.ts';
 import { body, COOKIE, cookieOptions, notFound, PLATFORMS, voicesOf, type App, type VoiceRow } from './app.ts';
 import { login, SESSION_DAYS } from './auth.ts';
 import { library } from './library.ts';
@@ -25,10 +25,8 @@ export const parent = new Hono<App>()
   })
   .post('/students', async c => {
     const { data, refuse } = await body(c, Newcomer); if (refuse) return refuse;
-    const { familyId } = c.get('who'), many = await c.env.DB.prepare('SELECT count(*) AS n FROM students WHERE family_id = ?1').bind(familyId).first<{ n: number }>();
-    if (many!.n >= MAX_KIDS) return c.json({ error: 'too-many-students' }, 409);
-    try { return c.json({ ok: true, id: await createStudent(c.env.DB, c.env.AUTH_SECRET, { ...data, familyId }) }); }
-    catch (error) { if (taken(error)) return c.json({ error: 'username-taken' }, 409); throw error; }
+    try { return c.json({ ok: true, id: await createStudent(c.env.DB, c.env.AUTH_SECRET, { ...data, familyId: c.get('who').familyId }, MAX_KIDS) }); }
+    catch (error) { if (error instanceof FamilyFull) return c.json({ error: 'too-many-students' }, 409); if (taken(error)) return c.json({ error: 'username-taken' }, 409); throw error; }
   })
   /* How every child of the family is doing: id of the child -> report. */
   .get('/reports', async c => c.json({ reports: await reports(c.env.DB, c.get('who').familyId) }))
