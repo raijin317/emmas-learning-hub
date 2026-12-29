@@ -300,7 +300,7 @@ So với cấu trúc 5 phần ban đầu: "Khám phá" và "Luyện tập" đư�
 - Lượt chơi có yêu cầu khác các lượt còn lại (ví dụ xếp từ lớn đến bé) thì phải có `hints` riêng. Lệnh kiểm tra không tự phát hiện được gợi ý sai ý, nên người soạn bài phải đọc lại.
 - Ở `listen-choose`, `prompt.text` không hiện cho bé vì đó là đáp án; bé chỉ nghe.
 - `cover` là tên một ảnh bìa, `icon` và `image` là tên hình, đều lấy từ bộ hình dùng chung. Tên không có trong bộ hình thì bài bị từ chối.
-- Khuôn dữ liệu đầy đủ của từng dạng nằm ở `packages/content/src/schema.ts`; bốn bài trong `library/` là mẫu để làm theo.
+- Khuôn dữ liệu đầy đủ của từng dạng nằm ở `packages/content/src/schema.ts`; mỗi dạng có một ví dụ chạy được trong `.claude/skills/create-lesson/references/activities.md`.
 
 ### Validate từ chối khi
 
@@ -314,7 +314,7 @@ So với cấu trúc 5 phần ban đầu: "Khám phá" và "Luyện tập" đư�
 
 Bài đạt thì `library:sync` tự ghi `published`. Bài lỗi giữ `draft` và in ra lý do bằng tiếng Việt. Bài đang có trên website mà bản mới bị lỗi thì website giữ bản cũ; thư viện không còn bài nào đạt thì lệnh dừng, không gỡ gì.
 
-Kiểm tra thêm: hình, cảnh, ảnh bìa phải có trong bộ hình; đề của game thuyền phải có cách giải; hai cặp nối không được trùng đáp án; chữ trên đèn lồng tối đa 8 ký tự; ếch trên tia số nhảy tối đa 10 bước một lần; câu trích ở phần hiểu bài phải có trong đoạn văn; file âm thanh phải có thật và không quá 500 KB.
+Kiểm tra thêm: hình, cảnh, ảnh bìa phải có trong bộ hình; đề của game thuyền phải có cách giải; hai cặp nối không được trùng đáp án; chữ trên đèn lồng tối đa 8 ký tự; chữ có số không được nằm sau một hình, vì bé chỉ thấy hình; hai món trên thuyền không được cùng hình; phép tính trong câu hỏi, cặp nối, tấm ván, lời khen và gợi ý được máy tính lại; ếch trên tia số nhảy tối đa 10 bước một lần; câu trích ở phần hiểu bài phải có trong đoạn văn; file âm thanh phải có thật và không quá 500 KB.
 
 *Giả định của Raijin, sửa được trong `program.json`:* thời lượng tối đa là 10 phút cho tiền tiểu học và 15 phút cho lớp 1 (`maxMinutes`); một từ dài nhất 2 tiếng ở tiền tiểu học và 3 tiếng ở lớp 1 (`wordSyllables`).
 
@@ -322,6 +322,8 @@ Kiểm tra thêm: hình, cảnh, ảnh bìa phải có trong bộ hình; đề c
 
 | Lệnh | Việc |
 |---|---|
+| `npm run lesson:read -- <file>` | Đọc file Word, Excel, PowerPoint thành chữ và hình trong `library/_inbox/_read/` |
+| `npm run lesson:kit -- <môn> <chương trình> <số bài>` | In giới hạn, kỹ năng, số thứ tự trống, từ bé đã học, hai game bốc thăm, ảnh bìa và hình |
 | `npm run library:validate` | Kiểm tra, không thay đổi database |
 | `npm run library:sync` | Kiểm tra rồi đưa vào database trên máy. Skill `create-lesson` tự chạy lệnh này |
 | `npm run library:publish` | Kiểm tra, liệt kê bài thêm/sửa/gỡ, hỏi xác nhận, rồi đưa lên Cloudflare |
@@ -343,7 +345,7 @@ flowchart LR
 | Dạng file | Cách đọc | Lưu ý |
 |---|---|---|
 | JPG, PNG, PDF | Claude Code đọc trực tiếp, kể cả ảnh chụp trang sách, phiếu bài tập | Ảnh HEIC của iPhone cần đổi sang JPG |
-| DOCX, XLSX, PPTX | Script trích chữ, bảng và hình | Thử với file thật của bạn ở đầu Phase 5 |
+| DOCX, XLSX, PPTX | `lesson:read` trích chữ, bảng, ghi chú và hình | Đã thử với file do Word, Excel, PowerPoint trên máy này tạo ra. Chưa thử với tài liệu của bạn |
 | DOC, XLS, PPT đời cũ | Bạn lưu lại thành định dạng mới hoặc PDF | |
 
 Ví dụ hai cách gọi:
@@ -538,9 +540,9 @@ Ngưỡng 80%, 60% và tối thiểu 8 câu đã được bạn duyệt ngày 20
 ## 13. Nội dung và chương trình học
 
 - Theo báo chí ngày 16–17/12/2026, Bộ GD&ĐT đang **lấy ý kiến dự thảo điều chỉnh Chương trình 2018**, có giảm yêu cầu cần đạt ở bậc tiểu học ([VietnamPlus](https://www.vietnamplus.vn/dieu-chinh-chuong-trinh-mon-ngu-van-du-kien-giam-yeu-cau-can-dat-post1155268.amp)). Dự thảo chưa có hiệu lực. Vì vậy mỗi bài ghi `curriculumRef.source`, để sau này lọc được bài cần rà lại.
-- Raijin **chưa lấy được văn bản gốc** của chương trình môn Ngữ văn, nên chưa đưa con số nào về độ dài văn bản lớp 2–5. Đầu Phase 5 cần có văn bản này. Nếu bạn có file PDF của Thông tư 32/2018, việc này sẽ nhanh hơn.
+- Số liệu và câu trích của chương trình nằm ở `.claude/skills/create-lesson/references/programs.md`, lấy từ các trang đăng lại Thông tư 32/2018. Raijin **chưa đối chiếu được với bản gốc của Bộ**, nên mọi bài đều ghi `curriculumRef.verified: false`. Nếu bạn có file PDF của Thông tư, Raijin sẽ đối chiếu.
 - Độ dài đoạn văn tiền tiểu học (1–3 câu, 10–30 tiếng) và lớp 1 (30–100 tiếng) lấy theo yêu cầu của bạn.
-- Hình minh họa là SVG tự vẽ, lấy từ bộ hình dùng chung. Không dùng emoji vì mỗi máy hiện một kiểu. Bài mới cần hình chưa có thì vẽ thêm vào bộ hình. Nội dung tự soạn, không chép sách giáo khoa.
+- Hình minh họa là SVG tự vẽ, lấy từ bộ hình dùng chung. Không dùng emoji vì mỗi máy hiện một kiểu. Bài mới cần hình chưa có thì đổi từ hoặc tình huống; vẽ thêm hình là việc sửa code nên hỏi người dùng riêng. Nội dung tự soạn, không chép sách giáo khoa.
 
 ## 14. Quy trình test
 
@@ -567,7 +569,7 @@ Ngưỡng 80%, 60% và tối thiểu 8 câu đã được bạn duyệt ngày 20
 | 2. Nền tảng | ✓ 2.1 Khởi tạo project, CLAUDE.md · ✓ 2.2 Database, script tạo phụ huynh · ✓ 2.3 Đăng nhập, phân quyền · ✓ 2.4 Schema, validate, đồng bộ · 2.5 Deploy thử với dữ liệu giả, `library:publish` | Lớn |
 | 3. Học sinh | ✓ 3.1 Con đường bài học, điểm dừng, lưu tiến độ · ✓ 3.2 Năm dạng luyện tập và các dạng học Toán · ✓ 3.3 Giọng đọc · ✓ 3.4 Đọc từ, đọc câu · ✓ 3.5 Đọc đoạn văn, đọc hiểu · ✓ 3.6 Ba khuôn game | Lớn |
 | 4. Phụ huynh | ✓ 4.1 Quản lý học sinh · ✓ 4.2 Thư viện, thêm bài · ✓ 4.3 Sửa bài, khôi phục · ✓ 4.4 Giọng đọc · ✓ 4.5 Báo cáo | Lớn |
-| 5. Nội dung | 5.1 Rule nội dung, skill create-lesson, thử cả hai dạng đầu vào · 5.2 Sáu bài mẫu · 5.3 Test toàn luồng, deploy chính thức | Vừa đến lớn |
+| 5. Nội dung | ✓ 5.1 Rule nội dung, skill create-lesson, thử cả hai dạng đầu vào · ✓ 5.2 Sáu bài mẫu · ✓ 5.3 Test toàn luồng · Deploy chính thức (chờ người dùng đồng ý, làm cùng lát 2.5) | Vừa đến lớn |
 | Sau Phase 5 | Bảy khuôn game còn lại | Vừa |
 
 Nên mở phiên chat mới cho mỗi phase.

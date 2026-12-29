@@ -2,7 +2,7 @@
 
 Website học tập cho trẻ 5–11 tuổi, có giao diện cho học sinh và cho phụ huynh.
 
-Bé đăng nhập và học được trọn bài, tiến độ và cúp được lưu lại. Phụ huynh quản lý tài khoản của các con, thêm bài, sửa bài, chọn giọng đọc và xem báo cáo. Website chạy trên máy, chưa đưa lên internet. Phần tiếp theo là soạn bài học (Phase 5).
+Bé đăng nhập và học được trọn bài, tiến độ và cúp được lưu lại. Phụ huynh quản lý tài khoản của các con, thêm bài, sửa bài, chọn giọng đọc và xem báo cáo. Website chạy trên máy, chưa đưa lên internet. Bài học được soạn bằng Claude Code, không cần sửa code.
 
 ## Chạy trên máy
 
@@ -26,6 +26,17 @@ Gõ `npm.cmd` vì PowerShell trên Windows có thể chặn `npm`.
 | Kiểm tra bài học trong `library/` | `npm.cmd run library:validate` |
 | Đưa bài học vào database trên máy | `npm.cmd run library:sync` |
 | Chạy toàn bộ kiểm tra | `npm.cmd run check` |
+
+## Soạn bài học
+
+Mở thư mục này bằng Claude Code rồi gõ yêu cầu, ví dụ:
+
+- `/create-lesson 2 bài Tiếng Anh lớp 1 về đồ ăn`
+- `/create-lesson 3 bài Toán lớp 1 từ library/_inbox/phieu-on-tap.docx`
+
+File nguồn (ảnh JPG hoặc PNG, PDF, Word, Excel, PowerPoint) để ở `library/_inbox/`. Thư mục này không được đưa lên git.
+
+Claude soạn bài, kiểm tra, chơi thử, đưa vào thư viện trên máy và báo bài nào còn là bản nháp. Bài mới chưa đến với bé cho tới khi phụ huynh vào "Thư viện" để thêm.
 
 ## Xem prototype
 
