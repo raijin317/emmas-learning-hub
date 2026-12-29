@@ -1,6 +1,7 @@
 /* Plays a lesson the way a child does: it only looks at the screen and taps. What is right comes from the lesson file. */
 import { expect, test as base, type Page } from '@playwright/test';
 import type { Activity, Lesson } from '#content';
+import { partsOf } from '#content/rhymes';
 import { loadLibrary } from '../../scripts/library/load.ts';
 import { SAMPLES } from '../helpers/samples.ts';
 import { LOOK, WORDS } from '../../apps/web/src/learn/words.ts';
@@ -73,7 +74,7 @@ export async function nothingCut(page: Page, name: string) {
   expect.soft(await page.evaluate(() => {
     const bad: string[] = [], out = (a: DOMRect, b: DOMRect) => a.left < b.left - 2 || a.right > b.right + 2 || a.top < b.top - 2 || a.bottom > b.bottom + 2;
     if (document.documentElement.scrollWidth > innerWidth) bad.push('the page is too wide');
-    for (const e of document.querySelectorAll('.host :is(button, .plank, .goal, .equation, .badge, .slots, .slot, .gap, .ask-pic, .big-text, .water .load)')) {
+    for (const e of document.querySelectorAll('.host :is(button, .plank, .goal, .equation, .badge, .slots, .slot, .gap, .ask-pic, .big-text, .part, .built, .water .load)')) {
       if (e.closest('.boat')) continue; // it sails off the screen
       const box = e.matches('.spot') ? new DOMRect(0, 0, innerWidth, 1e5) /* its name hangs below it */ : e.getBoundingClientRect(); if (box.width && (box.right > innerWidth + 1 || box.left < -1)) bad.push(`off the screen: ${e.className}`);
       for (const pic of e.matches('.ask-pic') ? e.querySelectorAll('.art') : []) if (out(pic.getBoundingClientRect(), box)) bad.push('a basket is cut off');
@@ -96,6 +97,17 @@ export async function solve(page: Page, { activity: a, item }: Step, wrong = fal
     case 'number-line': for (let i = 0; i < a.by; i++) await host.locator('.toy').click(); break;
     case 'picture-explore': for (let i = 0; i < a.spots.length; i++) await host.locator('.spot').nth(i).click(); break;
     case 'word-cards': for (let i = 1; i < a.words.length; i++) await host.locator('.next').click(); break;
+    case 'rhyme-cards': for (let i = 1; i <= a.rhymes[item]!.words.length; i++) await host.locator('.next').click(); break; // hearing the words is not a condition
+    case 'build-word': {
+      const q = a.items[item]!, p = partsOf(q.word)!;
+      for (const [part, right, tiles] of [['onset', p.onset, q.onsets], ['rhyme', p.rhyme, q.rhymes], ['tone', p.tone, q.tones]] as const) {
+        if (!tiles) continue;
+        const tile = (x: string) => host.locator(`.word-tile.of-${part}`).filter({ hasText: new RegExp(`^${part === 'tone' && x === 'ngang' ? 'không dấu' : x}$`) });
+        if (wrong) { await tile(tiles.find(x => x !== right)!).click(); await hinted(page); }
+        await tile(right).click();
+      }
+      await expect(host.locator('.built')).toHaveText(q.word); break;
+    }
     case 'sentence-cards': for (let i = 1; i < a.sentences.length; i++) await host.locator('.more').click(); break;
     case 'passage': break; // nothing has to be finished
     case 'choose': case 'listen-choose': {

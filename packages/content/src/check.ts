@@ -4,6 +4,7 @@ import { vi } from 'zod/locales';
 import { DEFAULT_STRUCTURE, Lesson, type Activity, type Program, type StopKind, type Structure, type Subject } from './schema.ts';
 import { PLANK } from './edits.ts';
 import { scoredItems } from './items.ts';
+import { namesOf, ONSETS, partsOf, rhymesOf } from './rhymes.ts';
 import { checkSums } from './sums.ts';
 import { countSentences, looksVietnamese, syllables, texts } from './text.ts';
 
@@ -15,6 +16,8 @@ export interface Context {
   pictures: ReadonlySet<string>; covers: ReadonlySet<string>; scenes: ReadonlySet<string>;
   /** Syllables taught by earlier lessons of the same program, each with the lesson that taught it. */
   learnt: ReadonlyMap<string, string>;
+  /** Rhymes taught by earlier lessons of the same program, each with the lesson that taught it. */
+  rhymes: ReadonlyMap<string, string>;
   /** Recordings that lie next to the lesson. */
   audio: ReadonlySet<string>;
 }
@@ -41,8 +44,8 @@ export const structureOf = (subject: Subject, program: Program): Structure => pr
 /* Which activities may stand at which stop. */
 const ALLOWED: Record<StopKind, readonly Activity['type'][]> = {
   'warm-up': ['tap-count', 'picture-explore', 'word-cards', 'choose', 'listen-choose', 'match'],
-  learn: ['tap-count', 'merge-groups', 'number-line', 'picture-explore', 'word-cards', 'sentence-cards'],
-  practice: ['choose', 'listen-choose', 'drag-drop', 'match', 'order', 'open-question'],
+  learn: ['tap-count', 'merge-groups', 'number-line', 'picture-explore', 'word-cards', 'rhyme-cards', 'sentence-cards'],
+  practice: ['choose', 'listen-choose', 'drag-drop', 'match', 'order', 'build-word', 'open-question'],
   read: ['passage'], comprehension: ['choose', 'open-question'], game: ['game'], finish: ['finish'],
 };
 
@@ -101,8 +104,9 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
   if (lesson.durationMinutes > program.maxMinutes) say('durationMinutes', `Bài dài ${lesson.durationMinutes} phút, chương trình ${program.names.vi} chỉ cho tối đa ${program.maxMinutes} phút`);
   if (lesson.ages[0] < program.ages[0] || lesson.ages[1] > program.ages[1]) say('ages', `Độ tuổi phải nằm trong ${program.ages.join('–')} tuổi`);
 
-  if (program.reading) checkReading(lesson, program.reading, ctx.learnt, say);
+  if (program.reading) { checkReading(lesson, program.reading, ctx.learnt, reached(lesson, ctx.rhymes), say); checkRhymes(lesson, program.reading, ctx.rhymes, say); }
   else checkQuotes(lesson, say);
+  if (!program.reading?.rhymes && rhymesOf(lesson).length) say('stops', `Chương trình ${program.names.vi} chưa khai báo phần học vần (reading.rhymes trong program.json)`);
   return { lesson, issues };
 }
 
@@ -161,6 +165,26 @@ function checkActivity(a: Activity, at: string, say: Say) {
       });
       break;
     case 'match': pairs(a.items); break;
+    case 'rhyme-cards':
+      for (const r of repeated(a.rhymes.map(r => r.text))) say(at, `Vần "${r}" có hai lần`);
+      for (const w of repeated(a.rhymes.flatMap(r => r.words.map(w => w.text.toLowerCase())))) say(at, `Từ "${w}" có hai lần`);
+      a.rhymes.forEach((r, n) => {
+        for (const w of r.words) if (!syllables(w.text).some(x => rhymeNames(x).includes(r.text))) say(`${at}.rhymes.${n}`, `Từ "${w.text}" không có vần "${r.text}"`);
+      });
+      break;
+    case 'build-word':
+      a.items.forEach((item, n) => {
+        const where = `${at}.items.${n}`, p = partsOf(item.word);
+        if (!p) { say(where, `"${item.word}" phải là đúng một tiếng tiếng Việt, ví dụ "bàn"`); return; }
+        for (const o of item.onsets ?? []) if (!(ONSETS as readonly string[]).includes(o)) say(where, `"${o}" không phải âm đầu của tiếng Việt`);
+        const lists: [string, readonly string[] | null | undefined, string][] = [['âm đầu', item.onsets, p.onset], ['vần', item.rhymes, p.rhyme], ['dấu thanh', item.tones, p.tone]];
+        for (const [name, list, right] of lists) {
+          if (!list) continue;
+          for (const x of repeated(list)) say(where, `Phần ${name} có "${x}" hai lần`);
+          if (!right) say(where, `Tiếng "${item.word}" không có âm đầu, hãy bỏ onsets`); else if (!list.includes(right)) say(where, `Phần ${name} thiếu "${right}" nên bé không ghép được "${item.word}"`);
+        }
+      });
+      break;
     case 'order': ordered(a.items); break;
     case 'number-line': if (a.from + a.by > a.max) say(at, `Nhảy tới ${a.from + a.by} nhưng tia số chỉ có đến ${a.max}`); break;
     case 'picture-explore': for (const w of repeated(a.spots.map(s => s.word))) say(at, `Từ "${w}" có ở hai chỗ`); break;
@@ -226,15 +250,62 @@ function checkActivity(a: Activity, at: string, say: Say) {
   }
 }
 
+const rhymeNames = (syllable: string): string[] => { const p = partsOf(syllable); return p ? namesOf(p) : []; };
+
 /** A word as it is remembered between lessons: "Con đò" -> "con đò". */
 const wordKey = (text: string) => syllables(text).join(' ');
-/** Words taught with word cards, and the syllables they are made of. */
-export const taught = (lesson: Lesson): string[] => [...new Set(lesson.stops.flatMap(s => s.activities.flatMap(a => (a.type === 'word-cards' ? a.words.flatMap(w => [wordKey(w.text), ...syllables(w.text)]) : []))))];
-/** For a person to look over: where the child learnt each syllable of the sentences and the passage. */
-export function wordTable(lesson: Lesson, learnt: ReadonlyMap<string, string>): { syllable: string; from: string }[] {
+const cardsOf = (a: Activity): readonly { text: string }[] => (a.type === 'word-cards' ? a.words : a.type === 'rhyme-cards' ? a.rhymes.flatMap(r => r.words) : []);
+/** Words taught with cards, and the syllables they are made of. */
+export const taught = (lesson: Lesson): string[] => [...new Set(lesson.stops.flatMap(s => s.activities.flatMap(a => cardsOf(a).flatMap(w => [wordKey(w.text), ...syllables(w.text)]))))];
+/** From the first lesson that teaches a rhyme, a child spells: every word is allowed whose rhyme has been taught. */
+const reached = (lesson: Lesson, rhymes: ReadonlyMap<string, string>) => rhymes.size > 0 || rhymesOf(lesson).length > 0;
+/** For a person to look over: where the child learnt each syllable of the sentences and the passage, or its rhyme once rhymes are taught. */
+export function wordTable(lesson: Lesson, learnt: ReadonlyMap<string, string>, rhymes: ReadonlyMap<string, string> = new Map()): { syllable: string; from: string }[] {
+  if (reached(lesson, rhymes)) {
+    const now = new Set(rhymesOf(lesson));
+    return [...new Set(lesson.stops.flatMap(s => s.activities.flatMap(a => readingOf(a).flatMap(([, text]) => syllables(text)))))].filter(x => partsOf(x)).map(syllable => {
+      const names = rhymeNames(syllable), name = names.find(r => now.has(r) || rhymes.has(r)) ?? names[0]!;
+      return { syllable, from: now.has(name) ? `vần ${name}, bài này` : rhymes.has(name) ? `vần ${name}, ${rhymes.get(name)}` : 'vần biết sẵn' };
+    });
+  }
   const here = new Set(taught(lesson));
   const read = lesson.stops.flatMap(s => s.activities.flatMap(a => (a.type === 'sentence-cards' ? a.sentences.map(x => x.text) : a.type === 'passage' ? a.sentences : [])));
   return [...new Set(read.flatMap(syllables))].map(syllable => ({ syllable, from: here.has(syllable) ? 'bài này' : learnt.get(syllable) ?? 'từ mới' }));
+}
+
+/** Every text of an activity that the child reads without help, with its place. Instructions and questions are read by the voice. */
+function readingOf(a: Activity): [where: string, text: string][] {
+  switch (a.type) {
+    case 'word-cards': return a.words.flatMap((w, i): [string, string][] => [[`words.${i}`, w.text], ...(w.note ? [[`words.${i}.note`, w.note] as [string, string]] : [])]);
+    case 'rhyme-cards': return a.rhymes.flatMap((r, n) => r.words.map((w, i): [string, string] => [`rhymes.${n}.words.${i}`, w.text]));
+    case 'sentence-cards': return a.sentences.map((s, i) => [`sentences.${i}`, s.text]);
+    case 'passage': return a.sentences.map((s, i) => [`sentences.${i}`, s]);
+    case 'picture-explore': return a.spots.map((s, i) => [`spots.${i}`, s.word]);
+    case 'order': return a.items.map((x, i) => [`items.${i}`, x.pieces.join(' ')]);
+    case 'drag-drop': return a.items.map((x, i) => [`items.${i}`, `${x.before} ${x.pieces.join(' ')} ${x.after}`]);
+    case 'choose': case 'listen-choose': return a.items.flatMap((x, i) => x.options.flatMap((o): [string, string][] => (o.text ? [[`items.${i}`, o.text]] : [])));
+    case 'match': return a.items.flatMap((x, i) => [x.a, x.b].flatMap((b): [string, string][] => (b.image ? [] : [[`items.${i}`, b.text]])));
+    case 'build-word': return a.items.map((x, i) => [`items.${i}`, `${x.word} ${x.rhymes.join(' ')}`]);
+    default: return [];
+  }
+}
+/** Rhymes are taught in the order of the program, and nothing a child reads may hold a rhyme that comes later. */
+function checkRhymes(lesson: Lesson, limits: NonNullable<Program['reading']>, before: ReadonlyMap<string, string>, say: Say) {
+  if (!limits.rhymes || !reached(lesson, before)) return;
+  const known = new Set([...limits.rhymes.known, ...before.keys()]), here = rhymesOf(lesson), order = limits.rhymes.order;
+  if (order.length) for (const r of here) {
+    if (known.has(r)) continue;
+    const at = order.indexOf(r), skipped = order.slice(0, Math.max(0, at)).filter(x => !known.has(x) && !here.includes(x));
+    if (at < 0) say('stops', `Vần "${r}" không có trong trình tự học vần của chương trình`); else if (skipped.length) say('stops', `Vần "${r}" học sớm quá, trước đó còn vần chưa học: ${skipped.join(', ')}`);
+  }
+  lesson.stops.forEach((stop, s) => stop.activities.forEach((a, k) => {
+    if (a.type === 'rhyme-cards') for (const r of a.rhymes) known.add(r.text);
+    for (const [where, text] of readingOf(a)) {
+      /* A lone "tr" in front of a gap is no syllable yet. */
+      const bad = [...new Set(syllables(text).filter(x => !(ONSETS as readonly string[]).includes(x) && !/^\d+$/.test(x) && !rhymeNames(x).some(r => known.has(r))))];
+      if (bad.length) say(`stops.${s}.activities.${k}.${where}`, `"${text}" có vần bé chưa học: ${bad.map(x => { const r = rhymeNames(x)[0]; return r && r !== x ? `${r} (${x})` : x; }).join(', ')}`);
+    }
+  }));
 }
 
 const passageOf = (lesson: Lesson) => lesson.stops.flatMap(s => s.activities.flatMap(a => (a.type === 'passage' ? a.sentences : [])));
@@ -244,8 +315,8 @@ function checkQuotes(lesson: Lesson, say: Say) {
   lesson.stops.forEach((stop, s) => stop.activities.forEach((a, k) => { if (a.type === 'choose') a.items.forEach((item, n) => { if (item.quote && !passage.includes(item.quote)) say(`stops.${s}.activities.${k}.items.${n}`, `Câu trích "${item.quote}" không có trong đoạn văn`); }); }));
 }
 
-/** Pre-primary and grade 1: words, then sentences, then a passage, using only words the child has met. */
-function checkReading(lesson: Lesson, limits: NonNullable<Program['reading']>, learnt: ReadonlyMap<string, string>, say: Say) {
+/** Pre-primary and grade 1: words, then sentences, then a passage, using only words the child has met. spells: the child already spells, so checkRhymes looks at the words instead. */
+function checkReading(lesson: Lesson, limits: NonNullable<Program['reading']>, learnt: ReadonlyMap<string, string>, spells: boolean, say: Say) {
   const inRange = (n: number, [min, max]: readonly [number, number]) => n >= min && n <= max;
   const known = new Set(learnt.keys()), fresh = new Set((lesson.newWords ?? []).flatMap(w => syllables(w.text))), met = new Set<string>();
   const cards = new Set<string>(); // words this lesson teaches for the first time
@@ -254,19 +325,19 @@ function checkReading(lesson: Lesson, limits: NonNullable<Program['reading']>, l
   const oneSentence = (text: string, where: string) => { if (countSentences(text) !== 1) say(where, `"${text}" có ${countSentences(text)} câu, mỗi dòng phải là đúng một câu`); };
   const read = (text: string, where: string) => {
     const missing = [...new Set(syllables(text).filter(w => { if (fresh.has(w)) met.add(w); return !known.has(w) && !fresh.has(w); }))];
-    if (missing.length) say(where, `Câu "${text}" có từ bé chưa học: ${missing.join(', ')}. Thêm vào thẻ từ hoặc newWords`);
+    if (missing.length && !spells) say(where, `Câu "${text}" có từ bé chưa học: ${missing.join(', ')}. Thêm vào thẻ từ hoặc newWords`);
   };
   lesson.stops.forEach((stop, s) => stop.activities.forEach((a, k) => {
     const at = `stops.${s}.activities.${k}`;
-    if (a.type === 'word-cards') {
+    if (a.type === 'word-cards' || a.type === 'rhyme-cards') {
       sawCards = true;
-      a.words.forEach((w, n) => {
-        oneWord(w.text, `${at}.words.${n}`);
-        if (!learnt.has(wordKey(w.text))) cards.add(wordKey(w.text));
+      cardsOf(a).forEach((w, n) => {
+        oneWord(w.text, a.type === 'word-cards' ? `${at}.words.${n}` : at);
+        if (a.type === 'word-cards' && !learnt.has(wordKey(w.text))) cards.add(wordKey(w.text));
         for (const x of [wordKey(w.text), ...syllables(w.text)]) known.add(x);
       });
     }
-    if (a.type === 'sentence-cards') { if (!sawCards) say(at, 'Đọc câu phải đứng sau Đọc từ'); sawSentences = true; a.sentences.forEach((x, n) => { oneSentence(x.text, `${at}.sentences.${n}`); read(x.text, `${at}.sentences.${n}`); }); }
+    if (a.type === 'sentence-cards') { if (!sawCards && !spells) say(at, 'Đọc câu phải đứng sau Đọc từ'); sawSentences = true; a.sentences.forEach((x, n) => { oneSentence(x.text, `${at}.sentences.${n}`); read(x.text, `${at}.sentences.${n}`); }); }
     if (a.type === 'order') a.items.forEach((x, n) => read(x.pieces.join(' '), `${at}.items.${n}`));
     if (a.type === 'drag-drop') a.items.forEach((x, n) => read(`${x.before} ${x.pieces.join(' ')} ${x.after}`.trim(), `${at}.items.${n}`));
     if (a.type === 'passage') {
@@ -277,7 +348,7 @@ function checkReading(lesson: Lesson, limits: NonNullable<Program['reading']>, l
       a.sentences.forEach((x, n) => { oneSentence(x, `${at}.sentences.${n}`); read(x, `${at}.sentences.${n}`); });
     }
   }));
-  if (!inRange(cards.size, limits.words)) say('stops', `Các thẻ từ dạy ${cards.size} từ mới, cho phép ${limits.words.join('–')} từ. Từ lặp lại hoặc đã học ở bài trước không được tính`);
+  if (!inRange(cards.size, spells ? [0, limits.words[1]] : limits.words)) say('stops', `Các thẻ từ dạy ${cards.size} từ mới, cho phép ${limits.words.join('–')} từ. Từ lặp lại hoặc đã học ở bài trước không được tính`);
   lesson.stops.forEach((stop, s) => {
     if (stop.kind !== 'comprehension') return;
     const questions = stop.activities.flatMap(a => (a.type === 'choose' ? a.items : []));

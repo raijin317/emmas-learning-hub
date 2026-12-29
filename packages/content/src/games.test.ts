@@ -9,7 +9,7 @@ import { SAMPLES } from '../../../tests/helpers/samples.ts';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the tests break games in ways the types forbid
 type Loose = any;
 const json = (path: string): Loose => JSON.parse(readFileSync(`${SAMPLES}/${path}`, 'utf8'));
-const place = (subject: string): Context => ({ subject: Subject.parse(json(`${subject}/subject.json`)), program: Program.parse(json(`${subject}/grade-1/program.json`)), pictures: new Set(Object.keys(Art.book)), covers: new Set(Art.covers), scenes: new Set(Object.keys(Art.stage)), learnt: new Map(), audio: new Set() });
+const place = (subject: string): Context => ({ subject: Subject.parse(json(`${subject}/subject.json`)), program: Program.parse(json(`${subject}/grade-1/program.json`)), pictures: new Set(Object.keys(Art.book)), covers: new Set(Art.covers), scenes: new Set(Object.keys(Art.stage)), learnt: new Map(), rhymes: new Map(), audio: new Set() });
 const PLACES = { vi: place('math'), en: place('english') }, FILES = { vi: 'math/grade-1/math-g1-market', en: 'english/grade-1/en-g1-farm' };
 type Which = keyof typeof FILES;
 /** A sample lesson with this game in the place of its first one. */

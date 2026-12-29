@@ -27,7 +27,7 @@ Tiếng Việt lớp 2 đến lớp 5 có đường đi riêng: Khởi động �
   "structure": { "opening": ["warm-up"], "cycle": { "stops": ["learn", "practice"], "min": 1, "max": 1 }, "middle": { "stops": ["read", "comprehension"], "optional": false }, "closing": ["practice", "finish"] }
 }
 ```
-Khối `reading` chỉ dành cho tiền tiểu học và lớp 1, vì nó bắt mọi tiếng trong bài đọc phải là tiếng đã học.
+Khối `reading` chỉ dành cho tiền tiểu học và lớp 1, vì nó bắt mọi tiếng trong bài đọc phải là tiếng đã học, hoặc gồm vần đã học.
 
 ## Môn mới
 Chép `subject.json` của môn gần nhất rồi đổi. `uiLanguage` là `vi` hoặc `en`; `speechLanguage` dạng `vi-VN`; `color` chọn trong `sky`, `berry`, `grass`, `sun`, `orange`, `grape`; `icon` và `decor` là tên hình. Mã kỹ năng không được trùng với môn khác. Không ghi `structure` thì bài có hai trò chơi như Toán.
@@ -35,7 +35,14 @@ Chép `subject.json` của môn gần nhất rồi đổi. `uiLanguage` là `vi`
 Thêm kỹ năng cho môn đang có: thêm một dòng vào `skills`, không đổi mã đang dùng. Ví dụ Toán lớp 2 cần `math-add-100`.
 
 ## Tiếng Việt
-**Tiền tiểu học và lớp 1** (người dùng đã duyệt, ngắn hơn chương trình của Bộ): đọc trơn từ → câu → đoạn → hiểu. Không dạy đánh vần. Giới hạn do lệnh `lesson:kit` in ra.
+**Tiền tiểu học: học vần** (người dùng yêu cầu ngày 29/12/2026): học vần → từ có vần đó → cặp từ → câu → đoạn ngắn nếu đủ từ. Website không đọc đánh vần, bé tự đánh vần; máy chỉ đọc vần và cả từ.
+- Trình tự các vần do người dùng đưa, ghi vào `reading.rhymes.order` trong `vietnamese/pre-primary/program.json`, đúng thứ tự, không dấu thanh. `reading.rhymes.known` là vần bé biết sẵn. Chưa có trình tự thì hỏi người dùng, không tự đặt.
+- Từ bài học vần đầu tiên trở đi, mọi chữ bé phải tự đọc (từ, cặp từ, câu, lựa chọn, mảnh ghép, tên trong tranh khởi động) chỉ gồm vần đã học hoặc biết sẵn. Lệnh kiểm tra báo từng tiếng vi phạm. Lời hướng dẫn, câu hỏi, gợi ý và lời khen thì máy đọc, nên không bị ràng buộc.
+- Mỗi bài 1–3 vần, và dùng lại vần của các bài trước trong cặp từ và câu. Vần dễ lẫn (ao/âu, an/ang) nên đi cùng nhau trong câu hỏi.
+- Bài ôn không cần thẻ vần, chỉ cần từ và câu gồm vần đã học.
+- Bài để xem cách trình bày: `vi-pre-ao`.
+
+**Lớp 1** (người dùng đã duyệt, ngắn hơn chương trình của Bộ): đọc trơn từ → câu → đoạn → hiểu, không có phần học vần. Giới hạn của cả hai chương trình do lệnh `lesson:kit` in ra.
 
 **Lớp 2 đến lớp 5**, độ dài văn bản, đơn vị là chữ, đều là "khoảng":
 

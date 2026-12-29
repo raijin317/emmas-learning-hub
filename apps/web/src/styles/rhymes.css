@@ -1,0 +1,20 @@
+/* Learning rhymes (vần): the rhyme stands out in every word, and words are put together from their parts. */
+.rhyme { padding: 0 .06em; border-radius: .22em; background: #FFE3EC; color: #AD1F4E; } .syl.hot .rhyme, .face.say .rhyme { background: none; }
+.big-rhyme { min-height: 330px; } .rhyme-cards { grid-template-columns: minmax(0, 1fr); } .rhyme-cards .face { min-width: 0; } .big-rhyme strong { font-size: min(clamp(96px, 20vw, 168px), calc((min(450px, 100vw - 130px) - 40px) / (var(--len) * .68))); line-height: 1.15; } .big-rhyme .rhyme { display: inline-block; padding: 0 .16em .04em; line-height: 1.1; }
+.rhyme-cards .note { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 19px; } .thumb.of-rhyme { place-items: center; align-content: center; font-size: 27px; } .thumb .rhyme { background: none; }
+
+.build { display: grid; justify-items: center; gap: 16px; width: 100%; } .hear-word { position: relative; cursor: pointer; } .hear-word .listen { position: absolute; right: 12px; bottom: 12px; }
+.parts { display: flex; justify-content: center; gap: 10px; padding: 12px 18px; border-radius: 34px; background: #fff; box-shadow: var(--lift); }
+.part { display: grid; place-items: center; align-content: center; min-width: 112px; height: 100px; padding: 0 14px; border: 5px dashed #A9C9A3; border-radius: 26px; background: #F3FAEE; font-weight: 700; font-size: 58px; line-height: 1; } .part.now { border-color: #D9577F; background: #FFF4F7; } .part.full { border-style: solid; border-color: #92DB8B; background: #E8F8E2; animation: pop .3s; } .part.of-rhyme { min-width: 142px; } .part.of-rhyme.full { color: #AD1F4E; }
+.sign { width: 46px; height: 46px; } .part small, .word-tile small { font-size: 16px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.build .word-tile { font-size: 46px; min-width: 104px; } .build .word-tile.of-tone { display: grid; place-items: center; align-content: center; height: 88px; } .build .word-tile.of-tone .sign { width: 40px; height: 40px; }
+.built { padding: 2px 34px 8px; border-radius: 34px; background: #fff; box-shadow: var(--lift); font-weight: 700; font-size: min(clamp(72px, 12vw, 104px), calc((100vw - 110px) / (var(--len) * .66))); line-height: 1.25; }
+@media (max-width: 600px) {
+  .big-rhyme { min-height: 262px; } .rhyme-cards .note { font-size: 16px; } .thumb.of-rhyme { font-size: 22px; }
+  .build { gap: 12px; } .parts { gap: 6px; padding: 9px 10px; border-radius: 26px; } .part { min-width: 84px; height: 78px; padding: 0 8px; border-width: 4px; border-radius: 20px; font-size: 44px; } .part.of-rhyme { min-width: 104px; } .sign { width: 34px; height: 34px; } .part small, .word-tile small { font-size: 14px; } .build .word-tile { min-width: 76px; font-size: 36px; } .build .word-tile.of-tone { height: 74px; } .build .word-tile.of-tone .sign { width: 32px; height: 32px; }
+}
+@media (min-width: 601px) and (max-height: 820px) { .big-rhyme { min-height: 238px; } .big-rhyme strong { font-size: min(120px, calc(400px / (var(--len) * .68))); } .build { gap: 11px; } .part { height: 82px; font-size: 48px; } .build .word-tile.of-tone { height: 80px; } .built { font-size: min(76px, calc(320px / (var(--len) * .66))); } }
+/* a phone on its side */
+@media (min-width: 640px) and (max-height: 500px) {
+  .build { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 8px 14px; } .build > * { grid-column: 2; } .hear-word { grid-column: 1; grid-row: 1 / span 3; align-self: stretch; } .hear-word .pics { height: 110px !important; } .parts { padding: 8px 10px; gap: 6px; } .part { min-width: 72px; height: 64px; font-size: 38px; } .part.of-rhyme { min-width: 108px; } .sign { width: 30px; height: 30px; } .big-rhyme { min-height: 0; } .big-rhyme strong { font-size: 84px; } .build .word-tile { min-width: 66px; font-size: 32px; } .build .word-tile.of-tone { height: 66px; } .build .tray { gap: 10px; min-height: 66px; }
+}

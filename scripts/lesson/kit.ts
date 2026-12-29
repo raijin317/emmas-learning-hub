@@ -1,5 +1,5 @@
 /* Everything a person or Claude needs to know before writing a lesson for one program. Used by the create-lesson skill. */
-import { DEFAULT_STRUCTURE, exercisesOf, GAMES, PRACTICES, roads, structureOf, taught, type StopKind } from '#content';
+import { DEFAULT_STRUCTURE, exercisesOf, GAMES, PRACTICES, RHYME_PRACTICES, rhymesOf, roads, structureOf, taught, type StopKind } from '#content';
 import { Art } from '#art';
 import type { Library } from '../library/load.ts';
 
@@ -25,7 +25,7 @@ export function kit(library: Library, subjectId: string, programId: string, coun
   if (program) {
     const r = program.reading;
     add(`CHƯƠNG TRÌNH ${program.names.vi} (${program.id})`, `${program.ages.join('–')} tuổi, mỗi bài tối đa ${program.maxMinutes} phút`,
-      ...(r ? [`${r.words.join('–')} từ mới trên thẻ từ, mỗi từ tối đa ${r.wordSyllables} tiếng`, `đoạn văn ${r.syllables.join('–')} tiếng${r.sentences ? `, ${r.sentences.join('–')} câu` : ''}, tối đa ${r.maxNewWords} từ lạ có giải thích`, `phần Hiểu bài ${r.questions.join('–')} câu${r.pictureAnswers ? ', lựa chọn nào cũng phải có hình' : ''}`] : []));
+      ...(r ? [`${r.words.join('–')} từ mới trên thẻ từ, mỗi từ tối đa ${r.wordSyllables} tiếng${r.rhymes ? '. Bài học vần: 1–3 vần, mỗi vần 2–6 từ, không cần thẻ từ' : ''}`, `đoạn văn ${r.syllables.join('–')} tiếng${r.sentences ? `, ${r.sentences.join('–')} câu` : ''}, tối đa ${r.maxNewWords} từ lạ có giải thích`, `phần Hiểu bài ${r.questions.join('–')} câu${r.pictureAnswers ? ', lựa chọn nào cũng phải có hình' : ''}`] : []));
     add('ĐƯỜNG ĐI, chọn một', ...roads(structureOf(subject, program)).map(kinds => kinds.join(' → ')));
   } else add(`CHƯƠNG TRÌNH ${programId}: CHƯA CÓ`, `Tạo library/${subjectId}/${programId}/program.json trước, theo mẫu trong references/programs.md của skill create-lesson.`, `Chương trình đang có của môn này: ${programs.map(p => p.id).join(', ') || 'chưa có'}`);
 
@@ -33,10 +33,13 @@ export function kit(library: Library, subjectId: string, programId: string, coun
   add('BÀI ĐÃ CÓ trong chương trình này', ...(mine.length ? mine.map(l => `${l.lesson.order}. ${l.id}: ${l.lesson.title} (${l.lesson.skillTags.join(', ')})${l.issues.length ? ' [chưa đạt]' : ''}`) : ['chưa có bài nào']));
   add('SỐ THỨ TỰ còn trống', freeOrders(mine.map(l => l.lesson.order), count + 2).join(', '));
   if (program?.reading) add('TỪ BÉ ĐÃ HỌC, theo thứ tự bài', ...(mine.length ? mine.map(l => `sau bài ${l.lesson.order}: ${taught(l.lesson).join(', ')}`) : ['chưa có từ nào']));
+  const rhymes = program?.reading?.rhymes, learnt = [...new Set(mine.flatMap(l => (l.issues.length ? [] : rhymesOf(l.lesson))))];
+  if (rhymes) add('HỌC VẦN', `biết sẵn: ${rhymes.known.join(', ')}`, `đã học: ${mine.filter(l => !l.issues.length && rhymesOf(l.lesson).length).map(l => `${rhymesOf(l.lesson).join(', ')} (bài ${l.lesson.order})`).join('; ') || 'chưa có vần nào'}`,
+    rhymes.order.length ? `học tiếp theo trình tự: ${rhymes.order.filter(r => !learnt.includes(r)).slice(0, 3 * (count + 1)).join(', ') || 'đã hết trình tự'}` : 'trình tự: chưa có. Người dùng sẽ đưa danh sách; ghi vào reading.rhymes.order trong program.json');
   add('MÃ BÀI đã dùng ở mọi môn', library.lessons.map(l => l.id).join(', '));
   add('BỘ BÀI đã có', ...library.sets.map(s => `${s.id}: ${s.name} (${s.createdAt})`));
   const road = roads(program ? structureOf(subject, program) : subject.structure ?? DEFAULT_STRUCTURE)[0]!, before = mine.map(l => exercisesOf(l.lesson)), take = practicesFor(road);
-  const practices = draw(PRACTICES, take, count, before, random), games = road.includes('game') ? draw(subject.games ?? GAMES, 2, count, before, random) : null;
+  const practices = draw(rhymes ? RHYME_PRACTICES : PRACTICES, take, count, before, random), games = road.includes('game') ? draw(subject.games ?? GAMES, 2, count, before, random) : null;
   add('DẠNG BÀI đã bốc thăm, mỗi bài 4–5 loại, ưu tiên loại lâu chưa dùng', ...practices.map((p, i) => `bài ${i + 1}: luyện tập ${p.slice(0, take).join(', ')}${games ? `; game ${games[i]!.slice(0, 2).join(' và ')}` : ''} (dự phòng: ${[...p.slice(take, take + 1), ...games ? [games[i]![2]!] : []].join(', ')})`));
 
   const covers = new Set(library.lessons.map(l => l.lesson?.cover));

@@ -22,6 +22,7 @@ paths:
 
 ## 3. Giọng văn
 - Bài Toán và Tiếng Việt gọi bé là "con". Câu ngắn, một ý. Lời hướng dẫn tối đa hai câu.
+- Bài học vần: từ, cặp từ, câu chỉ dùng vần đã học. Không viết lời đánh vần ("trờ - âu - trâu") ở bất kỳ đâu, vì máy sẽ đọc lên.
 - Bài Tiếng Anh: mọi chữ bé thấy và nghe đều là tiếng Anh, câu dưới 10 từ. Riêng `description` và `objective` viết tiếng Việt vì phụ huynh đọc.
 - Khen việc bé làm ("Con đếm đủ rồi!"), không khen thông minh, không so sánh với bạn khác.
 - Gợi ý không chê, không dùng "sai rồi", "không đúng". Gợi ý đầu chỉ cách nghĩ, gợi ý sau cụ thể hơn, chưa đọc luôn đáp án. Lượt chơi có yêu cầu khác các lượt kia thì có `hints` riêng.
@@ -40,7 +41,7 @@ paths:
 - Câu nghe (`listen-choose`) không để lộ đáp án trong `instruction`, `label` hay gợi ý đầu.
 
 ## 6. Câu hỏi
-- Mỗi kỹ năng chính có ít nhất 4 câu trong phần Luyện tập và Hiểu bài. Toán và Tiếng Anh: kỹ năng có trong phần Luyện tập đều là chính. Tiếng Việt: `vi-word` và kỹ năng đọc hiểu là chính, `vi-sentence` có thể ít hơn. Báo cáo cần 8 câu từ hai bài mới kết luận được.
+- Mỗi kỹ năng chính có ít nhất 4 câu trong phần Luyện tập và Hiểu bài. Toán và Tiếng Anh: kỹ năng có trong phần Luyện tập đều là chính. Tiếng Việt: `vi-word` và kỹ năng đọc hiểu là chính, `vi-sentence` có thể ít hơn. Bài học vần: `vi-rhyme` là chính, các kỹ năng khác có thể ít hơn. Báo cáo cần 8 câu từ hai bài mới kết luận được.
 - Vị trí đáp án đúng thay đổi giữa các câu. Đáp án nhiễu là lỗi bé hay mắc, không phải đáp án vô lý.
 - Độ khó tăng dần trong bài. Game chỉ dùng kiến thức đã học trong chính bài đó.
 - Câu hỏi mở (`open-question`) không chấm và không vào báo cáo.

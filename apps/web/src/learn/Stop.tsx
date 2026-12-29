@@ -11,6 +11,7 @@ import { MergeGroups, NumberLine, PictureExplore, TapCount } from './activities/
 import { PlayContext, type Of, type Play, type Won } from './activities/play.ts';
 import { Choose, DragDrop, OpenQuestion, Order, Pairs } from './activities/practice.tsx';
 import { Passage, SentenceCards, WordCards } from './activities/reading.tsx';
+import { BuildWord, RhymeCards } from './activities/rhymes.tsx';
 import { Heading, ListenButton, MuteButton, picture } from './parts.tsx';
 import { stepsOf, type Step } from './steps.ts';
 import { say, sayAll, stop as hush, type Spoken } from './voice.ts';
@@ -37,6 +38,8 @@ function Show({ activity: a, item }: { activity: Activity; item: number }) {
     case 'number-line': return <NumberLine a={a} />;
     case 'picture-explore': return <PictureExplore a={a} />;
     case 'word-cards': return <WordCards a={a} />;
+    case 'rhyme-cards': return <RhymeCards a={a} item={item} />;
+    case 'build-word': return <BuildWord a={a} q={a.items[item]!} />;
     case 'sentence-cards': return <SentenceCards a={a} />;
     case 'passage': return <Passage a={a} />;
     case 'choose': case 'listen-choose': return <Choose a={a} q={a.items[item]!} />;

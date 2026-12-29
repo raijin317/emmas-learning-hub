@@ -10,6 +10,7 @@
     "#content": "./packages/content/src/index.ts",
     "#content/text": "./packages/content/src/text.ts",
     "#content/edits": "./packages/content/src/edits.ts",
+    "#content/rhymes": "./packages/content/src/rhymes.ts",
     "#art": "./apps/web/src/art/index.js"
   },
   "scripts": {

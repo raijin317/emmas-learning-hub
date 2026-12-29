@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-ao",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "first-rhymes",
+  "order": 4,
+  "status": "draft",
+  "title": "Vần ao, vần âu",
+  "description": "Học vần ao và vần âu, ghép 3 tiếng, đọc 2 cặp từ và 3 câu.",
+  "cover": "vi-pre-animals",
+  "ages": [5, 6],
+  "objective": "Nhận ra vần ao, vần âu; tự đánh vần và ghép được tiếng có hai vần đó; đọc được câu ngắn chỉ gồm vần đã học.",
+  "curriculumRef": {"source": "Tiền tiểu học, tự soạn", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Ở nông trại",
+      "icon": "lens",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Con chạm vào các chỗ sáng để xem ở đây có gì nhé."},
+          "scene": "farm",
+          "praise": "Con đã tìm đủ: bò và gà.",
+          "spots": [{"word": "bò", "x": 15, "y": 57}, {"word": "gà", "x": 28, "y": 83}]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ao và vần âu!",
+          "rhymes": [
+            {"text": "ao", "words": [{"text": "áo", "image": "shirt"}, {"text": "táo", "image": "apple"}, {"text": "sao", "image": "star"}]},
+            {"text": "âu", "words": [{"text": "trâu", "image": "buffalo"}, {"text": "dâu", "image": "strawberry"}, {"text": "gấu", "image": "teddy"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép tiếng",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy vần nào?", "speech": "âu"},
+              "options": [{"id": "a", "text": "ao"}, {"id": "b", "text": "âu"}],
+              "answer": "b",
+              "hints": ["Con nghe lại nhé. Vần này có trong từ dâu."],
+              "praise": "Đúng rồi, vần âu!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "sao"},
+              "options": [{"id": "a", "text": "sâu"}, {"id": "b", "text": "sao"}, {"id": "c", "text": "táo"}],
+              "answer": "b",
+              "reveal": "star",
+              "hints": ["Con nghe lại nhé. Vật này sáng trên trời vào ban đêm.", "Con tìm chữ bắt đầu bằng s và có vần ao nhé."],
+              "praise": "Đúng rồi, ngôi sao!"
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "trâu",
+              "image": "buffalo",
+              "onsets": ["tr", "d"],
+              "rhymes": ["âu", "ao"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: trâu."],
+              "praise": "Con ghép được tiếng trâu rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "táo",
+              "image": "apple",
+              "onsets": ["s", "t"],
+              "rhymes": ["ao", "âu"],
+              "tones": ["huyền", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: táo."],
+              "praise": "Con ghép được tiếng táo rồi!"
+            },
+            {
+              "id": "build-3",
+              "skill": "vi-rhyme",
+              "word": "gấu",
+              "image": "teddy",
+              "onsets": ["g", "d"],
+              "rhymes": ["ao", "âu"],
+              "tones": ["sắc", "ngang", "hỏi"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: gấu."],
+              "praise": "Con ghép được tiếng gấu rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "áo đỏ", "images": ["shirt"]},
+            {"text": "trâu to", "images": ["buffalo"]},
+            {"text": "Gấu có áo.", "images": ["teddy", "shirt"]},
+            {"text": "Bé có táo và dâu.", "images": ["kid", "apple", "strawberry"]},
+            {"text": "Bò và trâu ở ao.", "images": ["cow", "buffalo"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Đọc và xếp",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con đọc lại từ rồi nhìn từng hình nhé."],
+          "praise": "Con đã nối đúng cả 3 cặp!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "sao nhỏ"}, "b": {"text": "hình ngôi sao", "image": "star"}, "praise": "Đúng rồi, sao nhỏ!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "dâu to"}, "b": {"text": "hình quả dâu", "image": "strawberry"}, "praise": "Đúng rồi, dâu to!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "áo cũ"}, "b": {"text": "hình cái áo", "image": "shirt"}, "praise": "Đúng rồi, áo cũ!"}
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần âu?"},
+              "options": [{"id": "a", "text": "cáo"}, {"id": "b", "text": "cô"}, {"id": "c", "text": "câu"}],
+              "answer": "c",
+              "hints": ["Con nhìn phần sau của từng từ, sau chữ c nhé."],
+              "praise": "Đúng rồi, câu có vần âu!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con xếp các từ thành câu \"Gấu có áo đỏ\" nhé."},
+              "pieces": ["Gấu", "có", "áo", "đỏ"],
+              "images": ["teddy", "shirt"],
+              "hints": ["Gần được rồi. Con đọc lại câu và xếp tiếp nhé: Gấu có áo đỏ."],
+              "praise": "Gấu có áo đỏ. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Học được hai vần mới",
+          "badge": "Bạn của vần",
+          "cast": ["buffalo", "teddy", "star"]
+        }
+      ]
+    }
+  ]
+}

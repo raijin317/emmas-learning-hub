@@ -23,9 +23,9 @@ export const LONGEST = 300;
 /** The most letters that can be read on a plank of the bridge, on a small phone. */
 export const PLANK = 16;
 
-/** Games whose questions, pictures and answers belong together: only the instruction, the hints and the praise can be changed. */
-type Whole = Extract<Activity, { template: Exclude<GameName, 'load-the-boat' | 'lantern-pairs' | 'bridge-builder'> }>;
-const isWhole = (a: Activity): a is Whole => a.type === 'game' && a.template !== 'load-the-boat' && a.template !== 'lantern-pairs' && a.template !== 'bridge-builder';
+/** Games and exercises whose questions, pictures and answers belong together: only the instruction, the hints and the praise can be changed. */
+type Whole = Extract<Activity, { template: Exclude<GameName, 'load-the-boat' | 'lantern-pairs' | 'bridge-builder'> } | { type: 'build-word' }>;
+const isWhole = (a: Activity): a is Whole => a.type === 'build-word' || a.type === 'game' && a.template !== 'load-the-boat' && a.template !== 'lantern-pairs' && a.template !== 'bridge-builder';
 
 type At = (string | number)[];
 type Text = { text: string; speech?: string | null; audio?: string | null };
@@ -63,7 +63,7 @@ export function fieldsOf(lesson: Lesson): Field[] {
 
   function items(a: Extract<Activity, { items: unknown }>, activity: string, start: At) {
     if (isWhole(a)) {
-      a.items.forEach((q, n) => { const g = `${activity}/${q.id}`, at: At = [...start, 'items', n]; if ('hints' in q) lines(g, 'hints', [...at, 'hints'], 'Gợi ý khi sai', q.hints); if ('hint' in q && q.hint) add(g, 'hint', [...at, 'hint'], 'Gợi ý khi sai', q.hint, { kind: 'long', optional: true }); });
+      a.items.forEach((q, n) => { const g = `${activity}/${q.id}`, at: At = [...start, 'items', n]; if ('hints' in q) lines(g, 'hints', [...at, 'hints'], 'Gợi ý khi sai', q.hints); if ('hint' in q && q.hint) add(g, 'hint', [...at, 'hint'], 'Gợi ý khi sai', q.hint, { kind: 'long', optional: true }); if ('praise' in q) praise(g, at, q.praise); });
       return;
     }
     a.items.forEach((q, n) => {

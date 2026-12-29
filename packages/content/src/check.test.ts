@@ -7,7 +7,7 @@ import { SAMPLES } from '../../../tests/helpers/samples.ts';
 import { countSentences, looksVietnamese, texts } from './text.ts';
 
 const json = (path: string): unknown => JSON.parse(readFileSync(`${SAMPLES}/${path}`, 'utf8'));
-const drawn = { pictures: new Set(Object.keys(Art.book)), covers: new Set(Art.covers), scenes: new Set(Object.keys(Art.stage)), learnt: new Map<string, string>(), audio: new Set<string>() };
+const drawn = { pictures: new Set(Object.keys(Art.book)), covers: new Set(Art.covers), scenes: new Set(Object.keys(Art.stage)), learnt: new Map<string, string>(), rhymes: new Map<string, string>(), audio: new Set<string>() };
 const place = (subject: string, program: string): Context => ({ ...drawn, subject: Subject.parse(json(`${subject}/subject.json`)), program: Program.parse(json(`${subject}/${program}/program.json`)) });
 const PLACES = { math: place('math', 'grade-1'), viet: place('vietnamese', 'pre-primary'), eng: place('english', 'grade-1') };
 const FILES = { math: 'math/grade-1/math-g1-market', viet: 'vietnamese/pre-primary/vi-pre-ferry', eng: 'english/grade-1/en-g1-farm' };

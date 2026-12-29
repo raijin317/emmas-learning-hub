@@ -28,7 +28,7 @@ Ký hiệu: `[cần duyệt]` là chỗ bạn cần quyết định, `[cần ki�
 
 | Bạn yêu cầu | Đã sửa | Mục |
 |---|---|---|
-| Tiếng Việt tiền tiểu học và lớp 1: đọc trơn từ → câu → đoạn văn → hiểu nội dung | Bỏ toàn bộ phần đánh vần; bài học, kỹ năng và lệnh kiểm tra đi theo trình tự mới | 5, 11, 12 |
+| Tiếng Việt tiền tiểu học và lớp 1: đọc trơn từ → câu → đoạn văn → hiểu nội dung | Bỏ toàn bộ phần đánh vần; bài học, kỹ năng và lệnh kiểm tra đi theo trình tự mới. Tiền tiểu học đổi sang học vần ở Phase 6 | 5, 11, 12 |
 | Font Century Gothic | Century Gothic thiếu chữ tiếng Việt, đề xuất font thay thế gần giống | 2 |
 | Mật khẩu đơn giản, vừa gói Cloudflare miễn phí | Đổi cách lưu mật khẩu, bỏ rủi ro phải trả phí | 2, 3 |
 | Soạn bài từ file hoặc từ mô tả | Thêm quy trình cho cả hai dạng | 6 |
@@ -294,7 +294,7 @@ So với cấu trúc 5 phần ban đầu: "Khám phá" và "Luyện tập" đư�
 - `kind` là loại điểm dừng: `warm-up`, `learn`, `practice`, `read`, `comprehension`, `game`, `finish`.
 - Mọi chỗ có chữ đều dùng khối `{ text, speech, audio, image }`: `text` để nhìn, `speech` để máy đọc (viết "năm cộng hai" thay cho "5 + 2"), `audio` là file thu âm thay thế khi máy đọc sai.
 - Dạng luyện tập dùng chung: `choose`, `drag-drop`, `match`, `listen-choose`, `order`.
-- Dạng để học: `tap-count`, `merge-groups`, `number-line` (Toán); `picture-explore`, `word-cards`, `sentence-cards` (mọi môn); `passage`, `open-question` (Tiếng Việt). Game dùng `type: "game"` kèm `template`.
+- Dạng để học: `tap-count`, `merge-groups`, `number-line` (Toán); `picture-explore`, `word-cards`, `sentence-cards` (mọi môn); `passage`, `open-question` (Tiếng Việt); `rhyme-cards` và dạng luyện tập `build-word` (Tiếng Việt có học vần). Game dùng `type: "game"` kèm `template`.
 - `lesson-id` và `item.id` không đổi sau khi đã publish.
 - Trường không bắt buộc: `decor` của môn (hình dọc con đường); `owners` của `merge-groups` (ai đứng cạnh rổ); `rower` của game thuyền (ai chèo); `praise` và `hint` của từng cặp nối; `prompt` riêng cho từng câu `drag-drop` và `order`; `hints` riêng cho từng lượt `bridge-builder`.
 - Lượt chơi có yêu cầu khác các lượt còn lại (ví dụ xếp từ lớn đến bé) thì phải có `hints` riêng. Lệnh kiểm tra không tự phát hiện được gợi ý sai ý, nên người soạn bài phải đọc lại.
@@ -476,7 +476,19 @@ Ba quyết định thiết kế từ các giới hạn trên:
 
 ## 11. Tiếng Việt tiền tiểu học và lớp 1
 
-Trình tự: **đọc trơn từ → đọc câu → đọc đoạn văn → hiểu nội dung.** Website không dạy đánh vần.
+**Tiền tiểu học học vần, từ Phase 6:** học vần → từ có vần đó → cặp từ → câu, rồi đoạn ngắn khi đủ từ.
+
+| Bước | Bé làm gì |
+|---|---|
+| Thẻ vần | Nghe vần. Từng từ hiện ra với vần tô nổi và **im lặng**; bé tự đánh vần, rồi chạm để nghe cả từ mà so |
+| Ghép tiếng | Nghe một từ, chọn âm đầu, vần, dấu thanh. Máy đọc vần bé chạm và đọc cả từ khi ghép xong |
+| Cặp từ, câu | Vần của bài vẫn tô nổi. Chỉ dùng vần đã học ở bài này và các bài trước |
+
+- **Website không đọc đánh vần.** Máy chỉ đọc vần và cả từ; âm đầu và dấu thanh thì im lặng.
+- **Trình tự vần** nằm trong `program.json` (`reading.rhymes.order`), do bạn đưa. Lệnh kiểm tra không cho dạy vượt vần, và báo từng tiếng có vần chưa học.
+- Mỗi tiếng được tách thành âm đầu, vần, dấu thanh bằng luật chính tả (`packages/content/src/rhymes.ts`), kể cả "gì", "giếng", "quyển", "quýt".
+
+**Lớp 1, và hai bài minh họa đầu của tiền tiểu học:** đọc trơn từ → đọc câu → đọc đoạn văn → hiểu nội dung.
 
 | Bước | Bé làm gì | Luyện tập ngay sau đó | Trợ giúp |
 |---|---|---|---|
@@ -570,7 +582,7 @@ Ngưỡng 80%, 60% và tối thiểu 8 câu đã được bạn duyệt ngày 20
 | 3. Học sinh | ✓ 3.1 Con đường bài học, điểm dừng, lưu tiến độ · ✓ 3.2 Năm dạng luyện tập và các dạng học Toán · ✓ 3.3 Giọng đọc · ✓ 3.4 Đọc từ, đọc câu · ✓ 3.5 Đọc đoạn văn, đọc hiểu · ✓ 3.6 Ba khuôn game | Lớn |
 | 4. Phụ huynh | ✓ 4.1 Quản lý học sinh · ✓ 4.2 Thư viện, thêm bài · ✓ 4.3 Sửa bài, khôi phục · ✓ 4.4 Giọng đọc · ✓ 4.5 Báo cáo | Lớn |
 | 5. Nội dung | ✓ 5.1 Rule nội dung, skill create-lesson, thử cả hai dạng đầu vào · ✓ 5.2 Sáu bài mẫu · ✓ 5.3 Test toàn luồng · Deploy chính thức (chờ người dùng đồng ý, làm cùng lát 2.5) | Vừa đến lớn |
-| 6. Phong phú và học vần | ✓ 6.1 Khuôn dữ liệu và luật kiểm tra của 7 game, bốc thăm dạng bài · ✓ 6.2 Game quầy hàng, xếp vào giỏ, cân thăng bằng · ✓ 6.3 Game tìm đường, ai lạc đàn, mảnh còn thiếu, nghe và chạm · ✓ 6.4 Bài minh họa 7 game · 6.5 Học vần cho tiền tiểu học · 6.6 Xóa bài trên website · 6.7 Kiểm tra cuối | Lớn |
+| 6. Phong phú và học vần | ✓ 6.1 Khuôn dữ liệu và luật kiểm tra của 7 game, bốc thăm dạng bài · ✓ 6.2 Game quầy hàng, xếp vào giỏ, cân thăng bằng · ✓ 6.3 Game tìm đường, ai lạc đàn, mảnh còn thiếu, nghe và chạm · ✓ 6.4 Bài minh họa 7 game · ✓ 6.5 Học vần cho tiền tiểu học · 6.6 Xóa bài trên website · 6.7 Kiểm tra cuối | Lớn |
 
 ### Phase 6: yêu cầu của bạn (2026-12-29)
 1. **Học vần cho tiền tiểu học.** Dạy vần, rồi luyện với các từ có vần đó. Từ, cặp từ và câu chỉ dùng vần đã học. Website **không đọc đánh vần**: bé tự đánh vần, máy chỉ đọc vần và cả từ. Vần đang học được **tô nổi trong từ**. Bạn đưa trình tự các vần, Raijin soạn bộ bài theo đó.
@@ -582,6 +594,7 @@ Raijin tự chọn (bạn đổi lúc nào cũng được):
 - **"Loại bài tập"** gồm dạng luyện tập và game, ví dụ 3 dạng luyện tập và 2 game. Lệnh `lesson:kit` bốc thăm, ưu tiên dạng ít dùng ở các bài gần nhất. Bài ít hơn 4 loại vẫn được nhận, lệnh kiểm tra chỉ nhắc.
 - **Vần một chữ** (a, e, ê, i, y, o, ô, ơ, u, ư), âm đầu và dấu thanh coi như bé đã biết, cho tới khi trình tự của bạn nói khác.
 - **Tô nổi vần** ở các màn học; ở câu hỏi thì không, để khỏi lộ đáp án.
+- **Vần kết thúc bằng p, t, c, ch** máy đọc với dấu sắc, như giáo viên vẫn đọc: "at" là "át".
 - **Luật vần** áp dụng từ bài học vần đầu tiên trở đi, nên hai bài minh họa cũ vẫn dùng được cho tới khi bạn xóa.
 - **Xóa bài** là xóa khỏi thư viện của gia đình bạn, không ảnh hưởng gia đình khác. Bài được gỡ khỏi các bé, kết quả đã học vẫn giữ, và khôi phục được. Cần thêm một bảng mới trong database, không đổi bảng đang có.
 

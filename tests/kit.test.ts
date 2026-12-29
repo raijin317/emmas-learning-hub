@@ -4,6 +4,7 @@ import { expect, test } from 'vitest';
 import { exercisesOf, GAMES, PRACTICES } from '#content';
 import { loadLibrary } from '../scripts/library/load.ts';
 import { draw, freeOrders, kit } from '../scripts/lesson/kit.ts';
+import { rhymeLesson } from './helpers/rhymes.ts';
 import { SAMPLES } from './helpers/samples.ts';
 
 const library = loadLibrary(SAMPLES);
@@ -27,7 +28,16 @@ test('free numbers fill the holes first', () => { expect(freeOrders([2, 3, 5], 3
 test('a reading program tells its limits and the words the child knows', () => {
   const text = kit(library, 'vietnamese', 'pre-primary');
   for (const part of ['5–7 từ mới', '10–30 tiếng, 1–3 câu', 'lựa chọn nào cũng phải có hình', '2. vi-pre-ferry: Đi đò trên hồ', 'sau bài 2: bà, bé, đò', '1, 3, 4', 'warm-up → learn → practice → read → comprehension → finish', 'by-the-lake']) expect(text).toContain(part);
-  expect(text).toMatch(/bài 1: luyện tập (choose|listen-choose|drag-drop|match|order)(, [a-z-]+){3} \(dự phòng: [a-z-]+\)/); expect(text).not.toContain('game'); // this subject has none
+  expect(text).toMatch(/bài 1: luyện tập (choose|listen-choose|drag-drop|match|order|build-word)(, [a-z-]+){3} \(dự phòng: [a-z-]+\)/); expect(text).not.toContain('game'); // this subject has none
+});
+test('a program with rhymes tells which are known, which come next, and lets lessons build words', () => {
+  const library = loadLibrary(SAMPLES), program = library.programs.find(p => p.program.id === 'pre-primary' && p.subject === 'vietnamese')!.program, base = library.lessons.find(l => l.id === 'vi-pre-ferry')!;
+  expect(kit(library, 'vietnamese', 'pre-primary')).toMatch(/đã học: chưa có vần nào\n {2}trình tự: chưa có/);
+  program.reading!.rhymes!.order = ['ao', 'âu', 'ai', 'ay', 'oi', 'ôi', 'an', 'ăn'];
+  library.lessons.push({ ...base, id: 'vi-pre-rhyme', lesson: { ...rhymeLesson(base.lesson!), order: 3 } });
+  const text = kit(library, 'vietnamese', 'pre-primary', 5); expect(text).toMatch(/đã học: ao, âu \(bài 3\)\n {2}học tiếp theo trình tự: ai, ay, oi, ôi, an, ăn\n/); expect(text).toContain('build-word');
+  library.lessons.at(-1)!.issues = [{ where: 'x', message: 'x' }]; expect(kit(library, 'vietnamese', 'pre-primary')).toContain('đã học: chưa có vần nào'); // a draft teaches nothing
+  expect(kit(library, 'vietnamese', 'grade-1', 5)).not.toMatch(/HỌC VẦN|build-word/);
 });
 test('a program with games gets as many draws as lessons, 5 kinds each; a cover in use is not offered as free', () => {
   const text = kit(library, 'math', 'grade-1', 2, () => 0), rows = [...text.matchAll(/bài \d: luyện tập ([^;\n]+); game (\S+) và (\S+) \(dự phòng: ([^)]+)\)/g)], used = new Set(library.lessons.filter(l => l.lesson!.subject === 'math').flatMap(l => exercisesOf(l.lesson!)));

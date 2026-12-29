@@ -19,14 +19,14 @@ Chỉ dùng tên trong bảng này. Cần hình chưa có: chọn từ hoặc t�
 | `frog`, `turtle`, `rabbit`, `elephant` | ếch, rùa, thỏ, voi |
 | `dragonfly`, `butterfly` | chuồn chuồn, bướm |
 | `orange`, `orangeface` | quả cam; quả cam có mặt cười |
-| `strawberry`, `pomelo`, `mango` | dâu tây, bưởi, xoài |
+| `strawberry`, `pomelo`, `mango`, `apple` | dâu tây, bưởi, xoài, táo |
 | `basket`, `twobaskets` | rổ cam; rổ 1 quả bên trái, rổ 3 quả bên phải |
 | `ricebowl`, `rice` | bát cơm có đũa; bông lúa chín |
 | `book`, `books`, `abc`, `abacus` | sách mở, chồng sách, khối chữ ABC, bàn tính |
 | `backpack`, `palette`, `puzzle` | cặp sách, bảng màu, mảnh ghép |
 | `chest` | rương kho báu |
 | `lens`, `bubble`, `bulb`, `ear`, `gear` | kính lúp, bong bóng lời nói, bóng đèn, tai nghe, bánh răng |
-| `hat`, `scarf` | mũ rơm vành rộng; khăn đỏ |
+| `hat`, `scarf`, `shirt` | mũ rơm vành rộng; khăn đỏ; áo cộc tay xanh |
 | `lantern`, `lanternstar` | đèn lồng tròn đỏ; đèn ông sao |
 | `kite`, `teddy` | diều; gấu bông |
 | `scale`, `clock`, `house` | cân thăng bằng, mỗi bên một quả cam; đồng hồ báo thức; ngôi nhà mái đỏ |

@@ -1,5 +1,6 @@
 /* A stop is shown as a row of screens. Every question gets its own screen; every other activity is one screen. */
 import type { Activity, Lesson } from '#content';
+import { soundOf } from '#content/rhymes';
 import type { Spoken } from './voice.ts';
 
 export interface Step {
@@ -21,6 +22,8 @@ export function stepsOf(stop: Lesson['stops'][number]): Step[] {
       case 'choose': return a.items.map((q, i) => { const say = i ? [q.prompt] : [a.instruction, q.prompt]; return hasWords(q.prompt.text) ? one(i, q.prompt.text, say, a.instruction.text) : one(i, a.instruction.text, say); });
       case 'listen-choose': return a.items.map((q, i) => one(i, a.instruction.text, i ? [q.prompt] : [a.instruction, q.prompt]));
       case 'drag-drop': case 'order': return a.items.map((q, i) => { const ask = q.prompt ?? a.instruction; return one(i, ask.text, [ask]); });
+      case 'rhyme-cards': return a.rhymes.map((r, i) => { const sound = { text: r.text, speech: r.speech ?? soundOf(r.text), audio: r.audio }; return one(i, a.instruction.text, i ? [sound] : [a.instruction, sound]); });
+      case 'build-word': return a.items.map((q, i) => { const word = { text: q.word, speech: q.speech, audio: q.audio }; return one(i, a.instruction.text, i ? [word] : [a.instruction, word]); });
       case 'game': { const first = a.items[0]!; return [one(0, a.instruction.text, 'prompt' in first ? [a.instruction, first.prompt] : [a.instruction])]; }
       default: return [one(0, a.instruction.text, [a.instruction])];
     }

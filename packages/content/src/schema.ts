@@ -1,5 +1,6 @@
 /* The shape of everything in library/. Rules that need more than one field are in check.ts. Design: docs/PLAN.md section 5. */
 import { z } from 'zod';
+import { RHYMES, TONES } from './rhymes.ts';
 
 const Id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Mã chỉ gồm chữ thường không dấu, số và dấu gạch ngang');
 /* Accented letters can be stored in two ways that look the same; everything is kept in one of them so texts can be compared. */
@@ -33,6 +34,9 @@ export const Subject = z.strictObject({
   decor: z.array(Id).min(1).optional(),
   skills: z.array(z.strictObject({ id: Id, label: Names })).min(1),
 });
+/** A rhyme (vần) as it is written without a tone: "an", "uyên". */
+const Rhyme = z.string().normalize('NFC').refine(r => RHYMES.has(r), { error: issue => `"${String(issue.input)}" không phải một vần tiếng Việt. Vần viết bằng chữ thường, không có dấu thanh, ví dụ "an"` });
+const Rhymes = z.array(Rhyme).refine(all => new Set(all).size === all.length, 'Có vần ghi hai lần');
 /** Limits for children who are just learning to read. A program without this block is not checked word by word. */
 export const Reading = z.strictObject({
   /** New words on the word cards, and how many syllables one word may have. */
@@ -41,6 +45,8 @@ export const Reading = z.strictObject({
   sentences: Range.optional(), syllables: Range, maxNewWords: z.number().int().min(0),
   /** Questions about the passage. pictureAnswers: every answer needs a picture. */
   questions: Range, pictureAnswers: z.boolean(),
+  /** known: what a child can read before the first rhyme lesson. order: the rhymes in the order in which they are taught; empty while nobody has decided it. */
+  rhymes: z.strictObject({ known: Rhymes, order: Rhymes }).optional(),
 });
 export const Program = z.strictObject({
   id: Id, names: Names, order: z.number().int(), ages: Range, maxMinutes: z.number().int().min(1),
@@ -84,6 +90,10 @@ const MergeGroups = activity('merge-groups', { image: Id, owners: z.tuple([Id, I
 const NumberLine = activity('number-line', { from: z.number().int().min(0), by: z.number().int().min(1).max(10, 'Ếch nhảy tối đa 10 bước, xa hơn thì chạy ra ngoài tia số'), max: z.number().int().min(5).max(20) });
 const PictureExplore = activity('picture-explore', { scene: Id, spots: z.array(z.strictObject({ word: Text, x: z.number().min(0).max(100), y: z.number().min(0).max(100) })).min(2).max(8) });
 const WordCards = activity('word-cards', { words: z.array(z.strictObject({ text: Text, image: Id, note: Text.nullish(), audio: Block.shape.audio })).min(1) });
+/** A rhyme, then words that hold it. The voice reads the rhyme and whole words; spelling is what the child does. */
+const RhymeCards = activity('rhyme-cards', { rhymes: z.array(z.strictObject({ text: Rhyme, speech: Text.nullish(), audio: Block.shape.audio, words: z.array(z.strictObject({ text: Text, image: Id, speech: Text.nullish(), audio: Block.shape.audio })).min(2, 'Mỗi vần cần ít nhất 2 từ').max(6, 'Mỗi vần tối đa 6 từ') })).min(1).max(3, 'Mỗi lượt học tối đa 3 vần') });
+/** The child hears a word and puts it together. A part that is left out already stands in its place. */
+const BuildWord = activity('build-word', { items: z.array(z.strictObject({ ...Question, word: Text, image: Id, speech: Text.nullish(), audio: Block.shape.audio, onsets: z.array(z.string().min(1)).min(2).max(4).nullish(), rhymes: z.array(Rhyme).min(2).max(4), tones: z.array(z.enum(TONES)).min(2).max(6).nullish(), praise: Text.nullish() })).min(1) });
 const SentenceCards = activity('sentence-cards', { sentences: z.array(z.strictObject({ text: Text, images: z.array(Id).min(1), audio: Block.shape.audio })).min(1) });
 const Passage = activity('passage', { scene: Id.nullish(), sentences: z.array(Text).min(1) });
 const OpenQuestion = activity('open-question', { suggestions: z.array(Text).nullish() });
@@ -116,7 +126,7 @@ const Game = z.discriminatedUnion('template', [
 ]);
 const Finish = activity('finish', { effort: Text, badge: Text, cast: z.array(Id).min(1).max(4) });
 
-export const Activity = z.union([z.discriminatedUnion('type', [Choose, ListenChoose, DragDrop, Match, Order, TapCount, MergeGroups, NumberLine, PictureExplore, WordCards, SentenceCards, Passage, OpenQuestion, Finish]), Game]);
+export const Activity = z.union([z.discriminatedUnion('type', [Choose, ListenChoose, DragDrop, Match, Order, TapCount, MergeGroups, NumberLine, PictureExplore, WordCards, RhymeCards, BuildWord, SentenceCards, Passage, OpenQuestion, Finish]), Game]);
 
 /* ---------- lesson ---------- */
 export const Lesson = z.strictObject({

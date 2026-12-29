@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join, relative, sep } from 'node:path';
 import type { z } from 'zod';
-import { checkLesson, LessonSet, parse, Program, Subject, taught, wordTable, type Issue, type Lesson } from '#content';
+import { checkLesson, LessonSet, parse, Program, rhymesOf, Subject, taught, wordTable, type Issue, type Lesson } from '#content';
 import { Art } from '#art';
 
 const MAX_AUDIO_KB = 500;
@@ -57,7 +57,7 @@ export function loadLibrary(root = 'library'): Library {
     for (const programId of foldersIn(join(root, subjectId))) {
       const program = read(Program, join(root, subjectId, programId, 'program.json'), programId);
       if (subject && program) library.programs.push({ subject: subjectId, program });
-      const learnt = new Map<string, string>(), orders = new Map<number, string>();
+      const learnt = new Map<string, string>(), rhymes = new Map<string, string>(), orders = new Map<number, string>();
       const files = foldersIn(join(root, subjectId, programId)).map(id => {
         const folder = join(root, subjectId, programId, id), raw = readJson(join(folder, 'lesson.json'));
         const { order, id: named } = (raw.data ?? {}) as { order?: unknown; id?: unknown };
@@ -72,7 +72,7 @@ export function loadLibrary(root = 'library'): Library {
         if (!subject || !program) { entry.issues.push({ where: 'cả bài', message: `Chưa kiểm tra được vì ${subject ? 'program.json' : 'subject.json'} đang có lỗi` }); continue; }
 
         const audioFolder = join(folder, 'audio'), audio = existsSync(audioFolder) ? readdirSync(audioFolder) : [];
-        const { lesson, issues } = checkLesson(raw.data, { subject, program, ...drawn, learnt, audio: new Set(audio) });
+        const { lesson, issues } = checkLesson(raw.data, { subject, program, ...drawn, learnt, rhymes, audio: new Set(audio) });
         entry.issues.push(...issues);
         for (const file of audio) { const kb = statSync(join(audioFolder, file)).size / 1024; if (kb > MAX_AUDIO_KB) entry.issues.push({ where: `audio/${file}`, message: `File nặng ${Math.ceil(kb)} KB, tối đa ${MAX_AUDIO_KB} KB` }); }
         if (!lesson) continue;
@@ -83,9 +83,11 @@ export function loadLibrary(root = 'library'): Library {
         if (!library.sets.some(s => s.id === lesson.setId)) entry.issues.push({ where: 'setId', message: `Chưa có bộ bài "${lesson.setId}" trong _sets` });
         if (orders.has(order)) entry.issues.push({ where: 'order', message: `Số thứ tự ${order} đã dùng cho bài "${orders.get(order)}"` });
         orders.set(order, id);
-        if (program.reading) entry.words = wordTable(lesson, learnt);
+        if (program.reading) entry.words = wordTable(lesson, learnt, rhymes);
         // A child only learns words from lessons that reach the website.
-        if (!entry.issues.length) for (const word of taught(lesson)) if (!learnt.has(word)) learnt.set(word, id);
+        if (entry.issues.length) continue;
+        for (const word of taught(lesson)) if (!learnt.has(word)) learnt.set(word, id);
+        for (const rhyme of rhymesOf(lesson)) if (!rhymes.has(rhyme)) rhymes.set(rhyme, id);
       }
     }
   }

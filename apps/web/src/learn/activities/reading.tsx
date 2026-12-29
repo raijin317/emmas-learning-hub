@@ -6,9 +6,10 @@ import { greet, picture, Pics } from '../parts.tsx';
 import { newWordsIn, split } from '../reading.ts';
 import { sayInTurn, stop, syllableTime } from '../voice.ts';
 import { usePlay, type Of } from './play.ts';
+import { longestIn, Marked, useRhymes } from './rhymes.tsx';
 
 export function WordCards({ a }: { a: Of<'word-cards'> }) {
-  const play = usePlay(), { t } = play, [at, setAt] = useState(0), [seen, setSeen] = useState([0]), [saying, setSaying] = useState(false), turn = useRef(0), word = a.words[at]!;
+  const play = usePlay(), { t } = play, [at, setAt] = useState(0), [seen, setSeen] = useState([0]), [saying, setSaying] = useState(false), turn = useRef(0), word = a.words[at]!, rhymes = useRhymes();
   const speak = async (i: number) => { const mine = ++turn.current; setSaying(true); await play.name(a.words[i]!); if (mine === turn.current) setSaying(false); };
   const show = (i: number) => {
     setAt(i); void speak(i);
@@ -16,26 +17,26 @@ export function WordCards({ a }: { a: Of<'word-cards'> }) {
     setSeen([...seen, i]);
     if (seen.length + 1 === a.words.length) { void play.praise(a.praise ?? t.great); play.ready(); }
   };
-  const only = a.words.length === 1, longest = Math.max(...word.text.split(' ').map(w => w.length)); // one long word cannot be broken over two lines
+  const only = a.words.length === 1, longest = longestIn(word.text); // one long word cannot be broken over two lines
   useEffect(() => { if (only) play.ready(); }, [only, play]);
   return (
     <div className="cards">
       <div className="card">
         <button className="round step prev" type="button" aria-label={t.prevWord} disabled={at === 0} onClick={() => show(at - 1)}><Icon name="back" /></button>
-        <button className={saying ? 'face say' : 'face'} type="button" aria-label={t.hearWord(word.text)} onClick={() => void speak(at)}><Svg className="blob" draw={picture(word.image)} /><strong className={longest > 7 ? 'long' : ''} style={{ '--len': longest } as CSSProperties}>{word.text}</strong>{word.note && <span className="note">{word.note}</span>}</button>
+        <button className={saying ? 'face say' : 'face'} type="button" aria-label={t.hearWord(word.text)} onClick={() => void speak(at)}><Svg className="blob" draw={picture(word.image)} /><strong style={{ '--len': longest } as CSSProperties}><Marked text={word.text} rhymes={rhymes} /></strong>{word.note && <span className="note">{word.note}</span>}</button>
         <button className="round step next" type="button" aria-label={t.nextWord} disabled={at === a.words.length - 1} onClick={() => show(at + 1)}><Icon name="next" /></button>
       </div>
-      <div className="thumbs">{a.words.map((w, i) => <button key={i} type="button" className={seen.includes(i) ? 'thumb seen' : 'thumb'} aria-pressed={i === at} onClick={() => show(i)}><Svg draw={picture(w.image)} /><span>{w.text}</span></button>)}</div>
+      <div className="thumbs">{a.words.map((w, i) => <button key={i} type="button" className={seen.includes(i) ? 'thumb seen' : 'thumb'} aria-pressed={i === at} onClick={() => show(i)}><Svg draw={picture(w.image)} /><span><Marked text={w.text} rhymes={rhymes} /></span></button>)}</div>
     </div>
   );
 }
 
 /** Text as words to tap. hot: the word that is being read. */
 function Readable({ text, hot, onTap }: { text: string; hot: number | null; onTap: (n: number, word: string) => void }) {
-  const { chunks, words } = split(text), news = newWordsIn(words, usePlay().lesson.newWords ?? []);
+  const { chunks, words } = split(text), news = newWordsIn(words, usePlay().lesson.newWords ?? []), rhymes = useRhymes();
   return chunks.map((chunk, i) => (
     <span key={i}>{i > 0 && ' '}<span className="keep">{chunk.map((part, k) => (typeof part === 'string' ? <span key={k}>{part}</span>
-      : <button key={k} type="button" className={`syl ${news[part.n] ? 'new' : ''} ${hot === part.n ? 'hot' : ''}`} onClick={() => onTap(part.n, part.text)}>{part.text}</button>))}</span></span>
+      : <button key={k} type="button" className={`syl ${news[part.n] ? 'new' : ''} ${hot === part.n ? 'hot' : ''}`} onClick={() => onTap(part.n, part.text)}><Marked text={part.text} rhymes={rhymes} /></button>))}</span></span>
   ));
 }
 /** What a tap on a word does: a new word is explained, any other word is read. */
@@ -50,7 +51,7 @@ function useWordTap() {
 
 export function SentenceCards({ a }: { a: Of<'sentence-cards'> }) {
   const play = usePlay(), { t } = play, tapWord = useWordTap(), [at, setAt] = useState(0), [heard, setHeard] = useState<number[]>([]), [hot, setHot] = useState<number | null>(null), [cheer, setCheer] = useState(false);
-  const sentence = a.sentences[at]!, last = at === a.sentences.length - 1;
+  const sentence = a.sentences[at]!, last = at === a.sentences.length - 1, whole = a.sentences.every(s => /[.!?…]["”’»)]*$/.test(s.text)); // "áo đỏ" is no sentence yet
   useEffect(() => { if (last) play.open(); }, [last, play]);
   const listen = async () => {
     /* Word by word first, so the highlight is exact, then the whole sentence. */
@@ -63,9 +64,9 @@ export function SentenceCards({ a }: { a: Of<'sentence-cards'> }) {
     <div className="sentence-card">
       <div className="stage yard show-pics"><Pics key={at} names={sentence.images} className={cheer ? 'yay' : ''} /></div>
       <div className="big-sentence"><Readable text={sentence.text} hot={hot} onTap={(n, w) => { setHot(n); void tapWord(sentence.text, n, w).then(quiet => { if (quiet) setHot(h => (h === n ? null : h)); }); }} /></div>
-      <div className="row"><button className="toy sun play" type="button" onClick={() => void listen()}><Icon name="sound" /> {t.hearSentence}</button>
-        {!last && <button className="toy white more" type="button" onClick={() => { stop(); setHot(null); setCheer(false); setAt(at + 1); }}>{t.nextSentence} <Icon name="next" /></button>}</div>
-      <p className="count">{t.sentenceOf(at + 1, a.sentences.length)}</p>
+      <div className="row"><button className="toy sun play" type="button" onClick={() => void listen()}><Icon name="sound" /> {whole ? t.hearSentence : t.listen}</button>
+        {!last && <button className="toy white more" type="button" onClick={() => { stop(); setHot(null); setCheer(false); setAt(at + 1); }}>{whole ? t.nextSentence : t.nextPart} <Icon name="next" /></button>}</div>
+      <p className="count">{(whole ? t.sentenceOf : t.partOf)(at + 1, a.sentences.length)}</p>
     </div>
   );
 }

@@ -14,6 +14,7 @@
   },
   "decor": ["bamboo", "duck", "lotus", "tree", "frog", "flower"],
   "skills": [
+    { "id": "vi-rhyme", "label": { "vi": "Vần", "en": "Rhymes" } },
     { "id": "vi-word", "label": { "vi": "Đọc từ", "en": "Reading words" } },
     { "id": "vi-sentence", "label": { "vi": "Đọc câu", "en": "Reading sentences" } },
     { "id": "vi-vocab", "label": { "vi": "Vốn từ", "en": "Vocabulary" } },

@@ -13,8 +13,8 @@ Mỗi chặng: `{ "id": "s1", "kind": "warm-up", "title": "Đếm cá", "icon": 
 | Chặng `kind` | Dạng hoạt động được dùng |
 |---|---|
 | `warm-up` | tap-count, picture-explore, word-cards, choose, listen-choose, match |
-| `learn` | tap-count, merge-groups, number-line, picture-explore, word-cards, sentence-cards |
-| `practice` | choose, listen-choose, drag-drop, match, order, open-question |
+| `learn` | tap-count, merge-groups, number-line, picture-explore, word-cards, rhyme-cards, sentence-cards |
+| `practice` | choose, listen-choose, drag-drop, match, order, build-word, open-question |
 | `read` | passage |
 | `comprehension` | choose, open-question |
 | `game` | game, mỗi chặng đúng một |
@@ -48,7 +48,11 @@ Thẻ từ: hình, chữ lớn, dòng nhỏ `note`. Cũng dùng được cho ký
 ```json
 { "id": "words", "type": "word-cards", "instruction": { "text": "Con nghe rồi đọc to theo từng từ nhé." }, "words": [{ "text": "mưa", "image": "raincloud", "note": "mưa rơi từ mây" }, { "text": "nón", "image": "hat" }] }
 ```
-Thẻ câu: mỗi thẻ đúng một câu, 1–3 hình.
+Thẻ vần, chỉ cho chương trình có học vần: 1–3 vần, mỗi vần 2–6 từ, từ nào cũng phải chứa vần đó. Máy chỉ đọc vần và đọc cả từ khi bé chạm; bé tự đánh vần. Vần được tô nổi, tự động, ở mọi màn học của bài; ở câu hỏi thì không. `text` viết vần không dấu; vần kết thúc bằng p, t, c, ch máy tự đọc với dấu sắc ("at" đọc là "át"), muốn đọc khác thì ghi `speech` hoặc `audio`.
+```json
+{ "id": "rhymes", "type": "rhyme-cards", "instruction": { "text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé." }, "rhymes": [{ "text": "ao", "words": [{ "text": "táo", "image": "apple" }, { "text": "sao", "image": "star" }] }], "praise": "Con đã học xong vần ao!" }
+```
+Thẻ câu: mỗi thẻ đúng một câu, 1–3 hình. Bài học vần viết được cả cặp từ, không dấu chấm ("áo đỏ").
 ```json
 { "id": "sentences", "type": "sentence-cards", "instruction": { "text": "Con nghe từng câu rồi đọc theo nhé." }, "sentences": [{ "text": "Bé có nón.", "images": ["kid", "hat"] }] }
 ```
@@ -76,6 +80,10 @@ Nối cặp, 2–6 cặp. Bên nào có `image` thì chỉ hiện hình, chữ d
 Xếp thứ tự, 2–8 mảnh, viết theo thứ tự đúng; web tự xáo trộn. Chỉ một cách xếp được tính là đúng, nên câu phải không đảo từ được, hoặc lời hướng dẫn đọc trước cả câu.
 ```json
 { "id": "order", "type": "order", "instruction": { "text": "Con xếp các từ thành câu \"Bé có nón\" nhé." }, "items": [{ "id": "order-1", "skill": "vi-sentence", "pieces": ["Bé", "có", "nón"], "images": ["kid", "hat"], "hints": ["Con nghe lại câu và xếp tiếp nhé: Bé có nón."], "praise": "Bé có nón. Con xếp đúng rồi!" }] }
+```
+Ghép tiếng, chỉ cho chương trình có học vần. Bé nghe từ rồi chọn lần lượt âm đầu, vần, dấu thanh. `word` là đúng một tiếng; hình gọi tên bằng hai tiếng thì ghi `speech` ("con trâu"). `onsets` 2–4 âm, `rhymes` 2–4 vần, `tones` 2–6 dấu trong `ngang`, `huyền`, `sắc`, `hỏi`, `ngã`, `nặng`. Phần nào bỏ đi thì đứng sẵn trong ô; tiếng không có âm đầu thì phải bỏ `onsets`. Web tự xáo trộn. Gợi ý dùng chung cho cả ba phần, nên viết sao cho phần nào cũng hợp.
+```json
+{ "id": "build", "type": "build-word", "instruction": { "text": "Con nghe rồi ghép thành tiếng nhé." }, "items": [{ "id": "build-1", "skill": "vi-rhyme", "word": "táo", "image": "apple", "onsets": ["s", "t"], "rhymes": ["ao", "âu"], "tones": ["huyền", "sắc"], "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: táo."], "praise": "Con ghép được tiếng táo rồi!" }] }
 ```
 Nói với bố mẹ, không chấm. Thường đứng cuối một chặng Luyện tập hoặc Hiểu bài. Nên có một gợi ý: hai gợi ý đẩy nút "Con nói xong rồi" xuống dưới màn điện thoại.
 ```json

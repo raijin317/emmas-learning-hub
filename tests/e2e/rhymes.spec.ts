@@ -1,0 +1,54 @@
+/* Learning rhymes: the voice reads the rhyme and whole words, never the spelling, and the rhyme stands out where a child learns. */
+import { Lesson } from '#content';
+import { expect, type Page } from '@playwright/test';
+import { FULLEST, rhymeLesson, RHYME_STOPS } from '../helpers/rhymes.ts';
+import { LEARNERS } from './accounts.ts';
+import { api, fits, forget, goOn, heard, lessonOf, nothingCut, playStop, pretendVoice, signInAs, test } from './play.ts';
+
+const lesson = rhymeLesson(lessonOf('vi-pre-ferry'));
+async function open(page: Page, who: number, show: Lesson) {
+  await signInAs(page, LEARNERS.at(-27 - who)!);
+  const child = (await api(page, 'GET', '/me')).me.id as string;
+  await page.route('**/api/student/lessons/*', r => r.fulfill({ json: { child, lesson: show, version: 1, finished: false, fixed: 0, round: null } }));
+  await page.goto(`/student/lesson/${show.id}`);
+}
+const from = (stop: number): Lesson => ({ ...lesson, stops: RHYME_STOPS.slice(stop) });
+
+const SIZES = [[320, 568], [375, 667], [667, 375], [768, 1024], [1440, 900]] as const;
+for (const [k, [width, height]] of SIZES.entries()) test(`a rhyme lesson can be played at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height }); await pretendVoice(page, .2);
+  const full = Lesson.parse({ ...lesson, stops: [...lesson.stops.slice(0, 5), ...FULLEST.map((a, i) => ({ id: `full-${i}`, kind: i ? 'practice' : 'learn', title: 'Đầy nhất', icon: 'star', activities: [a] })), lesson.stops[5]] });
+  await open(page, k, full);
+  for (const i of full.stops.keys()) await playStop(page, full, i, { wrong: true, look: async part => { await page.screenshot({ path: `test-results/look/rhymes-${width}-${part}.png`, fullPage: true }); await fits(page, part); await nothingCut(page, part); } });
+});
+
+const texts = async (page: Page, whole = true) => (await heard(page)).filter(h => h.whole || !whole).map(h => h.text);
+test('a word is silent until the child wants to hear it, and the last one is read before the praise', async ({ page }) => {
+  await pretendVoice(page, .2); await open(page, 5, from(1)); await page.locator('.cta').click();
+  await expect.poll(async () => (await texts(page)).slice(-2)).toEqual(['Con nghe vần, rồi tự đánh vần nhé.', 'ao']); // the screen opens with the rhyme
+  await expect(page.locator('.face .rhyme')).toHaveText('ao'); await forget(page);
+  await page.locator('.next').click(); await expect(page.locator('.face strong')).toHaveText('táo'); await expect(page.locator('.face .rhyme')).toHaveText('áo');
+  await page.locator('.next').click(); await expect(page.locator('.face strong')).toHaveText('sao'); await page.waitForTimeout(300); expect(await texts(page, false)).toEqual([]);
+  await expect(page.locator('.go')).toBeEnabled(); await expect(page.locator('.feedback.show')).toHaveCount(0); // listening is no condition
+  await page.locator('.face').click(); await page.locator('.prev').click(); await page.locator('.face').click();
+  await expect.poll(() => texts(page)).toContain('Con đã học xong vần "ao"!'); const all = await texts(page); expect(all.at(-2)).toBe('táo');
+  await goOn(page); await expect(page.locator('.face .rhyme')).toHaveText('âu');
+});
+test('building a word: only the rhyme and the whole word are read, never the onset or the tone', async ({ page }) => {
+  await pretendVoice(page, .2); await open(page, 6, { ...lesson, stops: [{ ...RHYME_STOPS[2]!, activities: [RHYME_STOPS[2]!.activities[1]!] }, ...RHYME_STOPS.slice(3)] }); await page.locator('.cta').click();
+  await expect.poll(async () => (await texts(page)).slice(-2)).toEqual(['Con nghe rồi ghép tiếng nhé.', 'trâu']); await forget(page);
+  const tile = (name: string) => page.locator('.build .word-tile').and(page.getByRole('button', { name, exact: true }));
+  await expect(page.locator('.build .rhyme')).toHaveCount(0); // a question does not show the answer
+  await tile('tr').click(); await expect(page.locator('.build .count')).toHaveText('Con chọn vần'); await page.waitForTimeout(200); expect(await texts(page, false)).toEqual([]);
+  await tile('ao').click(); await expect(page.locator('.feedback.hint')).toBeVisible(); await expect(tile('ao')).toBeDisabled();
+  await tile('âu').click(); await expect(page.locator('.built')).toHaveText('trâu'); await expect(page.locator('.built .rhyme')).toHaveText('âu');
+  await expect.poll(() => texts(page)).toContain('Đúng rồi!'); const all = await texts(page, false); expect(all).not.toContain('tr'); expect(all.at(-2)).toBe('trâu');
+  await goOn(page); await expect(page.locator('.part.of-onset')).toHaveText('t'); await forget(page); // what is not asked stands there already
+  await tile('ao').click(); await page.getByRole('button', { name: 'dấu huyền' }).click(); await expect(page.locator('.feedback.hint')).toBeVisible(); await page.getByRole('button', { name: 'dấu sắc' }).click();
+  await expect.poll(() => texts(page)).toContain('Con ghép được tiếng táo rồi!'); expect((await texts(page, false)).filter(x => /huyền|sắc|dấu/.test(x))).toEqual([]);
+});
+test('the rhymes of the lesson stand out in its sentences, not in its questions', async ({ page }) => {
+  await pretendVoice(page, .2); await open(page, 7, { ...lesson, stops: [RHYME_STOPS[3]!, RHYME_STOPS[2]!, RHYME_STOPS[1]!, RHYME_STOPS[5]!] }); await page.locator('.cta').click();
+  await expect(page.locator('.big-sentence .rhyme')).toHaveText(['âu']); await expect(page.locator('.count')).toHaveText('1 trong 2'); await page.locator('.more').click(); await expect(page.locator('.big-sentence .rhyme')).toHaveText(['âu', 'ấu', 'áo']);
+  await goOn(page); await page.locator('.cta').click(); await expect(page.locator('.options .opt').first()).toBeVisible(); await expect(page.locator('.host .rhyme')).toHaveCount(0);
+});

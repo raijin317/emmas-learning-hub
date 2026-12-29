@@ -28,8 +28,9 @@ Kết quả cần có: các bài đã đạt kiểm tra, đã chơi thử, đã 
 ## 3. Lấy thông tin để soạn
 `npm run lesson:kit -- <môn> <chương trình> <số bài>`
 
-Lệnh in ra: giới hạn của chương trình, đường đi được phép, kỹ năng, bài đã có, số thứ tự trống, từ bé đã học, dạng bài đã bốc thăm cho từng bài, ảnh bìa, cảnh và hình.
+Lệnh in ra: giới hạn của chương trình, đường đi được phép, kỹ năng, bài đã có, số thứ tự trống, từ bé đã học, vần đã học và vần học tiếp, dạng bài đã bốc thăm cho từng bài, ảnh bìa, cảnh và hình.
 - Chương trình chưa có: tạo `program.json` theo [programs.md](references/programs.md). Môn chưa có: tạo thêm `subject.json` theo cùng file đó.
+- Tiếng Việt tiền tiểu học: đọc mục "Học vần" trong [programs.md](references/programs.md). Người dùng đưa trình tự vần thì ghi vào `program.json` trước, rồi mới soạn. Người dùng đưa danh sách vần cho cả bộ thì chia thành nhiều đợt, mỗi đợt tối đa 5 bài.
 - Mỗi bài có 4–5 loại bài tập: 3 dạng luyện tập và 2 game, hoặc 4 dạng luyện tập nếu môn không có game. Dùng đúng các loại đã bốc. Loại nào không thể hiện được mục tiêu của bài (game thì xem bảng ở mục Trò chơi trong [activities.md](references/activities.md)) mới đổi sang loại dự phòng, và nói lý do khi báo cáo. Không chạy lại lệnh để bốc loại khác.
 
 ## 4. Dàn ý, chờ đồng ý
@@ -45,11 +46,11 @@ Bỏ qua bước chờ khi người dùng đã nói "làm luôn" hoặc đã duy
    ```
    Soạn từ lời kể: `"source": { "type": "description", "text": "..." }`, viết lại yêu cầu trong một câu. Phụ huynh đọc được dòng này. Ngày lấy bằng lệnh `date`.
 2. Từng bài: `library/<môn>/<chương trình>/<mã bài>/lesson.json`. Mã bài dạng `math-g1-more`: môn, lớp, chủ đề bằng tiếng Anh. `order` là số trống, bài dễ đứng trước.
-3. Dữ liệu của từng dạng hoạt động: [activities.md](references/activities.md). Tên hình: [pictures.md](references/pictures.md). Bài để xem cách trình bày: Toán `math-g1-scale`, Tiếng Anh `en-g1-toys`, Tiếng Việt `vi-pre-rain` và `vi-g1-kite`.
+3. Dữ liệu của từng dạng hoạt động: [activities.md](references/activities.md). Tên hình: [pictures.md](references/pictures.md). Bài để xem cách trình bày: Toán `math-g1-scale`, Tiếng Anh `en-g1-toys`, Tiếng Việt `vi-pre-ao` (học vần), `vi-pre-rain` và `vi-g1-kite`.
 4. Thời lượng ghi đúng thực tế: khoảng nửa phút cho mỗi câu hỏi, 1 phút cho khởi động, mỗi lượt thẻ từ, thẻ câu, nối cặp hoặc nói với bố mẹ, 2 phút cho mỗi game và mỗi đoạn văn.
 
 ## 6. Kiểm tra
-1. `npm run library:validate`. Bài lỗi thì sửa theo lý do in ra. Bài Tiếng Việt: đọc cả bảng từ in dưới tên bài.
+1. `npm run library:validate`. Bài lỗi thì sửa theo lý do in ra. Bài Tiếng Việt: đọc cả bảng từ in dưới tên bài; bài học vần thì bảng ghi từng tiếng thuộc vần nào, học ở bài nào.
 2. Đọc lại từng bài như một bé đang học, theo danh sách. Lệnh trên chỉ tính lại được phép tính trọn vẹn viết bằng số và dấu, còn lại thì im lặng. Đạt lệnh này chưa có nghĩa là đáp án đúng. Phải tự tính: số viết bằng chữ; phép tính có đơn vị (`5 cm + 3 cm`), số thập phân, chia có dư; câu hỏi nhìn hình hoặc theo truyện ("Rổ nào nhiều hơn?", "Phép tính nào đúng với hình?"); số hình phải đếm:
    - [ ] Từng đáp án đúng, và chỉ có một đáp án đúng.
    - [ ] Chính tả, dấu câu, xưng hô.
@@ -80,4 +81,4 @@ Không commit, không đưa lên Cloudflare khi người dùng chưa yêu cầu.
 - Giữ nguyên `id` của bài, mã chặng và mã câu. Thay hẳn một câu bằng câu khác thì đặt mã mới.
 - Kết quả học, việc thêm bài và bản sửa của phụ huynh vẫn còn. Phụ huynh đã sửa bài đó sẽ được hỏi dùng bản mới hay giữ bản của mình.
 - Vẫn làm đủ mục 6 và 7.
-- Bài Tiếng Việt tiền tiểu học và lớp 1: bỏ một từ khỏi thẻ từ có thể làm bài sau bị lỗi "từ bé chưa học". Xem kết quả kiểm tra của mọi bài, không chỉ bài vừa sửa.
+- Bài Tiếng Việt tiền tiểu học và lớp 1: bỏ một từ khỏi thẻ từ, hay bỏ một vần, có thể làm bài sau bị lỗi "từ bé chưa học" hoặc "vần bé chưa học". Xem kết quả kiểm tra của mọi bài, không chỉ bài vừa sửa.
