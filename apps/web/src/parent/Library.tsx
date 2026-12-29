@@ -29,6 +29,8 @@ function Give({ lessons, onClose, onDone }: { lessons: readonly ShelfLesson[]; o
   );
 }
 
+/** So many titles are written out when several lessons are removed: some may be chosen and not on the screen. */
+const NAMED = 6;
 const called = (lessons: readonly RemovedLesson[]) => (lessons.length === 1 ? `"${lessons[0]!.title}"` : `${lessons.length} bài`);
 function Remove({ lessons, onClose, onDone }: { lessons: readonly ShelfLesson[]; onClose: () => void; onDone: () => void }) {
   const { kids, refresh, toast } = useFamily(), { busy, message, send } = useSend(), owners = kids.filter(k => lessons.some(l => l.kids.includes(k.id))), one = lessons.length === 1;
@@ -36,6 +38,7 @@ function Remove({ lessons, onClose, onDone }: { lessons: readonly ShelfLesson[];
   return (
     <Dialog title={`Xóa ${called(lessons)}?`} busy={busy} onClose={onClose}>
       <Form busy={busy} message={message} submit="Xóa bài" onSubmit={() => void remove()} onClose={onClose}>
+        {!one && <p>{lessons.slice(0, NAMED).map(l => l.title).join(', ')}{lessons.length > NAMED && ` và ${lessons.length - NAMED} bài nữa`}.</p>}
         {owners.length > 0 && <p>{names(owners.map(k => k.name))} đang có {one ? 'bài này' : 'bài trong số này'} và sẽ không thấy bài nữa.</p>}
         <p className="sub">Kết quả đã học và huy hiệu vẫn được giữ. Bài đã xóa nằm ở cuối trang thư viện và khôi phục được.</p>
       </Form>

@@ -24,6 +24,12 @@ export function useRounds(prompts: Spoken[], instruction: Spoken, pause = 2100) 
   }, [round, play, pause]);
   return { round, next };
 }
+/** After an answer the buttons rest for a moment: a child who taps twice means one answer, and has not seen the next thing yet. */
+export function useRest(): [resting: boolean, rest: () => void] {
+  const [resting, setResting] = useState(false), timer = useRef(0);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  return [resting, () => { clearTimeout(timer.current); setResting(true); timer.current = window.setTimeout(() => setResting(false), 600); }];
+}
 export function Goal({ what, big }: { what: { text: string; speech?: string | null; audio?: string | null }; big: readonly string[] }) {
   const play = usePlay();
   return <div className="goal"><ListenButton label={play.t.listen} onClick={() => void play.speak(what)} /><span>{strong(what.text, big).map(([part, bold], i) => (bold ? <b key={i}>{part}</b> : part))}</span></div>;

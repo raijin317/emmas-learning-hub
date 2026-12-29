@@ -106,6 +106,7 @@ const COUNT = ['', 'một|one|an?', 'hai|two', 'ba|three', 'bốn|four', 'năm|f
 const POLITE = /(?<!\p{L})(cho|bán|lấy|đưa|giúp|mua|muốn|cần|xin|với|và|nhé|nha|ạ|ơi|hãy|cô|bác|bà|ông|mẹ|bố|chú|cháu|con|bé|em|anh|chị|tôi|mình|chào|hello|hi|please|can|could|may|i|we|have|want|need|would|like|give|get|me|us|and|some|the|thank|thanks|you|to|buy)(?!\p{L})/giu;
 /** What a customer asks for, when the whole sentence is nothing but an order: "Cho cô 3 quả cam và 2 quả dâu nhé." */
 function ordered(text: string, goods: readonly string[]): Map<string, number> | null {
+  if (/(?<!(can|could|may) )(?<!\p{L})(i|we)( already)? have(?!\p{L})/iu.test(text)) return null; // what is there already is not asked for
   const wants = new Map<string, number>(); let rest = ` ${text} `;
   for (const name of [...goods].sort((a, b) => b.length - a.length)) {
     const said = new RegExp(`(?<![\\p{L}\\d])(\\d+|${COUNT.filter(Boolean).join('|')})\\s+${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(es|s)?(?!\\p{L})`, 'giu'), found = [...rest.matchAll(said)];
@@ -170,6 +171,8 @@ export function checkSums(lesson: Lesson): Issue[] {
       if (!rule(value)) say(`${where}.steps.${k}`, `Ô đúng "${s.right}" không hợp với đề "${ask}"`);
       for (const w of s.wrong) { const other = worth(w); if (other !== null && rule(other)) say(`${where}.steps.${k}`, `Ô "${w}" cũng hợp với đề, bé sẽ không biết đi ô nào`); }
     });
+    const by = /(?<!\p{L})đếm (thêm|cách|tiếp|bớt|lùi) (\d+)(?!\d)|count (?:up |on )?(?:by|in) (\d+)s?(?!\d)/iu.exec(ask), jump = by && Number(by[2] ?? by[3]) * (/bớt|lùi/iu.test(by[1] ?? '') ? -1 : 1);
+    if (jump) [...(start ? [start] : []), ...steps.map(s => s.right)].map(worth).forEach((value, k, all) => { const before = all[k - 1]; if (value !== null && before != null && value !== before + jump) say(where, `Đề "${ask}" nhưng đường đi có ${before} rồi tới ${value}`); });
     if (!way) return;
     sorted(where, ask, [...(start ? [start] : []), ...steps.map(s => s.right)]);
     steps.forEach((s, k) => { const before = worth(k ? steps[k - 1]!.right : start ?? ''), after = worth(steps[k + 1]?.right ?? ''); if (before === null) return; for (const w of s.wrong) { const value = worth(w); if (value !== null && (way === 'up' ? value > before && (after === null || value < after) : value < before && (after === null || value > after))) say(`${where}.steps.${k}`, `Ô "${w}" cũng đúng thứ tự, bé sẽ không biết đi ô nào`); } });

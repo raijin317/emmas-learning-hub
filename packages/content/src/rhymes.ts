@@ -41,6 +41,26 @@ export function partsOf(syllable: string): Parts | null {
 }
 /** The names under which a rhyme may have been taught: "quyên" is qu + yên for one book and q + uyên for another. */
 export const namesOf = (p: Parts): string[] => (p.onset === 'qu' && p.rhyme.length > 1 && p.rhyme.startsWith('y') ? [p.rhyme, `u${p.rhyme}`].filter(r => RHYMES.has(r)) : [p.rhyme]);
+/** Takes a word apart for the tiles it is built from: "quyển" is q + uyên when "uyên" is among them, otherwise qu + yên. */
+export function partsFor(word: string, rhymes: readonly string[]): Parts | null {
+  const p = partsOf(word), name = p && !rhymes.includes(p.rhyme) ? namesOf(p).find(n => rhymes.includes(n)) : undefined;
+  return p && name ? { ...p, onset: 'q', rhyme: name, from: p.from - 1 } : p;
+}
+const ENDS = ['c', 'ch', 'm', 'n', 'ng', 'nh', 'p', 't'], isVowel = (x: string) => /^[aeiouy]/.test(x.normalize('NFD'));
+/** What a child reads when a word is cut into pieces: "c", "a", "n" -> "can". Whole words stay as they are. */
+export function joined(words: readonly string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < words.length;) {
+    const first = (ONSETS as readonly string[]).includes(words[i]!) ? words[i]! : '', k = first ? i + 1 : i, middle = words[k], last = words[k + 1], then = words[k + 2];
+    if (middle === undefined || !isVowel(middle)) { out.push(words[i++]!); continue; }
+    /* A consonant in front of a vowel begins the next word: "bà ở ch ợ". */
+    const ends = last !== undefined && (ENDS.includes(last) ? then === undefined || !isVowel(then) : !!first && (last === 'i' || last === 'o' || last === 'u' || (last === 'y' && then === undefined)));
+    const whole = [ends ? first + middle + last : '', first + middle].find(x => x && partsOf(x));
+    if (!whole) { out.push(words[i++]!); continue; }
+    out.push(whole); i = whole === first + middle ? k + 1 : k + 2;
+  }
+  return out;
+}
 
 /** What a voice reads for a rhyme. One that ends in p, t, c or ch cannot be said without a tone: "at" is read as "át". */
 export const soundOf = (rhyme: string): string => (STOPPED.test(rhyme) ? rhyme.normalize('NFC').replace(/([aăâeêioôơuưy])(?=[^aăâeêioôơuưy]+$)/u, v => (v + '\u0301').normalize('NFC')) : rhyme);

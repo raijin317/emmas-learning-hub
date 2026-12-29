@@ -81,7 +81,7 @@ Xếp thứ tự, 2–8 mảnh, viết theo thứ tự đúng; web tự xáo tr�
 ```json
 { "id": "order", "type": "order", "instruction": { "text": "Con xếp các từ thành câu \"Bé có nón\" nhé." }, "items": [{ "id": "order-1", "skill": "vi-sentence", "pieces": ["Bé", "có", "nón"], "images": ["kid", "hat"], "hints": ["Con nghe lại câu và xếp tiếp nhé: Bé có nón."], "praise": "Bé có nón. Con xếp đúng rồi!" }] }
 ```
-Ghép tiếng, chỉ cho chương trình có học vần. Bé nghe từ rồi chọn lần lượt âm đầu, vần, dấu thanh. `word` là đúng một tiếng; hình gọi tên bằng hai tiếng thì ghi `speech` ("con trâu"). `onsets` 2–4 âm, `rhymes` 2–4 vần, `tones` 2–6 dấu trong `ngang`, `huyền`, `sắc`, `hỏi`, `ngã`, `nặng`. Phần nào bỏ đi thì đứng sẵn trong ô; tiếng không có âm đầu thì phải bỏ `onsets`. Web tự xáo trộn. Gợi ý dùng chung cho cả ba phần, nên viết sao cho phần nào cũng hợp.
+Ghép tiếng, chỉ cho chương trình có học vần. Bé nghe từ rồi chọn lần lượt âm đầu, vần, dấu thanh. `word` là đúng một tiếng; hình gọi tên bằng hai tiếng thì ghi `speech` ("con trâu"). `onsets` 2–4 âm, `rhymes` 2–4 vần, `tones` 2–6 dấu trong `ngang`, `huyền`, `sắc`, `hỏi`, `ngã`, `nặng`. Phần nào bỏ đi thì đứng sẵn trong ô; tiếng không có âm đầu thì phải bỏ `onsets`. Tiếng "quyển", "quyết" với vần `uyên`, `uyêt` thì âm đầu ghi `q`. Web tự xáo trộn. Gợi ý dùng chung cho cả ba phần, nên viết sao cho phần nào cũng hợp.
 ```json
 { "id": "build", "type": "build-word", "instruction": { "text": "Con nghe rồi ghép thành tiếng nhé." }, "items": [{ "id": "build-1", "skill": "vi-rhyme", "word": "táo", "image": "apple", "onsets": ["s", "t"], "rhymes": ["ao", "âu"], "tones": ["huyền", "sắc"], "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: táo."], "praise": "Con ghép được tiếng táo rồi!" }] }
 ```

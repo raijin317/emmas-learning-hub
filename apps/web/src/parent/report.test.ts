@@ -1,10 +1,10 @@
 import { expect, test } from 'vitest';
-import type { Kid, Shelf, ShelfLesson } from './data.ts';
+import type { Kid, RemovedLesson, Shelf, ShelfLesson } from './data.ts';
 import { dayName, firstTry, minutes, suggestions, summary, upNext, week, type Report, type SkillReport } from './report.ts';
 
 const kid = { id: 'sen', name: 'Sen' } as Kid, now = new Date(2026, 11, 29, 9, 30), hour = (d: Date) => Math.floor(d.getTime() / 3_600_000); // a Tuesday
 const lesson = (id: string, program: string, skills: string[], kids: string[] = []) => ({ id, subject: 'math', program, title: id, skills, kids } as unknown as ShelfLesson);
-const shelf = (lessons: ShelfLesson[] = []) => ({ subjects: [{ id: 'math', skills: [{ id: 'add', name: 'Cộng, trừ' }, { id: 'count', name: 'Đếm' }, { id: 'shape', name: 'Hình khối' }] }], lessons } as unknown as Shelf);
+const shelf = (lessons: ShelfLesson[] = [], removed: RemovedLesson[] = []) => ({ subjects: [{ id: 'math', skills: [{ id: 'add', name: 'Cộng, trừ' }, { id: 'count', name: 'Đếm' }, { id: 'shape', name: 'Hình khối' }] }], lessons, removed } as unknown as Shelf);
 const skill = (id: string, level: SkillReport['level'], right: number, all = 10): SkillReport => ({ skill: id, right, all, level, trend: null });
 const report = (more: Partial<Report> = {}): Report => ({ skills: [], badges: [], open: [], hours: {}, rounds: [], ...more });
 const badge = (id: string) => ({ id, name: id, cover: id, subject: 'math' });
@@ -39,6 +39,8 @@ test('suggested: not given yet, never done, same program, first what needs pract
   expect(get([skill('add', 'need', 1), skill('count', 'strong', 9)])).toEqual([['g1-both', 'add']]);
   expect(get([skill('add', 'few', 0), skill('count', 'strong', 9)])).toEqual([]);
   expect(suggestions(kid, report({ skills: [skill('count', 'need', 1)] }), shelf(lessons.slice(1)))).toEqual([]); // no program yet
+  const after = (badges: string[]) => suggestions(kid, report({ skills: [skill('count', 'need', 1)], badges: badges.map(badge) }), shelf([lesson('new', 'g1', ['count']), lesson('new-g2', 'g2', ['count'])], [lesson('demo', 'g1', ['add'])])).map(s => s.lesson.id);
+  expect(after(['demo'])).toEqual(['new']); expect(after([])).toEqual([]); // the lessons it did were removed, the program stays
 });
 test('next: the lesson that was begun, or else the first one waiting', () => {
   const s = shelf([lesson('a', 'g1', [], ['sen']), lesson('b', 'g1', [], ['sen']), lesson('c', 'g1', [], ['sen']), lesson('d', 'g1', [], ['na'])]);

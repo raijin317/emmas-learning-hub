@@ -19,12 +19,12 @@ const FULL = [
   { id: 'train', type: 'game', template: 'missing-piece', instruction: w('Con tìm toa tàu còn thiếu nhé.'), ...h, items: three(n => ({ id: `f${n}`, ...MATH, prompt: w('Toa nào còn thiếu để thành một câu đúng?'), image: 'kite', cells: ['Nghiêng', 'cánh', 'NGHIÊNGG', 'bay', 'mênh', 'mông'].map(x => w(x)), gap: 2, others: ['MƯƠI HAI', 'thả diều', 'ơi'].map(x => w(x)) })) },
   { id: 'catch', type: 'game', template: 'catch-by-ear', instruction: w('Con nghe rồi chạm đúng bong bóng nhé.'), ...h, things: ['NGHIÊNGG', 'MƯƠI HAI', 'thả diều', '12 + 345', 'bò', '1000'].map(x => w(x)), items: ['bò', '1000', 'NGHIÊNGG', 'thả diều'].map((x, n) => ({ id: `g${n}`, ...MATH, prompt: w(x), answer: x })) },
 ] as unknown as typeof VI_GAMES;
-for (const [k, [width, height]] of ([[320, 568], [375, 667], [667, 375], [1024, 768]] as const).entries()) for (const [half, games] of [FULL.slice(0, 4), FULL.slice(4)].entries()) test(`the fullest games fit at ${width}px, part ${half + 1}`, async ({ page }) => {
-  await page.setViewportSize({ width, height }); await pretendVoice(page, .2); await signInAs(page, LEARNERS.at(-19 - k * 2 - half)!);
+for (const [k, [width, height]] of ([[320, 568], [375, 667], [667, 375], [1024, 768]] as const).entries()) for (const [part, games] of [FULL.slice(0, 2), FULL.slice(2, 4), FULL.slice(4)].entries()) test(`the fullest games fit at ${width}px, part ${part + 1}`, async ({ page }) => {
+  await page.setViewportSize({ width, height }); await pretendVoice(page, .2); await signInAs(page, LEARNERS.at(-19 - k * 3 - part)!);
   const child = (await api(page, 'GET', '/me')).me.id as string, lesson = lessonWith('math-g1-ten', games);
   await page.route('**/api/student/lessons/*', r => r.fulfill({ json: { child, lesson, version: 1, finished: false, fixed: 0, round: null } }));
   await page.goto(`/student/lesson/${lesson.id}`);
-  for (let i = 0; i < games.length; i++) await playStop(page, lesson, i, { wrong: true, look: async part => { await page.screenshot({ path: `test-results/look/fullgame-${width}-${half + 1}-${part}.png`, fullPage: true }); await fits(page, part); await nothingCut(page, part); } });
+  for (let i = 0; i < games.length; i++) await playStop(page, lesson, i, { wrong: true, look: async name => { await page.screenshot({ path: `test-results/look/fullgame-${width}-${part + 1}-${name}.png`, fullPage: true }); await fits(page, name); await nothingCut(page, name); } });
 });
 
 const SIZES = [['vi', 320, 568], ['vi', 375, 667], ['en', 375, 667], ['vi', 667, 375], ['vi', 768, 1024], ['vi', 1440, 900], ['en', 1440, 900]] as const;
@@ -73,4 +73,23 @@ test('the scale moves only when it is asked, and an empty basket is no mistake',
   await page.getByRole('button', { name: 'Thêm 1 quả cam' }).click(); expect(await level()).toBe('0');
   await page.getByRole('button', { name: 'Cân thử' }).click(); await expect(page.locator('.feedback.hint')).toHaveText('Bên trái nặng hơn.'); expect(await level()).toBe('-2');
   await page.getByRole('button', { name: 'Thêm 1 quả cam' }).click(); expect(await level()).toBe('0'); await expect(page.locator('.feedback.show')).toHaveCount(0);
+});
+test('two quick taps are one answer: the next thing waits for its own', async ({ page }) => {
+  const game = gameOf(VI_GAMES, 'sort-baskets') as Extract<(typeof VI_GAMES)[number], { template: 'sort-baskets' }>, count = page.locator('.stage .count');
+  await pretendVoice(page, .2); await open(page, 38, game);
+  for (let left = game.items.length; left > 0; left--) {
+    await expect(count).toHaveText(`Còn ${left} thẻ`); const name = await page.locator('.sort-card').getAttribute('aria-label') ?? await page.locator('.sort-card').textContent(), right = game.baskets.findIndex(b => b.id === game.items.find(i => i.thing.text === name)!.basket);
+    await page.locator('.sort-basket').nth(right).click(); await page.waitForTimeout(left % 2 ? 80 : 350); await page.locator('.sort-basket').nth(right).click({ force: true });
+    await expect(count).toHaveText(left > 1 ? `Còn ${left - 1} thẻ` : 'Xếp xong rồi!'); await expect(page.locator('.feedback.hint')).toHaveCount(0);
+  }
+});
+test('two quick taps on "weigh" are one try', async ({ page }) => {
+  await pretendVoice(page, .2); await open(page, 39, gameOf(VI_GAMES, 'balance-scale')); const weigh = page.getByRole('button', { name: 'Cân thử' });
+  await weigh.click(); await page.waitForTimeout(150); await weigh.click({ force: true }); await expect(page.locator('.feedback.hint')).toHaveText('Bên trái nặng hơn.');
+  await weigh.click(); await expect(page.locator('.feedback.hint')).not.toHaveText('Bên trái nặng hơn.'); // a second try later brings the next hint
+});
+test('the right reason is read to its end before the praise', async ({ page }) => {
+  await pretendVoice(page, 8); const game = gameOf(VI_GAMES, 'odd-one-out') as Extract<(typeof VI_GAMES)[number], { template: 'odd-one-out' }>, q = game.items[0]!; await open(page, 40, game);
+  await page.locator('.odd-card').and(page.getByRole('button', { name: q.odd, exact: true })).click(); await page.locator('.reason').and(page.getByRole('button', { name: q.reason, exact: true })).click();
+  await expect.poll(async () => (await said(page)).slice(-3)).toEqual(expect.arrayContaining([q.reason, 'Đúng rồi!'])); const all = await said(page); expect(all[all.lastIndexOf('Đúng rồi!') - 1]).toBe(q.reason);
 });

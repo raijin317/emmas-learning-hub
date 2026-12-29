@@ -1,6 +1,6 @@
 /* Learning a rhyme (vần). The voice reads the rhyme and whole words; spelling a word out is what the child does. */
 import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { markRhymes, partsOf, rhymesOf, soundOf, type Tone } from '#content/rhymes';
+import { markRhymes, partsFor, rhymesOf, soundOf, type Tone } from '#content/rhymes';
 import { Icon, Svg } from '../../Svg.tsx';
 import { picture, Pics } from '../parts.tsx';
 import { hintFor, mix } from '../steps.ts';
@@ -52,7 +52,7 @@ const Sign = ({ tone }: { tone: Tone }) => <svg className="sign" viewBox="0 0 40
 type Part = 'onset' | 'rhyme' | 'tone';
 /** Onset, rhyme, tone: one after another, the way a word is spelt. */
 export function BuildWord({ a, q }: { a: Of<'build-word'>; q: Of<'build-word'>['items'][number] }) {
-  const play = usePlay(), { t } = play, p = partsOf(q.word)!, tries = useRef(0), whole = { text: q.word, speech: q.speech, audio: q.audio };
+  const play = usePlay(), { t } = play, p = partsFor(q.word, q.rhymes)!, tries = useRef(0), whole = { text: q.word, speech: q.speech, audio: q.audio };
   /* What is not asked already stands in its place. */
   const parts: { part: Part; right: string; tiles: string[] | null }[] = [
     ...(p.onset ? [{ part: 'onset' as const, right: p.onset, tiles: q.onsets ?? null }] : []), { part: 'rhyme', right: p.rhyme, tiles: q.rhymes }, ...(q.tones || p.tone !== 'ngang' ? [{ part: 'tone' as const, right: p.tone, tiles: q.tones ?? null }] : []),
@@ -60,11 +60,12 @@ export function BuildWord({ a, q }: { a: Of<'build-word'>; q: Of<'build-word'>['
   const asked = parts.filter(x => x.tiles), [mixed] = useState(() => asked.map(x => mix(x.tiles!))), [done, setDone] = useState(0), [tried, setTried] = useState<string[]>([]), now = asked[done], solved = !now;
   const ask: Record<Part, string> = { onset: t.pickOnset, rhyme: t.pickRhyme, tone: t.pickTone };
   const tap = (tile: string) => {
-    if (now!.part === 'rhyme') void play.name(soundOf(tile)); // onsets and tones stay silent: that would be spelling
-    if (tile !== now!.right) { setTried([...tried, tile]); play.miss(q.id); play.hint(hintFor(q.hints, tries.current++)); return; }
+    const right = tile === now!.right, built = right && done + 1 === asked.length;
+    const read = [...(now!.part === 'rhyme' ? [soundOf(tile)] : []), ...(built ? [whole] : [])]; if (read.length) void play.name(read); // onsets and tones stay silent: that would be spelling
+    if (!right) { setTried([...tried, tile]); play.miss(q.id); play.hint(hintFor(q.hints, tries.current++)); return; }
     setTried([]); setDone(done + 1);
-    if (done + 1 < asked.length) { play.clear(); return; }
-    play.solve(q.id); void play.name(whole); void play.praise(q.praise ?? a.praise ?? t.right); play.ready();
+    if (!built) { play.clear(); return; }
+    play.solve(q.id); void play.praise(q.praise ?? a.praise ?? t.right); play.ready();
   };
   const show = (part: Part, x: string) => (part === 'tone' ? <><Sign tone={x as Tone} /><small>{x === 'ngang' ? t.noTone : x}</small></> : x);
   return (

@@ -1,6 +1,7 @@
 /* The library as a parent uses it: looking, adding lessons for the children, taking them away. */
 import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
 import { createFamily, createParent, createStudent } from '../apps/api/src/accounts.ts';
+import { demoFamily } from '../scripts/demo.ts';
 import { loadLibrary } from '../scripts/library/load.ts';
 import { applySync, planSync } from '../scripts/library/sync.ts';
 import { SAMPLES } from './helpers/samples.ts';
@@ -83,7 +84,7 @@ test('a removed lesson leaves the library of this family and its children only',
   await give([MATH, VIET], [kid.a1!, kid.a2!]); await give([MATH], [kid.b1!], 'b');
   expect((await drop([MATH, TEN])).data).toEqual({ ok: true });
   expect(await idsOf()).toEqual({ here: [ENG, VIET], gone: [MATH, TEN].sort() }); expect(await idsOf('b')).toEqual({ here: [ENG, MATH, TEN, VIET].sort(), gone: [] });
-  expect((await shelf()).removed.find(l => l.id === MATH)).toEqual({ id: MATH, title: 'Phiên chợ của bà', subject: 'math', cover: 'math-g1-market' });
+  expect((await shelf()).removed.find(l => l.id === MATH)).toEqual({ id: MATH, title: 'Phiên chợ của bà', subject: 'math', program: 'grade-1', cover: 'math-g1-market' });
   expect(await have(MATH, 'b')).toEqual([kid.b1]); expect(await have(VIET)).toEqual([kid.a1, kid.a2]); expect(await rows()).toHaveLength(3);
   const mine = async (n: string) => { const child = await s.signIn('student', `be-${n}`, '4821'); return [((await s.call('GET', '/student/home', { cookie: child })).data.lessons as { id: string }[]).map(l => l.id), (await s.call('GET', `/student/lessons/${MATH}`, { cookie: child })).status]; };
   expect(await mine('a1')).toEqual([[VIET], 404]); expect(await mine('b1')).toEqual([[MATH], 200]);
@@ -118,4 +119,10 @@ test('a new or improved library never brings a removed lesson back', async () =>
   await give([MATH], [kid.a1!]); await drop([MATH]);
   await s.db.prepare(`UPDATE lessons SET content_hash = 'older' WHERE id = ?1`).bind(MATH).run(); const plan = await planSync(s.db, loadLibrary(SAMPLES)); expect(plan.changes).toMatchObject([{ id: MATH, kind: 'updated' }]); await applySync(s.db, plan);
   expect(await idsOf()).toEqual({ here: [ENG, TEN, VIET].sort(), gone: [MATH] }); expect((await idsOf('b')).here).toContain(MATH); expect(await rows()).toEqual([]);
+});
+test('new passwords for the made-up family do not bring removed lessons back', async () => {
+  const [parent, bi] = await demoFamily(s.db, SECRET), first = await s.signIn('student', bi![1]!, bi![2]!), count = async (child: string) => ((await s.call('GET', '/student/home', { cookie: child })).data.lessons as object[]).length;
+  expect(await count(first)).toBe(4); cookie.demo = await s.signIn('parent', parent![1]!, parent![2]!); expect((await drop([MATH, TEN, VIET], 'demo')).status).toBe(200); expect(await count(first)).toBe(1);
+  const again = await demoFamily(s.db, SECRET); expect(again.map(a => a[1])).toEqual(['me.mau', 'bi.mau', 'na.mau']); expect(again[1]![2]).toMatch(/^\d{4}$/);
+  expect(await count(await s.signIn('student', 'bi.mau', again[1]![2]!))).toBe(1); expect(await count(await s.signIn('student', 'na.mau', again[2]![2]!))).toBe(1);
 });

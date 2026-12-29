@@ -3,8 +3,8 @@ import { z } from 'zod';
 import { vi } from 'zod/locales';
 import { DEFAULT_STRUCTURE, Lesson, type Activity, type Program, type StopKind, type Structure, type Subject } from './schema.ts';
 import { PLANK } from './edits.ts';
-import { scoredItems } from './items.ts';
-import { namesOf, ONSETS, partsOf, rhymesOf } from './rhymes.ts';
+import { exercisesOf, scoredItems } from './items.ts';
+import { joined, namesOf, ONSETS, partsFor, partsOf, rhymesOf } from './rhymes.ts';
 import { checkSums } from './sums.ts';
 import { countSentences, looksVietnamese, syllables, texts } from './text.ts';
 
@@ -106,7 +106,7 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
 
   if (program.reading) { checkReading(lesson, program.reading, ctx.learnt, reached(lesson, ctx.rhymes), say); checkRhymes(lesson, program.reading, ctx.rhymes, say); }
   else checkQuotes(lesson, say);
-  if (!program.reading?.rhymes && rhymesOf(lesson).length) say('stops', `Chương trình ${program.names.vi} chưa khai báo phần học vần (reading.rhymes trong program.json)`);
+  if (!program.reading?.rhymes && (rhymesOf(lesson).length || exercisesOf(lesson).includes('build-word'))) say('stops', `Chương trình ${program.names.vi} chưa khai báo phần học vần (reading.rhymes trong program.json)`);
   return { lesson, issues };
 }
 
@@ -174,7 +174,7 @@ function checkActivity(a: Activity, at: string, say: Say) {
       break;
     case 'build-word':
       a.items.forEach((item, n) => {
-        const where = `${at}.items.${n}`, p = partsOf(item.word);
+        const where = `${at}.items.${n}`, p = partsFor(item.word, item.rhymes);
         if (!p) { say(where, `"${item.word}" phải là đúng một tiếng tiếng Việt, ví dụ "bàn"`); return; }
         for (const o of item.onsets ?? []) if (!(ONSETS as readonly string[]).includes(o)) say(where, `"${o}" không phải âm đầu của tiếng Việt`);
         const lists: [string, readonly string[] | null | undefined, string][] = [['âm đầu', item.onsets, p.onset], ['vần', item.rhymes, p.rhyme], ['dấu thanh', item.tones, p.tone]];
@@ -273,6 +273,8 @@ export function wordTable(lesson: Lesson, learnt: ReadonlyMap<string, string>, r
   return [...new Set(read.flatMap(syllables))].map(syllable => ({ syllable, from: here.has(syllable) ? 'bài này' : learnt.get(syllable) ?? 'từ mới' }));
 }
 
+/** Pieces of one word are read together, wherever the word is cut. */
+const spelt = (text: string): string => { const words = syllables(text), whole = joined(words); return whole.length < words.length ? whole.join(' ') : text; };
 /** Every text of an activity that the child reads without help, with its place. Instructions and questions are read by the voice. */
 function readingOf(a: Activity): [where: string, text: string][] {
   switch (a.type) {
@@ -281,8 +283,11 @@ function readingOf(a: Activity): [where: string, text: string][] {
     case 'sentence-cards': return a.sentences.map((s, i) => [`sentences.${i}`, s.text]);
     case 'passage': return a.sentences.map((s, i) => [`sentences.${i}`, s]);
     case 'picture-explore': return a.spots.map((s, i) => [`spots.${i}`, s.word]);
-    case 'order': return a.items.map((x, i) => [`items.${i}`, x.pieces.join(' ')]);
-    case 'drag-drop': return a.items.map((x, i) => [`items.${i}`, `${x.before} ${x.pieces.join(' ')} ${x.after}`]);
+    case 'order': return a.items.map((x, i) => [`items.${i}`, spelt(x.pieces.join(' '))]);
+    case 'drag-drop': return a.items.flatMap((x, i): [string, string][] => {
+      const put = (piece: string) => spelt(`${x.before} ${piece} ${x.after}`), right = put(x.answer), read = syllables(right);
+      return [[`items.${i}`, right], ...x.pieces.flatMap((p): [string, string][] => { const more = syllables(put(p)).filter(w => !read.includes(w)); return more.length ? [[`items.${i}`, more.join(' ')]] : []; })];
+    });
     case 'choose': case 'listen-choose': return a.items.flatMap((x, i) => x.options.flatMap((o): [string, string][] => (o.text ? [[`items.${i}`, o.text]] : [])));
     case 'match': return a.items.flatMap((x, i) => [x.a, x.b].flatMap((b): [string, string][] => (b.image ? [] : [[`items.${i}`, b.text]])));
     case 'build-word': return a.items.map((x, i) => [`items.${i}`, `${x.word} ${x.rhymes.join(' ')}`]);

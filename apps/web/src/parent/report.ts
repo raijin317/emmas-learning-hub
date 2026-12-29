@@ -48,7 +48,7 @@ export function firstTry(report: Report): number | null {
 
 /** Lessons the child does not have yet, from the programs it already studies, for the skills that need practice; after those the ones that are getting better. */
 export function suggestions(kid: Kid, report: Report, shelf: Shelf, most = 2): { lesson: ShelfLesson; skill: string }[] {
-  const known = new Set(shelf.lessons.filter(l => l.kids.includes(kid.id) || report.rounds.some(r => r.lesson === l.id)).map(l => `${l.subject}/${l.program}`)), did = new Set([...report.badges.map(b => b.id), ...report.rounds.map(r => r.lesson)]);
+  const did = new Set([...report.badges.map(b => b.id), ...report.rounds.map(r => r.lesson)]), known = new Set([...shelf.lessons.filter(l => l.kids.includes(kid.id) || did.has(l.id)), ...shelf.removed.filter(l => did.has(l.id))].map(l => `${l.subject}/${l.program}`));
   const free = shelf.lessons.filter(l => !l.kids.includes(kid.id) && !did.has(l.id) && known.has(`${l.subject}/${l.program}`)), found: { lesson: ShelfLesson; skill: string }[] = [];
   for (const { skill } of [...at(report, 'need'), ...at(report, 'mid')]) {
     const left = free.filter(l => !found.some(f => f.lesson === l)), lesson = left.find(l => l.skills[0] === skill) ?? left.find(l => l.skills.includes(skill));

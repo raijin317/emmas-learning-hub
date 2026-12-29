@@ -57,6 +57,9 @@ describe('a game is refused when', () => {
     ['a wagon to choose is the right one', 'vi', 'missing-piece', g => { g.items[0].others[0].text = '6'; }, /"6" bị lặp/],
     ['the answer does not float by', 'vi', 'catch-by-ear', g => { g.items[0].answer = '8'; }, /"8" không nằm trong các món đang bay/],
     ['the same thing is asked twice in a row', 'vi', 'catch-by-ear', g => { g.items[1].answer = '7'; }, /"7" được hỏi hai lần liền nhau/],
+    ['the path does not count on', 'vi', 'treasure-path', g => { g.items[0].prompt.text = 'Đếm thêm 2 tới kho báu'; g.items[0].steps[2].right.text = '9'; }, /Đề "Đếm thêm 2 tới kho báu" nhưng đường đi có 6 rồi tới 9/],
+    ['the path counts back the wrong way', 'vi', 'treasure-path', g => { g.items[0].prompt.text = 'Đếm lùi 2 nhé'; }, /nhưng đường đi có 2 rồi tới 4/],
+    ['the customer asks politely for another number', 'en', 'market-stall', g => { g.items[1].prompt.text = 'Can I have two books, please?'; }, /Khách nói 2 "book" nhưng want ghi 3/],
     ['the voice says another sum', 'vi', 'catch-by-ear', g => { g.items[1].answer = '9'; }, /Đáp án "9" không đúng: 2 \+ 3 = 9/],
     ['the voice says another word', 'en', 'catch-by-ear', g => { g.items[0].answer = 'cow'; }, /Máy đọc "pig" nhưng đáp án là "cow"/],
     ['a number is hidden behind a picture', 'en', 'catch-by-ear', g => { g.things[0].text = '2 cows'; g.items[2].answer = '2 cows'; }, /không thấy số trong "2 cows"/],
@@ -73,10 +76,12 @@ describe('a game is refused when', () => {
 describe('a good game is not refused because of', () => {
   const cases: [name: string, which: Which, game: GameName, change: (g: Loose) => void][] = [
     ['a customer who tells a story', 'vi', 'market-stall', g => { g.items[0].prompt.text = 'Bà đã có 1 quả cam. Bà cần 5 quả cam để làm nước.'; }],
+    ['a customer who has some already', 'en', 'market-stall', g => { g.items[1].prompt.text = 'I have one teddy. I want one kite and three books, please.'; }],
     ['a customer who asks for half', 'en', 'market-stall', g => { g.items[0].prompt.text = 'I need half of 4 oranges.'; }],
     ['wrong sums that have to be sorted', 'vi', 'sort-baskets', g => { g.baskets[0].text = 'Đúng'; g.baskets[1].text = 'Sai'; g.items.forEach((q: Loose, n: number) => { q.thing.text = q.basket === 'less' ? `${n} + 1 = ${n + 1}` : `${n} + 1 = 0`; }); }],
     ['baskets for even and odd', 'vi', 'sort-baskets', g => { g.baskets[0].text = 'Số lẻ'; g.baskets[1].text = 'Số chẵn'; g.items[2].thing.text = '4 + 1'; }],
     ['a path that counts', 'vi', 'treasure-path', g => { g.items[0].prompt.text = 'Đếm từ bé đến lớn, mỗi lần thêm 2'; }],
+    ['a path that counts by two', 'vi', 'treasure-path', g => { g.items[0].prompt.text = 'Đếm thêm 2 tới kho báu'; }],
     ['a path of even numbers', 'vi', 'treasure-path', g => { g.items[0].prompt.text = 'Đi qua các số chẵn'; }],
     ['a row of numbers with a rule of its own', 'vi', 'missing-piece', g => { const q = g.items[0]; q.cells = ['1', '2', '4', '8'].map(text => ({ text })); q.gap = 3; q.others = [{ text: '6' }]; }],
     ['a train that says the same twice', 'vi', 'missing-piece', g => { const q = g.items[0]; q.cells = ['1', '2', '1', '2'].map(text => ({ text })); q.gap = 3; q.others = [{ text: '1' }, { text: '3' }]; }],

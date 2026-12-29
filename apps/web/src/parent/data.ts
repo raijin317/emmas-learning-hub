@@ -9,7 +9,7 @@ export interface Kid { id: string; name: string; age: number; ageAt: number; ava
 export interface ShelfSubject extends Omit<SubjectInfo, 'names'> { names: { vi: string; en: string }; skills: { id: string; name: string }[] }
 export interface ShelfLesson { id: string; subject: string; program: string; set: string; title: string; description: string; cover: string; minutes: number; skills: string[]; /** First published less than two weeks ago. */ fresh: boolean; /** The children who have it. */ kids: string[]; /** The family has its own version. */ edited: boolean; /** The original was improved after the family changed it, and the parent has not chosen yet. */ updated: boolean }
 export interface Shelf { subjects: ShelfSubject[]; programs: { subject: string; id: string; name: string }[]; sets: { id: string; name: string; createdAt: string; source: { type: 'file'; files: string[] } | { type: 'description'; text: string } }[]; lessons: ShelfLesson[]; /** What the family has removed, the latest first. */ removed: RemovedLesson[] }
-export type RemovedLesson = Pick<ShelfLesson, 'id' | 'title' | 'subject' | 'cover'>;
+export type RemovedLesson = Pick<ShelfLesson, 'id' | 'title' | 'subject' | 'program' | 'cover'>;
 
 /** What the library shows. status: new, none (nobody has it), +child (has it), -child (does not have it yet). */
 export interface Filters { subject: string; program: string; skill: string; set: string; status: string }

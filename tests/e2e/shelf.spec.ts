@@ -72,7 +72,7 @@ test('lessons are removed one by one or together, leave the children, and can be
   await told(page, 'Đã xóa "Phiên chợ của bà". Bạn có thể khôi phục ở cuối trang.'); await count(page, 3); await expect(card(page, 'Phiên chợ của bà')).toHaveCount(0); expect(await mine()).toEqual(['vi-pre-ferry']);
 
   await page.getByLabel('Bộ bài học').selectOption({ label: 'Phiên chợ quê (20/12/2026)' }); await page.getByLabel(/^Chọn cả/).check(); const n = await page.locator('.lib > li').count(); expect(n).toBeGreaterThan(0);
-  await page.locator('.bulk').getByRole('button', { name: 'Xóa bài' }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Xóa bài' }).click();
+  await page.locator('.bulk').getByRole('button', { name: 'Xóa bài' }).click(); await expect(page.getByRole('dialog')).toContainText('Animals on the farm'); await page.getByRole('dialog').getByRole('button', { name: 'Xóa bài' }).click();
   await count(page, 3 - n); await expect(page.locator('.bulk')).toHaveCount(0); await expect(page.getByLabel('Bộ bài học')).toHaveValue(''); // the set is empty now, so the filter lets go of it
   await page.getByLabel(/^Chọn cả/).check(); await page.locator('.bulk').getByRole('button', { name: 'Xóa bài' }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Xóa bài' }).click();
   await count(page, 0); await expect(page.getByText('Thư viện chưa có bài nào.')).toBeVisible(); expect(await mine()).toEqual([]); await page.reload(); await expect(bin).toContainText('Bài đã xóa (4)');

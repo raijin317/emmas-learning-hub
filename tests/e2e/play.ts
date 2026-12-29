@@ -1,7 +1,7 @@
 /* Plays a lesson the way a child does: it only looks at the screen and taps. What is right comes from the lesson file. */
 import { expect, test as base, type Page } from '@playwright/test';
 import type { Activity, Lesson } from '#content';
-import { partsOf } from '#content/rhymes';
+import { partsFor } from '#content/rhymes';
 import { loadLibrary } from '../../scripts/library/load.ts';
 import { SAMPLES } from '../helpers/samples.ts';
 import { LOOK, WORDS } from '../../apps/web/src/learn/words.ts';
@@ -99,7 +99,7 @@ export async function solve(page: Page, { activity: a, item }: Step, wrong = fal
     case 'word-cards': for (let i = 1; i < a.words.length; i++) await host.locator('.next').click(); break;
     case 'rhyme-cards': for (let i = 1; i <= a.rhymes[item]!.words.length; i++) await host.locator('.next').click(); break; // hearing the words is not a condition
     case 'build-word': {
-      const q = a.items[item]!, p = partsOf(q.word)!;
+      const q = a.items[item]!, p = partsFor(q.word, q.rhymes)!;
       for (const [part, right, tiles] of [['onset', p.onset, q.onsets], ['rhyme', p.rhyme, q.rhymes], ['tone', p.tone, q.tones]] as const) {
         if (!tiles) continue;
         const tile = (x: string) => host.locator(`.word-tile.of-${part}`).filter({ hasText: new RegExp(`^${part === 'tone' && x === 'ngang' ? 'không dấu' : x}$`) });

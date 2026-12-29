@@ -21,7 +21,7 @@ export const library = new Hono<App>()
         content_json ->> '$.durationMinutes' AS minutes, content_json -> '$.skillTags' AS skills, first_published_at > ?2 AS fresh, r.removed_at AS removed,
         e.patch_json AS patch, CASE WHEN e.patch_json IS NOT NULL THEN content_json END AS json, l.version > e.base_version AS updated FROM lessons l LEFT JOIN lesson_edits e ON e.lesson_id = l.id AND e.family_id = ?1
         LEFT JOIN removed_lessons r ON r.lesson_id = l.id AND r.family_id = ?1 WHERE status = 'published'
-        ORDER BY (SELECT s.sort_order FROM subjects s WHERE s.id = l.subject_id), (SELECT p.sort_order FROM programs p WHERE p.subject_id = l.subject_id AND p.id = l.program_id), l.sort_order, l.id`).bind(familyId, Date.now() - NEW).all<{ id: string; title: string; subject: string; cover: string; removed: number | null; skills: string; fresh: number; patch: string | null; json: string | null; updated: number | null }>(),
+        ORDER BY (SELECT s.sort_order FROM subjects s WHERE s.id = l.subject_id), (SELECT p.sort_order FROM programs p WHERE p.subject_id = l.subject_id AND p.id = l.program_id), l.sort_order, l.id`).bind(familyId, Date.now() - NEW).all<{ id: string; title: string; subject: string; program: string; cover: string; removed: number | null; skills: string; fresh: number; patch: string | null; json: string | null; updated: number | null }>(),
       db.prepare('SELECT a.lesson_id AS lesson, a.student_id AS kid FROM students s JOIN assignments a ON a.student_id = s.id WHERE s.family_id = ?1 ORDER BY s.created_at, s.rowid').bind(familyId).all<{ lesson: string; kid: string }>(),
     ]);
     const kids: Record<string, string[]> = {}; for (const g of given.results) (kids[g.lesson] ??= []).push(g.kid);
@@ -34,7 +34,7 @@ export const library = new Hono<App>()
       programs: programs.results.map(p => { const { id, names } = JSON.parse(p.json) as Program; return { subject: p.subject, id, name: names.vi }; }),
       sets: sets.results.map(s => ({ ...s, source: JSON.parse(s.source) as LessonSet['source'] })),
       lessons: all.filter(l => l.removed === null).map(l => ({ ...l, removed: undefined })),
-      /** What the family has removed, the latest first. */ removed: all.filter(l => l.removed !== null).sort((a, b) => b.removed! - a.removed!).map(({ id, title, subject, cover }) => ({ id, title, subject, cover })),
+      /** What the family has removed, the latest first. */ removed: all.filter(l => l.removed !== null).sort((a, b) => b.removed! - a.removed!).map(({ id, title, subject, program, cover }) => ({ id, title, subject, program, cover })),
     });
   })
   .get('/lessons/:id', async c => {

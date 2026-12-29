@@ -33,7 +33,7 @@ test('a reading program tells its limits and the words the child knows', () => {
 test('a program with rhymes tells which are known, which come next, and lets lessons build words', () => {
   const library = loadLibrary(SAMPLES), program = library.programs.find(p => p.program.id === 'pre-primary' && p.subject === 'vietnamese')!.program, base = library.lessons.find(l => l.id === 'vi-pre-ferry')!;
   expect(kit(library, 'vietnamese', 'pre-primary')).toMatch(/đã học: chưa có vần nào\n {2}trình tự: chưa có/);
-  program.reading!.rhymes!.order = ['ao', 'âu', 'ai', 'ay', 'oi', 'ôi', 'an', 'ăn'];
+  program.reading!.rhymes!.order = ['a', 'o', 'ao', 'âu', 'ai', 'ay', 'oi', 'ôi', 'an', 'ăn'];
   library.lessons.push({ ...base, id: 'vi-pre-rhyme', lesson: { ...rhymeLesson(base.lesson!), order: 3 } });
   const text = kit(library, 'vietnamese', 'pre-primary', 5); expect(text).toMatch(/đã học: ao, âu \(bài 3\)\n {2}học tiếp theo trình tự: ai, ay, oi, ôi, an, ăn\n/); expect(text).toContain('build-word');
   library.lessons.at(-1)!.issues = [{ where: 'x', message: 'x' }]; expect(kit(library, 'vietnamese', 'pre-primary')).toContain('đã học: chưa có vần nào'); // a draft teaches nothing

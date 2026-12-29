@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest';
 import { Art } from '#art';
 import { rhymeLesson } from '../../../tests/helpers/rhymes.ts';
 import { SAMPLES } from '../../../tests/helpers/samples.ts';
-import { applyPatch, checkEdited, checkLesson, exercisesOf, fieldsOf, makePatch, markRhymes, partsOf, Program, RHYMES, rhymesOf, scoredItems, soundOf, Subject, taught, wordTable, type Context, type Lesson } from './index.ts';
+import { applyPatch, checkEdited, checkLesson, exercisesOf, fieldsOf, joined, makePatch, markRhymes, partsFor, partsOf, Program, RHYMES, rhymesOf, scoredItems, soundOf, Subject, taught, wordTable, type Context, type Lesson } from './index.ts';
 
 describe('a syllable is taken apart', () => {
   test.each([
@@ -19,6 +19,16 @@ describe('a syllable is taken apart', () => {
       const at = [...rhyme].findLastIndex(c => 'aăâeêioôơuưy'.includes(c)), word = ('l' + rhyme.slice(0, at + 1) + mark + rhyme.slice(at + 1)).normalize('NFC');
       expect(partsOf(word)?.rhyme, word).toBe(rhyme);
     }
+  });
+  test('the pieces of a word are read together, whole words stay as they are', () => {
+    const read = (text: string) => joined(text.split(' ')).join(' ');
+    for (const [pieces, words] of [['c a n', 'can'], ['tr âu', 'trâu'], ['con tr âu to', 'con trâu to'], ['b à n ghế', 'bàn ghế'], ['ngh iê ng', 'nghiêng'], ['a n', 'an'], ['tr â u', 'trâu'], ['t á o to', 'táo to'], ['gi ó', 'gió'], ['qu ả', 'quả'], ['b a n g', 'ban g']]) expect(read(pieces!), pieces).toBe(words);
+    for (const whole of ['bé có nón', 'con trâu ăn cỏ', 'bà ở nhà', 'mẹ và y tá', 'má có áo', 'tr', '', 'a b c', 'dâu pizza']) expect(read(whole), whole).toBe(whole);
+    expect(read('má c ó')).toBe('má có'); expect(read('bà ở ch ợ')).toBe('bà ở chợ'); expect(read('c ô y tá')).toBe('cô y tá');
+  });
+  test('"quyển" is taken apart the way its rhyme was taught', () => {
+    expect(partsFor('quyển', ['uyên', 'uyêt'])).toEqual({ onset: 'q', rhyme: 'uyên', tone: 'hỏi', from: 1 }); expect(partsFor('quyển', ['yên', 'uyên'])).toEqual(partsOf('quyển')); expect(partsFor('quyển', ['an'])).toEqual(partsOf('quyển')); expect(partsFor('quyết', ['uyêt'])).toMatchObject({ onset: 'q', rhyme: 'uyêt' });
+    expect(partsFor('trâu', ['âu'])).toEqual(partsOf('trâu')); expect(partsFor('boat', ['oat'])).toEqual(partsOf('boat')); expect(partsFor('xyz', ['a'])).toBeNull();
   });
   test('a rhyme that ends in p, t, c or ch is read with a tone', () => { expect(['an', 'at', 'iêp', 'uôc', 'ach', 'oat', 'uyêt', 'uyt', 'âu', 'anh', 'ang'].map(soundOf)).toEqual(['an', 'át', 'iếp', 'uốc', 'ách', 'oát', 'uyết', 'uýt', 'âu', 'anh', 'ang']); });
   test('the rhyme stands out inside a word', () => {
@@ -45,6 +55,8 @@ test('it is seen by everything that looks at lessons', () => {
   expect(wordTable(l, new Map(), new Map([['a', 'vi-pre-a']])).slice(0, 4)).toEqual([{ syllable: 'bà', from: 'vần a, vi-pre-a' }, { syllable: 'cá', from: 'vần a, vi-pre-a' }, { syllable: 'táo', from: 'vần ao, bài này' }, { syllable: 'sao', from: 'vần ao, bài này' }]);
 });
 
+/** A question whose gap is inside a word. */
+const gap = (before: string, answer: string, after: string, pieces = [answer, 'ô']) => ({ id: 'gaps', type: 'drag-drop', instruction: { text: 'Con kéo vần vào chỗ trống nhé.' }, items: [{ id: 'gap', skill: 'vi-rhyme', before, after, pieces, answer, hints: ['Con đọc lại nhé.'] }] });
 describe('a rhyme lesson is refused when', () => {
   test.each<[string, (l: Loose) => void, RegExp]>([
     ['a word does not hold the rhyme', l => { act(l, 1).rhymes[0].words[0].text = 'tháo'; act(l, 1).rhymes[0].words[1].text = 'sâu'; }, /Từ "sâu" không có vần "ao"/],
@@ -54,6 +66,9 @@ describe('a rhyme lesson is refused when', () => {
     ['a tile needs a rhyme that comes later', l => { act(l, 2, 1).items[0].rhymes[1] = 'au'; }, /có vần bé chưa học: au/],
     ['a word in the picture needs a rhyme that comes later', l => { act(l, 0).spots[1].word = 'táo'; }, /^stops\.0\.activities\.0\.spots\.1: "táo" có vần bé chưa học: ao/],
     ['a piece of a sentence needs a rhyme that comes later', l => { act(l, 4).items[0].pieces[2] = 'cam'; }, /am \(cam\)/],
+    ['a word with a new rhyme is put together from pieces', l => { act(l, 4).items[0].pieces = ['c', 'a', 'n']; }, /"can" có vần bé chưa học: an \(can\)/],
+    ['a gap inside a word makes a new rhyme', l => { l.stops[4].activities.push(gap('c', 'a', 'n')); }, /items\.0: "can" có vần bé chưa học: an \(can\)/],
+    ['a wrong piece makes a new rhyme in the gap', l => { l.stops[4].activities.push(gap('c', 'a', 'o', ['a', 'e'])); }, /items\.0: "ceo" có vần bé chưa học: eo/],
     ['a word is not Vietnamese', l => { act(l, 3).sentences[0].text = 'dâu pizza'; }, /chưa học: pizza/],
     ['the rhyme does not exist', l => { act(l, 1).rhymes[0].text = 'aoo'; }, /"aoo" không phải một vần tiếng Việt/],
     ['the rhyme is written with a tone', l => { act(l, 1).rhymes[0].text = 'áo'; }, /"áo" không phải một vần/],
@@ -71,6 +86,14 @@ describe('a rhyme lesson is refused when', () => {
     ['sentences come before the rhymes', l => { const [a, b] = [l.stops[1].activities, l.stops[3].activities]; l.stops[1].activities = b; l.stops[3].activities = a; }, /^stops\.1\.activities\.0\.sentences\.0: .*âu \(dâu\)/],
   ])('%s', (_, damage, message) => { expect(messages(damage).join('\n')).toMatch(message); });
 
+  test('"quyển" can be built once "uyên" is learnt, with q in front', () => {
+    const uyen = (onsets: string[]) => (l: Loose) => { act(l, 1).rhymes.push({ text: 'uyên', words: [{ text: 'thuyền', image: 'boat' }, { text: 'quyển', image: 'book' }] }); act(l, 2, 1).items.push({ ...act(l, 2, 1).items[0], id: 'build-3', word: 'quyển', image: 'book', onsets, rhymes: ['uyên', 'ao'] }); };
+    expect(messages(uyen(['q', 'c']))).toEqual([]); expect(messages(uyen(['qu', 'c'])).join()).toMatch(/Phần âm đầu thiếu "q" nên bé không ghép được "quyển"/);
+  });
+  test('a gap inside a word is fine when every word it can make has a rhyme the child knows', () => { expect(messages(l => { l.stops[4].activities.push(gap('tr', 'âu', 'to', ['âu', 'ao'])); })).toEqual([]); });
+  test('a word is built in a program without rhymes', () => {
+    const none = Program.parse(program(p => { delete p.reading.rhymes; })); expect(messages(l => { l.stops.splice(1, 1); l.stops[1].activities.shift(); }, { program: none }).join()).toMatch(/chưa khai báo phần học vần/);
+  });
   test('the program has no rhymes', () => { expect(messages(() => {}, { program: Program.parse(program(p => { delete p.reading.rhymes; })) }).join()).toMatch(/chưa khai báo phần học vần/); });
 });
 

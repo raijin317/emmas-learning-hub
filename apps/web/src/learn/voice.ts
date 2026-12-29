@@ -70,10 +70,10 @@ function one(what: Spoken, lang: string, id: number): Promise<void> {
 /* tapped and after work together: praise and hints wait for the name of the last thing, so it is never cut off.
    Resolves true when the text was read to the end, false when something else took over. */
 let tapped: { id: number; done: Promise<boolean> } | null = null;
-export async function say(what: Spoken, { lang, tapped: isTapped, after }: Say): Promise<boolean> {
+export async function say(what: Spoken | readonly Spoken[], { lang, tapped: isTapped, after }: Say): Promise<boolean> {
   if (after && tapped?.id === run && !(await tapped.done)) return false;
   stop();
-  const id = run, done = one(what, lang, id).then(() => id === run);
+  const id = run, done = (async () => { for (const part of [what].flat() as Spoken[]) { await one(part, lang, id); if (id !== run) return false; } return true; })();
   tapped = isTapped ? { id, done } : null;
   return done;
 }

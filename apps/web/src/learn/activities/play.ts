@@ -9,7 +9,7 @@ import type { Words } from '../words.ts';
 export interface Won { fresh: boolean; cup: Page | null; next: Page; fixed: number }
 export interface Play {
   t: Words; ui: 'vi' | 'en'; lang: string; lesson: Lesson;
-  /** Reads the thing the child just tapped. Praise and hints wait for it, so the last thing is never cut off. */ name(what: Spoken): Promise<boolean>;
+  /** Reads the thing the child just tapped. Praise and hints wait for it, so the last thing is never cut off. Several things are read one after another. */ name(what: Spoken | readonly Spoken[]): Promise<boolean>;
   speak(what: Spoken): Promise<boolean>;
   /** Shows a friendly line; said is what is read, when that is different. */ praise(text: string, said?: string): Promise<boolean>;
   /** quote: the sentence of the passage to read again. */ hint(text: string, quote?: string | null): void;

@@ -6,7 +6,7 @@ import { Svg } from '../../Svg.tsx';
 import { ListenButton, picture, Pics } from '../parts.tsx';
 import { hintFor, mix } from '../steps.ts';
 import { usePlay, type GameOf } from './play.ts';
-import { Face, Goal, named, useRounds } from './rounds.tsx';
+import { Face, Goal, named, useRest, useRounds } from './rounds.tsx';
 
 interface Round<G> { a: G; round: number; onRight: (said: Promise<boolean>) => void }
 
@@ -57,7 +57,8 @@ function OddRound({ a, round, onRight }: Round<Odd>) {
     void read.then(heard => { if (heard) void play.speak(t.why); });
   };
   const because = (reason: string) => {
-    if (reason !== q.reason) { void play.name(reason); miss(reason); return; }
+    void play.name(reason);
+    if (reason !== q.reason) { miss(reason); return; }
     setSolved(true); play.solve(q.id); onRight(play.praise(last && a.praise ? `${t.right} ${a.praise}` : t.right));
   };
   return (
@@ -100,11 +101,12 @@ function TrainRound({ a, round, onRight }: Round<Train>) {
 
 /* ---------- catch by ear: listen, then tap the right bubble ---------- */
 export function CatchByEar({ a }: { a: GameOf<'catch-by-ear'> }) {
-  const { round, next } = useRounds(a.items.map(i => i.prompt), a.instruction, 900), play = usePlay(), { t } = play, q = a.items[round]!, [things] = useState(() => mix(a.things)), [caught, setCaught] = useState(-1), tries = useRef(0), done = caught === round;
+  const { round, next } = useRounds(a.items.map(i => i.prompt), a.instruction, 900), play = usePlay(), { t } = play, q = a.items[round]!, [things] = useState(() => mix(a.things)), [caught, setCaught] = useState(-1), [resting, rest] = useRest(), tries = useRef(0), done = caught === round;
   useEffect(() => { tries.current = 0; }, [round]);
   const tap = (thing: Block) => {
+    if (resting) return;
     void play.name(thing);
-    if (thing.text !== q.answer) { play.miss(q.id); play.hint(q.hint ?? hintFor(a.hints, tries.current++)); return; }
+    if (thing.text !== q.answer) { rest(); play.miss(q.id); play.hint(q.hint ?? hintFor(a.hints, tries.current++)); return; }
     setCaught(round); play.solve(q.id); void next(play.praise(a.praise && round === a.items.length - 1 ? a.praise : t.right));
   };
   return (
@@ -112,7 +114,7 @@ export function CatchByEar({ a }: { a: GameOf<'catch-by-ear'> }) {
       <button className="toy sun hear" type="button" onClick={() => void play.speak(q.prompt)}><Pics names={['ear']} />{t.again}</button>
       <div className="stage airy">
         <p className="count">{t.roundOf(round + 1, a.items.length)}</p>
-        <div className="bubbles">{things.map((x, i) => <span key={i} className="bubble-place"><button type="button" className={`floating ${done && x.text === q.answer ? 'right' : ''}`} style={{ '--i': i } as CSSProperties} disabled={done} {...named(x)} onClick={() => tap(x)}><Face of={x} /></button></span>)}</div>
+        <div className="bubbles">{things.map((x, i) => <span key={i} className="bubble-place"><button type="button" className={`floating ${done && x.text === q.answer ? 'right' : ''}`} style={{ '--i': i } as CSSProperties} disabled={done} aria-disabled={resting} {...named(x)} onClick={() => tap(x)}><Face of={x} /></button></span>)}</div>
       </div>
     </div>
   );

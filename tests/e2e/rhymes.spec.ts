@@ -7,7 +7,7 @@ import { api, fits, forget, goOn, heard, lessonOf, nothingCut, playStop, pretend
 
 const lesson = rhymeLesson(lessonOf('vi-pre-ferry'));
 async function open(page: Page, who: number, show: Lesson) {
-  await signInAs(page, LEARNERS.at(-27 - who)!);
+  await signInAs(page, LEARNERS.at(-31 - who)!);
   const child = (await api(page, 'GET', '/me')).me.id as string;
   await page.route('**/api/student/lessons/*', r => r.fulfill({ json: { child, lesson: show, version: 1, finished: false, fixed: 0, round: null } }));
   await page.goto(`/student/lesson/${show.id}`);
@@ -42,7 +42,7 @@ test('building a word: only the rhyme and the whole word are read, never the ons
   await tile('tr').click(); await expect(page.locator('.build .count')).toHaveText('Con chọn vần'); await page.waitForTimeout(200); expect(await texts(page, false)).toEqual([]);
   await tile('ao').click(); await expect(page.locator('.feedback.hint')).toBeVisible(); await expect(tile('ao')).toBeDisabled();
   await tile('âu').click(); await expect(page.locator('.built')).toHaveText('trâu'); await expect(page.locator('.built .rhyme')).toHaveText('âu');
-  await expect.poll(() => texts(page)).toContain('Đúng rồi!'); const all = await texts(page, false); expect(all).not.toContain('tr'); expect(all.at(-2)).toBe('trâu');
+  await expect.poll(() => texts(page)).toContain('Đúng rồi!'); const all = await texts(page, false); expect(all).not.toContain('tr'); expect((await texts(page)).slice(-3)).toEqual(['âu', 'trâu', 'Đúng rồi!']); // the rhyme is read to its end, then the word
   await goOn(page); await expect(page.locator('.part.of-onset')).toHaveText('t'); await forget(page); // what is not asked stands there already
   await tile('ao').click(); await page.getByRole('button', { name: 'dấu huyền' }).click(); await expect(page.locator('.feedback.hint')).toBeVisible(); await page.getByRole('button', { name: 'dấu sắc' }).click();
   await expect.poll(() => texts(page)).toContain('Con ghép được tiếng táo rồi!'); expect((await texts(page, false)).filter(x => /huyền|sắc|dấu/.test(x))).toEqual([]);

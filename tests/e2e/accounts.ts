@@ -5,7 +5,7 @@ export const KID = { username: 'bi.thu', password: '4821', name: 'Bi' };
 export const NEW_KID = { username: 'ti.thu', password: '4821', name: 'Tí' };
 export const LOCKED_KID = { username: 'na.thu', password: '4821', name: 'Na' };
 /** One child for every test that studies, so tests never touch each other's progress. */
-export const LEARNERS = Array.from({ length: 76 }, (_, i) => ({ username: `hoc${i}.thu`, password: '4821', name: 'Bông' }));
+export const LEARNERS = Array.from({ length: 83 }, (_, i) => ({ username: `hoc${i}.thu`, password: '4821', name: 'Bông' }));
 /** A family of its own for every test of the parent area. The children have no lessons yet. */
 export const HOMES = Array.from({ length: 28 }, (_, i) => ({ parent: { username: `nha${i}.thu`, password: 'chi-de-thu', name: 'Mẹ Sen' }, kids: [{ username: `sen${i}.thu`, password: '4821', name: 'Sen', age: 6, avatar: 'butterfly' }, { username: `cuoi${i}.thu`, password: '4821', name: 'Cuội', age: 5, avatar: 'buffalo' }] as const }));
 export const GUESSED_KID = { username: 'tom.thu', password: '4821', name: 'Tôm' };

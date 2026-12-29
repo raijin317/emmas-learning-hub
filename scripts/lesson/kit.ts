@@ -35,7 +35,7 @@ export function kit(library: Library, subjectId: string, programId: string, coun
   if (program?.reading) add('TỪ BÉ ĐÃ HỌC, theo thứ tự bài', ...(mine.length ? mine.map(l => `sau bài ${l.lesson.order}: ${taught(l.lesson).join(', ')}`) : ['chưa có từ nào']));
   const rhymes = program?.reading?.rhymes, learnt = [...new Set(mine.flatMap(l => (l.issues.length ? [] : rhymesOf(l.lesson))))];
   if (rhymes) add('HỌC VẦN', `biết sẵn: ${rhymes.known.join(', ')}`, `đã học: ${mine.filter(l => !l.issues.length && rhymesOf(l.lesson).length).map(l => `${rhymesOf(l.lesson).join(', ')} (bài ${l.lesson.order})`).join('; ') || 'chưa có vần nào'}`,
-    rhymes.order.length ? `học tiếp theo trình tự: ${rhymes.order.filter(r => !learnt.includes(r)).slice(0, 3 * (count + 1)).join(', ') || 'đã hết trình tự'}` : 'trình tự: chưa có. Người dùng sẽ đưa danh sách; ghi vào reading.rhymes.order trong program.json');
+    rhymes.order.length ? `học tiếp theo trình tự: ${rhymes.order.filter(r => !learnt.includes(r) && !rhymes.known.includes(r)).slice(0, 3 * (count + 1)).join(', ') || 'đã hết trình tự'}` : 'trình tự: chưa có. Người dùng sẽ đưa danh sách; ghi vào reading.rhymes.order trong program.json');
   add('MÃ BÀI đã dùng ở mọi môn', library.lessons.map(l => l.id).join(', '));
   add('BỘ BÀI đã có', ...library.sets.map(s => `${s.id}: ${s.name} (${s.createdAt})`));
   const road = roads(program ? structureOf(subject, program) : subject.structure ?? DEFAULT_STRUCTURE)[0]!, before = mine.map(l => exercisesOf(l.lesson)), take = practicesFor(road);

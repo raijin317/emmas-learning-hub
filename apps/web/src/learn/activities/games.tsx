@@ -6,7 +6,7 @@ import { picture } from '../parts.tsx';
 import { hintFor } from '../steps.ts';
 import { usePlay, type GameOf } from './play.ts';
 import { useOrder } from './practice.tsx';
-import { Goal, useRounds } from './rounds.tsx';
+import { Goal, useRest, useRounds } from './rounds.tsx';
 
 /* ---------- load the boat: baskets that add up to the goal, or exactly the things that were asked for ---------- */
 type Boat = GameOf<'load-the-boat'>;
@@ -15,12 +15,13 @@ export function LoadTheBoat({ a }: { a: Boat }) {
   return <BoatRound key={round} a={a} round={round} onRight={said => void next(said)} />;
 }
 function BoatRound({ a, round, onRight }: { a: Boat; round: number; onRight: (said: Promise<boolean>) => void }) {
-  const play = usePlay(), { t } = play, q = a.items[round]!, [load, setLoad] = useState<number[]>([]), [sails, setSails] = useState(false), tries = useRef(0), last = round === a.items.length - 1;
+  const play = usePlay(), { t } = play, q = a.items[round]!, [load, setLoad] = useState<number[]>([]), [sails, setSails] = useState(false), [resting, rest] = useRest(), tries = useRef(0), last = round === a.items.length - 1;
   const crates = q.mode === 'sum' ? q.choices.map(n => ({ n, label: t.basket(n, q.unit), draw: Art.basketOf(n, q.image) })) : q.choices.map(c => ({ n: 0, label: c.text, draw: picture(c.image) }));
   const sum = load.reduce((n, i) => n + crates[i]!.n, 0), names = load.map(i => crates[i]!.label);
   const sink = q.mode === 'sum' ? Math.max(-8, Math.min(18, (sum - q.goal) * 3)) : load.length * 3;
   const move = (i: number) => { play.clear(); setLoad(load.includes(i) ? load.filter(x => x !== i) : [...load, i]); };
   const go = () => {
+    if (resting) return;
     const right = q.mode === 'sum' ? sum === q.goal : names.length === q.goal.length && q.goal.every(g => names.includes(g));
     if (right) {
       setSails(true); play.solve(q.id);
@@ -28,7 +29,7 @@ function BoatRound({ a, round, onRight }: { a: Boat; round: number; onRight: (sa
       onRight(play.praise(q.mode === 'sum' && last && a.praise ? `${good} ${a.praise}` : good)); return;
     }
     const nudge = hintFor(a.hints, Math.max(0, tries.current - (q.mode === 'sum' ? 2 : 0)));
-    play.miss(q.id);
+    rest(); play.miss(q.id);
     if (!load.length) play.hint(t.emptyBoat);
     else if (q.mode === 'pick') play.hint(`${nudge} ${q.prompt.text}`);
     else { const far = sum < q.goal ? t.less(sum, q.goal - sum, q.unit) : t.more(sum, q.unit); play.hint(tries.current < 2 ? far : `${far} ${nudge}`); }
@@ -46,7 +47,7 @@ function BoatRound({ a, round, onRight }: { a: Boat; round: number; onRight: (sa
         <Svg className="wave" draw={Art.wave()} />
       </div>
       <div className="tray crates">{crates.map((_, i) => i).filter(i => !load.includes(i)).map(crate)}</div>
-      <button className="toy grass run" type="button" disabled={sails} onClick={go}>{t.sail}</button>
+      <button className="toy grass run" type="button" disabled={sails} aria-disabled={resting} onClick={go}>{t.sail}</button>
     </div>
   );
 }
