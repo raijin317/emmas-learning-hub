@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g1-market",
+  "subject": "math",
+  "program": "grade-1",
+  "setId": "village-market",
+  "order": 2,
+  "status": "published",
+  "title": "Phiên chợ của bà",
+  "description": "Gộp hai nhóm quả để hiểu phép cộng trong phạm vi 10.",
+  "cover": "math-g1-market",
+  "ages": [6, 7],
+  "objective": "Tính được phép cộng trong phạm vi 10 bằng cách gộp hai nhóm và đếm tiếp.",
+  "curriculumRef": { "source": "GDPT-2018", "text": null, "verified": false },
+  "skillTags": ["math-add"],
+  "durationMinutes": 14,
+  "stops": [
+    { "id": "s1", "kind": "warm-up", "title": "Hái cam", "icon": "orangetree", "activities": [
+      { "id": "pick", "type": "tap-count", "instruction": { "text": "Cam chín rồi! Con chạm từng quả để hái và đếm giúp bà nhé." }, "image": "orange", "count": 4, "praise": "Bốn quả cam. Con đếm đủ rồi!" }
+    ] },
+    { "id": "s2", "kind": "learn", "title": "Gộp hai rổ", "icon": "basket", "activities": [
+      { "id": "merge", "type": "merge-groups", "instruction": { "text": "Rổ của bà có 4 quả, rổ của bé có 3 quả. Gộp lại thì có mấy quả?" }, "image": "orange", "owners": ["grandma", "kid"], "a": 4, "b": 3, "praise": "Bốn thêm ba là bảy. Gộp lại chính là phép cộng." }
+    ] },
+    { "id": "s3", "kind": "practice", "title": "Thử gộp nào", "icon": "star", "activities": [
+      { "id": "add", "type": "choose", "instruction": { "text": "Bà có 5 quả, bà lấy thêm 2 quả. Bà có tất cả mấy quả?" }, "items": [
+        { "id": "add-1", "skill": "math-add", "prompt": { "text": "5 + 2 = ?", "speech": "Năm cộng hai bằng mấy?" }, "groups": { "image": "orange", "counts": [5, 2] },
+          "options": [{ "id": "a", "text": "6" }, { "id": "b", "text": "7" }, { "id": "c", "text": "8" }], "answer": "b",
+          "hints": ["Con bắt đầu từ 5 rồi đếm tiếp 2 quả nữa: sáu, bảy.", "Con chỉ vào từng quả cam trong hình và đếm hết nhé."], "praise": "Đúng rồi. Năm thêm hai là bảy." }
+      ] }
+    ] },
+    { "id": "s4", "kind": "learn", "title": "Ếch nhảy tiếp", "icon": "frog", "activities": [
+      { "id": "hop", "type": "number-line", "instruction": { "text": "Ếch đang ở lá sen số 6. Con cho ếch nhảy thêm 3 bước nhé!" }, "from": 6, "by": 3, "max": 10, "praise": "Bảy, tám, chín. Sáu thêm ba là chín." }
+    ] },
+    { "id": "s5", "kind": "practice", "title": "Khay cam còn thiếu", "icon": "star", "activities": [
+      { "id": "fill", "type": "drag-drop", "instruction": { "text": "Khách cần 9 quả, trong khay đã có 6 quả. Con kéo số còn thiếu vào ô trống." }, "items": [
+        { "id": "fill-1", "skill": "math-add", "before": "6 +", "after": "= 9", "pieces": ["2", "3", "4"], "answer": "3", "image": "orange", "have": 6, "total": 9,
+          "hints": ["Con đếm tiếp từ 6 đến 9 như chú ếch: bảy, tám, chín.", "Con đếm xem trong khay còn mấy chỗ trống nhé."], "praise": "Sáu thêm ba là chín. Khách đủ cam rồi!" }
+      ] }
+    ] },
+    { "id": "s6", "kind": "game", "title": "Chở cam qua sông", "icon": "boaticon", "activities": [
+      { "id": "boat", "type": "game", "template": "load-the-boat", "rower": "grandma", "instruction": { "text": "Bà chở cam qua sông. Con chọn các rổ cộng lại vừa đủ số cam nhé." }, "hints": ["Con thử cộng hai rổ trước rồi so với số cam cần chở nhé."], "items": [
+        { "id": "boat-1", "skill": "math-add", "mode": "sum", "prompt": { "text": "Thuyền chở vừa đúng 7 quả cam" }, "image": "orange", "unit": "quả cam", "goal": 7, "choices": [5, 4, 2, 6] },
+        { "id": "boat-2", "skill": "math-add", "mode": "sum", "prompt": { "text": "Thuyền chở vừa đúng 9 quả cam" }, "image": "orange", "unit": "quả cam", "goal": 9, "choices": [3, 5, 6, 2] },
+        { "id": "boat-3", "skill": "math-add", "mode": "sum", "prompt": { "text": "Thuyền chở vừa đúng 10 quả cam" }, "image": "orange", "unit": "quả cam", "goal": 10, "choices": [8, 4, 3, 6] }
+      ] }
+    ] },
+    { "id": "s7", "kind": "game", "title": "Thắp đèn lồng", "icon": "lantern", "activities": [
+      { "id": "lamps", "type": "game", "template": "lantern-pairs", "instruction": { "text": "Nối phép tính với kết quả để thắp đèn." }, "hints": ["Con tính lại nhé. Có thể đếm bằng ngón tay."], "praise": "Cả dãy đèn đã sáng. Con ghép đủ 4 cặp!", "items": [
+        { "id": "lamp-1", "skill": "math-add", "a": { "text": "3 + 2", "speech": "Ba cộng hai" }, "b": { "text": "5" }, "praise": "3 + 2 = 5. Hai đèn sáng rồi!", "hint": "Con tính lại 3 + 2 nhé. Có thể đếm bằng ngón tay." },
+        { "id": "lamp-2", "skill": "math-add", "a": { "text": "4 + 4", "speech": "Bốn cộng bốn" }, "b": { "text": "8" }, "praise": "4 + 4 = 8. Hai đèn sáng rồi!", "hint": "Con tính lại 4 + 4 nhé. Có thể đếm bằng ngón tay." },
+        { "id": "lamp-3", "skill": "math-add", "a": { "text": "1 + 5", "speech": "Một cộng năm" }, "b": { "text": "6" }, "praise": "1 + 5 = 6. Hai đèn sáng rồi!", "hint": "Con tính lại 1 + 5 nhé. Có thể đếm bằng ngón tay." },
+        { "id": "lamp-4", "skill": "math-add", "a": { "text": "7 + 2", "speech": "Bảy cộng hai" }, "b": { "text": "9" }, "praise": "7 + 2 = 9. Hai đèn sáng rồi!", "hint": "Con tính lại 7 + 2 nhé. Có thể đếm bằng ngón tay." }
+      ] }
+    ] },
+    { "id": "s8", "kind": "finish", "title": "Nhận huy hiệu", "icon": "cup", "activities": [
+      { "id": "end", "type": "finish", "instruction": { "text": "Con đã về đích rồi!" }, "effort": "Giúp bà bán hết cam", "badge": "Người bán cam", "cast": ["grandma", "orangeface", "kid"] }
+    ] }
+  ]
+}

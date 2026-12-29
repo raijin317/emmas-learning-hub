@@ -4,6 +4,7 @@ import { vi } from 'zod/locales';
 import { DEFAULT_STRUCTURE, Lesson, type Activity, type Program, type StopKind, type Structure, type Subject } from './schema.ts';
 import { PLANK } from './edits.ts';
 import { scoredItems } from './items.ts';
+import { checkSums } from './sums.ts';
 import { countSentences, looksVietnamese, syllables, texts } from './text.ts';
 
 export interface Issue { where: string; message: string }
@@ -90,6 +91,8 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
       checkActivity(a, at, say);
     });
   });
+
+  issues.push(...checkSums(lesson));
 
   /* ----- wording, time, age ----- */
   for (const [where, value] of texts(lesson)) if (/\[\s*cần\s+kiểm\s+tra/iu.test(value)) say(where, 'Còn chữ [cần kiểm tra]');

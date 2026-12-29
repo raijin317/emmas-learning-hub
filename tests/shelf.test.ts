@@ -3,6 +3,7 @@ import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
 import { createFamily, createParent, createStudent } from '../apps/api/src/accounts.ts';
 import { loadLibrary } from '../scripts/library/load.ts';
 import { applySync, planSync } from '../scripts/library/sync.ts';
+import { SAMPLES } from './helpers/samples.ts';
 import { SECRET, startServer } from './helpers/server.ts';
 
 const MATH = 'math-g1-market', TEN = 'math-g1-ten', VIET = 'vi-pre-ferry', ENG = 'en-g1-farm';
@@ -10,7 +11,7 @@ let s: Awaited<ReturnType<typeof startServer>>;
 const cookie: Record<string, string> = {}, kid: Record<string, string> = {}, parents: Record<string, string> = {};
 beforeAll(async () => {
   s = await startServer();
-  await applySync(s.db, await planSync(s.db, loadLibrary()));
+  await applySync(s.db, await planSync(s.db, loadLibrary(SAMPLES)));
   for (const f of ['a', 'b']) { const familyId = await createFamily(s.db, f); parents[f] = await createParent(s.db, SECRET, { familyId, username: `me-${f}`, displayName: 'Mẹ', password: 'matkhau1' }); cookie[f] = await s.signIn('parent', `me-${f}`, 'matkhau1'); for (const n of [1, 2]) kid[f + n] = await createStudent(s.db, SECRET, { familyId, username: `be-${f}${n}`, name: `Bé ${n}`, age: 6, avatar: 'turtle', password: '4821' }); }
 });
 afterAll(() => s.stop());

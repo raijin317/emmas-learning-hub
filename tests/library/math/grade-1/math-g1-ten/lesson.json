@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "math-g1-ten",
+  "subject": "math",
+  "program": "grade-1",
+  "setId": "village-market",
+  "order": 3,
+  "status": "published",
+  "title": "Câu đủ 10 con cá",
+  "description": "Tìm số còn thiếu để được 10 và xếp các số theo thứ tự.",
+  "cover": "math-g1-ten",
+  "ages": [6, 7],
+  "objective": "Tìm được số còn thiếu để gộp thành 10 và xếp được các số trong phạm vi 10 từ bé đến lớn và từ lớn đến bé.",
+  "curriculumRef": { "source": "GDPT-2018", "text": null, "verified": false },
+  "skillTags": ["math-add", "math-compare"],
+  "durationMinutes": 14,
+  "stops": [
+    { "id": "s1", "kind": "warm-up", "title": "Đếm cá", "icon": "fish", "activities": [
+      { "id": "count", "type": "tap-count", "instruction": { "text": "Ao nhà bé có nhiều cá quá! Con chạm từng con để đếm nhé." }, "image": "fishblue", "count": 7, "praise": "Bảy con cá. Con đếm đủ rồi!" }
+    ] },
+    { "id": "s2", "kind": "learn", "title": "Gộp thành 10", "icon": "basket", "activities": [
+      { "id": "merge", "type": "merge-groups", "instruction": { "text": "Bé câu được 7 con cá, bà câu được 3 con cá. Gộp lại thì có mấy con?" }, "image": "fishblue", "owners": ["kid", "grandma"], "a": 7, "b": 3, "praise": "Bảy thêm ba là mười. Đủ 10 con cá rồi!" }
+    ] },
+    { "id": "s3", "kind": "practice", "title": "Còn thiếu mấy con?", "icon": "star", "activities": [
+      { "id": "miss", "type": "choose", "instruction": { "text": "Bé có 6 con cá. Bé cần câu thêm mấy con để đủ 10 con?" }, "items": [
+        { "id": "miss-1", "skill": "math-add", "prompt": { "text": "6 + ? = 10", "speech": "Sáu cộng mấy bằng mười?" },
+          "options": [{ "id": "a", "text": "2" }, { "id": "b", "text": "3" }, { "id": "c", "text": "4" }, { "id": "d", "text": "5" }], "answer": "c",
+          "hints": ["Con đếm tiếp từ 6 đến 10: bảy, tám, chín, mười. Con đã đếm thêm mấy số?", "Con xòe mười ngón tay, gập lại sáu ngón rồi đếm các ngón còn lại nhé."], "praise": "Đúng rồi. Sáu thêm bốn là mười." }
+      ] }
+    ] },
+    { "id": "s4", "kind": "learn", "title": "Nhảy tới số 10", "icon": "frog", "activities": [
+      { "id": "hop", "type": "number-line", "instruction": { "text": "Ếch đang ở lá sen số 8. Con cho ếch nhảy tới số 10 nhé!" }, "from": 8, "by": 2, "max": 10, "praise": "Chín, mười. Tám thêm hai là mười." }
+    ] },
+    { "id": "s5", "kind": "practice", "title": "Xếp cá vào khay", "icon": "star", "activities": [
+      { "id": "fill", "type": "drag-drop", "instruction": { "text": "Con kéo số còn thiếu vào ô trống." }, "items": [
+        { "id": "fill-1", "skill": "math-add", "prompt": { "text": "Khay cần đủ 10 con cá, bé đã xếp 7 con. Con kéo số còn thiếu vào ô trống." }, "before": "7 +", "after": "= 10", "pieces": ["2", "3", "4"], "answer": "3", "image": "fishblue", "have": 7, "total": 10,
+          "hints": ["Con đếm tiếp từ 7 đến 10: tám, chín, mười.", "Con đếm xem trong khay còn mấy chỗ trống nhé."], "praise": "Bảy thêm ba là mười. Khay đầy rồi!" },
+        { "id": "fill-2", "skill": "math-add", "prompt": { "text": "Khay này mới có 5 con. Con kéo số còn thiếu để đủ 10 con nhé." }, "before": "5 +", "after": "= 10", "pieces": ["5", "4", "6"], "answer": "5", "image": "fishpink", "have": 5, "total": 10,
+          "hints": ["Một bàn tay có 5 ngón. Con cần thêm mấy ngón nữa để được 10 ngón?", "Con đếm xem trong khay còn mấy chỗ trống nhé."], "praise": "Năm thêm năm là mười. Giỏi quá!" }
+      ] },
+      { "id": "tell", "type": "open-question", "instruction": { "text": "Con kể cho bố mẹ nghe: mười con cá có thể chia vào hai rổ như thế nào?" }, "suggestions": ["Một rổ 9 con, một rổ 1 con.", "Mỗi rổ 5 con."], "praise": "Con kể hay lắm! Có nhiều cách chia mười con cá." }
+    ] },
+    { "id": "s6", "kind": "game", "title": "Bắc cầu", "icon": "house", "activities": [
+      { "id": "bridge", "type": "game", "template": "bridge-builder", "instruction": { "text": "Bé mang cá về nhà. Con xếp các tấm ván để làm cầu nhé." }, "hints": ["Con tìm số bé nhất và đặt trước nhé.", "Con đếm từ 1 đến 10. Số nào được đếm trước thì đứng trước."], "praise": "Bé mang cá về tới nhà rồi!", "items": [
+        { "id": "bridge-1", "skill": "math-compare", "prompt": { "text": "Xếp số từ bé đến lớn" }, "pieces": ["2", "4", "7"] },
+        { "id": "bridge-2", "skill": "math-compare", "prompt": { "text": "Xếp số từ bé đến lớn" }, "pieces": ["3", "5", "6", "9"] },
+        { "id": "bridge-3", "skill": "math-compare", "prompt": { "text": "Bây giờ xếp số từ lớn đến bé" }, "pieces": ["10", "8", "4", "1"], "hints": ["Con tìm số lớn nhất và đặt trước nhé.", "Con đếm lùi từ 10 về 1. Số nào được đếm trước thì đứng trước."] }
+      ] }
+    ] },
+    { "id": "s7", "kind": "game", "title": "Thắp đèn lồng", "icon": "lantern", "activities": [
+      { "id": "lamps", "type": "game", "template": "lantern-pairs", "instruction": { "text": "Nối hai số cộng lại bằng 10 để thắp đèn." }, "hints": ["Con đếm tiếp từ số ở trên cho tới 10 nhé."], "praise": "Cả dãy đèn đã sáng. Con ghép đủ 4 cặp!", "items": [
+        { "id": "lamp-1", "skill": "math-add", "a": { "text": "9", "speech": "Chín" }, "b": { "text": "1", "speech": "Một" }, "praise": "9 + 1 = 10. Hai đèn sáng rồi!", "hint": "Con đếm tiếp từ 9 đến 10. Con đã đếm thêm mấy số?" },
+        { "id": "lamp-2", "skill": "math-add", "a": { "text": "8", "speech": "Tám" }, "b": { "text": "2", "speech": "Hai" }, "praise": "8 + 2 = 10. Hai đèn sáng rồi!", "hint": "Con đếm tiếp từ 8 đến 10. Con đã đếm thêm mấy số?" },
+        { "id": "lamp-3", "skill": "math-add", "a": { "text": "7", "speech": "Bảy" }, "b": { "text": "3", "speech": "Ba" }, "praise": "7 + 3 = 10. Hai đèn sáng rồi!", "hint": "Con đếm tiếp từ 7 đến 10. Con đã đếm thêm mấy số?" },
+        { "id": "lamp-4", "skill": "math-add", "a": { "text": "6", "speech": "Sáu" }, "b": { "text": "4", "speech": "Bốn" }, "praise": "6 + 4 = 10. Hai đèn sáng rồi!", "hint": "Con đếm tiếp từ 6 đến 10. Con đã đếm thêm mấy số?" }
+      ] }
+    ] },
+    { "id": "s8", "kind": "finish", "title": "Nhận huy hiệu", "icon": "cup", "activities": [
+      { "id": "end", "type": "finish", "instruction": { "text": "Con đã về đích rồi!" }, "effort": "Câu đủ 10 con cá", "badge": "Bạn của số 10", "cast": ["kid", "fishblue", "grandma"] }
+    ] }
+  ]
+}

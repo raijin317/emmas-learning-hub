@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-ferry",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "by-the-lake",
+  "order": 2,
+  "status": "published",
+  "title": "Đi đò trên hồ",
+  "description": "Đọc 7 từ, 3 câu, một đoạn 13 tiếng rồi trả lời câu hỏi.",
+  "cover": "vi-pre-ferry",
+  "ages": [5, 6],
+  "objective": "Đọc trơn được 7 từ, 3 câu ngắn và hiểu ai làm gì trong đoạn văn.",
+  "curriculumRef": { "source": "Tiền tiểu học, tự soạn", "text": null, "verified": false },
+  "skillTags": ["vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 9,
+  "newWords": [
+    { "text": "và", "note": "và: nối hai người, hai vật với nhau. Bà và bé." },
+    { "text": "đi", "note": "đi: di chuyển từ chỗ này sang chỗ khác. Đi đò." },
+    { "text": "có", "note": "có: đang giữ một vật nào đó. Cò có cá." }
+  ],
+  "stops": [
+    { "id": "s1", "kind": "warm-up", "title": "Nhìn tranh", "icon": "lens", "activities": [
+      { "id": "look", "type": "picture-explore", "instruction": { "text": "Con chạm vào các chỗ sáng để xem trong tranh có gì." }, "scene": "lake", "praise": "Con đã tìm đủ: bà, bé, đò, cò, cá.", "spots": [
+        { "word": "bà", "x": 22, "y": 44 }, { "word": "bé", "x": 40, "y": 48 }, { "word": "đò", "x": 31, "y": 71 }, { "word": "cò", "x": 84, "y": 59 }, { "word": "cá", "x": 61, "y": 61 }
+      ] }
+    ] },
+    { "id": "s2", "kind": "learn", "title": "Đọc từ", "icon": "book", "activities": [
+      { "id": "words", "type": "word-cards", "instruction": { "text": "Con nghe rồi đọc to theo từng từ nhé." }, "praise": "Con đã đọc đủ 7 từ!", "words": [
+        { "text": "bà", "image": "grandma" }, { "text": "bé", "image": "kid" }, { "text": "đò", "image": "boat", "note": "thuyền nhỏ chở người" }, { "text": "cò", "image": "stork" }, { "text": "cá", "image": "fish" },
+        { "text": "to", "image": "bigfish", "note": "cá to" }, { "text": "nhỏ", "image": "smallfish", "note": "cá nhỏ" }
+      ] }
+    ] },
+    { "id": "s3", "kind": "practice", "title": "Tìm từ", "icon": "star", "activities": [
+      { "id": "hear", "type": "listen-choose", "instruction": { "text": "Con nghe rồi chọn từ đúng nhé." }, "items": [
+        { "id": "hear-1", "skill": "vi-word", "prompt": { "text": "Con nghe thấy từ nào?", "speech": "cò" }, "options": [{ "id": "a", "text": "cá" }, { "id": "b", "text": "cò" }, { "id": "c", "text": "đò" }], "answer": "b", "reveal": "stork",
+          "hints": ["Con nghe lại nhé. Đây là tên một con chim chân dài.", "Con nhìn kĩ chữ đầu và dấu của từng từ nhé."], "praise": "Đúng rồi, đây là từ \"cò\"." }
+      ] },
+      { "id": "join", "type": "match", "instruction": { "text": "Con nối từ với hình nhé." }, "hints": ["Con đọc lại từ rồi nhìn từng hình nhé."], "praise": "Con đã nối đúng cả 3 từ!", "items": [
+        { "id": "join-1", "skill": "vi-word", "a": { "text": "đò" }, "b": { "text": "hình đò", "image": "boat" }, "praise": "Đúng rồi, đây là \"đò\".", "hint": "Con đọc lại từ \"đò\" rồi nhìn từng hình nhé." },
+        { "id": "join-2", "skill": "vi-word", "a": { "text": "bà" }, "b": { "text": "hình bà", "image": "grandma" }, "praise": "Đúng rồi, đây là \"bà\".", "hint": "Con đọc lại từ \"bà\" rồi nhìn từng hình nhé." },
+        { "id": "join-3", "skill": "vi-word", "a": { "text": "cá" }, "b": { "text": "hình cá", "image": "fish" }, "praise": "Đúng rồi, đây là \"cá\".", "hint": "Con đọc lại từ \"cá\" rồi nhìn từng hình nhé." }
+      ] }
+    ] },
+    { "id": "s4", "kind": "learn", "title": "Đọc câu", "icon": "bubble", "activities": [
+      { "id": "sentences", "type": "sentence-cards", "instruction": { "text": "Con nghe từng câu rồi đọc theo nhé." }, "praise": "Con đã đọc xong 3 câu!", "sentences": [
+        { "text": "Bà và bé đi đò.", "images": ["ferry"] }, { "text": "Cò có cá to.", "images": ["stork", "fish"] }, { "text": "Bé có cá nhỏ.", "images": ["kid", "smallfish"] }
+      ] }
+    ] },
+    { "id": "s5", "kind": "practice", "title": "Xếp câu", "icon": "star", "activities": [
+      { "id": "order", "type": "order", "instruction": { "text": "Con xếp các từ thành câu \"Cò có cá to\" nhé." }, "items": [
+        { "id": "order-1", "skill": "vi-sentence", "pieces": ["Cò", "có", "cá", "to"], "images": ["stork", "fish"], "hints": ["Gần được rồi. Con nghe lại câu và xếp tiếp nhé: Cò có cá to."], "praise": "Cò có cá to. Con xếp đúng rồi!" }
+      ] }
+    ] },
+    { "id": "s6", "kind": "read", "title": "Đọc đoạn", "icon": "lotus", "activities": [
+      { "id": "passage", "type": "passage", "instruction": { "text": "Con nghe cả đoạn, rồi thử tự đọc nhé." }, "scene": "story", "sentences": ["Bà và bé đi đò.", "Cò có cá to.", "Bé có cá nhỏ."] }
+    ] },
+    { "id": "s7", "kind": "comprehension", "title": "Hiểu bài", "icon": "bulb", "activities": [
+      { "id": "quiz", "type": "choose", "instruction": { "text": "Con nhớ lại đoạn vừa đọc rồi chọn nhé." }, "items": [
+        { "id": "quiz-1", "skill": "vi-detail", "prompt": { "text": "Ai đi đò?" }, "options": [{ "id": "a", "text": "Cò", "images": ["stork"] }, { "id": "b", "text": "Bà và bé", "images": ["grandma", "kid"] }, { "id": "c", "text": "Gà", "images": ["hen"] }], "answer": "b",
+          "hints": ["Con đọc lại câu này nhé."], "quote": "Bà và bé đi đò.", "praise": "Đúng rồi, bà và bé đi đò." },
+        { "id": "quiz-2", "skill": "vi-detail", "prompt": { "text": "Cò có gì?" }, "options": [{ "id": "a", "text": "Cá", "images": ["fish"] }, { "id": "b", "text": "Đò", "images": ["boat"] }, { "id": "c", "text": "Mũ", "images": ["hat"] }], "answer": "a",
+          "hints": ["Con đọc lại câu này nhé."], "quote": "Cò có cá to.", "praise": "Đúng rồi, cò có cá." },
+        { "id": "quiz-3", "skill": "vi-detail", "prompt": { "text": "Cá của bé to hay nhỏ?" }, "options": [{ "id": "a", "text": "Cá to", "images": ["bigfish"] }, { "id": "b", "text": "Cá nhỏ", "images": ["smallfish"] }], "answer": "b",
+          "hints": ["Con đọc lại câu này nhé."], "quote": "Bé có cá nhỏ.", "praise": "Đúng rồi, bé có cá nhỏ." }
+      ] }
+    ] },
+    { "id": "s8", "kind": "finish", "title": "Nhận huy hiệu", "icon": "cup", "activities": [
+      { "id": "end", "type": "finish", "instruction": { "text": "Con đã về đích rồi!" }, "effort": "Đọc được cả đoạn văn", "badge": "Bạn đi đò", "cast": ["ferry", "stork"] }
+    ] }
+  ]
+}

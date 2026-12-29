@@ -2,10 +2,11 @@
 import { expect, test as base, type Page } from '@playwright/test';
 import type { Activity, Lesson } from '#content';
 import { loadLibrary } from '../../scripts/library/load.ts';
+import { SAMPLES } from '../helpers/samples.ts';
 import { LOOK, WORDS } from '../../apps/web/src/learn/words.ts';
 import { stepsOf, type Step } from '../../apps/web/src/learn/steps.ts';
 
-const library = loadLibrary();
+const library = loadLibrary(SAMPLES);
 export const lessonOf = (id: string): Lesson => library.lessons.find(l => l.id === id)!.lesson!;
 export const wordsOf = (l: Lesson) => WORDS[library.subjects.find(s => s.id === l.subject)!.uiLanguage];
 
@@ -66,6 +67,21 @@ export async function fits(page: Page, name: string) {
     return list.filter(w => !/^W+$/.test(w)); // the tail of the made-up name of 40 letters
   });
   expect.soft({ ...r, broken }, name).toEqual({ hidden: [], wide: 0, small: [], broken: [] });
+}
+/** No text or picture of a task is cut off by its box or by the screen. */
+export async function nothingCut(page: Page, name: string) {
+  expect.soft(await page.evaluate(() => {
+    const bad: string[] = [], out = (a: DOMRect, b: DOMRect) => a.left < b.left - 2 || a.right > b.right + 2 || a.top < b.top - 2 || a.bottom > b.bottom + 2;
+    if (document.documentElement.scrollWidth > innerWidth) bad.push('the page is too wide');
+    for (const e of document.querySelectorAll('.host :is(button, .plank, .goal, .equation, .badge, .slots, .slot, .gap, .ask-pic, .big-text, .water .load)')) {
+      if (e.closest('.boat')) continue; // it sails off the screen
+      const box = e.matches('.spot') ? new DOMRect(0, 0, innerWidth, 1e5) /* its name hangs below it */ : e.getBoundingClientRect(); if (box.width && (box.right > innerWidth + 1 || box.left < -1)) bad.push(`off the screen: ${e.className}`);
+      for (const pic of e.matches('.ask-pic') ? e.querySelectorAll('.art') : []) if (out(pic.getBoundingClientRect(), box)) bad.push('a basket is cut off');
+      const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), range = document.createRange();
+      for (let n; (n = walk.nextNode());) { range.selectNodeContents(n); if (n.textContent!.trim() && !n.parentElement!.closest('b') && out(range.getBoundingClientRect(), box)) bad.push(`${e.className} is too small for "${n.textContent}"`); }
+    }
+    return bad;
+  }), name).toEqual([]);
 }
 export const goOn = (page: Page) => page.locator('.go').click();
 const good = (page: Page) => expect(page.locator('.feedback.good')).toBeVisible();

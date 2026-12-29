@@ -1,0 +1,24 @@
+{
+  "id": "vietnamese",
+  "names": { "vi": "Tiếng Việt", "en": "Vietnamese" },
+  "order": 2,
+  "uiLanguage": "vi",
+  "speechLanguage": "vi-VN",
+  "color": "berry",
+  "icon": "book",
+  "structure": {
+    "opening": ["warm-up"],
+    "cycle": { "stops": ["learn", "practice"], "min": 1, "max": 2 },
+    "middle": { "stops": ["read", "comprehension"], "optional": true },
+    "closing": ["finish"]
+  },
+  "decor": ["bamboo", "duck", "lotus", "tree", "frog", "flower"],
+  "skills": [
+    { "id": "vi-word", "label": { "vi": "Đọc từ", "en": "Reading words" } },
+    { "id": "vi-sentence", "label": { "vi": "Đọc câu", "en": "Reading sentences" } },
+    { "id": "vi-vocab", "label": { "vi": "Vốn từ", "en": "Vocabulary" } },
+    { "id": "vi-detail", "label": { "vi": "Đọc hiểu chi tiết", "en": "Finding details" } },
+    { "id": "vi-infer", "label": { "vi": "Suy luận", "en": "Working things out" } },
+    { "id": "vi-main-idea", "label": { "vi": "Ý chính", "en": "Main idea" } }
+  ]
+}

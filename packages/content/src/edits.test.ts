@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'vitest';
 import { loadLibrary } from '../../../scripts/library/load.ts';
+import { SAMPLES } from '../../../tests/helpers/samples.ts';
 import { applyPatch, conflictsOf, fieldsOf, hidesAll, isEmpty, keepPatch, makePatch, type Patch, type Value } from './edits.ts';
 import type { Lesson } from './schema.ts';
 import { checkEdited, scoredItems } from './index.ts';
 
-const all = loadLibrary().lessons.map(l => l.lesson!), of = (id: string) => structuredClone(all.find(l => l.id === id)!), MATH = () => of('math-g1-market');
+const all = loadLibrary().lessons.flatMap(l => l.lesson ?? []), samples = loadLibrary(SAMPLES).lessons.map(l => l.lesson!), of = (id: string) => structuredClone(samples.find(l => l.id === id)!), MATH = () => of('math-g1-market');
 const edit = (l: Lesson, changes: Record<string, Value>, hidden: string[] = []) => applyPatch(l, makePatch(l, changes, hidden));
 const at = (l: Lesson, stop: string, item?: string) => { const a = l.stops.find(s => s.id === stop)!.activities[0]!; return (item && 'items' in a ? a.items.find(i => i.id === item) : a) as Record<string, any>; }; // eslint-disable-line @typescript-eslint/no-explicit-any
 

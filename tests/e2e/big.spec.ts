@@ -1,8 +1,7 @@
 /* The most that a lesson file may hold: long words, long sentences, six pairs, numbers up to 20. Nothing may be cut off. */
-import { expect } from '@playwright/test';
 import { Lesson } from '#content';
 import { LEARNERS } from './accounts.ts';
-import { api, lessonOf, playStop, pretendVoice, signInAs, test } from './play.ts';
+import { api, lessonOf, nothingCut, playStop, pretendVoice, signInAs, test } from './play.ts';
 
 const base = lessonOf('math-g1-ten'), h = ['Con đọc lại câu hỏi thật chậm nhé.'], q = (id: string) => ({ id, skill: 'math-add', hints: h }), b = (text: string) => ({ text });
 const pair = (id: string, x: string, y: string) => ({ id, skill: 'math-add', a: b(x), b: b(y) });
@@ -37,18 +36,7 @@ for (const [k, [width, height]] of SIZES.entries()) test(`the fullest lesson fit
   await page.goto(`/student/lesson/${full.id}`);
   const look = async (name: string) => {
     await page.screenshot({ path: `test-results/look/full-${width}-${name}.png`, fullPage: true });
-    expect.soft(await page.evaluate(() => {
-      const bad: string[] = [], out = (a: DOMRect, b: DOMRect) => a.left < b.left - 2 || a.right > b.right + 2 || a.top < b.top - 2 || a.bottom > b.bottom + 2;
-      if (document.documentElement.scrollWidth > innerWidth) bad.push('the page is too wide');
-      for (const e of document.querySelectorAll('.host :is(button, .plank, .goal, .equation, .badge, .slots, .slot, .gap, .ask-pic, .big-text, .water .load)')) {
-        if (e.closest('.boat')) continue; // it sails off the screen
-        const box = e.getBoundingClientRect(); if (box.width && (box.right > innerWidth + 1 || box.left < -1)) bad.push(`off the screen: ${e.className}`);
-        for (const pic of e.matches('.ask-pic') ? e.querySelectorAll('.art') : []) if (out(pic.getBoundingClientRect(), box)) bad.push('a basket is cut off');
-        const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), range = document.createRange();
-        for (let n; (n = walk.nextNode());) { range.selectNodeContents(n); if (n.textContent!.trim() && !n.parentElement!.closest('b') && out(range.getBoundingClientRect(), box)) bad.push(`${e.className} is too small for "${n.textContent}"`); }
-      }
-      return bad;
-    }), name).toEqual([]);
+    await nothingCut(page, name);
   };
   for (let i = 0; i < full.stops.length; i++) await playStop(page, full, i, { wrong: true, look });
 });

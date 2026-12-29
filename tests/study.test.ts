@@ -6,10 +6,11 @@ import { createFamily, createParent, createStudent } from '../apps/api/src/accou
 import { openLesson, saveRound, studentHome } from '../apps/api/src/study.ts';
 import { loadLibrary } from '../scripts/library/load.ts';
 import { applySync, planSync } from '../scripts/library/sync.ts';
+import { SAMPLES } from './helpers/samples.ts';
 import { SECRET, startServer } from './helpers/server.ts';
 
 let s: Awaited<ReturnType<typeof startServer>>;
-const cookie: Record<string, string> = {}, ids: Record<string, string> = {}, MATH = 'math-g1-market', VIET = 'vi-pre-ferry', library = loadLibrary();
+const cookie: Record<string, string> = {}, ids: Record<string, string> = {}, MATH = 'math-g1-market', VIET = 'vi-pre-ferry', library = loadLibrary(SAMPLES);
 const math = library.lessons.find(l => l.id === MATH)!.lesson!, stops = math.stops.map(x => x.id);
 beforeAll(async () => {
   s = await startServer();

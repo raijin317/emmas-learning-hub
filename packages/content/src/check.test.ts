@@ -3,9 +3,10 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { Art } from '#art';
 import { checkLesson, parse, Program, roads, scoredItems, structureOf, Subject, syllables, taught, wordTable, type Context, type Lesson } from './index.ts';
+import { SAMPLES } from '../../../tests/helpers/samples.ts';
 import { countSentences, looksVietnamese, texts } from './text.ts';
 
-const json = (path: string): unknown => JSON.parse(readFileSync(`library/${path}`, 'utf8'));
+const json = (path: string): unknown => JSON.parse(readFileSync(`${SAMPLES}/${path}`, 'utf8'));
 const drawn = { pictures: new Set(Object.keys(Art.book)), covers: new Set(Art.covers), scenes: new Set(Object.keys(Art.stage)), learnt: new Map<string, string>(), audio: new Set<string>() };
 const place = (subject: string, program: string): Context => ({ ...drawn, subject: Subject.parse(json(`${subject}/subject.json`)), program: Program.parse(json(`${subject}/${program}/program.json`)) });
 const PLACES = { math: place('math', 'grade-1'), viet: place('vietnamese', 'pre-primary'), eng: place('english', 'grade-1') };
@@ -35,6 +36,7 @@ describe('a lesson is refused when', () => {
     ['a skill is not declared by the subject', 'math', l => { act(l, 2).items[0].skill = 'math-fly'; }, /"math-fly" chưa khai báo/],
     ['skillTags forget a skill', 'viet', l => { l.skillTags = ['vi-word', 'vi-detail']; }, /"vi-sentence" nhưng skillTags chưa ghi/],
     ['skillTags promise a skill nobody practises', 'viet', l => { l.skillTags.push('vi-infer'); }, /"vi-infer" nhưng không có câu hỏi/],
+    ['a sum is wrong', 'math', l => { act(l, 2).items[0].answer = 'a'; }, /Đáp án "6" không đúng: 5 \+ 2 = 6/],
     ['a question has no hint', 'math', l => { act(l, 2).items[0].hints = []; }, /chưa có gợi ý/],
     ['a game has no hint', 'math', l => { delete act(l, 5).hints; }, /^stops\.5\.activities\.0/],
 
@@ -115,7 +117,7 @@ describe('a lesson is refused when', () => {
 describe('a good lesson is not refused because of', () => {
   test('an English word that keeps its accent', () => { expect(messages('eng', l => { act(l, 2).items[0].hints[0] = 'It is in front of the café.'; })).toEqual([]); });
   test('letters stored in the other way', () => {
-    const l = JSON.parse(readFileSync(`library/${FILES.viet}/lesson.json`, 'utf8').normalize('NFD'));
+    const l = JSON.parse(readFileSync(`${SAMPLES}/${FILES.viet}/lesson.json`, 'utf8').normalize('NFD'));
     expect(checkLesson(l, PLACES.viet).issues).toEqual([]);
     expect(messages('viet', x => { act(x, 6).items[0].quote = 'Bà và bé đi đò.'.normalize('NFD'); })).toEqual([]);
   });

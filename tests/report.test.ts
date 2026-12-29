@@ -7,6 +7,7 @@ import { judge, reports, type Report } from '../apps/api/src/report.ts';
 import { saveRound } from '../apps/api/src/study.ts';
 import { loadLibrary } from '../scripts/library/load.ts';
 import { applySync, planSync } from '../scripts/library/sync.ts';
+import { SAMPLES } from './helpers/samples.ts';
 import { SECRET, startServer } from './helpers/server.ts';
 
 const answers = (marks: string, lessons = ['l1', 'l2']) => [...marks].map((m, i) => ({ ok: m === '1' ? 1 : 0, lesson: lessons[i % lessons.length]! }));
@@ -22,7 +23,7 @@ describe('what the answers say about a skill', () => {
 });
 
 let s: Awaited<ReturnType<typeof startServer>>;
-const ids: Record<string, string> = {}, cookie: Record<string, string> = {}, family: Record<string, string> = {}, MATH = 'math-g1-market', VIET = 'vi-pre-ferry', ENGLISH = 'en-g1-farm', library = loadLibrary();
+const ids: Record<string, string> = {}, cookie: Record<string, string> = {}, family: Record<string, string> = {}, MATH = 'math-g1-market', VIET = 'vi-pre-ferry', ENGLISH = 'en-g1-farm', library = loadLibrary(SAMPLES);
 const HOUR = 3_600_000, DAY = 24 * HOUR, NOW = Date.now(), items = (id: string) => scoredItems(library.lessons.find(l => l.id === id)!.lesson!);
 beforeAll(async () => {
   s = await startServer();

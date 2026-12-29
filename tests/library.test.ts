@@ -1,4 +1,4 @@
-/* The real library, copied to a throwaway folder, checked and brought into a throwaway database. */
+/* The sample lessons, copied to a throwaway folder, checked and brought into a throwaway database. */
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -7,11 +7,12 @@ import { createFamily, createParent, createStudent } from '../apps/api/src/accou
 import { loadLibrary } from '../scripts/library/load.ts';
 import { syncLocal } from '../scripts/library/report.ts';
 import { applySync, planSync } from '../scripts/library/sync.ts';
+import { SAMPLES } from './helpers/samples.ts';
 import { SECRET, startServer } from './helpers/server.ts';
 
-const ALL = loadLibrary().lessons.length, MATH = 'math/grade-1/math-g1-market', VIET = 'vietnamese/pre-primary/vi-pre-ferry';
+const ALL = loadLibrary(SAMPLES).lessons.length, MATH = 'math/grade-1/math-g1-market', VIET = 'vietnamese/pre-primary/vi-pre-ferry';
 let root: string, s: Awaited<ReturnType<typeof startServer>>;
-beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'emma-library-')); cpSync('library', root, { recursive: true, filter: from => !from.includes('_inbox') }); });
+beforeEach(() => { root = mkdtempSync(join(tmpdir(), 'emma-library-')); cpSync(SAMPLES, root, { recursive: true }); });
 afterEach(() => { rmSync(root, { recursive: true, force: true }); });
 
 const edit = (path: string, change: (text: string) => string) => writeFileSync(join(root, path), change(readFileSync(join(root, path), 'utf8')));

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "en-g1-farm",
+  "subject": "english",
+  "program": "grade-1",
+  "setId": "village-market",
+  "order": 1,
+  "status": "published",
+  "title": "Animals on the farm",
+  "description": "Nghe và gọi tên 5 con vật.",
+  "cover": "en-g1-farm",
+  "ages": [6, 7],
+  "objective": "Nghe, gọi tên được 5 con vật và nói được câu \"It is a …\".",
+  "curriculumRef": { "source": "GDPT-2018", "text": null, "verified": false },
+  "skillTags": ["en-vocab", "en-listen"],
+  "durationMinutes": 12,
+  "stops": [
+    { "id": "s1", "kind": "warm-up", "title": "Look around", "icon": "lens", "activities": [
+      { "id": "look", "type": "picture-explore", "instruction": { "text": "Who lives on the farm? Tap the shining spots." }, "scene": "farm", "praise": "You found the cow, the hen, the pig, the sheep and the duck!", "spots": [
+        { "word": "cow", "x": 15, "y": 57 }, { "word": "hen", "x": 28, "y": 83 }, { "word": "pig", "x": 48, "y": 76 }, { "word": "sheep", "x": 70, "y": 55 }, { "word": "duck", "x": 84, "y": 74 }
+      ] }
+    ] },
+    { "id": "s2", "kind": "learn", "title": "Say the names", "icon": "ear", "activities": [
+      { "id": "words", "type": "word-cards", "instruction": { "text": "Listen, then say each word out loud." }, "praise": "You can name 5 animals!", "words": [
+        { "text": "cow", "image": "cow", "note": "Moo!" }, { "text": "hen", "image": "hen", "note": "Cluck, cluck!" }, { "text": "pig", "image": "pig", "note": "Oink, oink!" }, { "text": "sheep", "image": "sheep", "note": "Baa!" }, { "text": "duck", "image": "duck", "note": "Quack, quack!" }
+      ] }
+    ] },
+    { "id": "s3", "kind": "practice", "title": "Listen and find", "icon": "star", "activities": [
+      { "id": "hear", "type": "listen-choose", "instruction": { "text": "Listen. Which animal is it?" }, "items": [
+        { "id": "hear-1", "skill": "en-listen", "prompt": { "text": "Which animal is it?", "speech": "duck" }, "options": [{ "id": "a", "images": ["hen"], "label": "Picture 1" }, { "id": "b", "images": ["duck"], "label": "Picture 2" }, { "id": "c", "images": ["pig"], "label": "Picture 3" }], "answer": "b",
+          "hints": ["Listen again. It is yellow and it can swim.", "This animal says quack, quack!"], "praise": "Yes! It is a duck." },
+        { "id": "hear-2", "skill": "en-listen", "prompt": { "text": "Which animal is it?", "speech": "sheep" }, "options": [{ "id": "a", "images": ["sheep"], "label": "Picture 1" }, { "id": "b", "images": ["cow"], "label": "Picture 2" }, { "id": "c", "images": ["hen"], "label": "Picture 3" }], "answer": "a",
+          "hints": ["Listen again. It is white and soft.", "This animal says baa!"], "praise": "Yes! It is a sheep." }
+      ] }
+    ] },
+    { "id": "s4", "kind": "learn", "title": "Say a sentence", "icon": "bubble", "activities": [
+      { "id": "sentences", "type": "sentence-cards", "instruction": { "text": "Listen, then say the sentence." }, "praise": "Great speaking!", "sentences": [
+        { "text": "It is a cow.", "images": ["cow"] }, { "text": "It is a hen.", "images": ["hen"] }, { "text": "It is a pig.", "images": ["pig"] }
+      ] }
+    ] },
+    { "id": "s5", "kind": "practice", "title": "Build a sentence", "icon": "star", "activities": [
+      { "id": "order", "type": "order", "instruction": { "text": "Put the words in order: It is a duck." }, "items": [
+        { "id": "order-1", "skill": "en-vocab", "pieces": ["It", "is", "a", "duck"], "images": ["duck"], "hints": ["Almost! Listen and try again: It is a duck."], "praise": "It is a duck. Well done!" }
+      ] }
+    ] },
+    { "id": "s6", "kind": "game", "title": "Cross the river", "icon": "boaticon", "activities": [
+      { "id": "boat", "type": "game", "template": "load-the-boat", "rower": "kidhat", "instruction": { "text": "Listen and put the right animals on the boat." }, "hints": ["Listen again. Tap an animal to take it off the boat."], "praise": "Great! The boat can go now.", "items": [
+        { "id": "boat-1", "skill": "en-listen", "mode": "pick", "prompt": { "text": "Take the duck and the pig." }, "goal": ["duck", "pig"], "choices": [{ "text": "cow", "image": "cow" }, { "text": "duck", "image": "duck" }, { "text": "hen", "image": "hen" }, { "text": "pig", "image": "pig" }] },
+        { "id": "boat-2", "skill": "en-listen", "mode": "pick", "prompt": { "text": "Take the cow and the sheep." }, "goal": ["cow", "sheep"], "choices": [{ "text": "sheep", "image": "sheep" }, { "text": "pig", "image": "pig" }, { "text": "cow", "image": "cow" }, { "text": "duck", "image": "duck" }] },
+        { "id": "boat-3", "skill": "en-listen", "mode": "pick", "prompt": { "text": "Take the hen, the pig and the cow." }, "goal": ["hen", "pig", "cow"], "choices": [{ "text": "cow", "image": "cow" }, { "text": "hen", "image": "hen" }, { "text": "sheep", "image": "sheep" }, { "text": "pig", "image": "pig" }] }
+      ] }
+    ] },
+    { "id": "s7", "kind": "game", "title": "Light the lanterns", "icon": "lantern", "activities": [
+      { "id": "lamps", "type": "game", "template": "lantern-pairs", "instruction": { "text": "Match the word with the picture to light the lanterns." }, "hints": ["Say the word again, then look at the pictures."], "praise": "All the lanterns are on. You matched 4 pairs!", "items": [
+        { "id": "lamp-1", "skill": "en-vocab", "a": { "text": "cow" }, "b": { "text": "picture of a cow", "image": "cow" }, "praise": "Yes, cow! Two lanterns are on.", "hint": "Say the word again: cow. Then look at the pictures." },
+        { "id": "lamp-2", "skill": "en-vocab", "a": { "text": "hen" }, "b": { "text": "picture of a hen", "image": "hen" }, "praise": "Yes, hen! Two lanterns are on.", "hint": "Say the word again: hen. Then look at the pictures." },
+        { "id": "lamp-3", "skill": "en-vocab", "a": { "text": "sheep" }, "b": { "text": "picture of a sheep", "image": "sheep" }, "praise": "Yes, sheep! Two lanterns are on.", "hint": "Say the word again: sheep. Then look at the pictures." },
+        { "id": "lamp-4", "skill": "en-vocab", "a": { "text": "pig" }, "b": { "text": "picture of a pig", "image": "pig" }, "praise": "Yes, pig! Two lanterns are on.", "hint": "Say the word again: pig. Then look at the pictures." }
+      ] }
+    ] },
+    { "id": "s8", "kind": "finish", "title": "Get your badge", "icon": "cup", "activities": [
+      { "id": "end", "type": "finish", "instruction": { "text": "You did it!" }, "effort": "You can name 5 animals", "badge": "Farm friend", "cast": ["cow", "duck", "pig"] }
+    ] }
+  ]
+}

@@ -4,9 +4,10 @@ import { fieldsOf, type Lesson } from '#content';
 import { createFamily, createParent, createStudent } from '../apps/api/src/accounts.ts';
 import { loadLibrary, type Library } from '../scripts/library/load.ts';
 import { applySync, planSync } from '../scripts/library/sync.ts';
+import { SAMPLES } from './helpers/samples.ts';
 import { SECRET, startServer } from './helpers/server.ts';
 
-const MATH = 'math-g1-market', library = loadLibrary();
+const MATH = 'math-g1-market', library = loadLibrary(SAMPLES);
 let s: Awaited<ReturnType<typeof startServer>>;
 const parent: Record<string, string> = {}, child: Record<string, string> = {}, ids: Record<string, string> = {};
 beforeAll(async () => {

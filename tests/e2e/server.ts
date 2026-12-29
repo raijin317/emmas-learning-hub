@@ -1,4 +1,4 @@
-/* Builds the site and serves it like Cloudflare does, with its own database, the real lessons and its own secret under .wrangler/e2e. */
+/* Builds the site and serves it like Cloudflare does, with its own database, the sample lessons and its own secret under .wrangler/e2e. */
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { randomCode } from '../../apps/api/src/passwords.ts';
 
@@ -10,12 +10,13 @@ writeFileSync(`${STATE}/vars`, `AUTH_SECRET="${secret}"\n`);
 
 const { build, openLocal, runTogether, WRANGLER } = await import('../../scripts/local.ts');
 const { createFamily, createParent, createStudent } = await import('../../apps/api/src/accounts.ts');
+const { SAMPLES } = await import('../helpers/samples.ts');
 const { loadLibrary } = await import('../../scripts/library/load.ts');
 const { applySync, planSync } = await import('../../scripts/library/sync.ts');
 const { GUESSED_KID, HOMES, KID, LEARNERS, LOCKED_KID, NEW_KID, PARENT } = await import('./accounts.ts');
 build();
 const { db, close } = await openLocal(), familyId = await createFamily(db, 'Nhà Thử');
-await applySync(db, await planSync(db, loadLibrary()));
+await applySync(db, await planSync(db, loadLibrary(SAMPLES)));
 const parentId = await createParent(db, secret, { familyId, username: PARENT.username, displayName: PARENT.name, password: PARENT.password });
 const ids: string[] = [];
 for (const [i, k] of [KID, LOCKED_KID, GUESSED_KID, NEW_KID].entries()) ids.push(await createStudent(db, secret, { familyId, username: k.username, name: k.name, age: 6, avatar: ['turtle', 'rabbit', 'frog', 'duck'][i]!, password: k.password }));

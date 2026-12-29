@@ -18,6 +18,8 @@
     "demo": "node scripts/demo.ts",
     "library:validate": "node scripts/library.ts validate",
     "library:sync": "node scripts/library.ts sync",
+    "lesson:kit": "node scripts/lesson.ts kit",
+    "lesson:read": "node scripts/lesson.ts read",
     "build": "vite build --config apps/web/vite.config.ts",
     "lint": "eslint .",
     "typecheck": "tsc",

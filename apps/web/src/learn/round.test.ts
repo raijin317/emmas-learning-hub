@@ -4,7 +4,7 @@ import { Lesson } from '#content';
 import { finish, join, miss, newRound, pass, placeOf, solve, study } from './round.ts';
 import { album, type Badge } from './trophies.ts';
 
-const { stops } = Lesson.parse(JSON.parse(readFileSync('library/math/grade-1/math-g1-market/lesson.json', 'utf8')));
+const { stops } = Lesson.parse(JSON.parse(readFileSync('tests/library/math/grade-1/math-g1-market/lesson.json', 'utf8')));
 describe('a round', () => {
   test('wrong tries are remembered with the answer, and nothing counts twice', () => {
     let r = newRound('l', 1);
