@@ -55,9 +55,18 @@ describe('hiding', () => {
 test.each<[string, string, Record<string, Value>, RegExp]>([
   ['an empty question', 'math-g1-market', { 's3/add/add-1#prompt': '' }, /Chưa có nội dung/], ['a title that is too long', 'math-g1-market', { 'title#text': 'a'.repeat(41) }, /40/], ['two answers that look the same', 'math-g1-market', { 's3/add/add-1#options.a': '7' }, /giống hệt/],
   ['a boat that can never be full', 'math-g1-market', { 's6/boat/boat-1#goal': 100 }, /Không có cách nào/], ['a frog that jumps off the line', 'math-g1-market', { 's4/hop#by': 9 }, /tia số/], ['two pairs with the same answer', 'math-g1-market', { 's7/lamps/lamp-1#b': '8' }, /hai cặp/], ['Vietnamese in an English lesson', 'en-g1-farm', { 's3/hear#instruction': 'Nghe rồi chọn con vật' }, /tiếng Việt/], ['a listening question without words', 'en-g1-farm', { 's3/hear/hear-1#prompt.speech': '' }, /Chưa có nội dung|speech/],
-])('%s is noticed', (_name, id, changes, why) => { const l = of(id), issues = checkEdited(edit(l, changes), id.startsWith('en-')); expect(issues.map(i => i.message).join()).toMatch(why); expect(fieldsOf(l).some(f => f.at.join('.').startsWith(issues[0]!.where) || issues[0]!.where.startsWith(f.at.slice(0, 4).join('.')))).toBe(true); });
+])('%s is noticed', (_name, id, changes, why) => { const l = of(id), issues = checkEdited(applyPatch(l, makePatch(l, changes, []), new Set()), id.startsWith('en-')); expect(issues.map(i => i.message).join()).toMatch(why); expect(fieldsOf(l).some(f => f.at.join('.').startsWith(issues[0]!.where) || issues[0]!.where.startsWith(f.at.slice(0, 4).join('.')))).toBe(true); });
 
 describe('when the original gets a new version', () => {
+  test('pairs that look the same after that: the change is left out, and so is one that only met it because of that', () => {
+    const pairs = (l: Lesson) => (l.stops.find(s => s.id === 's7')!.activities[0] as { items: { b: { text: string } }[] }).items, l = MATH(), [one, two, three, four] = pairs(l).map(p => p.b.text);
+    const mine = makePatch(l, { 's7/lamps/lamp-1#b': '50', 's7/lamps/lamp-2#b': one! }, []); expect(pairs(applyPatch(l, mine)).map(p => p.b.text)).toEqual(['50', one, three, four]);
+    const next = MATH(); pairs(next)[2]!.b.text = '50'; expect(conflictsOf(next, mine).sort()).toEqual(['s7/lamps/lamp-1', 's7/lamps/lamp-2']); expect(pairs(applyPatch(next, mine)).map(p => p.b.text)).toEqual([one, two, '50', four]);
+    const kept = keepPatch(next, mine, ok); expect(kept.dropped).toContain('s7/lamps/lamp-1'); expect(ok(applyPatch(next, kept.patch, new Set()))).toBe(true);
+  });
+  test('a change to another pair does not get in the way', () => {
+    const l = MATH(), mine = makePatch(l, { 's7/lamps/lamp-1#b': '50' }, []), next = MATH(); (next.stops[6]!.activities[0] as { items: { b: { text: string } }[] }).items[2]!.b.text = '60'; expect(conflictsOf(next, mine)).toEqual([]);
+  });
   const changes = { 'title#text': 'Chợ nhà mình', 's3/add/add-1#prompt': 'Bà có mấy quả?', 's5/fill#instruction': 'Con điền số nhé.' }, ok = (l: Lesson) => !checkEdited(l, false).length;
   const mine = (): Patch => makePatch(MATH(), changes, ['s7/lamps']);
   test('changes stay when their question is the same, even when other questions were added before it', () => {

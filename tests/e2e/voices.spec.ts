@@ -33,6 +33,15 @@ test('trying speeds quickly keeps the last one', async ({ page }) => {
   await page.unroute('**/voice'); await page.route('**/voice', r => r.abort('internetdisconnected')); await page.getByRole('button', { name: 'Chậm' }).click();
   await expect(page.locator('.voices > [role=alert]')).toContainText('Không kết nối được'); await expect(page.getByRole('button', { name: 'Nhanh' })).toHaveAttribute('aria-pressed', 'true');
 });
+test('choices for two children on a slow network are both kept', async ({ page }) => {
+  await pretendVoice(page, 1, undefined, NAMES); await parentIn(page, HOMES[19]!.parent); await settings(page); const rates = async () => ((await api(page, 'GET', '/parent/students')).students as { voice: { rate: number } }[]).map(k => k.voice.rate);
+  await page.route('**/voice', async r => { await new Promise(done => setTimeout(done, 400)); await r.continue(); });
+  await page.getByRole('button', { name: 'Chậm' }).click(); await page.getByRole('button', { name: 'Nhanh' }).click(); await page.getByRole('button', { name: 'Cuội, 5 tuổi' }).click(); await page.getByRole('button', { name: 'Chậm' }).click();
+  await told(page, 'Đã lưu giọng đọc của Cuội'); expect(await rates()).toEqual([1.1, 0.7]); await page.getByRole('button', { name: 'Sen, 6 tuổi' }).click(); await expect(page.getByRole('button', { name: 'Nhanh' })).toHaveAttribute('aria-pressed', 'true');
+  /* A choice that could not be saved says whose it was, also after looking at the other child. */
+  await page.unroute('**/voice'); await page.route('**/voice', async r => { await new Promise(done => setTimeout(done, 400)); await r.abort('internetdisconnected'); });
+  await page.getByRole('button', { name: 'Vừa' }).click(); await page.getByRole('button', { name: 'Cuội, 5 tuổi' }).click(); await expect(page.locator('.voices > [role=alert]')).toContainText('Chưa lưu được giọng đọc của Sen'); expect(await rates()).toEqual([1.1, 0.7]);
+});
 test('a device without a Vietnamese voice says so, and a silenced website can be turned on again', async ({ page }) => {
   await pretendVoice(page, 1, ['en-US']); await parentIn(page, HOMES[13]!.parent); await page.evaluate(() => localStorage.setItem('emma-muted', '1')); await page.goto('/parent/settings');
   await expect(page.getByText('Trình duyệt này không báo có giọng tiếng Việt. Trên Windows, hãy mở trang này bằng Microsoft Edge khi có mạng.')).toBeVisible(); await expect(page.getByLabel('Giọng Tiếng Việt')).toHaveCount(0);

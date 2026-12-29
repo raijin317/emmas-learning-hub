@@ -6,6 +6,7 @@ import { Dialog, Field, Form, useFamily, useSend } from './ui.tsx';
 
 const AGES = Array.from({ length: 13 }, (_, i) => i + 3);
 
+interface Login { name: string; username: string; password: string }
 /** The only moment a password can be read. */
 function Ticket({ username, password, onClose }: { username: string; password: string; onClose: () => void }) {
   return (
@@ -21,14 +22,18 @@ function PinField({ value, onChange }: { value: string; onChange: (pin: string) 
 }
 
 export function KidForm({ kid, onClose, onAdded }: { kid?: Kid; onClose: () => void; onAdded?: (id: string) => void }) {
-  const { refresh, toast } = useFamily(), { busy, message, send } = useSend(), [number] = useState(luckyNumber);
-  const [name, setName] = useState(kid?.name ?? ''), [age, setAge] = useState(kid?.age ?? 0), [avatar, setAvatar] = useState(kid?.avatar ?? 'turtle'), [own, setOwn] = useState<string | null>(kid?.username ?? null), [password, setPassword] = useState(newPin), [added, setAdded] = useState(false);
-  const username = own ?? suggestUsername(name, number), title = kid ? `Hồ sơ của ${kid.name}` : added ? `Đã tạo tài khoản cho ${name.trim()}` : 'Thêm bé';
+  const { kids, refresh, toast } = useFamily(), { busy, message, send } = useSend(), [number] = useState(luckyNumber), [before] = useState(kids);
+  const [name, setName] = useState(kid?.name ?? ''), [age, setAge] = useState(kid?.age ?? 0), [avatar, setAvatar] = useState(kid?.avatar ?? 'turtle'), [own, setOwn] = useState<string | null>(kid?.username ?? null), [password, setPassword] = useState(newPin), [added, setAdded] = useState<Login | null>(null), [lost, setLost] = useState<Login | null>(null);
+  const username = own ?? suggestUsername(name, number), title = kid ? `Hồ sơ của ${kid.name}` : added ? `Đã tạo tài khoản cho ${added.name}` : 'Thêm bé';
+  const made = async (id: string, login: Login) => { await refresh(); setAdded(login); onAdded?.(id); };
+  const create = () => { const login = { name: name.trim(), username: username.trim().toLowerCase(), password }; return send<{ id: string }>('POST', '/students', { name, age: age || undefined, avatar, username, password }, r => made(r.id, login), error => { if (error === 'offline') setLost(login); }); };
+  /* When the answer to an earlier try got lost, that account may exist already: then its password is shown instead of making a second one. */
+  const again = (login: Login) => send<{ students: Kid[] }>('GET', '/students', {}, r => { const child = r.students.find(k => k.username === login.username && !before.some(b => b.id === k.id)); return child ? made(child.id, login) : create(); });
   const save = () => (kid
     ? send('PUT', `/students/${kid.id}`, { name, age: age || undefined, avatar, username }, async () => { await refresh(); toast(`Đã lưu hồ sơ của ${name.trim()}`); onClose(); })
-    : send<{ id: string }>('POST', '/students', { name, age: age || undefined, avatar, username, password }, async r => { await refresh(); setAdded(true); onAdded?.(r.id); }));
+    : lost ? again(lost) : create());
   return (
-    <Dialog title={title} onClose={onClose}>{added ? <Ticket username={username.trim().toLowerCase()} password={password} onClose={onClose} /> : (
+    <Dialog title={title} busy={busy} onClose={onClose}>{added ? <Ticket username={added.username} password={added.password} onClose={onClose} /> : (
       <Form busy={busy} message={message} submit={kid ? 'Lưu' : 'Tạo tài khoản'} onSubmit={save} onClose={onClose}>
         <Field label="Tên của bé" name="kid-name" autoComplete="off" maxLength={40} value={name} onChange={e => setName(e.target.value)} />
         <label className="field">Tuổi<select value={age} onChange={e => setAge(Number(e.target.value))}>{!age && <option value={0}>Chọn tuổi</option>}{AGES.map(a => <option key={a} value={a}>{a} tuổi</option>)}</select></label>
@@ -43,7 +48,7 @@ export function KidForm({ kid, onClose, onAdded }: { kid?: Kid; onClose: () => v
 export function PasswordForm({ kid, onClose }: { kid: Kid; onClose: () => void }) {
   const { busy, message, send } = useSend(), [password, setPassword] = useState(newPin), [done, setDone] = useState(false);
   return (
-    <Dialog title={done ? `Mật khẩu mới của ${kid.name}` : `Đặt lại mật khẩu cho ${kid.name}`} onClose={onClose}>{done ? <Ticket username={kid.username} password={password} onClose={onClose} /> : (
+    <Dialog title={done ? `Mật khẩu mới của ${kid.name}` : `Đặt lại mật khẩu cho ${kid.name}`} busy={busy} onClose={onClose}>{done ? <Ticket username={kid.username} password={password} onClose={onClose} /> : (
       <Form busy={busy} message={message} submit="Đặt lại" onSubmit={() => send('PUT', `/students/${kid.id}/password`, { password }, () => setDone(true))} onClose={onClose}>
         <p className="sub">Các máy {kid.name} đang đăng nhập sẽ phải đăng nhập lại bằng mật khẩu mới. Bài đã học vẫn giữ nguyên.</p>
         <PinField value={password} onChange={setPassword} />
@@ -55,7 +60,7 @@ export function PasswordForm({ kid, onClose }: { kid: Kid; onClose: () => void }
 export function LockForm({ kid, onClose }: { kid: Kid; onClose: () => void }) {
   const { refresh, toast } = useFamily(), { busy, message, send } = useSend();
   return (
-    <Dialog title={`Tạm khóa tài khoản của ${kid.name}?`} onClose={onClose}>
+    <Dialog title={`Tạm khóa tài khoản của ${kid.name}?`} busy={busy} onClose={onClose}>
       <Form busy={busy} message={message} submit="Tạm khóa" onSubmit={() => send('PUT', `/students/${kid.id}/status`, { status: 'locked' }, async () => { await refresh(); toast(`Đã tạm khóa tài khoản của ${kid.name}`); onClose(); })} onClose={onClose}>
         <p className="sub">{kid.name} sẽ không vào học được cho đến khi bạn mở lại. Bài đã thêm và kết quả học vẫn giữ nguyên.</p>
       </Form>

@@ -37,7 +37,8 @@ test('filters work together, and all lessons on the screen can be chosen at once
   await page.getByRole('button', { name: 'Tiếng Việt' }).click(); await count(page, 1); await expect(page.getByLabel('Chương trình')).toHaveValue(''); // no Grade 1 lessons in this subject yet
   await page.getByRole('group', { name: 'Lọc theo môn' }).getByRole('button', { name: 'Tất cả' }).click(); await page.getByLabel('Bộ bài học').selectOption({ label: 'Bên bờ hồ (22/12/2026)' });
   const inSet = await page.locator('.lib > li').count(); expect(inSet).toBeGreaterThan(0); expect(inSet).toBeLessThan(4);
-  await page.getByRole('button', { name: 'Tiếng Anh' }).click(); await expect(page.getByText('Không có bài nào khớp bộ lọc.')).toBeVisible();
+  await page.getByRole('button', { name: 'Tiếng Anh' }).click(); await count(page, 1); await expect(page.getByLabel('Bộ bài học')).toHaveValue(''); await expect(page.getByLabel('Bộ bài học').locator('option')).toHaveText(['Tất cả', 'Phiên chợ quê (20/12/2026)']); // the set by the lake has nothing in English
+  await page.getByLabel('Trạng thái').selectOption({ label: 'Đã thêm cho Cuội' }); await expect(page.getByText('Không có bài nào khớp bộ lọc.')).toBeVisible();
   await page.getByRole('button', { name: 'Bỏ hết bộ lọc' }).click(); await count(page, 4); await expect(page.locator('.bulk')).toContainText('Đã chọn 2 bài');
   await page.getByRole('button', { name: 'Bỏ chọn' }).click(); await expect(page.locator('.bulk')).toHaveCount(0);
   const kids = (await api(page, 'GET', '/parent/students')).students as { id: string }[]; await api(page, 'POST', '/parent/assignments', { lessons: ['en-g1-farm'], students: [kids[0]!.id] });

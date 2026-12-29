@@ -21,7 +21,7 @@ function Give({ lessons, onClose, onDone }: { lessons: readonly ShelfLesson[]; o
   const has = (k: Kid) => lessons.every(l => l.kids.includes(k.id)), toggle = (id: string) => setChosen(chosen.includes(id) ? chosen.filter(x => x !== id) : [...chosen, id]);
   const save = () => { const who = kids.filter(k => chosen.includes(k.id)); if (!who.length) { setMessage('Bạn chưa chọn học sinh nào.'); return; } void give(lessons, who, onDone); };
   return (
-    <Dialog title={lessons.length === 1 ? `Thêm "${lessons[0]!.title}"` : `Thêm ${lessons.length} bài`} onClose={onClose}>{kids.length ? (
+    <Dialog title={lessons.length === 1 ? `Thêm "${lessons[0]!.title}"` : `Thêm ${lessons.length} bài`} busy={busy} onClose={onClose}>{kids.length ? (
       <Form busy={busy} message={message} submit="Thêm" onSubmit={save} onClose={onClose}>
         <div><p className="sub">Chọn một hoặc nhiều bạn.</p>{kids.map(k => <label key={k.id} className="pick row"><input type="checkbox" checked={has(k) || chosen.includes(k.id)} disabled={has(k)} onChange={() => toggle(k.id)} /><Pic name={k.avatar} className="give-face" /><span>{k.name}, {k.age} tuổi {has(k) && <small>đã có</small>}</span></label>)}</div>
       </Form>
@@ -52,7 +52,8 @@ export function Library() {
   const choice = (key: keyof Filters, label: string, options: React.ReactNode) => <label>{label}<select value={filters[key]} onChange={e => change({ [key]: e.target.value })}><option value="">Tất cả</option>{options}</select></label>;
   /* Only what the lessons of the chosen subject have, so a choice never leads to an empty page by itself. */
   const subjects = shelf.subjects.filter(s => !filters.subject || s.id === filters.subject), inSubject = shelf.lessons.filter(l => !filters.subject || l.subject === filters.subject), programs = shelf.programs.filter(p => inSubject.some(l => l.subject === p.subject && l.program === p.id));
-  const pickSubject = (subject: string) => change({ subject, skill: '', program: shelf.lessons.some(l => l.program === filters.program && (!subject || l.subject === subject)) ? filters.program : '' });
+  const offers = (key: 'program' | 'set', subject: string) => (shelf.lessons.some(l => l[key] === filters[key] && (!subject || l.subject === subject)) ? filters[key] : '');
+  const pickSubject = (subject: string) => change({ subject, skill: '', program: offers('program', subject), set: offers('set', subject) });
   return (
     <>
       <div className="head"><div><h1>Thư viện bài học</h1><p className="sub">Bài mới chỉ đến với con sau khi bạn thêm.</p></div></div>
@@ -60,7 +61,7 @@ export function Library() {
       <div className="filters">
         {choice('program', 'Chương trình', [...new Map(programs.map(p => [p.id, p.name]))].map(([id, name]) => <option key={id} value={id}>{name}</option>))}
         {choice('skill', 'Kỹ năng', subjects.map(s => <optgroup key={s.id} label={s.names.vi}>{s.skills.filter(k => inSubject.some(l => l.skills.includes(k.id))).map(k => <option key={k.id} value={k.id}>{k.name}</option>)}</optgroup>))}
-        {choice('set', 'Bộ bài học', shelf.sets.map(s => <option key={s.id} value={s.id}>{s.name} ({dayOf(s.createdAt)})</option>))}
+        {choice('set', 'Bộ bài học', shelf.sets.filter(s => inSubject.some(l => l.set === s.id)).map(s => <option key={s.id} value={s.id}>{s.name} ({dayOf(s.createdAt)})</option>))}
         {choice('status', 'Trạng thái', <><option value="new">Mới</option><option value="none">Chưa thêm cho bạn nào</option>{kids.map(k => <optgroup key={k.id} label={k.name}><option value={`+${k.id}`}>Đã thêm cho {k.name}</option><option value={`-${k.id}`}>Chưa thêm cho {k.name}</option></optgroup>)}</>)}
       </div>
       <div className="list-head"><label className="pick"><input type="checkbox" checked={all} disabled={!list.length} onChange={() => setChosen(all ? chosen.filter(id => !list.some(l => l.id === id)) : [...new Set([...chosen, ...list.map(l => l.id)])])} aria-label={`Chọn cả ${list.length} bài đang hiện`} /> {list.length} bài</label></div>

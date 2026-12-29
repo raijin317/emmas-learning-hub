@@ -9,23 +9,24 @@ import { ask, post, waiting, whenKept } from './outbox.ts';
 import { lookAt } from './Home.tsx';
 import { usePageLanguage } from './parts.tsx';
 import { Road } from './Road.tsx';
-import { finish as reachEnd, join, miss, newRound, pass, placeOf, solve, type Round } from './round.ts';
+import { finish as reachEnd, join, miss, newRound, newSitting, pass, placeOf, solve, study, type Round } from './round.ts';
 import { Stop } from './Stop.tsx';
 import { album } from './trophies.ts';
 import { isSpeaking } from './voice.ts';
 import { Waiting } from './Waiting.tsx';
 import { WORDS } from './words.ts';
 
-/** Counts seconds only while the child is busy: something was touched in the last minute, or the page is reading aloud. */
+const HOUR = 60 * 60_000;
+/** Counts seconds only while the child is busy: something was touched in the last minute, or the page is reading aloud. Every second goes to the hour it is in. */
 function useStudyClock() {
-  const seconds = useRef(0);
+  const clock = useRef<{ sitting: string; hours: Record<string, number> }>({ sitting: newSitting(), hours: {} });
   useEffect(() => {
     let touched = Date.now();
-    const touch = () => { touched = Date.now(); }, tick = setInterval(() => { if (!document.hidden && (Date.now() - touched < 60_000 || isSpeaking())) seconds.current++; }, 1000), signs = ['pointerdown', 'keydown', 'scroll'] as const;
+    const touch = () => { touched = Date.now(); }, tick = setInterval(() => { if (!document.hidden && (Date.now() - touched < 60_000 || isSpeaking())) { const { hours } = clock.current, hour = Math.floor(Date.now() / HOUR); hours[hour] = (hours[hour] ?? 0) + 1; } }, 1000), signs = ['pointerdown', 'keydown', 'scroll'] as const;
     signs.forEach(s => addEventListener(s, touch, { passive: true }));
     return () => { clearInterval(tick); signs.forEach(s => removeEventListener(s, touch)); };
   }, []);
-  return seconds;
+  return clock;
 }
 
 interface Props { me: Me; home: HomeData; id: string; stopId: string | undefined; onRound: (round: Round) => void; onStranger: () => void }
@@ -57,13 +58,14 @@ function Playing({ me, home, id, stopId, onRound, opened, sub, read, reopen }: P
   const lesson: Lesson = opened.lesson, stops = lesson.stops, map = `/student/lesson/${id}`, t = WORDS[sub.uiLanguage], clock = useStudyClock();
   const [round, setRound] = useState(opened.round), [finished, setFinished] = useState(opened.finished), [fixed, setFixed] = useState(opened.fixed), [from, setFrom] = useState<number | null>(null);
   const now = useRef(opened.round); // the newest round, also between two draws of the screen
-  useEffect(() => { clock.current = opened.round?.seconds ?? 0; }, [clock, opened]);
+  useEffect(() => { clock.current = { sitting: newSitting(), hours: {} }; }, [clock, opened]);
 
-  const keep = (next: Round) => { const r = { ...next, seconds: clock.current }; now.current = r; setRound(r); post(me.id, r); onRound(r); };
+  const timed = (r: Round) => study({ ...r, spent: r.spent ?? {} }, clock.current.sitting, clock.current.hours); // spent is missing in a round that waited since before it existed
+  const keep = (next: Round) => { const r = timed(next); now.current = r; setRound(r); post(me.id, r); onRound(r); };
   const change = (how: (r: Round) => Round) => { const old = now.current ?? newRound(id), next = how(old); if (next !== old || !now.current) keep(next); };
   /* The time spent since the last answer is saved when the child puts the tablet away. */
   const save = useRef(() => {});
-  useEffect(() => { save.current = () => { if (now.current && !finished && clock.current > now.current.seconds) keep({ ...now.current, at: Date.now() }); }; });
+  useEffect(() => { save.current = () => { if (now.current && !finished && timed(now.current).seconds > now.current.seconds) keep({ ...now.current, at: Date.now() }); }; });
   useEffect(() => {
     const hide = () => { if (document.hidden) save.current(); };
     document.addEventListener('visibilitychange', hide);
@@ -92,7 +94,7 @@ function Playing({ me, home, id, stopId, onRound, opened, sub, read, reopen }: P
   if (!stop) return (
     <Road key={finished ? 'all' : round?.id ?? 'new'} {...shared} done={done} here={here} from={from} onExit={() => go('/student')}
       onOpen={i => { setFrom(null); if (!finished && !done.includes(stops[i]!.id)) change(r => (r.stop === stops[i]!.id ? r : { ...r, stop: stops[i]!.id, at: Date.now() })); go(`${map}/${stops[i]!.id}`); }}
-      onRestart={() => { clock.current = 0; setFrom(null); setFinished(false); now.current = null; change(r => r); }} />
+      onRestart={() => { clock.current = { sitting: newSitting(), hours: {} }; setFrom(null); setFinished(false); now.current = null; change(r => r); }} />
   );
   const again = finished || done.includes(stop.id); // looking back at a stop changes nothing
   const finish = (): Won => {

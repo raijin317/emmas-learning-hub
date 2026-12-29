@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 07:55 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 08:31 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -18,6 +18,12 @@ Cập nhật: 2026-12-29 07:55 | Ghi bởi: Raijin
 | 4.3 Sửa bài, khôi phục | XONG 2026-12-29 |
 | 4.4 Giọng đọc từng bé | XONG 2026-12-29 |
 | 4.5 Báo cáo, trang chủ phụ huynh | XONG 2026-12-29 |
+
+### Thẩm định vòng 1 (2026-12-29): CHƯA ĐẠT. Đã sửa cả 15 lỗi và 2 nghi ngờ, mỗi lỗi có test. Bước tiếp: tấn công thử lại, vòng 2 (vòng cuối), rồi npm run check 2 lần liên tiếp
+- Chặn: 1 hai máy cùng sửa một bài thì mất phần sửa trước; 2 ẩn rồi khôi phục chặng làm mất dấu đã học
+- Nên sửa: 3 thông báo lẫn tiếng Anh; 4 chọn giọng nhanh cho hai bé; 5 bản gốc mới tạo hai cặp nối trùng; 6 lượt học cũ mất phút trên biểu đồ
+- Nhỏ: 7 học hai máy đếm thiếu phút; 8 học không mạng qua nửa đêm; 9 câu tóm tắt khi quá 180 ngày; 10 nút × hẹp khi tên dài; 11 đóng hộp khi đang tạo tài khoản; 12 bài gốc đổi khi đang gõ; 13 mảnh kéo thả dài tràn ô; 14 lọc bộ bài không theo môn; 15 tên 40 chữ viết liền làm tràn ngang
+- Nghi ngờ: 20 câu gần nhất cùng một bài; lựa chọn có lời đọc riêng
 
 ## Quyết định vòng 3 (người dùng chốt 2026-12-27)
 - Hình chibi: vẽ bằng SVG có chuyển động ngay trong code. Thay cho hướng skill "ve-chibi-hoat-hinh" + Canva, nên việc đó KHÔNG còn bị chặn.

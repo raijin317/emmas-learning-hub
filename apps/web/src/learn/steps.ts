@@ -10,6 +10,8 @@ export interface Step {
   /** What is read when the screen opens and when the child taps the big listen button. */ say: Spoken[];
 }
 export const hasWords = (text: string) => /\p{L}/u.test(text);
+/** Pieces to drag or tap that hold more than a word or two get a smaller letter and may take several lines. */
+export const roomy = (pieces: readonly string[]) => (pieces.some(p => p.length > 16) ? ' roomy' : '');
 
 export function stepsOf(stop: Lesson['stops'][number]): Step[] {
   return stop.activities.flatMap((a): Step[] => {

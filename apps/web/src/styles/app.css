@@ -3,6 +3,7 @@
 .lamps > .svg > .scene { position: absolute; inset: 0; height: 100%; } .lamp > .svg > * { grid-area: 1 / 1; }
 
 /* ---------- parent area ---------- */
+.par { overflow-wrap: anywhere; } .chart, .speeds { overflow-wrap: normal; } .kidchip { min-width: 0; line-height: 1.25; } .kidchip :is(i, button), .faces .animal { flex: none; } /* a name of 40 letters without a space has to break */
 .animal { display: block; width: 48px; height: 48px; } .animal .art { width: 100%; height: 100%; } .par .sub + .p-form { margin-top: 14px; }
 .leave { border: 0; background: none; } .lib li { content-visibility: auto; contain-intrinsic-size: auto 480px; } .subs i .art { width: 40px; } .subs i .clover { width: 38px; height: auto; } .lib .empty > div { display: grid; justify-items: start; gap: 12px; } .empty .lens { display: block !important; width: 90px; } .profile { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 24px; } .profile .p-face { background: var(--tint, #E8F8E2); } .profile .acts { justify-content: flex-end; padding: 0; } .profile h2 .p-tag { margin-left: 6px; background: #FFE3CC; }
 .p-form { display: grid; gap: 14px; } .p-form .field, .p-form .pin { margin: 0; } .field small { color: var(--soft-ink); font-size: 14.5px; font-weight: 600; line-height: 1.35; }
@@ -24,6 +25,7 @@
 @media (max-width: 600px) { .speed-pic { height: 66px; } .profile { gap: 12px 14px; } .profile .acts .p-btn { flex: 1 1 auto; } .par .give { padding: 20px 16px; } }
 
 /* ---------- student area ---------- */
+.topbar h1 { display: -webkit-box; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .no-voice { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; margin: 16px auto 0; padding: 10px 22px; border-radius: 24px; background: #FFF0C4; font-weight: 700; font-size: 18px; line-height: 1.35; }
 .ask .lead { color: var(--soft-ink); font-weight: 600; font-size: 17px; line-height: 1.3; }
 .options.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -37,6 +39,10 @@
 .match, .lamp { container-type: inline-size; } .match > span { font-size: min(1em, calc(155cqi / var(--chars))); } .lamp > span { font-size: min(1em, calc(140cqi / var(--chars))); }
 .pairs.crowded:not(.lamps) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px clamp(18px, 6vw, 64px); width: min(780px, 100%); } .crowded:not(.lamps) .pair-row { grid-auto-flow: row; gap: 10px; } .crowded .match { height: auto; min-height: 66px; padding: 6px 10px; border-radius: 24px; font-size: clamp(20px, 3vw, 28px); } .crowded .match > span { font-size: 1em; } .crowded .match .pics { height: 58px; }
 .pile.sum.two { display: flex; width: auto; } .pile.sum.two .art { width: clamp(118px, 21vw, 180px); }
+
+/* pieces with half a sentence on them: a smaller letter, and as many lines as they need */
+.roomy :is(.piece, .word-tile) { max-width: 100%; height: auto; min-height: 56px; padding: 8px 18px 10px; border-radius: 24px; font-size: clamp(20px, 2.7vw, 28px); line-height: 1.25; overflow-wrap: anywhere; } .slots.roomy .gap { max-width: 100%; height: auto; min-height: 76px; padding-bottom: 8px; }
+.equation.long { max-width: 100%; } .slot.filled { width: auto; min-width: 1.6em; max-width: 100%; height: auto; min-height: 1.24em; } .long .slot.filled { padding: 2px .4em; line-height: 1.25; overflow-wrap: anywhere; }
 
 /* counting anything else than the oranges on the tree */
 .tank { flex-wrap: wrap; align-content: center; gap: 14px 18px; padding: 22px 14px 26px; }

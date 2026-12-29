@@ -20,6 +20,8 @@ export interface Patch {
 }
 export const NO_PATCH: Patch = { changes: {}, base: {}, hidden: [] };
 export const LONGEST = 300;
+/** The most letters that can be read on a plank of the bridge, on a small phone. */
+export const PLANK = 16;
 
 type At = (string | number)[];
 type Text = { text: string; speech?: string | null; audio?: string | null };
@@ -69,11 +71,11 @@ export function fieldsOf(lesson: Lesson): Field[] {
       if ('mode' in q) { add(g, 'goal', [...at, 'goal'], 'Số cần chở', q.goal, { min: 1, max: 100 }); q.choices.forEach((c, i) => add(g, `choices.${i}`, [...at, 'choices', i], `Rổ ${i + 1}`, c, { min: 1, max: 100 })); return; }
       if ('groups' in q) q.groups?.counts.forEach((c, i) => add(g, `groups.${i}`, [...at, 'groups', 'counts', i], `Số hình ở nhóm ${i + 1}`, c, { min: 1, max: 10 }));
       if ('options' in q) {
-        q.options.forEach((o, i) => { if (o.text) add(g, `options.${o.id}`, [...at, 'options', i, 'text'], `Lựa chọn ${letter(i)}`, o.text); });
+        q.options.forEach((o, i) => { if (!o.text) return; const name = `options.${o.id}`, way: At = [...at, 'options', i]; add(g, name, [...way, 'text'], `Lựa chọn ${letter(i)}`, o.text); if (o.speech) add(g, `${name}.speech`, [...way, 'speech'], `Lựa chọn ${letter(i)}: lời đọc`, o.speech, { optional: true, reads: `${g}#${name}` }); });
         add(g, 'answer', [...at, 'answer'], 'Đáp án đúng', q.answer, { kind: 'pick', options: q.options.map((o, i) => ({ value: o.id, label: letter(i), ...(o.images ? { images: o.images } : { of: `${g}#options.${o.id}` }) })) });
       }
       if ('before' in q) { add(g, 'before', [...at, 'before'], 'Trước ô trống', q.before, { optional: true }); add(g, 'after', [...at, 'after'], 'Sau ô trống', q.after, { optional: true }); }
-      if ('pieces' in q) q.pieces.forEach((p, i) => add(g, `pieces.${i}`, [...at, 'pieces', i], 'before' in q ? `Lựa chọn ${letter(i)}` : `Mảnh ${i + 1}`, p));
+      if ('pieces' in q) q.pieces.forEach((p, i) => add(g, `pieces.${i}`, [...at, 'pieces', i], 'before' in q ? `Lựa chọn ${letter(i)}` : `Mảnh ${i + 1}`, p, { max: a.type === 'game' ? PLANK : 40 }));
       if ('before' in q) {
         add(g, 'answer', [...at, 'answer'], 'Đáp án đúng', String(q.pieces.indexOf(q.answer)), { kind: 'pick', options: q.pieces.map((_, i) => ({ value: String(i), label: letter(i), of: `${g}#pieces.${i}` })) });
         if (q.have != null && q.total != null) { add(g, 'have', [...at, 'have'], 'Số hình đã có trong khay', q.have, { min: 0, max: 30 }); add(g, 'total', [...at, 'total'], 'Số chỗ trong khay', q.total, { min: 1, max: 30 }); }
@@ -92,18 +94,30 @@ function put(root: unknown, at: At, value: unknown) {
 }
 const groupsOf = (keys: Iterable<string>) => new Set([...keys].map(k => k.split('#')[0]!));
 
-/** The groups a parent changed that are different in this version of the original, or gone. */
+/** The changed pairs that would look like another pair of the same activity, so the child could not tell them apart. */
+function lookalikes(original: Lesson, changes: Patch['changes'], left: ReadonlySet<string>): string[] {
+  const found = new Set<string>();
+  for (const stop of original.stops) for (const a of stop.activities) if ('items' in a) for (const side of ['a', 'b'] as const) {
+    const looks = a.items.flatMap(q => { if (!('a' in q)) return []; const group = `${stop.id}/${a.id}/${q.id}`, mine = left.has(group) ? undefined : changes[`${group}#${side}`]; return [{ group, mine: mine !== undefined, look: String(mine ?? q[side].text).toLowerCase() }]; });
+    for (const x of looks) if (x.mine && looks.some(y => y !== x && y.look === x.look)) found.add(x.group);
+  }
+  return [...found];
+}
+/** The groups a parent changed that are different in this version of the original, or gone, or do not go together with it any more. */
 export function conflictsOf(original: Lesson, patch: Patch): string[] {
   const now = new Map(fieldsOf(original).map(f => [f.key, f]));
-  return [...groupsOf(Object.keys(patch.changes))].filter(g => {
+  const all = new Set([...groupsOf(Object.keys(patch.changes))].filter(g => {
     const then = Object.entries(patch.base).filter(([k]) => k.startsWith(`${g}#`));
     return then.length !== [...now.values()].filter(f => f.group === g).length || then.some(([k, v]) => now.get(k)?.value !== v);
-  });
+  }));
+  for (let more; (more = lookalikes(original, patch.changes, all)).length;) more.forEach(g => all.add(g)); // leaving one out brings its old words back, which may meet another one
+  return [...all];
 }
 
-/** The lesson as the family sees it. Changes to a question that is different now are left out, because old words may not fit a new question. */
-export function applyPatch(original: Lesson, patch: Patch): Lesson {
-  const lesson = structuredClone(original), left = new Set(conflictsOf(original, patch)), fields = fieldsOf(original);
+/** The lesson as the family sees it. Changes to a question that is different now are left out, because old words may not fit a new question.
+    left: the groups to leave out; an empty set lays every change over it, to find out whether they can be kept. */
+export function applyPatch(original: Lesson, patch: Patch, left: ReadonlySet<string> = new Set(conflictsOf(original, patch))): Lesson {
+  const lesson = structuredClone(original), fields = fieldsOf(original);
   const changed = fields.filter(f => Object.hasOwn(patch.changes, f.key) && !left.has(f.group)), value = (f: Field) => patch.changes[f.key]!;
   for (const f of changed) {
     if (f.kind === 'pick') continue;
@@ -139,7 +153,7 @@ export function keepPatch(original: Lesson, patch: Patch, passes: (lesson: Lesso
   const changes = Object.fromEntries(Object.entries(patch.changes).filter(([k]) => !conflicts.includes(k.split('#')[0]!)));
   for (const g of conflicts) {
     const mine = of(g).filter(([k]) => known.has(k)), next = { ...changes, ...Object.fromEntries(mine) };
-    if (mine.length === of(g).length && passes(applyPatch(original, makePatch(original, next, patch.hidden)))) Object.assign(changes, next); else dropped.push(g);
+    if (mine.length === of(g).length && passes(applyPatch(original, makePatch(original, next, patch.hidden), new Set()))) Object.assign(changes, next); else dropped.push(g);
   }
   return { patch: makePatch(original, changes, patch.hidden), dropped };
 }

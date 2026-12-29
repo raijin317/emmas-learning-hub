@@ -34,33 +34,33 @@ function Language({ kid, choice, title, lang, samples, onPick }: { kid: Kid; cho
 }
 
 export function Voices() {
-  const { kids, refresh, toast } = useFamily(), [id, setId] = useState(kids[0]?.id ?? ''), [message, setMessage] = useState(''), waiting = useRef<{ path: string; name: string; body: object } | null>(null), sending = useRef(false), muted = useMuted(), kid = kids.find(k => k.id === id) ?? kids[0], [mine, setMine] = useState<{ kid: string; choice: VoiceChoice } | null>(null);
-  const choice = mine && mine.kid === kid?.id ? mine.choice : kid?.voice ?? NO_CHOICE;
+  const { kids, refresh, toast } = useFamily(), [id, setId] = useState(kids[0]?.id ?? ''), [message, setMessage] = useState(''), waiting = useRef(new Map<string, { name: string; body: object }>()), sending = useRef(false), muted = useMuted(), kid = kids.find(k => k.id === id) ?? kids[0], [mine, setMine] = useState<Record<string, VoiceChoice>>({}); // chosen here, not saved yet
+  const choice = (kid && mine[kid.id]) ?? kid?.voice ?? NO_CHOICE;
   useEffect(() => { speakFor(choice); }, [choice]);
   useEffect(() => () => { stop(); speakFor(NO_CHOICE); }, []);
   if (!kid) return null;
   const save = (rate: number, voices: Record<string, string | null>, lang: string) => {
     const now = { ...choice.voices[platform] }; for (const [l, name] of Object.entries(voices)) if (name) now[l] = name; else delete now[l];
-    const next = { rate, voices: { ...choice.voices, [platform]: now } }; setMine({ kid: kid.id, choice: next }); speakFor(next);
+    const next = { rate, voices: { ...choice.voices, [platform]: now } }; setMine(all => ({ ...all, [kid.id]: next })); speakFor(next);
     void say(LANGUAGES.find(l => l.lang === lang)!.samples.at(-1)![0], { lang });
-    waiting.current = { path: `/parent/students/${kid.id}/voice`, name: kid.name, body: { rate, platform, voices: Object.fromEntries(LANGUAGES.map(l => [l.lang, now[l.lang] ?? null])) } };
+    waiting.current.set(kid.id, { name: kid.name, body: { rate, platform, voices: Object.fromEntries(LANGUAGES.map(l => [l.lang, now[l.lang] ?? null])) } });
     void push();
   };
-  /* A parent tries several voices quickly. They are sent one after another, so the last choice is the one that stays. */
+  /* A parent tries several voices quickly. They are sent one after another, so the last choice of every child is the one that stays. */
   const push = async () => {
     if (sending.current) return;
     sending.current = true; setMessage('');
-    for (let next = waiting.current; next; next = waiting.current) {
-      waiting.current = null;
-      const r = await call('PUT', next.path, next.body); if (waiting.current) continue;
-      await refresh(); if (waiting.current) continue;
-      setMine(null); if (r.ok) toast(`Đã lưu giọng đọc của ${next.name}`); else setMessage(explain(r));
+    for (const queue = waiting.current; queue.size;) {
+      const [child, { name, body }] = queue.entries().next().value!; queue.delete(child);
+      const r = await call('PUT', `/parent/students/${child}/voice`, body); if (queue.has(child)) continue;
+      await refresh(); if (queue.has(child)) continue;
+      setMine(all => Object.fromEntries(Object.entries(all).filter(([id]) => id !== child))); if (r.ok) toast(`Đã lưu giọng đọc của ${name}`); else setMessage(`Chưa lưu được giọng đọc của ${name}. ${explain(r)}`);
     }
     sending.current = false;
   };
   return (
     <section className="voices" aria-label="Giọng đọc">
-      <div className="head"><h2>Giọng đọc của từng bé</h2>{kids.length > 1 && <KidPicker kids={kids} chosen={kid.id} onPick={next => { stop(); setId(next); setMine(null); }} />}</div>
+      <div className="head"><h2>Giọng đọc của từng bé</h2>{kids.length > 1 && <KidPicker kids={kids} chosen={kid.id} onPick={next => { stop(); setId(next); }} />}</div>
       <p className="lead">Chọn giọng và tốc độ riêng cho {kid.name}. Mỗi loại máy có giọng khác nhau, nên bạn hãy chọn trên đúng máy con sẽ học. Tốc độ dùng chung cho mọi máy.</p>
       {muted && <p className="warn"><Icon name="mute" /><span>Trang web đang tắt tiếng trên máy này. <button className="p-btn small" type="button" onClick={() => setMuted(false)}>Bật tiếng</button></span></p>}
       <p className="error" role="alert">{message}</p>

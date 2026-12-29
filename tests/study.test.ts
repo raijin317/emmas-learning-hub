@@ -63,6 +63,18 @@ test('every question to the database asks for the family too', async () => {
   expect(await saveRound(s.db, mixed, randomUUID(), { ...round(), child: ids.a! })).toBeNull();
 });
 
+test('a stop that is hidden for a while keeps its mark', async () => {
+  const id = randomUUID(), hide = (list: string[]) => s.db.prepare(`INSERT INTO lesson_edits (family_id, lesson_id, base_version, patch_json, updated_at) SELECT family_id, ?2, 1, ?3, 1 FROM students WHERE id = ?1 ON CONFLICT DO UPDATE SET patch_json = ?3`).bind(ids.a!, MATH, JSON.stringify({ changes: {}, base: {}, hidden: list })).run();
+  await save(id, round({ stop: 's4', done: ['s1', 's2', 's3'] }));
+  await hide(math.stops.slice(1, 4).flatMap(x => x.activities.map(a => `${x.id}/${a.id}`)));
+  try {
+    expect((await open()).round!.done).toEqual(['s1']); expect((await home()).open).toEqual({ [MATH]: 1 });
+    expect((await save(id, round({ stop: 's4', done: ['s1', 's2', 's3', 's4'], at: T + 2000 }))).data).toEqual({ ok: true, id, done: ['s1'] });
+    await save(id, round({ stop: 's5', done: ['s1', 's5'], at: T + 3000 })); expect((await open()).round!.done).toEqual(['s1', 's5']);
+  } finally { await s.db.prepare('DELETE FROM lesson_edits').run(); }
+  expect((await open()).round!.done).toEqual(['s1', 's2', 's3', 's4', 's5']); expect((await home()).open).toEqual({ [MATH]: 5 });
+});
+
 describe('saving a round', () => {
   test('a child who leaves half-way comes back to the same place, on any device', async () => {
     const id = randomUUID();

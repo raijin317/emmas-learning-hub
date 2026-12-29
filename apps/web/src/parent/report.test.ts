@@ -25,6 +25,7 @@ test('the sentence at the top is friendly and says only what is known', () => {
   expect(summary(kid, report({ hours, skills: [skill('add', 'few', 2, 3)] }), shelf(), now)).toBe('Trong 7 ngày qua, Sen học 2 ngày, tổng cộng 15 phút.');
   expect(summary(kid, report({ hours, skills: [skill('add', 'strong', 9), skill('count', 'need', 4), skill('shape', 'need', 2)] }), shelf(), now)).toBe('Trong 7 ngày qua, Sen học 2 ngày, tổng cộng 15 phút. Con đang vững cộng, trừ. Tuần này nên luyện thêm hình khối và đếm.');
   expect(summary(kid, report({ rounds: [{} as Report['rounds'][0]] }), shelf(), now)).toBe('Trong 7 ngày qua, Sen chưa vào học.');
+  expect(summary(kid, report({ badges: [badge('a')] }), shelf(), now)).toBe('Trong 7 ngày qua, Sen chưa vào học.'); // everything is older than the report
 });
 test('the share of first tries waits for eight answers', () => {
   expect(firstTry(report({ skills: [skill('add', 'few', 7, 7)] }))).toBeNull();

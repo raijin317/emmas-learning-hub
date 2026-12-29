@@ -5,15 +5,16 @@ import { applyPatch, fieldsOf, hidesAll, isEmpty, makePatch, type Field, type Va
 import { call, type Failure } from '../api.ts';
 import { WORDS } from '../learn/words.ts';
 import { go } from '../router.ts';
-import { Pic } from '../Svg.tsx';
+import { Icon, Pic } from '../Svg.tsx';
 import { explain } from './data.ts';
+import { rebase, type Edited, type Kept } from './draft.ts';
 import { Dialog, Form, useFamily, useSend } from './ui.tsx';
 
-interface Opened { original: Lesson; version: number; edit: { changes: Record<string, Value>; hidden: string[]; update: boolean; conflicts: string[] } | null }
-interface Draft { version: number; changes: Record<string, Value>; hidden: readonly string[] }
+interface Opened { original: Lesson; version: number; edit: { changes: Record<string, Value>; hidden: string[]; at: number; update: boolean; conflicts: string[] } | null }
 interface Trouble { where: string | null; message: string }
 /* Unsaved work, kept while the parent looks at another page. */
-const drafts = new Map<string, Draft>();
+const drafts = new Map<string, Kept>();
+const stampOf = (o: Opened) => `${o.version} ${o.edit?.at ?? ''}`;
 
 /** "Chặng 3, câu 1" */
 function placeName(lesson: Lesson, group: string): string {
@@ -43,39 +44,43 @@ function FieldInput({ field: f, value, words, trouble, onChange }: InputProps) {
 
 function Restore({ id, onClose, onDone }: { id: string; onClose: () => void; onDone: () => Promise<void> }) {
   const { busy, message, send } = useSend();
-  return <Dialog title="Khôi phục bản gốc?" onClose={onClose}><Form busy={busy} message={message} submit="Khôi phục" onSubmit={() => send('DELETE', `/lessons/${id}/edit`, {}, onDone)} onClose={onClose}><p className="sub">Mọi chỗ bạn đã sửa trong bài này sẽ bị bỏ, và các con học lại bản gốc. Kết quả đã học vẫn giữ nguyên.</p></Form></Dialog>;
+  return <Dialog title="Khôi phục bản gốc?" busy={busy} onClose={onClose}><Form busy={busy} message={message} submit="Khôi phục" onSubmit={() => send('DELETE', `/lessons/${id}/edit`, {}, onDone)} onClose={onClose}><p className="sub">Mọi chỗ bạn đã sửa trong bài này sẽ bị bỏ, và các con học lại bản gốc. Kết quả đã học vẫn giữ nguyên.</p></Form></Dialog>;
 }
 
-function Choose({ id, opened, onDone }: { id: string; opened: Opened; onDone: (line: string) => Promise<void> }) {
+function Choose({ id, opened, onDone }: { id: string; opened: Opened; onDone: (line: string, keepDraft?: boolean) => Promise<void> }) {
   const { busy, message, send } = useSend(), conflicts = opened.edit!.conflicts.map(g => placeName(opened.original, g));
   return (
     <section className="p-card choose-version" aria-label="Bài gốc có bản mới">
       <h2>Bài gốc có bản mới</h2><p>Bạn đã sửa bài này trước khi bản mới ra. Bạn muốn dùng bản nào?</p>
       <p className="sub">{conflicts.length ? `Có chỗ cả bạn và bản mới cùng sửa: ${[...new Set(conflicts)].join('; ')}. Trong lúc chờ bạn chọn, con thấy chữ của bản mới ở đó.` : 'Những chỗ bạn sửa vẫn khớp với bản mới, nên con đang thấy cả hai.'} Kết quả con đã học vẫn giữ nguyên.</p>
       <p className="error" role="alert">{message}</p>
-      <div className="acts"><button className="p-btn main" type="button" disabled={busy} onClick={() => void send<{ dropped: number }>('POST', `/lessons/${id}/edit/keep`, { version: opened.version }, r => onDone(r.dropped ? `Đã giữ bản của bạn. ${r.dropped} chỗ không còn hợp với bài mới nên đã bỏ.` : 'Đã giữ bản của bạn'))}>Giữ bản của tôi</button>
+      <div className="acts"><button className="p-btn main" type="button" disabled={busy} onClick={() => void send<{ dropped: number }>('POST', `/lessons/${id}/edit/keep`, { version: opened.version }, r => onDone(r.dropped ? `Đã giữ bản của bạn. ${r.dropped} chỗ không còn hợp với bài mới nên đã bỏ.` : 'Đã giữ bản của bạn', true))}>Giữ bản của tôi</button>
         <button className="p-btn" type="button" disabled={busy} onClick={() => void send('DELETE', `/lessons/${id}/edit`, {}, () => onDone('Đã dùng bản gốc mới'))}>Dùng bản gốc mới</button></div>
     </section>
   );
 }
 
 export function Editor({ id }: { id: string }) {
-  const { me } = useFamily(), slot = `${me.id}/${id}`, [opened, setOpened] = useState<Opened | null>(null), [failed, setFailed] = useState('');
-  const load = useCallback(async () => { setFailed(''); const r = await call<Opened>('GET', `/parent/lessons/${id}`); if (r.ok) setOpened(r); else setFailed(explain(r)); }, [id]);
+  const { me } = useFamily(), slot = `${me.id}/${id}`, [opened, setOpened] = useState<Opened | null>(null), [failed, setFailed] = useState(''), [turn, setTurn] = useState(0);
+  const load = useCallback(async () => { setFailed(''); const r = await call<Opened>('GET', `/parent/lessons/${id}`); if (r.ok) setOpened(r); else setFailed(explain(r)); return r.ok; }, [id]);
   useEffect(() => { void load(); }, [load]);
   const back = <button className="p-btn small" type="button" onClick={() => go('/parent/library')}>Về thư viện</button>;
   if (!opened) return <><div className="head"><h1>Sửa bài</h1>{back}</div>{failed ? <div className="p-card" role="alert"><p>{failed}</p><button className="p-btn main" type="button" onClick={() => void load()}>Thử lại</button></div> : <p role="status">Đang tải…</p>}</>;
-  return <Editing key={`${opened.version} ${opened.edit?.update}`} id={id} slot={slot} opened={opened} back={back} reload={load} />;
+  /* The lesson was changed somewhere else while the parent was typing here: the page starts again from the newest one, together with the unsaved words. */
+  const catchUp = async () => { const ok = await load(); if (ok) setTurn(n => n + 1); return ok; };
+  return <Editing key={`${opened.version} ${opened.edit?.update} ${turn}`} id={id} slot={slot} opened={opened} back={back} reload={load} catchUp={catchUp} />;
 }
 
-function Editing({ id, slot, opened, back, reload }: { id: string; slot: string; opened: Opened; back: React.ReactNode; reload: () => Promise<void> }) {
+function Editing({ id, slot, opened, back, reload, catchUp }: { id: string; slot: string; opened: Opened; back: React.ReactNode; reload: () => Promise<boolean>; catchUp: () => Promise<boolean> }) {
   const { refresh, toast } = useFamily(), { original, version, edit } = opened, t = WORDS.vi;
-  const saved = useMemo<Draft>(() => ({ version, changes: edit?.changes ?? {}, hidden: edit?.hidden ?? [] }), [version, edit]), kept = drafts.get(slot);
-  const [draft, setDraft] = useState<Draft>(kept?.version === version ? kept : saved), [troubles, setTroubles] = useState<readonly Trouble[]>([]), [message, setMessage] = useState(''), [busy, setBusy] = useState(false), [asking, setAsking] = useState(false);
+  const saved = useMemo<Edited>(() => ({ changes: edit?.changes ?? {}, hidden: edit?.hidden ?? [] }), [edit]), stamp = stampOf(opened);
+  const [older] = useState(() => { const kept = drafts.get(slot); return kept && kept.stamp !== stamp ? kept : null; }); // typed before the lesson changed somewhere else
+  const [draft, setDraft] = useState<Edited>(() => (older ? rebase(older, saved) : drafts.get(slot) ?? saved)), [troubles, setTroubles] = useState<readonly Trouble[]>([]), [message, setMessage] = useState(''), [busy, setBusy] = useState(false), [asking, setAsking] = useState(false);
   const fields = useMemo(() => fieldsOf(original), [original]), byKey = useMemo(() => new Map(fields.map(f => [f.key, f])), [fields]), valueOf = (key: string) => draft.changes[key] ?? byKey.get(key)?.value ?? '';
   const patch = useMemo(() => makePatch(original, draft.changes, draft.hidden), [original, draft]), before = useMemo(() => makePatch(original, saved.changes, saved.hidden), [original, saved]);
   const same = (p: typeof patch) => JSON.stringify([p.changes, [...p.hidden].sort()]), dirty = same(patch) !== same(before), many = Object.keys(patch.changes).length + patch.hidden.length;
-  useEffect(() => { if (dirty) drafts.set(slot, draft); else drafts.delete(slot); }, [dirty, draft, slot]);
+  const choosing = !!edit?.update;
+  useEffect(() => { if (choosing) return; if (dirty) drafts.set(slot, { ...patch, stamp, base: before }); else drafts.delete(slot); }, [choosing, dirty, patch, before, stamp, slot]);
   useEffect(() => { if (!dirty) return; const warn = (e: BeforeUnloadEvent) => e.preventDefault(); addEventListener('beforeunload', warn); return () => removeEventListener('beforeunload', warn); }, [dirty]);
 
   const change = (f: Field, value: Value) => {
@@ -96,12 +101,13 @@ function Editing({ id, slot, opened, back, reload }: { id: string; slot: string;
     if (empty.length) { show(empty); return; }
     if (hidesAll(original, draft.hidden)) { show([{ where: null, message: 'Cần giữ lại ít nhất một hoạt động ngoài chặng về đích.' }]); return; }
     setBusy(true); setTroubles([]); setMessage('');
-    const r = await call<{ edited: boolean }>('PUT', `/parent/lessons/${id}/edit`, { version, changes: patch.changes, hidden: patch.hidden });
+    const r = await call<{ edited: boolean }>('PUT', `/parent/lessons/${id}/edit`, { version, seen: edit?.at ?? null, changes: patch.changes, hidden: patch.hidden });
     if (r.ok) { drafts.delete(slot); await refresh(); await reload(); setBusy(false); toast(r.edited ? 'Đã lưu bản sửa. Các con sẽ học bản này.' : 'Bài đang giống bản gốc'); then?.(); return; }
+    if (r.error === 'edited-elsewhere' || r.error === 'lesson-changed') { if (!await catchUp()) { setBusy(false); setMessage('Bài này vừa được sửa ở nơi khác nhưng trang chưa tải được bản đó. Bạn bấm Lưu lại nhé.'); } return; }
     setBusy(false);
     const issues = (r as Failure & { issues?: Trouble[] }).issues; if (issues) show(issues); else setMessage(explain(r));
   };
-  const done = async (line: string) => { drafts.delete(slot); await refresh(); await reload(); toast(line); };
+  const done = async (line: string, keepDraft = false) => { if (!keepDraft) drafts.delete(slot); await refresh(); await reload(); toast(line); };
   const preview = () => go(`/parent/lesson/${id}`), title = applyPatch(original, patch).title;
 
   const inputs = (group: string) => fields.filter(f => f.group === group).map(f => <FieldInput key={f.key} field={f} value={valueOf(f.key)} words={valueOf} trouble={troubles.find(x => x.where === f.key)?.message} onChange={v => change(f, v)} />);
@@ -110,6 +116,7 @@ function Editing({ id, slot, opened, back, reload }: { id: string; slot: string;
     <>
       <div className="head"><h1>Sửa bài</h1>{back}</div>
       <p className="lead">"{title}". Bản sửa chỉ dùng trong gia đình bạn: con nào có bài này sẽ học bản đã sửa. Bài gốc luôn được giữ lại.</p>
+      {older && !choosing && dirty && <p className="warn" role="status"><Icon name="star" /><span>{older.stamp.split(' ')[0] === String(version) ? 'Bài này vừa được sửa ở nơi khác. Trang đã gộp phần đó với phần bạn đang sửa; chỗ nào cả hai cùng sửa thì đang dùng chữ của bạn.' : 'Bài gốc vừa có bản mới. Những chỗ bạn đang sửa vẫn còn ở đây.'} Bạn xem lại rồi bấm Lưu nhé.</span></p>}
       {edit?.update ? <Choose id={id} opened={opened} onDone={done} /> : (
         <div className="editor">
           <section className="p-card"><h2>Thông tin bài</h2><div className="edit-fields">{inputs('title')}{inputs('description')}</div></section>
@@ -137,7 +144,7 @@ function Editing({ id, slot, opened, back, reload }: { id: string; slot: string;
             <button className="p-btn small" type="button" disabled={busy} onClick={() => (dirty ? void save(preview) : preview())}>{dirty ? 'Lưu và xem trước' : 'Xem trước'}</button><button className="p-btn sun" type="button" disabled={busy || !dirty} onClick={() => void save()}>{busy ? 'Đang lưu…' : 'Lưu'}</button></div>
         </div>
       )}
-      {asking && <Restore id={id} onClose={() => setAsking(false)} onDone={async () => { setDraft({ version, changes: {}, hidden: [] }); setTroubles([]); setMessage(''); setAsking(false); await done('Đã khôi phục bản gốc'); }} />}
+      {asking && <Restore id={id} onClose={() => setAsking(false)} onDone={async () => { setDraft({ changes: {}, hidden: [] }); setTroubles([]); setMessage(''); setAsking(false); await done('Đã khôi phục bản gốc'); }} />}
     </>
   );
 }

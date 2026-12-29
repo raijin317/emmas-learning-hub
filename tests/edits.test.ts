@@ -1,6 +1,6 @@
 /* A family changes a lesson. The original, the other families and the results stay as they are. */
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
-import type { Lesson } from '#content';
+import { fieldsOf, type Lesson } from '#content';
 import { createFamily, createParent, createStudent } from '../apps/api/src/accounts.ts';
 import { loadLibrary, type Library } from '../scripts/library/load.ts';
 import { applySync, planSync } from '../scripts/library/sync.ts';
@@ -24,11 +24,13 @@ beforeEach(async () => {
 });
 
 const ask = (method: string, path: string, body?: object, who = 'a') => s.call(method, `/parent${path}`, { cookie: parent[who], body });
-const save = (changes: object, hidden: string[] = [], version = 1, id = MATH) => ask('PUT', `/lessons/${id}/edit`, { version, changes, hidden });
+/** seen: the edit the parent had in front of them; by default the newest one. */
+const save = async (changes: object, hidden: string[] = [], version = 1, id = MATH, seen?: number | null) => ask('PUT', `/lessons/${id}/edit`, { version, seen: seen === undefined ? (await forParent()).edit?.at ?? null : seen, changes, hidden });
 const seen = async (kid = 'a1') => (await s.call('GET', `/student/lessons/${MATH}`, { cookie: child[kid] })).data as unknown as { lesson: Lesson; version: number; finished: boolean };
 const home = async (kid = 'a1') => (await s.call('GET', '/student/home', { cookie: child[kid] })).data as unknown as { lessons: { id: string; title: string; stops: number }[]; open: Record<string, number>; badges: { id: string }[] };
-const forParent = async (who = 'a') => (await ask('GET', `/lessons/${MATH}`, undefined, who)).data as unknown as { lesson: Lesson; original: Lesson; version: number; edit: { changes: object; hidden: string[]; update: boolean; conflicts: string[] } | null };
+const forParent = async (who = 'a') => (await ask('GET', `/lessons/${MATH}`, undefined, who)).data as unknown as { lesson: Lesson; original: Lesson; version: number; edit: { changes: object; hidden: string[]; at: number; update: boolean; conflicts: string[] } | null };
 const shelf = async (who = 'a') => ((await ask('GET', '/library', undefined, who)).data.lessons as { id: string; title: string; edited: boolean; updated: boolean }[]).find(l => l.id === MATH)!;
+const forced = (l: Lesson, i: number, side: 'a' | 'b', text: string) => { (l.stops.find(x => x.id === 's7')!.activities[0] as { items: { a: { text: string }; b: { text: string } }[] }).items[i]![side].text = text; };
 const stored = async () => (await s.db.prepare('SELECT content_json AS json FROM lessons WHERE id = ?1').bind(MATH).first<{ json: string }>())!.json;
 const study = (id: string, done: string[], more: object = {}, kid = 'a1') => { const now = Date.now(); return s.call('PUT', `/student/rounds/${id}`, { cookie: child[kid], body: { child: ids[kid], lesson: MATH, sentAt: now, finished: false, startedAt: now - 9000, at: now, seconds: 30, stop: null, done, tries: {}, answers: [], ...more } }); };
 const question = (l: Lesson) => (l.stops.find(x => x.id === 's3')!.activities[0] as { items: { prompt: { text: string }; answer: string }[] }).items[0]!;
@@ -42,6 +44,30 @@ test('the children of the family see the changes, everybody else and the library
   expect((await seen('b1')).lesson.title).toBe('Phiên chợ của bà'); expect(await shelf('b')).toMatchObject({ title: 'Phiên chợ của bà', edited: false }); expect((await forParent('b')).edit).toBeNull();
   expect(await shelf()).toMatchObject({ title: 'Chợ nhà mình', edited: true, updated: false }); expect(await stored()).toBe(before);
   const p = await forParent(); expect([p.lesson.title, p.original.title, p.edit!.update]).toEqual(['Chợ nhà mình', 'Phiên chợ của bà', false]);
+});
+test('two devices: the later one is told, and nothing of the first one gets lost', async () => {
+  expect((await save({ 'title#text': 'Chợ của mẹ' }, [], 1, MATH, null)).status).toBe(200);
+  const late = await save({ 'description#text': 'Bố viết' }, [], 1, MATH, null); expect([late.status, late.data]).toEqual([409, { ok: false, error: 'edited-elsewhere' }]);
+  const { at, changes } = (await forParent()).edit!; expect(changes).toEqual({ 'title#text': 'Chợ của mẹ' });
+  expect((await save({}, [], 1, MATH, at - 1)).status).toBe(409); expect((await save({ 'title#text': 'Chợ của mẹ', 'description#text': 'Bố viết' }, [], 1, MATH, at)).status).toBe(200);
+  const next = (await forParent()).edit!; expect(next.changes).toEqual({ 'title#text': 'Chợ của mẹ', 'description#text': 'Bố viết' }); expect(next.at).toBeGreaterThan(at);
+  await ask('DELETE', `/lessons/${MATH}/edit`); expect((await save({ 'title#text': 'Chợ' }, [], 1, MATH, next.at)).status).toBe(409); expect((await forParent()).edit).toBeNull();
+});
+test('five devices at the same moment: one is saved, the others are told', async () => {
+  const all = async (seen: number | null) => (await Promise.all([1, 2, 3, 4, 5].map(i => save({ 'title#text': `Chợ ${i}` }, [], 1, MATH, seen)))).map(r => r.status).sort();
+  expect(await all(null)).toEqual([200, 409, 409, 409, 409]); expect(await all((await forParent()).edit!.at)).toEqual([200, 409, 409, 409, 409]);
+});
+test('every problem is told in plain Vietnamese, with its place', async () => {
+  const list = async (changes: object) => (await save(changes)).data.issues as { where: string | null; message: string }[];
+  expect(await list({ 's5/fill/fill-1#have': 9 })).toEqual([{ where: expect.stringMatching(/^s5\/fill\/fill-1#/), message: 'Số hình đã có trong khay phải ít hơn số chỗ trong khay' }]);
+  expect(await list({ 's3/add/add-1#options.a': ' ' })).toEqual([{ where: 's3/add/add-1#options.a', message: 'Chưa có nội dung' }]);
+  expect(await list({ 's1/pick#count': 2.5 })).toEqual([{ where: 's1/pick#count', message: 'Số phải là số nguyên' }]);
+  expect(await list({ 's1/pick#count': -1 })).toEqual([{ where: 's1/pick#count', message: 'Số phải từ 1 đến 10' }]);
+  expect(await list({ 'title#text': 'x'.repeat(41) })).toEqual([{ where: 'title#text', message: 'Dài quá, tối đa 40 ký tự' }]);
+  expect(await list({ 's5/fill/fill-1#pieces.0': 'x'.repeat(41) })).toEqual([{ where: 's5/fill/fill-1#pieces.0', message: 'Dài quá, tối đa 40 ký tự' }]);
+  /* Every field emptied, or filled with the wrong thing: never a word of our file format. */
+  const { original } = await forParent();
+  for (const { key, kind } of fieldsOf(original)) for (const value of kind === 'number' ? [0, 30, 1000] : ['', 'x']) for (const { message } of await list({ [key]: value }) ?? []) expect(message, `${key} = ${value}`).not.toMatch(/\b(speech|audio|label|text|have|total|goal|string|undefined|null|option|items|pieces)\b/i);
 });
 test('back to the original with one request, and saving the original words is the same as no change', async () => {
   await save({ 'title#text': 'Khác' }, ['s6/boat']); expect((await ask('DELETE', `/lessons/${MATH}/edit`)).status).toBe(200);
@@ -81,6 +107,13 @@ describe('the original gets a new version', () => {
     expect((await ask('POST', `/lessons/${MATH}/edit/keep`, { version: 2 })).data).toEqual({ ok: true, dropped: 0 });
     ({ lesson } = await seen()); expect([lesson.title, question(lesson).prompt.text, lesson.stops.length]).toEqual(['Chợ nhà mình', 'Bà có mấy quả?', 7]); expect(await shelf()).toMatchObject({ edited: true, updated: false }); expect((await forParent()).edit).toMatchObject({ update: false, conflicts: [] });
     expect((await s.db.prepare('SELECT count(*) AS n FROM answers').first<{ n: number }>())!.n).toBe(1);
+  });
+  test('two pairs that would look the same are never shown together, also when each of them is fine alone', async () => {
+    const pairs = async () => ((await seen()).lesson.stops.find(x => x.id === 's7')!.activities[0] as { items: { a: { text: string }; b: { text: string } }[] }).items.map(i => i.b.text);
+    const was = await pairs(); expect((await save({ 's7/lamps/lamp-1#b': '99' })).status).toBe(200); expect((await pairs())[0]).toBe('99');
+    await improved(l => forced(l, 2, 'b', '99'));
+    expect(await pairs()).toEqual([was[0], was[1], '99', was[3]]); expect((await forParent()).edit).toMatchObject({ update: true, conflicts: ['s7/lamps/lamp-1'] });
+    expect((await ask('POST', `/lessons/${MATH}/edit/keep`, { version: 2 })).data).toEqual({ ok: true, dropped: 1 }); expect((await save({ 'title#text': 'Chợ' }, [], 2)).status).toBe(200);
   });
   test('or use the new original', async () => {
     await save({ 'title#text': 'Chợ nhà mình' }); await improved(l => { l.title = 'Phiên chợ mới'; }); expect((await seen()).lesson.title).toBe('Phiên chợ mới');

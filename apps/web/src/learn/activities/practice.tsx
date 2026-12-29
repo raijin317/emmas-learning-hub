@@ -4,7 +4,7 @@ import type { Activity } from '#content';
 import { Art } from '../../art/index.js';
 import { Svg } from '../../Svg.tsx';
 import { ListenButton, picture, Pics } from '../parts.tsx';
-import { hasWords, hintFor, shuffle } from '../steps.ts';
+import { hasWords, hintFor, roomy, shuffle } from '../steps.ts';
 import { usePlay, type GameOf, type Of } from './play.ts';
 
 const TONES = ['sky', 'orange', 'grape', 'grass'];
@@ -61,8 +61,8 @@ export function DragDrop({ a, q }: { a: Of<'drag-drop'>; q: Of<'drag-drop'>['ite
   return (
     <>
       {q.image && total > 0 && <div className="egg-tray" aria-hidden="true" style={{ '--n': Math.min(total, 10) } as object}>{Array.from({ length: total }, (_, i) => <span key={i} className={i < have ? '' : placed === null ? 'empty' : 'full'} style={i >= have && placed !== null ? { animationDelay: `${(i - have) * .16}s` } : undefined}><Svg draw={picture(q.image!)} /></span>)}</div>}
-      <p className={hasWords(q.before + q.after) ? 'equation long' : 'equation'}>{q.before} <span ref={slot} className={placed === null ? 'slot' : 'slot filled'} aria-label={placed === null ? t.emptySlot : undefined}>{placed !== null && q.pieces[placed]}</span> {q.after}</p>
-      <div className="tray">{q.pieces.map((p, i) => <Piece key={i} disabled={placed !== null} gone={placed === i} target={() => slot.current} onPlace={() => place(i)}>{p}</Piece>)}</div>
+      <p className={`equation ${hasWords(q.before + q.after) || roomy(q.pieces) ? 'long' : ''}`}>{q.before} <span ref={slot} className={placed === null ? 'slot' : 'slot filled'} aria-label={placed === null ? t.emptySlot : undefined}>{placed !== null && q.pieces[placed]}</span> {q.after}</p>
+      <div className={`tray${roomy(q.pieces)}`}>{q.pieces.map((p, i) => <Piece key={i} disabled={placed !== null} gone={placed === i} target={() => slot.current} onPlace={() => place(i)}>{p}</Piece>)}</div>
     </>
   );
 }
@@ -91,8 +91,8 @@ export function Order({ a, q }: { a: Of<'order'>; q: Of<'order'>['items'][number
   return (
     <div className={solved ? 'order ok' : 'order'}>
       {q.images && q.images.length > 0 && <div className="stage yard show-pics"><Pics names={q.images} className={solved ? 'yay' : ''} /></div>}
-      <div className="slots">{row.map((i, at) => <span key={at} className="gap">{i !== null && <button type="button" className="word-tile" disabled={solved} onClick={() => back(at)}>{q.pieces[i]}</button>}</span>)}</div>
-      <div className="tray">{left.map(i => <button key={i} type="button" className="word-tile" onClick={() => put(i)}>{q.pieces[i]}</button>)}</div>
+      <div className={`slots${roomy(q.pieces)}`}>{row.map((i, at) => <span key={at} className="gap">{i !== null && <button type="button" className="word-tile" disabled={solved} onClick={() => back(at)}>{q.pieces[i]}</button>}</span>)}</div>
+      <div className={`tray${roomy(q.pieces)}`}>{left.map(i => <button key={i} type="button" className="word-tile" onClick={() => put(i)}>{q.pieces[i]}</button>)}</div>
     </div>
   );
 }

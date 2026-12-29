@@ -11,12 +11,12 @@ const give = async (page: Page, lessons: string[], students: string[]) => { expe
 /** A family that has studied for weeks. Only the answer of the server is made up; the pages are the real ones. */
 async function busy(page: Page, [sen, cuoi]: string[]) {
   const now = Date.now(), ago = (days: number) => now - days * 24 * HOUR, hour = (days: number) => Math.floor(ago(days) / HOUR), skill = (id: string, right: number, all: number, level: string, trend: string | null = null) => ({ skill: id, right, all, level, trend });
-  const round = (lesson: string, title: string, subject: string, days: number, more: object = {}) => ({ lesson, title, cover: lesson, subject, at: ago(days), finished: true, done: 8, seconds: 900, practice: [9, 12], game: [3, 4], retries: 4, ...more });
+  const round = (lesson: string, title: string, subject: string, days: number, more: object = {}) => ({ lesson, title, cover: lesson, subject, at: ago(days), finished: true, seconds: 900, practice: [9, 12], game: [3, 4], retries: 4, ...more });
   const reports = {
     [sen!]: {
       skills: [skill('math-count', 18, 20, 'strong', 'up'), skill('math-add', 9, 20, 'need', 'down'), skill('math-shape', 13, 20, 'mid'), skill('vi-word', 17, 20, 'strong'), skill('vi-sentence', 3, 5, 'few'), skill('en-vocab', 10, 20, 'need')],
       badges: [{ id: 'old', name: 'Bạn nhỏ', cover: MATH, subject: 'math' }, { id: MATH, name: 'Người bán cam', cover: MATH, subject: 'math' }], open: [VIET], hours: { [hour(0)]: 760, [hour(1)]: 1500, [hour(3)]: 480, [hour(5)]: 20 },
-      rounds: [round(MATH, 'Phiên chợ của bà', 'math', 0), round(VIET, 'Đi đò trên hồ', 'vietnamese', 1, { finished: false, done: 3, seconds: 300, practice: [0, 0], game: [0, 0], retries: 0 }), round('old', 'Một bài có tên khá dài để thử xuống dòng trên điện thoại', 'math', 9)],
+      rounds: [round(MATH, 'Phiên chợ của bà', 'math', 0), round(VIET, 'Đi đò trên hồ', 'vietnamese', 1, { finished: false, seconds: 300, practice: [0, 0], game: [0, 0], retries: 0 }), round('old', 'Một bài có tên khá dài để thử xuống dòng trên điện thoại', 'math', 9)],
     },
     [cuoi!]: { skills: [], badges: [], open: [], hours: {}, rounds: [] },
   };

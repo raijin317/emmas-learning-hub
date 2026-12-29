@@ -43,7 +43,7 @@ export function explain({ error, message, minutes }: Failure): string {
     case 'too-many-students': return 'Mỗi gia đình có tối đa 12 tài khoản học sinh.';
     case 'wrong-password': return 'Mật khẩu hiện tại chưa đúng.';
     case 'too-many': return `Đã thử sai nhiều lần. Vui lòng chờ ${minutes} phút rồi thử lại.`;
-    case 'lesson-changed': return 'Bài gốc vừa có bản mới. Bạn mở lại trang này để chọn bản muốn dùng nhé.';
+    case 'lesson-changed': case 'edited-elsewhere': return 'Bài vừa được đổi ở nơi khác. Bạn tải lại trang rồi chọn lại nhé.';
     case 'not-found': return 'Không tìm thấy mục này nữa. Bạn tải lại trang nhé.';
     case 'offline': return 'Không kết nối được. Vui lòng kiểm tra mạng rồi thử lại.';
     default: return 'Có lỗi ở máy chủ. Vui lòng thử lại sau.';

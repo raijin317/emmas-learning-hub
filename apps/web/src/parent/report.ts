@@ -4,7 +4,7 @@ import { names, type Kid, type Shelf, type ShelfLesson } from './data.ts';
 
 export type Level = 'few' | 'need' | 'mid' | 'strong';
 export interface SkillReport { skill: string; right: number; all: number; level: Level; trend: 'up' | 'down' | null }
-export interface RoundReport { lesson: string; title: string; cover: string; subject: string; at: number; finished: boolean; done: number; seconds: number; /** Right on the first try, of all. */ practice: [number, number]; game: [number, number]; retries: number }
+export interface RoundReport { lesson: string; title: string; cover: string; subject: string; at: number; finished: boolean; seconds: number; /** Right on the first try, of all. */ practice: [number, number]; game: [number, number]; retries: number }
 export interface Report { skills: SkillReport[]; badges: Badge[]; /** Lessons begun and not finished yet. */ open: string[]; /** Hour since 1970 -> seconds. */ hours: Record<string, number>; /** The newest first. */ rounds: RoundReport[] }
 
 export const LEVELS: Record<Level, { label: string; pic: string }> = { few: { label: 'Chưa đủ dữ liệu', pic: 'grow0' }, need: { label: 'Nên luyện thêm', pic: 'grow1' }, mid: { label: 'Đang tiến bộ', pic: 'grow2' }, strong: { label: 'Đang vững', pic: 'grow3' } };
@@ -37,7 +37,7 @@ const low = (shelf: Shelf, skills: readonly SkillReport[]) => names(skills.map(s
 /** The sentence at the top of a report. It never compares and never judges the child. */
 export function summary(kid: Kid, report: Report, shelf: Shelf, now = new Date()): string {
   const days = week(report.hours, now), n = days.filter(d => d.minutes).length, strong = at(report, 'strong').slice(0, 3), need = at(report, 'need').slice(0, 3);
-  if (!n && !report.rounds.length) return `${kid.name} chưa học bài nào. Báo cáo sẽ có ngay sau bài đầu tiên.`;
+  if (!n && !report.rounds.length && !report.badges.length) return `${kid.name} chưa học bài nào. Báo cáo sẽ có ngay sau bài đầu tiên.`;
   return `${n ? `Trong 7 ngày qua, ${kid.name} học ${n} ngày, tổng cộng ${total(days)} phút.` : `Trong 7 ngày qua, ${kid.name} chưa vào học.`}${strong.length ? ` Con đang vững ${low(shelf, strong)}.` : ''}${need.length ? ` Tuần này nên luyện thêm ${low(shelf, need)}.` : ''}`;
 }
 /** Right on the first try, of all answers in the report; null while there are too few to say so. */

@@ -156,7 +156,7 @@ Mọi địa chỉ bắt đầu bằng `/api/parent` và chỉ thấy dữ liệ
 | `PUT /students/:id`, `/password`, `/status`, `/voice` | Sửa hồ sơ, đặt lại mật khẩu, tạm khóa hoặc mở khóa, giọng đọc |
 | `GET /library`, `GET /lessons/:id` | Thư viện; một bài kèm bản gốc và bản sửa |
 | `POST /assignments`, `DELETE /students/:id/lessons/:lesson` | Thêm một hay nhiều bài cho một hay nhiều bé, bỏ thêm |
-| `PUT`, `DELETE /lessons/:id/edit`, `POST /lessons/:id/edit/keep` | Lưu bản sửa, khôi phục bản gốc, giữ bản sửa khi bài gốc có bản mới |
+| `PUT`, `DELETE /lessons/:id/edit`, `POST /lessons/:id/edit/keep` | Lưu bản sửa, khôi phục bản gốc, giữ bản sửa khi bài gốc có bản mới. Lưu phải kèm mốc của bản đang mở (`seen`); bài đã được sửa ở máy khác thì từ chối, trang gộp hai phần sửa rồi để phụ huynh lưu lại |
 | `GET /reports` | Báo cáo của mọi bé trong gia đình |
 | `GET`, `PUT /account`, `PUT /account/password` | Tên hiển thị và mật khẩu của phụ huynh |
 
@@ -514,7 +514,7 @@ Từ đã dạy lấy thẳng từ các thẻ từ của bài, nên không phả
 | Dưới 60% | Nên luyện thêm |
 
 - **Xu hướng:** so 10 câu gần nhất với 10 câu trước đó; chênh từ 15 điểm phần trăm mới ghi "tăng" hoặc "giảm". Thiếu 20 câu thì không kết luận.
-- **Thời gian học:** chỉ tính khi bé còn thao tác hoặc đang nghe đọc; ngừng 60 giây thì dừng đếm. Từ lát 4.5, `state_json.time` ghi số giây theo từng giờ để vẽ biểu đồ 7 ngày; lượt học cũ hơn thì tính hết vào giờ bắt đầu.
+- **Thời gian học:** chỉ tính khi bé còn thao tác hoặc đang nghe đọc; ngừng 60 giây thì dừng đếm. Từ lát 4.5, `state_json.spent` ghi số giây theo từng lần mở bài rồi theo từng giờ, để vẽ biểu đồ 7 ngày và để hai máy học cùng lượt được cộng đủ, không đếm đôi. Lượt học cũ hơn thì tính hết vào giờ bắt đầu.
 - **Bài gợi ý:** bài chưa thêm, cùng chương trình, có kỹ năng đang "Nên luyện thêm"; sau đó đến kỹ năng "Đang tiến bộ".
 - **Sao:** 1 sao hoàn thành bài, 1 sao đi hết các điểm luyện tập, 1 sao cho cố gắng (tự sửa được câu sai, hoặc đúng từ lần đầu). Bé nào học hết bài cũng đủ 3 sao.
 - Không so sánh các bé với nhau. Không chấm việc đọc thành tiếng.

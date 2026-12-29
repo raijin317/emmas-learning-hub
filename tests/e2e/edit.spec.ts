@@ -41,7 +41,7 @@ test('hiding stops, a preview of the result, and a clear message for what cannot
 test('the original gets better: keep the own version, or take the new one', async ({ page }) => {
   /* The answers of the server are changed on the way, because the test website has only one version of every lesson. */
   await parentIn(page, HOMES[10]!.parent); let asked = 'update';
-  expect(await api(page, 'PUT', `/parent/lessons/${MATH}/edit`, { version: 1, changes: { 'title#text': 'Chợ nhà mình', 's3/add/add-1#prompt': 'Bà có mấy quả?' }, hidden: [] })).toMatchObject({ ok: true });
+  expect(await api(page, 'PUT', `/parent/lessons/${MATH}/edit`, { version: 1, seen: null, changes: { 'title#text': 'Chợ nhà mình', 's3/add/add-1#prompt': 'Bà có mấy quả?' }, hidden: [] })).toMatchObject({ ok: true });
   await page.route('**/api/parent/library', async r => { const a = await r.fetch(), d = await a.json(); for (const l of d.lessons) if (l.id === MATH) l.updated = asked === 'update'; await r.fulfill({ response: a, json: d }); });
   await page.route(`**/api/parent/lessons/${MATH}`, async r => { const a = await r.fetch(), d = await a.json(); if (d.edit && asked === 'update') d.edit = { ...d.edit, update: true, conflicts: ['s3/add/add-1'] }; await r.fulfill({ response: a, json: d }); });
   await page.route('**/edit/keep', async r => { asked = 'kept'; await r.fulfill({ json: { ok: true, dropped: 1 } }); });
@@ -49,6 +49,25 @@ test('the original gets better: keep the own version, or take the new one', asyn
   await expect(page.getByText('Có chỗ cả bạn và bản mới cùng sửa: Chặng 3, câu 1.')).toBeVisible(); await expect(page.locator('.edit-stop')).toHaveCount(0); await fits(page, 'choose a version');
   await page.getByRole('button', { name: 'Giữ bản của tôi' }).click(); await told(page, 'Đã giữ bản của bạn. 1 chỗ không còn hợp với bài mới nên đã bỏ.'); await expect(page.getByLabel('Tên bài', { exact: true })).toHaveValue('Chợ nhà mình');
   asked = 'update'; await page.reload(); await page.getByRole('button', { name: 'Dùng bản gốc mới' }).click(); await told(page, 'Đã dùng bản gốc mới'); await expect(page.getByLabel('Tên bài', { exact: true })).toHaveValue('Phiên chợ của bà');
+});
+
+test('two devices change one lesson: nothing gets lost', async ({ page, browser }) => {
+  const { parent } = HOMES[20]!, phone = await (await browser.newContext()).newPage(), name = (p: Page) => p.getByLabel('Tên bài', { exact: true }), about = (p: Page) => p.getByLabel('Mô tả cho phụ huynh', { exact: true });
+  for (const p of [page, phone]) { await parentIn(p, parent); await p.goto(`/parent/edit/${MATH}`); await expect(name(p)).toHaveValue('Phiên chợ của bà'); }
+  await name(page).fill('Chợ nhà mình'); await about(phone).fill('Bài học buổi tối'); await open(phone, 3); await stop(phone, 3).getByLabel('Lựa chọn A', { exact: true }).fill('5'); await save(phone); await told(phone, 'Đã lưu bản sửa. Các con sẽ học bản này.');
+  await save(page); await expect(page.getByText('Trang đã gộp phần đó với phần bạn đang sửa')).toBeVisible(); await expect(name(page)).toHaveValue('Chợ nhà mình'); await expect(about(page)).toHaveValue('Bài học buổi tối'); await expect(page.getByText('Có thay đổi chưa lưu')).toBeVisible();
+  await save(page); await told(page, 'Đã lưu bản sửa. Các con sẽ học bản này.'); await expect(page.getByText('Đang khác bản gốc 3 chỗ')).toBeVisible(); await expect(page.getByText('Trang đã gộp phần đó')).toHaveCount(0);
+  expect((await api(page, 'GET', `/parent/lessons/${MATH}`)).edit).toMatchObject({ changes: { 'title#text': 'Chợ nhà mình', 'description#text': 'Bài học buổi tối', 's3/add/add-1#options.a': '5' } });
+});
+
+test('the original gets better while a parent is typing: the unsaved words stay', async ({ page }) => {
+  /* A new version of the original, as the server would tell it. */
+  await parentIn(page, HOMES[21]!.parent); let update = false, kept = false;
+  expect(await api(page, 'PUT', `/parent/lessons/${MATH}/edit`, { version: 1, seen: null, changes: { 'title#text': 'Chợ nhà mình' }, hidden: [] })).toMatchObject({ ok: true });
+  await page.route(`**/api/parent/lessons/${MATH}`, async r => { const a = await r.fetch(), d = await a.json(); if (update) Object.assign(d, { version: 2, edit: { ...d.edit, update: !kept, conflicts: [] } }); await r.fulfill({ response: a, json: d }); });
+  await page.route('**/edit', async r => { update = true; await r.fulfill({ status: 409, json: { ok: false, error: 'lesson-changed' } }); }); await page.route('**/edit/keep', async r => { kept = true; await r.fulfill({ json: { ok: true, dropped: 0 } }); });
+  await page.goto(`/parent/edit/${MATH}`); await page.getByLabel('Mô tả cho phụ huynh', { exact: true }).fill('Bài học buổi tối'); await save(page);
+  await page.getByRole('button', { name: 'Giữ bản của tôi' }).click(); await told(page, 'Đã giữ bản của bạn'); await expect(page.getByLabel('Mô tả cho phụ huynh', { exact: true })).toHaveValue('Bài học buổi tối'); await expect(page.getByLabel('Tên bài', { exact: true })).toHaveValue('Chợ nhà mình'); await expect(page.getByText('Có thay đổi chưa lưu')).toBeVisible();
 });
 
 for (const [width, height] of [[375, 667], [768, 1024], [1440, 900], [320, 568]] as const) {

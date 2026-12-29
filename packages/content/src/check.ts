@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import { vi } from 'zod/locales';
 import { DEFAULT_STRUCTURE, Lesson, type Activity, type Program, type StopKind, type Structure, type Subject } from './schema.ts';
+import { PLANK } from './edits.ts';
 import { scoredItems } from './items.ts';
 import { countSentences, looksVietnamese, syllables, texts } from './text.ts';
 
@@ -127,7 +128,7 @@ function checkActivity(a: Activity, at: string, say: Say) {
         if (!item.options.some(o => o.id === item.answer)) say(where, `Đáp án "${item.answer}" không nằm trong các lựa chọn`);
         for (const id of repeated(item.options.map(o => o.id))) say(where, `Hai lựa chọn cùng mã "${id}"`);
         for (const look of repeated(item.options.map(o => `${o.text ?? ''} ${o.images?.join(', ') ?? ''}`.trim()))) say(where, `Hai lựa chọn giống hệt nhau: "${look}"`);
-        if (a.type === 'listen-choose' && !item.prompt.speech && !item.prompt.audio) say(where, 'Câu nghe cần speech hoặc audio để bé nghe');
+        if (a.type === 'listen-choose' && !item.prompt.speech && !item.prompt.audio) say(where, 'Câu nghe cần có lời đọc hoặc file thu âm để bé nghe');
       });
       break;
     case 'drag-drop':
@@ -135,8 +136,8 @@ function checkActivity(a: Activity, at: string, say: Say) {
         const where = `${at}.items.${n}`;
         if (!item.pieces.includes(item.answer)) say(where, `Đáp án "${item.answer}" không nằm trong các mảnh để kéo`);
         for (const p of repeated(item.pieces)) say(where, `Hai mảnh giống nhau: "${p}"`);
-        if ((item.have ?? null) === null !== ((item.total ?? null) === null)) say(where, 'have và total phải đi cùng nhau');
-        if (item.have != null && item.total != null && item.have >= item.total) say(where, 'have phải nhỏ hơn total');
+        if ((item.have ?? null) === null !== ((item.total ?? null) === null)) say(where, 'Số hình đã có trong khay (have) và số chỗ trong khay (total) phải đi cùng nhau');
+        if (item.have != null && item.total != null && item.have >= item.total) say(where, 'Số hình đã có trong khay phải ít hơn số chỗ trong khay');
       });
       break;
     case 'match': pairs(a.items); break;
@@ -148,6 +149,7 @@ function checkActivity(a: Activity, at: string, say: Say) {
         pairs(a.items);
         for (const b of a.items.flatMap(i => [i.a, i.b])) if (!b.image && b.text.length > 8) say(at, `Chữ "${b.text}" quá dài để viết trên đèn lồng (tối đa 8 ký tự), hãy dùng từ ngắn hơn`);
       }
+      if (a.template === 'bridge-builder') for (const p of a.items.flatMap(i => i.pieces)) if (p.length > PLANK) say(at, `Chữ "${p}" quá dài để viết trên tấm ván (tối đa ${PLANK} ký tự), hãy dùng cụm từ ngắn hơn`);
       if (a.template === 'load-the-boat') a.items.forEach((item, n) => {
         const where = `${at}.items.${n}`;
         if (item.mode === 'sum') { if (!canAddUp(item.goal, item.choices)) say(where, `Không có cách nào cộng các số ${item.choices.join(', ')} thành ${item.goal}`); }

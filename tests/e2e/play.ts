@@ -56,11 +56,16 @@ export async function parentIn(page: Page, who: { username: string; password: st
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
   await expect(page.locator('.par nav')).toBeVisible();
 }
-/** Nothing sticks out of the screen, and every button is big enough for a finger. */
+/** Nothing sticks out of the screen, every button is big enough for a finger, and only very long words are broken in two. */
 export async function fits(page: Page, name: string) {
   await page.evaluate(() => document.fonts.ready);
-  const r = await page.evaluate(() => ({ wide: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('a, button:enabled, select, summary, input:not([type=radio], [type=checkbox]), label:has([type=radio], [type=checkbox])')].map(e => ({ text: e.getAttribute('aria-label') ?? e.textContent, b: e.getBoundingClientRect(), hidden: getComputedStyle(e).visibility === 'hidden' || !e.checkVisibility() })).filter(x => !x.hidden && (x.b.width < 47.5 || x.b.height < 47.5)).map(x => `${x.text} ${Math.round(x.b.width)}x${Math.round(x.b.height)}`) }));
-  expect.soft(r, name).toEqual({ wide: 0, small: [] });
+  const r = await page.evaluate(() => ({ hidden: [...document.querySelectorAll('.topbar h1')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent), wide: document.documentElement.scrollWidth - innerWidth, small: [...document.querySelectorAll('a, button:enabled, select, summary, input:not([type=radio], [type=checkbox]), label:has([type=radio], [type=checkbox])')].map(e => ({ text: e.getAttribute('aria-label') ?? e.textContent, b: e.getBoundingClientRect(), hidden: getComputedStyle(e).visibility === 'hidden' || !e.checkVisibility() })).filter(x => !x.hidden && (x.b.width < 47.5 || x.b.height < 47.5)).map(x => `${x.text} ${Math.round(x.b.width)}x${Math.round(x.b.height)}`) }));
+  const broken = await page.evaluate(() => {
+    const list: string[] = [], range = document.createRange(), walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, n => (n.parentElement!.closest('option, textarea') || !n.parentElement!.checkVisibility() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT));
+    for (let n; (n = walk.nextNode());) for (const { 0: word, index } of n.textContent!.matchAll(/[\p{L}\d]{2,14}(?![\p{L}\d])/gu)) { range.setStart(n, index); range.setEnd(n, index + word.length); if (new Set([...range.getClientRects()].map(b => Math.round(b.top))).size > 1) list.push(word); }
+    return list.filter(w => !/^W+$/.test(w)); // the tail of the made-up name of 40 letters
+  });
+  expect.soft({ ...r, broken }, name).toEqual({ hidden: [], wide: 0, small: [], broken: [] });
 }
 export const goOn = (page: Page) => page.locator('.go').click();
 const good = (page: Page) => expect(page.locator('.feedback.good')).toBeVisible();

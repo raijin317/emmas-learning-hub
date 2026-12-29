@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { Lesson } from '#content';
-import { finish, join, miss, newRound, pass, placeOf, solve } from './round.ts';
+import { finish, join, miss, newRound, pass, placeOf, solve, study } from './round.ts';
 import { album, type Badge } from './trophies.ts';
 
 const { stops } = Lesson.parse(JSON.parse(readFileSync('library/math/grade-1/math-g1-market/lesson.json', 'utf8')));
@@ -18,6 +18,13 @@ describe('a round', () => {
     expect([placeOf(stops, null), placeOf(stops, r), placeOf(stops.slice(2), r)]).toEqual([0, 2, 0]);
     expect(placeOf(stops, stops.reduce((x, s) => pass(x, s.id), r))).toBe(8);
     expect(pass(r, 's1')).toBe(r);
+  });
+  test('study time is kept by the hour, for every sitting', () => {
+    const before = { ...newRound('l', 1), seconds: 100 }, hours: Record<string, number> = { 7: 20 }, a = study(before, 'aaaaaaaa', hours);
+    expect(study(a, 'aaaaaaaa', hours)).toBe(a); hours[8] = 5; const b = study(a, 'aaaaaaaa', hours), c = study(b, 'bbbbbbbb', { 8: 3 });
+    expect([a.seconds, b.seconds, c.seconds]).toEqual([120, 125, 128]); expect(c.spent).toEqual({ aaaaaaaa: { 7: 20, 8: 5 }, bbbbbbbb: { 8: 3 } });
+    expect(a.spent).toEqual({ aaaaaaaa: { 7: 20 } }); expect(join(a, c).spent).toEqual(c.spent); expect(join(c, a).spent).toEqual(c.spent);
+    expect(join(study(before, 'aaaaaaaa', { 7: 9 }), study(before, 'bbbbbbbb', { 7: 4 })).spent).toEqual({ aaaaaaaa: { 7: 9 }, bbbbbbbb: { 7: 4 } });
   });
 });
 

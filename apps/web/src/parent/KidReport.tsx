@@ -22,7 +22,7 @@ function Garden({ kid, report }: { kid: Kid; report: Report }) {
       {bySubject.length ? <><p className="sub">Cây càng nhiều lá, con càng vững. Tính số câu đúng ngay lần đầu khi luyện tập và đọc hiểu, tối đa 20 câu gần nhất, không tính trò chơi. Mỗi kỹ năng cần ít nhất 8 câu, từ 2 bài trở lên.</p>
         <ul className="legend">{(Object.keys(LEVELS) as Level[]).map(l => <li key={l}><Pic name={LEVELS[l].pic} />{LEVELS[l].label}</li>)}</ul>
         {bySubject.map(({ s, skills }) => <div key={s.id}><h3><i><Pic name={s.icon} /></i>{s.names.vi}</h3><ul className="garden">{skills.map(k => <Plant key={k.skill} s={k} name={skillName(shelf, k.skill)} />)}</ul></div>)}</>
-        : <div className="quiet"><Pic name="grow0" className="quiet-pic" /><p>Vườn còn trống. Cây sẽ mọc khi {kid.name} làm phần luyện tập của bài đầu tiên.</p></div>}
+        : <div className="quiet"><Pic name="grow0" className="quiet-pic" /><p>Vườn còn trống. Cây sẽ mọc khi {kid.name} làm phần luyện tập của bài {report.badges.length ? 'tiếp theo' : 'đầu tiên'}.</p></div>}
     </section>
   );
 }
@@ -52,7 +52,7 @@ function Recent({ kid, report }: { kid: Kid; report: Report }) {
     <section className="p-card"><h2>Bài học gần đây</h2>
       {report.rounds.length ? <><ul className="log">{report.rounds.map((r, i) => <li key={`${r.lesson} ${r.at} ${i}`}><Cover className="p-thumb" name={r.cover} /><div><strong>{r.title}</strong><span>{dayName(r.at)}, {r.finished ? `học ${minutes(r.seconds)} phút` : `đang học dở, ${minutes(r.seconds)} phút`}</span></div>
         <dl><div><dt>Luyện tập</dt><dd>{score(r.practice)}</dd></div><div><dt>Thử lại</dt><dd>{r.retries} lần</dd></div><div><dt>Trò chơi</dt><dd>{score(r.game)}</dd></div></dl></li>)}</ul><p className="sub">Luyện tập và trò chơi: số câu đúng ngay lần đầu trên tổng số câu.</p></>
-        : <div className="quiet"><Pic name="books" className="quiet-pic" /><p>{kid.lessons ? `${kid.name} có ${kid.lessons} bài đang chờ học.` : `${kid.name} chưa có bài nào. Bạn vào thư viện để thêm bài nhé.`}</p></div>}</section>
+        : <div className="quiet"><Pic name="books" className="quiet-pic" /><p>{report.badges.length ? `${kid.name} chưa học bài nào trong 6 tháng gần đây.` : kid.lessons ? `${kid.name} có ${kid.lessons} bài đang chờ học.` : `${kid.name} chưa có bài nào. Bạn vào thư viện để thêm bài nhé.`}</p></div>}</section>
   );
 }
 

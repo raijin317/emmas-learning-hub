@@ -15,8 +15,9 @@ const stops = [
     { ...q('p2'), prompt: b('10 + 9 + 8 = ?'), groups: { image: 'orange', counts: [10, 9, 8] }, options: ['25', '26', '27', '28'].map((text, i) => ({ id: `o${i}`, text })), answer: 'o2' }] }],
   [{ id: 'line', type: 'number-line', instruction: b('Ếch nhảy tới số 20 nhé!'), from: 12, by: 8, max: 20 },
     { id: 'text', type: 'passage', instruction: b('Con đọc đoạn văn nhé.'), sentences: ['Sáng nay, trời trong xanh và gió thổi nhè nhẹ trên cánh đồng lúa chín vàng.', 'Lan cùng bà ra đồng gặt lúa, vừa đi vừa hát nghêu ngao.', 'Đến trưa, hai bà cháu ngồi nghỉ dưới gốc đa cổ thụ đầu làng.', 'Bà kể cho Lan nghe chuyện ngày xưa, khi bà còn bé như Lan bây giờ.', 'Lan ước gì ngày nào cũng được nghe bà kể chuyện.'] }],
-  [{ id: 'fill', type: 'drag-drop', instruction: b('Con kéo số còn thiếu vào ô trống.'), items: [{ ...q('f1'), before: '12 +', after: '= 20', pieces: ['8', '7', '9', '10', '6'], answer: '8', image: 'fishblue', have: 12, total: 20 }] },
-    { id: 'row', type: 'order', instruction: b('Con xếp các từ thành câu nhé.'), items: [{ ...q('r1'), pieces: ['Hôm nay', 'mẹ', 'dẫn', 'em', 'đi', 'chợ', 'nghiêng nghiêng', 'nắng'], images: ['grandma', 'kid'] }] },
+  [{ id: 'fill', type: 'drag-drop', instruction: b('Con kéo số còn thiếu vào ô trống.'), items: [{ ...q('f1'), before: '12 +', after: '= 20', pieces: ['8', '7', '9', '10', '6'], answer: '8', image: 'fishblue', have: 12, total: 20 },
+    { ...q('f2'), before: 'Sáng nay bé', after: 'cùng bà.', pieces: ['đi thật nhanh đến trường cùng bạn', 'ngủ', 'đọc truyện cổ tích ở thư viện của làng'], answer: 'đi thật nhanh đến trường cùng bạn' }] },
+    { id: 'row', type: 'order', instruction: b('Con xếp các từ thành câu nhé.'), items: [{ ...q('r1'), pieces: ['Hôm nay', 'mẹ', 'dẫn', 'em', 'đi', 'chợ', 'nghiêng nghiêng', 'nắng'], images: ['grandma', 'kid'] }, { ...q('r2'), pieces: ['Vào một buổi sáng chủ nhật thật đẹp trời', 'cả nhà em cùng nhau ra cánh đồng', 'để giúp ông bà ngoại gặt lúa'] }] },
     { id: 'join', type: 'match', instruction: b('Con nối hai vế thành câu.'), hints: h, items: [pair('m1', 'Nghiêng nghiêng', 'chiếc nón lá'), pair('m2', 'Ríu rít', 'đàn chim sẻ'), pair('m3', 'Róc rách', 'con suối nhỏ'), pair('m4', 'Xào xạc', 'hàng tre xanh'), pair('m5', 'Lấp lánh', 'ánh sao đêm'), pair('m6', 'Tí tách', 'giọt mưa rơi')] }],
   [{ id: 'bridge', type: 'game', template: 'bridge-builder', instruction: b('Con xếp các tấm ván để làm cầu nhé.'), hints: h, items: [
     { id: 'b1', skill: 'math-add', prompt: b('Xếp các buổi trong ngày'), pieces: ['Buổi sáng', 'Buổi trưa', 'Buổi chiều', 'Buổi tối'] }, { id: 'b2', skill: 'math-add', prompt: b('Xếp số từ bé đến lớn'), pieces: ['105', '118', '230', '455', '786', '1000'] },
@@ -39,7 +40,7 @@ for (const [k, [width, height]] of SIZES.entries()) test(`the fullest lesson fit
     expect.soft(await page.evaluate(() => {
       const bad: string[] = [], out = (a: DOMRect, b: DOMRect) => a.left < b.left - 2 || a.right > b.right + 2 || a.top < b.top - 2 || a.bottom > b.bottom + 2;
       if (document.documentElement.scrollWidth > innerWidth) bad.push('the page is too wide');
-      for (const e of document.querySelectorAll('.host :is(button, .plank, .goal, .equation, .badge, .slots, .ask-pic, .big-text, .water .load)')) {
+      for (const e of document.querySelectorAll('.host :is(button, .plank, .goal, .equation, .badge, .slots, .slot, .gap, .ask-pic, .big-text, .water .load)')) {
         if (e.closest('.boat')) continue; // it sails off the screen
         const box = e.getBoundingClientRect(); if (box.width && (box.right > innerWidth + 1 || box.left < -1)) bad.push(`off the screen: ${e.className}`);
         for (const pic of e.matches('.ask-pic') ? e.querySelectorAll('.art') : []) if (out(pic.getBoundingClientRect(), box)) bad.push('a basket is cut off');
