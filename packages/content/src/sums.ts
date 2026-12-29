@@ -171,7 +171,8 @@ export function checkSums(lesson: Lesson): Issue[] {
       if (!rule(value)) say(`${where}.steps.${k}`, `Ô đúng "${s.right}" không hợp với đề "${ask}"`);
       for (const w of s.wrong) { const other = worth(w); if (other !== null && rule(other)) say(`${where}.steps.${k}`, `Ô "${w}" cũng hợp với đề, bé sẽ không biết đi ô nào`); }
     });
-    const by = /(?<!\p{L})đếm (thêm|cách|tiếp|bớt|lùi) (\d+)(?!\d)|count (?:up |on )?(?:by|in) (\d+)s?(?!\d)/iu.exec(ask), jump = by && Number(by[2] ?? by[3]) * (/bớt|lùi/iu.test(by[1] ?? '') ? -1 : 1);
+    /* "Đếm thêm 3 số" and "Đếm lùi 10, 9, 8" name something else than the step, so only the plain ways to say it count. */
+    const by = /(?<!\p{L})đếm (thêm|cách|bớt|lùi) (\d+)(?=\s*(?:$|[.!?:]|nhé|mỗi lần|(?:cho )?(?:tới|đến)(?! \d)))|count (?:up |on )?(?:by|in) (\d+)s?(?!\d)/iu.exec(ask), jump = by && Number(by[2] ?? by[3]) * (/bớt|lùi/iu.test(by[1] ?? '') ? -1 : 1);
     if (jump) [...(start ? [start] : []), ...steps.map(s => s.right)].map(worth).forEach((value, k, all) => { const before = all[k - 1]; if (value !== null && before != null && value !== before + jump) say(where, `Đề "${ask}" nhưng đường đi có ${before} rồi tới ${value}`); });
     if (!way) return;
     sorted(where, ask, [...(start ? [start] : []), ...steps.map(s => s.right)]);

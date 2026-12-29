@@ -22,8 +22,8 @@ describe('a syllable is taken apart', () => {
   });
   test('the pieces of a word are read together, whole words stay as they are', () => {
     const read = (text: string) => joined(text.split(' ')).join(' ');
-    for (const [pieces, words] of [['c a n', 'can'], ['tr âu', 'trâu'], ['con tr âu to', 'con trâu to'], ['b à n ghế', 'bàn ghế'], ['ngh iê ng', 'nghiêng'], ['a n', 'an'], ['tr â u', 'trâu'], ['t á o to', 'táo to'], ['gi ó', 'gió'], ['qu ả', 'quả'], ['b a n g', 'ban g']]) expect(read(pieces!), pieces).toBe(words);
-    for (const whole of ['bé có nón', 'con trâu ăn cỏ', 'bà ở nhà', 'mẹ và y tá', 'má có áo', 'tr', '', 'a b c', 'dâu pizza']) expect(read(whole), whole).toBe(whole);
+    for (const [pieces, words] of [['c a n', 'can'], ['tr âu', 'trâu'], ['con tr âu to', 'con trâu to'], ['b à n ghế', 'bàn ghế'], ['ngh iê ng', 'nghiêng'], ['a n', 'an'], ['tr â u', 'trâu'], ['t á o to', 'táo to'], ['gi ó', 'gió'], ['qu ả', 'quả'], ['b a n g', 'bang']]) expect(read(pieces!), pieces).toBe(words);
+    for (const whole of ['bé có nón', 'con trâu ăn cỏ', 'bà ở nhà', 'mẹ và y tá', 'má có áo', 'tr', '', 'a b c', 'o ô ơ p', 'ô ơ p q', 'dâu pizza']) expect(read(whole), whole).toBe(whole);
     expect(read('má c ó')).toBe('má có'); expect(read('bà ở ch ợ')).toBe('bà ở chợ'); expect(read('c ô y tá')).toBe('cô y tá');
   });
   test('"quyển" is taken apart the way its rhyme was taught', () => {

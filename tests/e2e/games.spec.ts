@@ -74,18 +74,20 @@ test('the scale moves only when it is asked, and an empty basket is no mistake',
   await page.getByRole('button', { name: 'Cân thử' }).click(); await expect(page.locator('.feedback.hint')).toHaveText('Bên trái nặng hơn.'); expect(await level()).toBe('-2');
   await page.getByRole('button', { name: 'Thêm 1 quả cam' }).click(); expect(await level()).toBe('0'); await expect(page.locator('.feedback.show')).toHaveCount(0);
 });
+/** Both taps come from the clock of the page, so a busy computer does not turn them into two answers. */
+const tapTwice = (what: Locator, apart: number) => what.evaluate((e: HTMLElement, apart) => new Promise<void>(done => { e.click(); setTimeout(() => { e.click(); done(); }, apart); }), apart);
 test('two quick taps are one answer: the next thing waits for its own', async ({ page }) => {
   const game = gameOf(VI_GAMES, 'sort-baskets') as Extract<(typeof VI_GAMES)[number], { template: 'sort-baskets' }>, count = page.locator('.stage .count');
   await pretendVoice(page, .2); await open(page, 38, game);
   for (let left = game.items.length; left > 0; left--) {
     await expect(count).toHaveText(`Còn ${left} thẻ`); const name = await page.locator('.sort-card').getAttribute('aria-label') ?? await page.locator('.sort-card').textContent(), right = game.baskets.findIndex(b => b.id === game.items.find(i => i.thing.text === name)!.basket);
-    await page.locator('.sort-basket').nth(right).click(); await page.waitForTimeout(left % 2 ? 80 : 350); await page.locator('.sort-basket').nth(right).click({ force: true });
+    const basket = page.locator('.sort-basket').nth(right); await expect(basket).toBeEnabled(); await tapTwice(basket, left % 2 ? 80 : 350);
     await expect(count).toHaveText(left > 1 ? `Còn ${left - 1} thẻ` : 'Xếp xong rồi!'); await expect(page.locator('.feedback.hint')).toHaveCount(0);
   }
 });
 test('two quick taps on "weigh" are one try', async ({ page }) => {
   await pretendVoice(page, .2); await open(page, 39, gameOf(VI_GAMES, 'balance-scale')); const weigh = page.getByRole('button', { name: 'Cân thử' });
-  await weigh.click(); await page.waitForTimeout(150); await weigh.click({ force: true }); await expect(page.locator('.feedback.hint')).toHaveText('Bên trái nặng hơn.');
+  await tapTwice(weigh, 150); await expect(page.locator('.feedback.hint')).toHaveText('Bên trái nặng hơn.');
   await weigh.click(); await expect(page.locator('.feedback.hint')).not.toHaveText('Bên trái nặng hơn.'); // a second try later brings the next hint
 });
 test('the right reason is read to its end before the praise', async ({ page }) => {

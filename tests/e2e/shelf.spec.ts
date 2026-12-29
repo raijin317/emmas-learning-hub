@@ -84,9 +84,13 @@ test('lessons are removed one by one or together, leave the children, and can be
 
 test('a question about a lesson knows who has it, also when that arrives after it was opened', async ({ page }) => {
   await parentIn(page, HOMES[27]!.parent); const list = (await api(page, 'GET', '/parent/students')).students as { id: string }[]; await api(page, 'POST', '/parent/assignments', { lessons: ['math-g1-market'], students: list.map(k => k.id) });
-  let arrive = () => {}; const slow = new Promise<void>(done => { arrive = done; }); await page.route('**/api/parent/library', async route => { await slow; await route.continue(); });
+  let arrive = () => {}; const hold = async () => { const slow = new Promise<void>(done => { arrive = done; }); await page.route('**/api/parent/library', async route => { await slow; await route.continue(); }); };
+  await hold();
   await library(page); await page.getByRole('button', { name: 'Xóa bài Phiên chợ của bà' }).click(); const ask = page.getByRole('dialog'); await expect(ask).toContainText('khôi phục được'); await expect(ask).not.toContainText('đang có bài này');
   arrive(); await expect(ask).toContainText('Sen và Cuội đang có bài này và sẽ không thấy bài nữa.');
+  await ask.getByRole('button', { name: 'Đóng' }).click(); await page.getByRole('link', { name: 'Trang chủ' }).click(); await page.unroute('**/api/parent/library'); await hold(); await library(page); await page.getByRole('button', { name: 'Xóa bài Phiên chợ của bà' }).click(); await expect(ask).toBeVisible();
+  await api(page, 'POST', '/parent/lessons/remove', { lessons: ['math-g1-market'] }); arrive(); await expect(ask).toHaveCount(0); // meanwhile it was removed on another device
+  await page.locator('.bin summary').click(); await page.getByRole('button', { name: 'Khôi phục Phiên chợ của bà' }).click(); await count(page, 4); await expect(ask).toHaveCount(0);
 });
 
 for (const [width, height] of [[375, 667], [768, 1024], [1440, 900], [320, 568]] as const) {

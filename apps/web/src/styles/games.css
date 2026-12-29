@@ -18,6 +18,7 @@
 /* sort into baskets */
 .sort-yard { display: grid; place-items: center; min-height: 214px; padding: 46px 12px 16px; }
 .piece.sort-card { display: grid; place-items: center; min-width: 170px; height: auto; min-height: 136px; padding: 10px 20px; border: 6px solid #fff; border-radius: 34px; font-size: 56px; animation: pop .35s; } .piece.sort-card.small { font-size: 34px; } .sort-card .pics, .sorted { height: 112px; } .piece.sort-card { max-width: 100%; } .sort-card .words { font-size: min(1em, calc((100cqi - 52px) / (var(--len) * .68))); }
+:is(.run, .sort-basket, .floating)[aria-disabled=true] { opacity: .72; } /* rests for a moment after an answer */
 .sort-baskets { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; width: 100%; }
 .sort-basket { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto; justify-items: center; min-height: 170px; padding: 8px 6px 10px; border-radius: 30px; background: #fff; box-shadow: 0 7px 0 #FFD48A; font-size: clamp(18px, 2.8vw, 25px); } .sort-basket:hover:enabled { translate: 0 -3px; } .sort-basket:active:enabled { translate: 0 5px; box-shadow: 0 2px 0 #FFD48A; }
 .sort-basket .wicker { width: min(150px, 86%); margin-top: -10px; } .sort-basket b { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; } .sort-basket b .pics { height: 34px; }

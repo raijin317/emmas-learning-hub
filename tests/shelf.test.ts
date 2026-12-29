@@ -1,7 +1,7 @@
 /* The library as a parent uses it: looking, adding lessons for the children, taking them away. */
 import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
 import { createFamily, createParent, createStudent } from '../apps/api/src/accounts.ts';
-import { demoFamily } from '../scripts/demo.ts';
+import { demoFamily } from '../scripts/demo-family.ts';
 import { loadLibrary } from '../scripts/library/load.ts';
 import { applySync, planSync } from '../scripts/library/sync.ts';
 import { SAMPLES } from './helpers/samples.ts';

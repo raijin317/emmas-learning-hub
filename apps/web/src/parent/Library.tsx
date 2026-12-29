@@ -78,6 +78,7 @@ export function Library() {
   const { shelf, kids, filters: asked, setFilters } = useFamily(), filters = offered(shelf.lessons, asked), [chosen, setChosen] = useState<readonly string[]>([]), [asking, setAsking] = useState<{ what: 'give' | 'remove'; ids: readonly string[] } | null>(null);
   const list = shownLessons(shelf.lessons, filters), picked = shelf.lessons.filter(l => chosen.includes(l.id)), about = shelf.lessons.filter(l => asking?.ids.includes(l.id)), // looked up each time: who has the lesson may only arrive while the question is open
      all = list.length > 0 && list.every(l => chosen.includes(l.id));
+  if (asking && !about.length) setAsking(null); // the lesson was removed on another device; the question must not come back with it
   const change = (more: Partial<Filters>) => setFilters({ ...filters, ...more });
   const choice = (key: keyof Filters, label: string, options: React.ReactNode) => <label>{label}<select value={filters[key]} onChange={e => change({ [key]: e.target.value })}><option value="">Tất cả</option>{options}</select></label>;
   const subjects = shelf.subjects.filter(s => !filters.subject || s.id === filters.subject), inSubject = shelf.lessons.filter(l => !filters.subject || l.subject === filters.subject), programs = shelf.programs.filter(p => inSubject.some(l => l.subject === p.subject && l.program === p.id));

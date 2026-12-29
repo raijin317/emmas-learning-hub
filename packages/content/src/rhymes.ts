@@ -49,6 +49,8 @@ export function partsFor(word: string, rhymes: readonly string[]): Parts | null 
 const ENDS = ['c', 'ch', 'm', 'n', 'ng', 'nh', 'p', 't'], isVowel = (x: string) => /^[aeiouy]/.test(x.normalize('NFD'));
 /** What a child reads when a word is cut into pieces: "c", "a", "n" -> "can". Whole words stay as they are. */
 export function joined(words: readonly string[]): string[] {
+  /* Letters are one word, or an alphabet to be put in order: "o", "ô", "ơ", "p". */
+  if (words.every(w => w.length === 1)) { const word = words.join(''); return partsOf(word) ? [word] : [...words]; }
   const out: string[] = [];
   for (let i = 0; i < words.length;) {
     const first = (ONSETS as readonly string[]).includes(words[i]!) ? words[i]! : '', k = first ? i + 1 : i, middle = words[k], last = words[k + 1], then = words[k + 2];
