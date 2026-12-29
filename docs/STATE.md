@@ -1,10 +1,23 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 06:58 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 07:06 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
-- Bước root-new: Đã qua Cổng duyệt 3 (người dùng duyệt Phase 1 ngày 2026-12-28, gộp Cổng 2 và 3)
-- Giai đoạn: Phase 3, lát 3.1 đến 3.6 đã xong | Trạng thái: CHỜ NGƯỜI DÙNG NGHIỆM THU. Chưa bắt đầu Phase 4. Phase 2 (2.1 đến 2.4) người dùng đã nghiệm thu 2026-12-28
+- Giai đoạn: Phase 4 (khu phụ huynh) | Trạng thái: ĐANG LÀM lát 4.1. Phase 1, 2 (2.1 đến 2.4) và 3 đã được nghiệm thu; Phase 3 nghiệm thu 2026-12-29
+- Người dùng chưa cho số hạn mức: làm từng lát, commit và ghi STATE sau mỗi lát
+
+## Phase 4: cách làm (không đổi cấu trúc database, không thêm thư viện)
+- Yêu cầu gốc của người dùng về sửa bài: tiêu đề, mô tả, lời hướng dẫn, nội dung câu hỏi, đáp án, ẩn/hiện hoạt động; bản sửa lưu riêng, có nút khôi phục bản gốc; bài gốc có bản mới thì phụ huynh chọn dùng bản mới hay giữ bản của mình
+- Server: apps/api/src/family.ts (học sinh, thêm bài, báo cáo), packages/content/src/edits.ts (bản sửa, dùng chung server và web)
+- Web: apps/web/src/parent (khung, Trang chủ, Các con, Thư viện, Cài đặt, sửa bài), theo prototype/js/parent.js và parent-home.js
+
+| Lát | Trạng thái |
+|---|---|
+| 4.1 Quản lý học sinh, tài khoản | ĐANG LÀM |
+| 4.2 Thư viện, thêm bài, xem trước | chưa |
+| 4.3 Sửa bài, khôi phục | chưa |
+| 4.4 Giọng đọc từng bé | chưa |
+| 4.5 Báo cáo, trang chủ phụ huynh | chưa |
 
 ## Quyết định vòng 3 (người dùng chốt 2026-12-27)
 - Hình chibi: vẽ bằng SVG có chuyển động ngay trong code. Thay cho hướng skill "ve-chibi-hoat-hinh" + Canva, nên việc đó KHÔNG còn bị chặn.
@@ -12,27 +25,7 @@ Cập nhật: 2026-12-29 06:58 | Ghi bởi: Raijin
 - Hình đại diện của trang: cỏ 4 lá.
 
 ## Đã xong
-1. Bộ hình SVG, màn học sinh, trình phát bài, 3 bài học, Tủ cúp, bốn trang phụ huynh
-2. root-reviewer lần 1: CHƯA ĐẠT, 15 lỗi, không có lỗi chặn. Đã vá cả 15 (2026-12-27 19:35)
-3. Chuyển sang repo mới (2026-12-28): file giống hệt bản cũ, đã thêm .gitignore, sửa README và đường dẫn
-4. root-reviewer lần 2 (2026-12-28): 15 lỗi cũ đã hết; 2 lỗi nên sửa đã sửa và tự kiểm tra lại (19 lượt chơi, khu phụ huynh 44/44 ở 3 cỡ). Chi tiết ở PROGRESS.md
-5. Hai góp ý của người dùng (2026-12-28): đọc trọn vật cuối cùng trước lời khen; đọc câu và đọc đoạn bấm tiếp được ngay. Đã kiểm tra, gồm cả giọng thật của Edge
-6. Xóa phần đánh vần không dùng (spelling.js, spelling.test.js); ba bài vẫn chơi hết, không lỗi
-7. Cài 11 công cụ (package.json, package-lock.json, .npmrc tắt script khi cài); đánh giá Cloudflare ở PLAN.md mục 14
-
-## Phase 2 đã xong
-- 2.1 đến 2.4 xong, root-reviewer ĐẠT, người dùng nghiệm thu. Kết quả ở PROGRESS.md. Lát 2.5 (deploy thử) CHƯA làm
-
-## Phase 3: đã làm
-- Server: apps/api/src/study.ts. GET /student/home, GET /student/lessons/:id, PUT /student/rounds/:id (gửi trọn trạng thái một lượt học, gửi lại không ghi trùng; kèm mã của bé, khác bé đang đăng nhập thì từ chối), GET /audio/:hash
-- Web: apps/web/src/learn (round.ts trạng thái một lượt học, outbox.ts giữ tạm khi mất mạng, voice.ts giọng đọc, words.ts lời giao diện, trophies.ts cúp) và learn/activities (learn, reading, practice, games, finish)
-- Thêm bài mẫu thứ 4 "Câu đủ 10 con cá" (library/math/grade-1/math-g1-ten) để có game bắc cầu. Phải nói rõ với người dùng khi báo cáo
-
-## Kiểm tra cuối Phase 3
-1. root-reviewer lần 1: chưa đạt, 10 lỗi, đã sửa hết. Lần 2 (lần cuối theo quy trình): 10 lỗi cũ đã hết, chưa đạt vì 5 lỗi khác, đã sửa hết
-2. Phần sửa sau lần 2 do Raijin tự kiểm tra, CHƯA có thẩm định độc lập. Cách kiểm tra ghi ở PROGRESS.md
-3. `npm run check` trên bản cuối (commit 453c880) đạt 2 lần liền: 228 test, 56 test bấm thử
-4. Còn lại: người dùng nghiệm thu, rồi mới sang Phase 4 (khu phụ huynh)
+Phase 1, 2 và 3. Chi tiết và kết quả kiểm tra ở docs/PROGRESS.md.
 
 ## Nếu bị ngắt giữa chừng
 - Commit ổn định gần nhất: xem git log, commit mới nhất
