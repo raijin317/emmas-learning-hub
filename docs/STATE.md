@@ -1,9 +1,9 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 16:55 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 17:22 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
-- Giai đoạn: Phase 5 (nội dung) | Trạng thái: ĐANG LÀM. Phase 1, 2 (2.1 đến 2.4), 3 và 4 đã nghiệm thu; Phase 4 nghiệm thu 2026-12-29
+- Giai đoạn: Phase 5 (nội dung) | Trạng thái: CHỜ NGHIỆM THU. Phase 1, 2 (2.1 đến 2.4), 3 và 4 đã nghiệm thu
 - Người dùng chưa cho số hạn mức: làm từng lát, commit và ghi STATE sau mỗi lát
 
 ## Phase 5: yêu cầu và cách làm (không đổi cấu trúc database, không thêm thư viện)
@@ -17,7 +17,7 @@ Cập nhật: 2026-12-29 16:55 | Ghi bởi: Raijin
 | 5.1b | lesson:read đọc Word, Excel, PowerPoint; lesson:kit in thông tin để soạn; sums.ts tính lại phép tính trong bài | XONG, đã thử với file do Office thật tạo ra |
 | 5.1c | .claude/rules/content.md, .claude/skills/create-lesson | XONG |
 | 5.2 | Sáu bài mẫu. Từ file, giao root-builder làm theo skill: math-g1-scale, en-g1-colours. Từ mô tả, Raijin làm: math-g1-more, en-g1-toys, vi-pre-rain, vi-g1-kite | XONG, đã đưa vào database trên máy |
-| 5.3 | Test toàn luồng (tests/e2e/whole.spec.ts, có server và thư viện riêng ở cổng 8789): XONG. Tài liệu đã cập nhật (trừ PROGRESS). Toàn bộ test bấm thử đạt 119/119. root-reviewer vòng 1 chưa đạt (2 lỗi chặn trong sums.ts), đã sửa hết trừ N3 chờ người dùng, đã commit 3a9a0b7. Đang chạy: root-reviewer vòng 2 (vòng cuối). Còn: sửa lỗi vòng 2 nếu có; npm run check 2 lần liên tiếp trên bản cuối; báo cáo. Deploy chính thức: CHƯA được duyệt | Đang làm |
+| 5.3 | Test toàn luồng (tests/e2e/whole.spec.ts, có server và thư viện riêng ở cổng 8789), tài liệu. root-reviewer 2 vòng đều chưa đạt; đã sửa các lỗi của vòng 2, chưa có thẩm định lần 3. Bản cuối: npm run check đạt 2 lần liên tiếp, 547 test và 121 test bấm thử. Deploy chính thức: CHƯA được duyệt | XONG |
 
 ## Đã xong
 Phase 1, 2, 3 và 4. Chi tiết và kết quả kiểm tra ở docs/PROGRESS.md.
@@ -27,4 +27,7 @@ Phase 1, 2, 3 và 4. Chi tiết và kết quả kiểm tra ở docs/PROGRESS.md.
 - Lịch sử vòng 1 và 2 của prototype (3 commit, mới nhất d503a6a) chỉ có ở D:\Project_Workspace\00_Claude_Code\emmas-learning-hub. Không xóa thư mục đó khi người dùng chưa quyết định.
 
 ## Đang chờ người dùng
+- Nghiệm thu Phase 5. Không tự sang việc khác
+- Có cho phép còn bài nháp trong library/ mà npm run check vẫn đạt không (nới test tests/library.test.ts: chỉ báo lỗi khi bài ghi published)
+- Push các commit lên GitHub
 - Lát 2.5 (deploy thử): cần tài khoản Cloudflare và người dùng đồng ý riêng. Việc phải làm: tạo D1, khóa bí mật, library:publish, giới hạn số lần gọi /api/login

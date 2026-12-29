@@ -1,5 +1,6 @@
 /* The most that a lesson file may hold: long words, long sentences, six pairs, numbers up to 20. Nothing may be cut off. */
 import { Lesson } from '#content';
+import { expect } from '@playwright/test';
 import { LEARNERS } from './accounts.ts';
 import { api, lessonOf, nothingCut, playStop, pretendVoice, signInAs, test } from './play.ts';
 
@@ -40,4 +41,16 @@ for (const [k, [width, height]] of SIZES.entries()) test(`the fullest lesson fit
     await nothingCut(page, name);
   };
   for (let i = 0; i < full.stops.length; i++) await playStop(page, full, i, { wrong: true, look });
+});
+
+/* The child has to see both halves of a pair to join them. */
+const short = Lesson.parse({ ...base, stops: base.stops.map((s, i) => (i ? s : { ...s, activities: [{ id: 'lamps', type: 'game', template: 'lantern-pairs', instruction: b('Match the words and the pictures.'), hints: h, items: [['puzzle', 'puzzle'], ['kite', 'kite'], ['teddy', 'teddy'], ['cow', 'cow']].map(([text, image], n) => ({ id: `w${n}`, skill: 'math-add', a: b(text!), b: { text: text!, image } })) }] })) });
+for (const [width, height] of [[375, 667], [320, 568]] as const) test(`four pairs with a word of six letters are all in sight at ${width}px`, async ({ page }) => {
+  await page.setViewportSize({ width, height }); await pretendVoice(page, .2); await signInAs(page, LEARNERS.at(-1)!);
+  const child = (await api(page, 'GET', '/me')).me.id as string;
+  await page.route('**/api/student/lessons/*', r => r.fulfill({ json: { child, lesson: short, version: 1, finished: false, fixed: 0, round: null } }));
+  await page.goto(`/student/lesson/${short.id}`); await page.locator('.cta').click();
+  await expect(page.locator('.lamp')).toHaveCount(8);
+  const bar = (await page.locator('.go').boundingBox())!.y, low = await page.locator('.lamp').evaluateAll(list => Math.max(...list.map(e => e.getBoundingClientRect().bottom)));
+  expect(low).toBeLessThanOrEqual(bar); await nothingCut(page, 'lamps');
 });

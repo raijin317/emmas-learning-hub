@@ -134,7 +134,7 @@ function checkActivity(a: Activity, at: string, say: Say) {
         if (!item.options.some(o => o.id === item.answer)) say(where, `Đáp án "${item.answer}" không nằm trong các lựa chọn`);
         for (const id of repeated(item.options.map(o => o.id))) say(where, `Hai lựa chọn cùng mã "${id}"`);
         for (const look of repeated(item.options.map(o => `${o.text ?? ''} ${o.images?.join(', ') ?? ''}`.trim()))) say(where, `Hai lựa chọn giống hệt nhau: "${look}"`);
-        for (const o of item.options) if (!o.text && /\d/.test(o.label ?? '') && !/^\p{L}+ \d+$/u.test(o.label!)) say(where, `Bé chỉ thấy hình, không thấy số trong "${o.label}". Hãy viết số vào text hoặc dùng groups`);
+        for (const o of item.options) if (!o.text && /\d/.test(o.label ?? '') && !/^\p{L}+( (số|tranh|hình|ảnh))? \d+$/iu.test(o.label!) && !o.label!.match(/\d+/g)!.every(n => Number(n) === o.images?.length)) say(where, `Bé chỉ thấy hình, không thấy số trong "${o.label}". Hãy viết số vào text hoặc dùng groups`);
         if (a.type === 'listen-choose' && !item.prompt.speech && !item.prompt.audio) say(where, 'Câu nghe cần có lời đọc hoặc file thu âm để bé nghe');
       });
       break;

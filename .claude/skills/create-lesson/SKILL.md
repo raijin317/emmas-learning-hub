@@ -50,7 +50,7 @@ Bỏ qua bước chờ khi người dùng đã nói "làm luôn" hoặc đã duy
 
 ## 6. Kiểm tra
 1. `npm run library:validate`. Bài lỗi thì sửa theo lý do in ra. Bài Tiếng Việt: đọc cả bảng từ in dưới tên bài.
-2. Đọc lại từng bài như một bé đang học, theo danh sách. Lệnh trên chỉ tính lại được phép tính viết bằng số và dấu. Số viết bằng chữ, câu hỏi nhìn hình ("Rổ nào nhiều hơn?") và số hình phải đếm thì tự đối chiếu:
+2. Đọc lại từng bài như một bé đang học, theo danh sách. Lệnh trên chỉ tính lại được phép tính trọn vẹn viết bằng số và dấu, còn lại thì im lặng. Đạt lệnh này chưa có nghĩa là đáp án đúng. Phải tự tính: số viết bằng chữ; phép tính có đơn vị (`5 cm + 3 cm`), số thập phân, chia có dư; câu hỏi nhìn hình hoặc theo truyện ("Rổ nào nhiều hơn?", "Phép tính nào đúng với hình?"); số hình phải đếm:
    - [ ] Từng đáp án đúng, và chỉ có một đáp án đúng.
    - [ ] Chính tả, dấu câu, xưng hô.
    - [ ] Mỗi gợi ý hợp với đúng câu của nó và chưa đọc luôn đáp án.

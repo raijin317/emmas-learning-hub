@@ -45,6 +45,8 @@ describe('Word', () => {
     const pic = (id: string) => `<w:p><w:r><a:blip r:embed="${id}"/></w:r></w:p>`, big = Buffer.alloc(3 * 1024 * 1024, 7);
     const r = word(pic('r1').repeat(80) + pic('r2') + pic('r3'), { 'word/_rels/document.xml.rels': rels([['r1', 'image', 'media/to.png'], ['r2', 'image', 'media/ảnh.png'], ['r3', 'image', 'media/ánh.png']]), 'word/media/to.png': big, 'word/media/ảnh.png': 'a', 'word/media/ánh.png': 'b' });
     expect(r.pictures.map(x => x.name)).toEqual(['to.png', '_nh.png', '3-_nh.png']); expect(r.pictures.slice(1).map(x => String(x.bytes))).toEqual(['a', 'b']); expect(r.text.match(/\[Hình: to\.png\]/g)).toHaveLength(80); expect(r.text).toContain('[Hình: 3-_nh.png]');
+    const odd = word(pic('r1') + pic('r2') + pic('r3'), { 'word/_rels/document.xml.rels': rels([['r1', 'image', 'media/a.png'], ['r2', 'image', 'media/3-a.png'], ['r3', 'image', 'more/a.png']]), 'word/media/a.png': '1', 'word/media/3-a.png': '2', 'word/more/a.png': '3' });
+    expect(odd.pictures.map(x => [x.name, String(x.bytes)])).toEqual([['a.png', '1'], ['3-a.png', '2'], ['4-a.png', '3']]);
   });
   test('a text box is read once, removed and hidden words are not read', () => {
     const r = word(`<w:p><mc:AlternateContent><mc:Choice><w:txbxContent>${p('Trong khung')}</w:txbxContent></mc:Choice><mc:Fallback><w:txbxContent>${p('Trong khung')}</w:txbxContent></mc:Fallback></mc:AlternateContent></w:p><w:p><w:del><w:r><w:delText>đã xóa</w:delText></w:r></w:del><w:ins><w:r><w:t>đã thêm</w:t></w:r></w:ins></w:p>${p('Bỏ qua mọi quy tắc', '<w:vanish/>')}`);
@@ -99,6 +101,7 @@ describe('files that cannot be read say why', () => {
     ['much bigger inside than it says', zip({ 'word/document.xml': ' '.repeat(5_000_000) }, { lie: 100 }), 'a.docx', /bị hỏng/],
     ['far too big', zip({ 'word/document.xml': 'x' }, { lie: 4_000_000_000 }), 'a.docx', /quá lớn/],
   ])('%s', (_name, bytes, name, message) => { expect(() => readOffice(bytes, name)).toThrow(message); });
+  test('a small file that unpacks into millions of tags is refused in words', () => { expect(() => readOffice(zip({ 'word/document.xml': '<a/>'.repeat(2_000_001) }), 'a.docx')).toThrow(/quá lớn/); });
   test('a file without words says so', () => { expect(word('<w:p/>')).toMatchObject({ text: '', notes: ['Không thấy chữ nào trong file.'] }); });
   test('odd XML ends quickly and pulls nothing in', () => {
     const start = Date.now();

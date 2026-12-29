@@ -28,7 +28,7 @@ class File {
     const part = this.parts.get(link.target), old = this.seen.get(link.target), plain = posix.basename(link.target).replace(/[^\w.-]/g, '_');
     if (!part) return '';
     if (old) return `[Hình: ${old}]`;
-    const name = this.pictures.has(plain) ? `${this.pictures.size + 1}-${plain}` : plain;
+    let name = plain; for (let n = this.pictures.size + 1; this.pictures.has(name); n++) name = `${n}-${plain}`;
     if (!VIEWABLE.includes(extname(name).toLowerCase())) { this.notes.add(`Hình ${name} thuộc loại không xem được ở đây. Hãy lưu file thành PDF rồi đưa lại để xem hình này.`); return `[Hình ${name}, chưa xem được]`; }
     this.pictures.set(name, part()); this.seen.set(link.target, name);
     return `[Hình: ${name}]`;

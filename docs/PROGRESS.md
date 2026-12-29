@@ -1,6 +1,6 @@
 # Tiến độ: Emma's Learning Hub
 
-Cập nhật: 2026-12-29 09:05
+Cập nhật: 2026-12-29 17:22
 
 | Phase | Trạng thái |
 |---|---|
@@ -9,7 +9,7 @@ Cập nhật: 2026-12-29 09:05
 | 2. Nền tảng | **Lát 2.1 đến 2.4 xong, bạn duyệt ngày 2026-12-28.** Lát 2.5 (deploy thử) chờ bạn đồng ý riêng |
 | 3. Giao diện học sinh | **Lát 3.1 đến 3.6 xong, bạn nghiệm thu ngày 2026-12-29** |
 | 4. Giao diện phụ huynh | **Lát 4.1 đến 4.5 xong, bạn nghiệm thu ngày 2026-12-29** |
-| 5. Skill create-lesson và 6 bài mẫu | Đang làm |
+| 5. Skill create-lesson và 6 bài mẫu | **Lát 5.1 đến 5.3 xong trên máy, chờ bạn nghiệm thu.** Deploy chính thức chờ bạn đồng ý riêng |
 | Sau Phase 5: 7 khuôn game còn lại | Chưa bắt đầu |
 
 ## Quyết định đã chốt (2026-12-27)
@@ -101,7 +101,7 @@ Cập nhật: 2026-12-29 09:05
 - Font lấy từ Google Fonts khi có mạng. Bản thật sẽ chứa font trong website.
 
 ## Việc tiếp theo
-1. Phase 5: skill create-lesson và 6 bài mẫu.
+1. Bạn nghiệm thu Phase 5.
 2. Lát 2.5 (deploy thử) khi bạn đồng ý riêng.
 
 ## Phase 2 (2026-12-28)
@@ -217,12 +217,19 @@ Cập nhật: 2026-12-29 09:05
   - bài đúng như "? + 3 = 8" bị báo sai;
   - phép tính sai lẫn trong chữ như "Tính 5 + 2 = ?" vẫn được nhận.
   Đã viết lại phần này: chỉ kết luận khi thấy trọn phép tính. Mỗi ca có test riêng. Đã sửa 7 trong 8 lỗi nên sửa; lỗi còn lại chờ người dùng quyết định (xem dưới).
+- root-reviewer vòng 2: lỗi vòng 1 đã hết, nhưng **vẫn chưa đạt** vì chính phần viết lại từ chối nhầm dạng "Phép tính nào đúng với hình?", là 1 lỗi chặn. Có thêm 6 lỗi nên sửa và 7 lỗi nhỏ. Đã sửa hết, trừ 3 cách viết phép tính sai rất hiếm mà máy vẫn bỏ sót.
+  - Nguyên nhân gốc: máy đoán ý câu chữ tự do rồi chặn dần từng ngoại lệ. Nay làm ngược lại: chỉ kết luận với những cách viết đã liệt kê rõ, còn lại thì im lặng.
+  - Chạy lại bộ ca của người thẩm định: 228 ca đúng, từ chối nhầm từ 73 xuống 0; 133 ca sai, lọt qua từ 42 xuống 27. Raijin soạn thêm 172 ca mới: không còn ca đúng nào bị từ chối nhầm.
+  - 29 test mới báo lỗi với bản cũ và đạt với bản mới.
+- Phần sửa sau vòng 2 **chưa có thẩm định độc lập lần 3**, vì quy trình giới hạn 2 vòng.
+- Một lượt test giữa chừng đỏ 1 test mất mạng (`remember.spec.ts`). Nhật ký Windows cho thấy Wi-Fi của máy rớt thật từ 16:33 đến 16:48, test đỏ lúc 16:35. Test này cần máy có mạng.
+- Trên bản cuối, `npm run check` đạt 2 lần liên tiếp: 547 test, 121 test bấm thử.
 
 ### Chưa kiểm tra
 - Giọng đọc thật, iPad, iPhone, Android, và Cloudflare thật.
 - Tài liệu thật của người dùng, và ảnh chụp trang sách.
 - Câu trích chương trình chưa đối chiếu với bản gốc của Bộ.
-- Số viết bằng chữ, câu hỏi nhìn hình và số hình phải đếm: máy không tự kiểm được, người soạn phải đọc lại.
+- Số viết bằng chữ, phép tính có đơn vị, số thập phân, chia có dư, câu hỏi nhìn hình hoặc theo truyện, số hình phải đếm: máy không tự kiểm được, người soạn phải đọc lại.
 
 ### Chờ người dùng quyết định
 - Còn một bài nháp trong `library/` thì `npm run check` báo đỏ, dù website không sao. Có thể đổi test để chỉ báo khi bài ghi `published` mà lỗi. Đây là nới một test đang có, nên Raijin chưa tự làm.

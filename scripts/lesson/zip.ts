@@ -2,7 +2,7 @@
    The files come from outside, so sizes are limited, nothing is written to disk here, and links are never followed. */
 import { inflateRawSync } from 'node:zlib';
 
-const MB = 1024 * 1024, MAX_PART = 60 * MB, MAX_ALL = 200 * MB, MAX_DEPTH = 400;
+const MB = 1024 * 1024, MAX_PART = 60 * MB, MAX_ALL = 200 * MB, MAX_DEPTH = 400, MAX_TAGS = 2_000_000;
 export class Unreadable extends Error {}
 const broken = () => new Unreadable('File bị hỏng hoặc tải về chưa đủ. Bạn thử mở bằng Office rồi lưu lại.');
 
@@ -43,7 +43,7 @@ const plain = (text: string) => text.replace(/&(?:#x([0-9a-f]{1,6})|#(\d{1,7})|(
 export function xml(text: string): Tag {
   const root: Tag = { name: '', attrs: {}, kids: [] }, open = [root];
   /* Every character is looked at once or twice, however odd the file is. What never ends makes the file a broken one. */
-  let at = 0;
+  let at = 0, tags = 0;
   const upTo = (mark: string, from: number) => { const end = text.indexOf(mark, from); if (end < 0) throw broken(); at = end + mark.length; return text.slice(from, end); };
   while (at < text.length) {
     const top = open.at(-1)!;
@@ -53,6 +53,7 @@ export function xml(text: string): Tag {
     const inside = upTo('>', at + 1), name = /^\/?([^\s/]+)/.exec(inside)?.[1]?.replace(/^x:/, ''); // some programs write <x:row> for <row>
     if (!name || /^[?!]/.test(inside)) continue;
     if (inside.startsWith('/')) { if (open.length > 1 && top.name === name) open.pop(); continue; }
+    if (++tags > MAX_TAGS) throw new Unreadable('Nội dung trong file quá lớn. Bạn tách thành file nhỏ hơn.'); // a small file may unpack into more tags than fit in memory
     const tag: Tag = { name, attrs: {}, kids: [] };
     for (const a of inside.matchAll(/(?<![^\s"'])([^\s="']+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)) tag.attrs[a[1]!] = plain(a[2] ?? a[3] ?? '');
     top.kids.push(tag);
