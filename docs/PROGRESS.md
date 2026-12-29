@@ -1,6 +1,6 @@
 # Tiến độ: Emma's Learning Hub
 
-Cập nhật: 2026-12-29 20:53
+Cập nhật: 2026-12-29 21:00
 
 | Phase | Trạng thái |
 |---|---|
@@ -10,7 +10,7 @@ Cập nhật: 2026-12-29 20:53
 | 3. Giao diện học sinh | **Lát 3.1 đến 3.6 xong, bạn nghiệm thu ngày 2026-12-29** |
 | 4. Giao diện phụ huynh | **Lát 4.1 đến 4.5 xong, bạn nghiệm thu ngày 2026-12-29** |
 | 5. Skill create-lesson và 6 bài mẫu | **Lát 5.1 đến 5.3 xong, bạn nghiệm thu ngày 2026-12-29.** Deploy chính thức chờ bạn đồng ý riêng |
-| 6. Bảy khuôn game còn lại, học vần, xóa bài trên website | **Lát 6.1 đến 6.7 xong trên máy, chờ bạn nghiệm thu** |
+| 6. Bảy khuôn game còn lại, học vần, xóa bài trên website | **Lát 6.1 đến 6.7 xong, bạn nghiệm thu ngày 2026-12-29** |
 
 ## Quyết định đã chốt (2026-12-27)
 - Chạy trên Cloudflare, học qua internet bằng iPad/iPhone, Android và Windows.
@@ -104,8 +104,8 @@ Cập nhật: 2026-12-29 20:53
 - Font lấy từ Google Fonts khi có mạng. Bản thật sẽ chứa font trong website.
 
 ## Việc tiếp theo
-1. Bạn nghiệm thu Phase 6.
-2. Lát 2.5 (deploy thử) khi bạn đồng ý riêng.
+1. Bạn gửi trình tự các vần và mục lục bài học, Raijin soạn bài chính thức.
+2. Lát 2.5 (deploy thử): bạn chọn chưa làm (2026-12-29).
 
 ## Phase 2 (2026-12-28)
 - **2.1 Khung project:** React, Hono, D1 chạy trên máy như trên Cloudflare; CLAUDE.md, PROCESS.md.
