@@ -1,6 +1,6 @@
 # Tiến độ: Emma's Learning Hub
 
-Cập nhật: 2026-12-29 17:22
+Cập nhật: 2026-12-29 20:30
 
 | Phase | Trạng thái |
 |---|---|
@@ -10,7 +10,7 @@ Cập nhật: 2026-12-29 17:22
 | 3. Giao diện học sinh | **Lát 3.1 đến 3.6 xong, bạn nghiệm thu ngày 2026-12-29** |
 | 4. Giao diện phụ huynh | **Lát 4.1 đến 4.5 xong, bạn nghiệm thu ngày 2026-12-29** |
 | 5. Skill create-lesson và 6 bài mẫu | **Lát 5.1 đến 5.3 xong trên máy, chờ bạn nghiệm thu.** Deploy chính thức chờ bạn đồng ý riêng |
-| 6. Bảy khuôn game còn lại, học vần, xóa bài trên website | Đang làm |
+| 6. Bảy khuôn game còn lại, học vần, xóa bài trên website | **Lát 6.1 đến 6.7 xong trên máy, chờ bạn nghiệm thu** |
 
 ## Quyết định đã chốt (2026-12-27)
 - Chạy trên Cloudflare, học qua internet bằng iPad/iPhone, Android và Windows.
@@ -104,7 +104,7 @@ Cập nhật: 2026-12-29 17:22
 - Font lấy từ Google Fonts khi có mạng. Bản thật sẽ chứa font trong website.
 
 ## Việc tiếp theo
-1. Phase 6 theo yêu cầu bổ sung của bạn, rồi bạn nghiệm thu cả Phase 5 và 6.
+1. Bạn nghiệm thu Phase 5 và 6.
 2. Lát 2.5 (deploy thử) khi bạn đồng ý riêng.
 
 ## Phase 2 (2026-12-28)
@@ -236,3 +236,36 @@ Cập nhật: 2026-12-29 17:22
 
 ### Chờ người dùng quyết định
 - Còn một bài nháp trong `library/` thì `npm run check` báo đỏ, dù website không sao. Có thể đổi test để chỉ báo khi bài ghi `published` mà lỗi. Đây là nới một test đang có, nên Raijin chưa tự làm.
+
+## Phase 6: phong phú và học vần (2026-12-29)
+
+### Đã làm
+- **Bảy khuôn game còn lại:** quầy hàng, xếp vào giỏ, cân thăng bằng, đường tới kho báu, bạn nào đi lạc, toa tàu còn thiếu, chạm bong bóng theo tiếng nghe. Đủ 10 khuôn. Mỗi game có luật kiểm tra riêng: đúng một đáp án, số khớp với lời, vừa màn hình.
+- **Mỗi bài 4–5 loại bài tập:** lệnh `lesson:kit` bốc thăm, ưu tiên loại lâu chưa dùng. 15 bài đang có trung bình 4,5 loại.
+- **Học vần cho tiền tiểu học:** thẻ vần, ghép tiếng, tô nổi vần trong từ ở các màn học. Máy chỉ đọc vần và cả từ, không đánh vần. Lệnh kiểm tra từ chối mọi từ, cặp từ, câu có vần chưa học, kể cả khi từ bị cắt thành mảnh.
+- **Xóa bài trên website:** xóa một hay nhiều bài trong "Thư viện", bài được gỡ khỏi các bé; kết quả, huy hiệu và bản đã sửa vẫn giữ. Khôi phục ở cuối trang. Đồng bộ lại thư viện hay chạy lại gia đình mẫu không làm bài hiện lại.
+- **Năm bài minh họa mới:** `math-g1-stall`, `math-g1-pattern`, `en-g1-fruit`, `en-g1-lost`, `vi-pre-ao`.
+- Database có thêm một bảng `removed_lessons`, không đổi bảng đang có. Không thêm thư viện nào.
+
+### Đã kiểm tra
+- Chơi hết 7 game và bài học vần ở 320, 375, 667 (cầm ngang), 768, 1440px, trả lời sai trước; thử thêm bộ dữ liệu dài nhất mà khuôn cho phép. Đã xem ảnh chụp.
+- root-reviewer vòng 1: **chưa đạt**, 5 lỗi vừa và 5 lỗi nhẹ, không lộ dữ liệu giữa các gia đình. Đáng chú ý:
+  - chạy lại gia đình mẫu làm bài đã xóa quay lại với bé;
+  - chạm đúp vào rổ làm mất thẻ bé chưa xem;
+  - tiếng của vần bị cắt ngang khi ghép tiếng;
+  - xóa bài cũ thì báo cáo không còn gợi ý bài mới.
+  Đã sửa cả 10, mỗi lỗi có test tái hiện.
+- root-reviewer vòng 2: **ĐẠT**, còn 3 lỗi nhẹ do phần sửa, đã sửa và có test. Phần sửa sau vòng 2 chưa có thẩm định độc lập lần 3, vì quy trình giới hạn 2 vòng.
+- Lần chạy toàn bộ đầu tiên đỏ 2 test: một lỗi thật (hộp xóa bài giữ dữ liệu cũ, đã sửa), một test đọc kết quả trước khi lần lưu cuối tới máy chủ (đã sửa test cho chờ lưu xong).
+- Một lần chạy 4 việc nặng cùng lúc, file test phân quyền không khởi động được. Chạy lại 17 lần, cả khi máy nặng tải, không gặp lại; chưa rõ nguyên nhân.
+- Lần chạy toàn bộ trên bản đã sửa đỏ 3 test chụp ảnh trang phụ huynh. Nguyên nhân nằm ở dữ liệu thử, không phải website: 87 bé thử ở chung một nhà nên ảnh cao gần 80.000 điểm ảnh, máy cạn bộ nhớ. Đã chuyển các bé thử sang nhà khác; bộ nhớ trống thấp nhất của nhóm test này từ 1,2 GB lên 4,4 GB.
+- Trên bản cuối, `npm run check` đạt 2 lần liên tiếp: 735 test, 178 test bấm thử.
+
+### Chưa kiểm tra
+- Giọng đọc thật, nhất là khi đọc riêng một vần ("ao", "âu", "át"): cần bạn nghe.
+- iPad, iPhone, Android, và Cloudflare thật.
+- Lời máy đọc, gợi ý của câu hỏi mở và tên huy hiệu không được đối chiếu với vần đã học; người soạn tự xem.
+
+### Chờ người dùng
+- Trình tự các vần cho tiền tiểu học. Trước khi có, vần một chữ, âm đầu và dấu thanh được coi là bé đã biết.
+- Mục lục và nội dung bài chính thức.

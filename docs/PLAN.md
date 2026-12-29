@@ -585,7 +585,7 @@ Ngưỡng 80%, 60% và tối thiểu 8 câu đã được bạn duyệt ngày 20
 | 3. Học sinh | ✓ 3.1 Con đường bài học, điểm dừng, lưu tiến độ · ✓ 3.2 Năm dạng luyện tập và các dạng học Toán · ✓ 3.3 Giọng đọc · ✓ 3.4 Đọc từ, đọc câu · ✓ 3.5 Đọc đoạn văn, đọc hiểu · ✓ 3.6 Ba khuôn game | Lớn |
 | 4. Phụ huynh | ✓ 4.1 Quản lý học sinh · ✓ 4.2 Thư viện, thêm bài · ✓ 4.3 Sửa bài, khôi phục · ✓ 4.4 Giọng đọc · ✓ 4.5 Báo cáo | Lớn |
 | 5. Nội dung | ✓ 5.1 Rule nội dung, skill create-lesson, thử cả hai dạng đầu vào · ✓ 5.2 Sáu bài mẫu · ✓ 5.3 Test toàn luồng · Deploy chính thức (chờ người dùng đồng ý, làm cùng lát 2.5) | Vừa đến lớn |
-| 6. Phong phú và học vần | ✓ 6.1 Khuôn dữ liệu và luật kiểm tra của 7 game, bốc thăm dạng bài · ✓ 6.2 Game quầy hàng, xếp vào giỏ, cân thăng bằng · ✓ 6.3 Game tìm đường, ai lạc đàn, mảnh còn thiếu, nghe và chạm · ✓ 6.4 Bài minh họa 7 game · ✓ 6.5 Học vần cho tiền tiểu học · ✓ 6.6 Xóa bài trên website · 6.7 Kiểm tra cuối | Lớn |
+| 6. Phong phú và học vần | ✓ 6.1 Khuôn dữ liệu và luật kiểm tra của 7 game, bốc thăm dạng bài · ✓ 6.2 Game quầy hàng, xếp vào giỏ, cân thăng bằng · ✓ 6.3 Game tìm đường, ai lạc đàn, mảnh còn thiếu, nghe và chạm · ✓ 6.4 Bài minh họa 7 game · ✓ 6.5 Học vần cho tiền tiểu học · ✓ 6.6 Xóa bài trên website · ✓ 6.7 Kiểm tra cuối | Lớn |
 
 ### Phase 6: yêu cầu của bạn (2026-12-29)
 1. **Học vần cho tiền tiểu học.** Dạy vần, rồi luyện với các từ có vần đó. Từ, cặp từ và câu chỉ dùng vần đã học. Website **không đọc đánh vần**: bé tự đánh vần, máy chỉ đọc vần và cả từ. Vần đang học được **tô nổi trong từ**. Bạn đưa trình tự các vần, Raijin soạn bộ bài theo đó.
