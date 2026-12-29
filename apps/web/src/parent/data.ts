@@ -1,8 +1,23 @@
 /* What the parent area knows, and small helpers for its forms. */
 import type { AVATARS } from '#content'; // only the type: the checking library behind it needs eval, which our pages forbid
 import type { Failure } from '../api.ts';
+import type { SubjectInfo } from '../learn/data.ts';
 
 export interface Kid { id: string; name: string; age: number; ageAt: number; avatar: string; username: string; status: 'active' | 'locked'; lessons: number }
+
+export interface ShelfSubject extends Omit<SubjectInfo, 'names'> { names: { vi: string; en: string }; skills: { id: string; name: string }[] }
+export interface ShelfLesson { id: string; subject: string; program: string; set: string; title: string; description: string; cover: string; minutes: number; skills: string[]; /** First published less than two weeks ago. */ fresh: boolean; /** The children who have it. */ kids: string[] }
+export interface Shelf { subjects: ShelfSubject[]; programs: { subject: string; id: string; name: string }[]; sets: { id: string; name: string; createdAt: string; source: { type: 'file'; files: string[] } | { type: 'description'; text: string } }[]; lessons: ShelfLesson[] }
+
+/** What the library shows. status: new, none (nobody has it), +child (has it), -child (does not have it yet). */
+export interface Filters { subject: string; program: string; skill: string; set: string; status: string }
+export const NO_FILTERS: Filters = { subject: '', program: '', skill: '', set: '', status: '' };
+export function shownLessons(lessons: readonly ShelfLesson[], f: Filters): ShelfLesson[] {
+  const fits = (l: ShelfLesson) => !f.status || (f.status === 'new' ? l.fresh : f.status === 'none' ? !l.kids.length : l.kids.includes(f.status.slice(1)) === (f.status[0] === '+'));
+  return lessons.filter(l => (!f.subject || l.subject === f.subject) && (!f.program || l.program === f.program) && (!f.skill || l.skills.includes(f.skill)) && (!f.set || l.set === f.set) && fits(l)).sort((a, b) => Number(b.fresh) - Number(a.fresh));
+}
+export const dayOf = (iso: string) => iso.split('-').reverse().join('/');
+export const names = (list: readonly string[]) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} và ${list.at(-1)}`);
 
 export const ANIMALS: Record<(typeof AVATARS)[number], string> = { turtle: 'Rùa', rabbit: 'Thỏ', duck: 'Vịt', frog: 'Ếch', elephant: 'Voi', cow: 'Bò sữa', pig: 'Heo', sheep: 'Cừu', hen: 'Gà', buffalo: 'Trâu', stork: 'Cò', butterfly: 'Bướm', dragonfly: 'Chuồn chuồn', fish: 'Cá' };
 

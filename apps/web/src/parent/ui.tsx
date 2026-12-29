@@ -2,9 +2,9 @@
 import { createContext, useContext, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { call, type Me } from '../api.ts';
 import { Pic } from '../Svg.tsx';
-import { explain, type Kid } from './data.ts';
+import { explain, type Filters, type Kid, type Shelf } from './data.ts';
 
-export interface Family { me: Me; kids: Kid[]; /** Loads everything again after a change. */ refresh: () => Promise<void>; toast: (text: string) => void; onMe: (me: Me) => void }
+export interface Family { me: Me; kids: Kid[]; shelf: Shelf; filters: Filters; setFilters: (f: Filters) => void; /** Loads everything again after a change. */ refresh: () => Promise<void>; toast: (text: string) => void; onMe: (me: Me) => void }
 const Shared = createContext<Family | null>(null);
 export const FamilyProvider = Shared.Provider;
 export const useFamily = () => useContext(Shared)!;

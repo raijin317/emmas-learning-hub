@@ -6,12 +6,14 @@ import { AVATARS } from '#content';
 import { createStudent, NewParent, NewStudent, setPassword } from './accounts.ts';
 import { body, COOKIE, cookieOptions, notFound, type App } from './app.ts';
 import { login, SESSION_DAYS } from './auth.ts';
+import { library } from './library.ts';
 
 const MAX_KIDS = 12;
 const Profile = z.object({ name: NewStudent.shape.name, age: NewStudent.shape.age, avatar: z.enum(AVATARS), username: NewStudent.shape.username }), Newcomer = Profile.extend({ password: NewStudent.shape.password });
 const taken = (error: unknown) => /UNIQUE/.test(String(error));
 
 export const parent = new Hono<App>()
+  .route('/', library)
   .get('/students', async c => {
     const { results } = await c.env.DB.prepare(`SELECT s.id, s.name, s.age, s.age_updated_at AS ageAt, s.avatar, s.username, s.status, count(l.id) AS lessons
       FROM students s LEFT JOIN assignments a ON a.student_id = s.id LEFT JOIN lessons l ON l.id = a.lesson_id AND l.status = 'published' WHERE s.family_id = ?1 GROUP BY s.id ORDER BY s.created_at, s.rowid`).bind(c.get('who').familyId).all();

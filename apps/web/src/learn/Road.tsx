@@ -11,10 +11,11 @@ interface Props {
   t: Words; lang: string; tone: string; lesson: Lesson;
   /** Stops the child has finished. */ done: readonly string[];
   /** The stop that is open now; equal to the number of stops when everything is done. */ here: number;
+  /** A grown-up is looking around: every stop can be opened. */ free?: boolean;
   /** The stop the guide walks from, when one was just finished. */ from: number | null;
   onExit: () => void; onOpen: (i: number) => void; onRestart: () => void;
 }
-export function Road({ t, lang, tone, lesson, done, here, from, onExit, onOpen, onRestart }: Props) {
+export function Road({ t, lang, tone, lesson, done, here, from, free, onExit, onOpen, onRestart }: Props) {
   const stops = lesson.stops, all = here === stops.length, at = Math.min(here, stops.length - 1), cols = useWide() ? 4 : 2;
   const rowH = cols === 4 ? 256 : 204, height = Math.ceil(stops.length / cols) * rowH + 10;
   const pts = stops.map((_, i) => { const r = Math.floor(i / cols), c = r % 2 ? cols - 1 - i % cols : i % cols; return { x: (c + .5) / cols * 100, y: r * rowH + 84 + (cols === 4 && c % 2 ? 34 : 0) }; });
@@ -41,7 +42,7 @@ export function Road({ t, lang, tone, lesson, done, here, from, onExit, onOpen, 
             const passed = all || done.includes(s.id), state = passed ? 'done' : i === here ? 'here' : 'later', look = LOOK[s.kind];
             return (
               <button key={s.id} className={`stop ${look} ${state}`} type="button" style={{ left: `${pts[i]!.x}%`, top: pts[i]!.y }} aria-label={t.stopName(i + 1, t.kinds[s.kind], s.title, passed)}
-                onClick={() => { if (state !== 'later') onOpen(i); else { setWarned(true); void say(t.later, { lang }); } }}>
+                onClick={() => { if (free || state !== 'later') onOpen(i); else { setWarned(true); void say(t.later, { lang }); } }}>
                 <Svg className="shape" draw={`${Art.stopShape(look)}<span class="pic">${picture(s.icon)}</span>`} />{passed && <Svg className="tick" draw={Art.clover(38)} />}<span className="name"><small>{t.kinds[s.kind]}</small>{s.title}</span>
               </button>
             );
