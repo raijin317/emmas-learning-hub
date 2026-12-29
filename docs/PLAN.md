@@ -154,7 +154,8 @@ Mọi địa chỉ bắt đầu bằng `/api/parent` và chỉ thấy dữ liệ
 |---|---|
 | `GET`, `POST /students` | Danh sách bé, thêm bé (tối đa 12) |
 | `PUT /students/:id`, `/password`, `/status`, `/voice` | Sửa hồ sơ, đặt lại mật khẩu, tạm khóa hoặc mở khóa, giọng đọc |
-| `GET /library`, `GET /lessons/:id` | Thư viện; một bài kèm bản gốc và bản sửa |
+| `GET /library`, `GET /lessons/:id` | Thư viện, gồm danh sách bài đã xóa; một bài kèm bản gốc và bản sửa |
+| `POST /lessons/remove`, `POST /lessons/restore` | Xóa bài khỏi thư viện của gia đình và gỡ khỏi các bé, giữ kết quả và bản sửa; khôi phục |
 | `POST /assignments`, `DELETE /students/:id/lessons/:lesson` | Thêm một hay nhiều bài cho một hay nhiều bé, bỏ thêm |
 | `PUT`, `DELETE /lessons/:id/edit`, `POST /lessons/:id/edit/keep` | Lưu bản sửa, khôi phục bản gốc, giữ bản sửa khi bài gốc có bản mới. Lưu phải kèm mốc của bản đang mở (`seen`); bài đã được sửa ở máy khác thì từ chối, trang gộp hai phần sửa rồi để phụ huynh lưu lại |
 | `GET /reports` | Báo cáo của mọi bé trong gia đình |
@@ -184,6 +185,7 @@ erDiagram
   families ||--o{ parents : "có"
   families ||--o{ students : "có"
   families ||--o{ lesson_edits : "sửa riêng"
+  families ||--o{ removed_lessons : "đã xóa"
   subjects ||--o{ programs : ""
   programs ||--o{ lessons : ""
   lesson_sets ||--o{ lessons : ""
@@ -207,6 +209,7 @@ erDiagram
 | `assets` | hash, mime, bytes | Âm thanh, hình nhỏ; tối đa 500 KB mỗi file |
 | `assignments` | student_id + lesson_id (khóa chính), assigned_by, assigned_at | Khóa chính chống thêm trùng |
 | `lesson_edits` | family_id + lesson_id (khóa chính), base_version, patch_json, resolved_version | Bản sửa của phụ huynh, tách khỏi bài gốc |
+| `removed_lessons` | family_id + lesson_id (khóa chính), removed_by, removed_at | Bài gia đình đã xóa khỏi thư viện của mình. Khôi phục là xóa dòng này. `library:sync` không đụng tới |
 | `study_sessions` | id, student_id, lesson_id, lesson_version, stop_id, state_json, active_seconds, started_at, completed_at, stars | Vừa là tiến độ đang dở, vừa là lịch sử |
 | `answers` | session_id, item_id, skill_tag, source, first_try_correct, retries, hints_used, answered_at | `source`: practice / comprehension / game |
 | `voice_settings` | student_id + lang + platform (khóa chính), voice_name, rate | Xem mục 10 |
@@ -582,7 +585,7 @@ Ngưỡng 80%, 60% và tối thiểu 8 câu đã được bạn duyệt ngày 20
 | 3. Học sinh | ✓ 3.1 Con đường bài học, điểm dừng, lưu tiến độ · ✓ 3.2 Năm dạng luyện tập và các dạng học Toán · ✓ 3.3 Giọng đọc · ✓ 3.4 Đọc từ, đọc câu · ✓ 3.5 Đọc đoạn văn, đọc hiểu · ✓ 3.6 Ba khuôn game | Lớn |
 | 4. Phụ huynh | ✓ 4.1 Quản lý học sinh · ✓ 4.2 Thư viện, thêm bài · ✓ 4.3 Sửa bài, khôi phục · ✓ 4.4 Giọng đọc · ✓ 4.5 Báo cáo | Lớn |
 | 5. Nội dung | ✓ 5.1 Rule nội dung, skill create-lesson, thử cả hai dạng đầu vào · ✓ 5.2 Sáu bài mẫu · ✓ 5.3 Test toàn luồng · Deploy chính thức (chờ người dùng đồng ý, làm cùng lát 2.5) | Vừa đến lớn |
-| 6. Phong phú và học vần | ✓ 6.1 Khuôn dữ liệu và luật kiểm tra của 7 game, bốc thăm dạng bài · ✓ 6.2 Game quầy hàng, xếp vào giỏ, cân thăng bằng · ✓ 6.3 Game tìm đường, ai lạc đàn, mảnh còn thiếu, nghe và chạm · ✓ 6.4 Bài minh họa 7 game · ✓ 6.5 Học vần cho tiền tiểu học · 6.6 Xóa bài trên website · 6.7 Kiểm tra cuối | Lớn |
+| 6. Phong phú và học vần | ✓ 6.1 Khuôn dữ liệu và luật kiểm tra của 7 game, bốc thăm dạng bài · ✓ 6.2 Game quầy hàng, xếp vào giỏ, cân thăng bằng · ✓ 6.3 Game tìm đường, ai lạc đàn, mảnh còn thiếu, nghe và chạm · ✓ 6.4 Bài minh họa 7 game · ✓ 6.5 Học vần cho tiền tiểu học · ✓ 6.6 Xóa bài trên website · 6.7 Kiểm tra cuối | Lớn |
 
 ### Phase 6: yêu cầu của bạn (2026-12-29)
 1. **Học vần cho tiền tiểu học.** Dạy vần, rồi luyện với các từ có vần đó. Từ, cặp từ và câu chỉ dùng vần đã học. Website **không đọc đánh vần**: bé tự đánh vần, máy chỉ đọc vần và cả từ. Vần đang học được **tô nổi trong từ**. Bạn đưa trình tự các vần, Raijin soạn bộ bài theo đó.
@@ -596,7 +599,7 @@ Raijin tự chọn (bạn đổi lúc nào cũng được):
 - **Tô nổi vần** ở các màn học; ở câu hỏi thì không, để khỏi lộ đáp án.
 - **Vần kết thúc bằng p, t, c, ch** máy đọc với dấu sắc, như giáo viên vẫn đọc: "at" là "át".
 - **Luật vần** áp dụng từ bài học vần đầu tiên trở đi, nên hai bài minh họa cũ vẫn dùng được cho tới khi bạn xóa.
-- **Xóa bài** là xóa khỏi thư viện của gia đình bạn, không ảnh hưởng gia đình khác. Bài được gỡ khỏi các bé, kết quả đã học vẫn giữ, và khôi phục được. Cần thêm một bảng mới trong database, không đổi bảng đang có.
+- **Xóa bài** là xóa khỏi thư viện của gia đình bạn, không ảnh hưởng gia đình khác. Bài được gỡ khỏi các bé, kết quả đã học vẫn giữ, và khôi phục được ở cuối trang Thư viện. Khôi phục xong bạn thêm lại cho bé. File bài trong `library/` vẫn còn. Database có thêm một bảng mới, không đổi bảng đang có.
 
 Nên mở phiên chat mới cho mỗi phase.
 

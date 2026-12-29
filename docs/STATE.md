@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 19:12 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 19:18 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -16,8 +16,8 @@ Yêu cầu và các lựa chọn: docs/PLAN.md mục 14, "Phase 6". Thiết kế
 | 6.3 | Giao diện: treasure-path, odd-one-out, missing-piece, catch-by-ear | Xong |
 | 6.4 | Bài minh họa 7 game trong library/ và tests/library | Xong |
 | 6.5 | Học vần: dạng rhyme-cards và build-word, tô nổi vần, luật "chỉ dùng vần đã học", trình tự vần trong program.json, một bài minh họa, cập nhật skill | Xong |
-| 6.6 | Xóa và khôi phục bài trên website: bảng mới removed_lessons (migration mới) | Đang làm |
-| 6.7 | npm run check 2 lần, root-reviewer tối đa 2 vòng, ảnh chụp, sổ sách, báo cáo | |
+| 6.6 | Xóa và khôi phục bài trên website: bảng mới removed_lessons (migration mới) | Xong |
+| 6.7 | npm run check 2 lần, root-reviewer tối đa 2 vòng, ảnh chụp, sổ sách, báo cáo | Đang làm |
 
 ## Đã xong
 Phase 1 đến 5 (Phase 5 chưa được nghiệm thu). Chi tiết và kết quả kiểm tra ở docs/PROGRESS.md.

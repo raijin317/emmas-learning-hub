@@ -9,9 +9,11 @@ export function asSeen(json: string, patch: string | null): Lesson {
   return patch ? applyPatch(lesson, JSON.parse(patch) as Patch) : lesson;
 }
 
+/** Which lessons (l) a family (?1) has in its library. */
+export const ON_SHELF = `l.status = 'published' AND NOT EXISTS (SELECT 1 FROM removed_lessons r WHERE r.family_id = ?1 AND r.lesson_id = l.id)`;
 interface Row { json: string; version: number; english: string; patch: string | null; base: number | null; at: number | null }
 const find = (db: Database, familyId: string, id: string) => db.prepare(`SELECT l.content_json AS json, l.version, (SELECT s.config_json ->> '$.uiLanguage' FROM subjects s WHERE s.id = l.subject_id) AS english, e.patch_json AS patch, e.base_version AS base, e.updated_at AS at
-  FROM lessons l LEFT JOIN lesson_edits e ON e.lesson_id = l.id AND e.family_id = ?1 WHERE l.id = ?2 AND l.status = 'published'`).bind(familyId, id).first<Row>();
+  FROM lessons l LEFT JOIN lesson_edits e ON e.lesson_id = l.id AND e.family_id = ?1 WHERE l.id = ?2 AND ${ON_SHELF}`).bind(familyId, id).first<Row>();
 
 /** Everything the edit page and the preview need. update: the original was improved after the family changed it, and the parent has not chosen yet. */
 export async function lessonForParent(db: Database, familyId: string, id: string) {

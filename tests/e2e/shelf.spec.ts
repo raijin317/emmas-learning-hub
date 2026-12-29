@@ -61,6 +61,36 @@ test('a preview plays every stop in any order and saves nothing', async ({ page 
   await page.goto('/parent/lesson/khong-co'); await expect(page.getByRole('alert')).toContainText('Không tìm thấy'); await page.getByRole('button', { name: 'Về khu phụ huynh' }).click(); await expect(page).toHaveURL(/\/parent\/library$/);
 });
 
+test('lessons are removed one by one or together, leave the children, and can be brought back', async ({ page, browser }) => {
+  const { parent, kids } = HOMES[25]!, tablet = await (await browser.newContext()).newPage(), bin = page.locator('.bin');
+  await parentIn(page, parent); const list = (await api(page, 'GET', '/parent/students')).students as { id: string }[]; await api(page, 'POST', '/parent/assignments', { lessons: ['math-g1-market', 'vi-pre-ferry'], students: list.map(k => k.id) });
+  await signInAs(tablet, kids[0]); const mine = async () => ((await api(tablet, 'GET', '/student/home')).lessons as { id: string }[]).map(l => l.id).sort(); expect(await mine()).toEqual(['math-g1-market', 'vi-pre-ferry']);
+  await library(page); await count(page, 4); await expect(bin).toHaveCount(0);
+  await page.getByRole('button', { name: 'Xóa bài Phiên chợ của bà' }).click(); const ask = page.getByRole('dialog', { name: 'Xóa "Phiên chợ của bà"?' });
+  await expect(ask).toContainText('Sen và Cuội đang có bài này và sẽ không thấy bài nữa.'); await ask.getByRole('button', { name: 'Đóng' }).click(); await count(page, 4); expect(await mine()).toHaveLength(2); // nothing happens before the parent says yes
+  await page.getByRole('button', { name: 'Xóa bài Phiên chợ của bà' }).click(); await ask.getByRole('button', { name: 'Xóa bài' }).click();
+  await told(page, 'Đã xóa "Phiên chợ của bà". Bạn có thể khôi phục ở cuối trang.'); await count(page, 3); await expect(card(page, 'Phiên chợ của bà')).toHaveCount(0); expect(await mine()).toEqual(['vi-pre-ferry']);
+
+  await page.getByLabel('Bộ bài học').selectOption({ label: 'Phiên chợ quê (20/12/2026)' }); await page.getByLabel(/^Chọn cả/).check(); const n = await page.locator('.lib > li').count(); expect(n).toBeGreaterThan(0);
+  await page.locator('.bulk').getByRole('button', { name: 'Xóa bài' }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Xóa bài' }).click();
+  await count(page, 3 - n); await expect(page.locator('.bulk')).toHaveCount(0); await expect(page.getByLabel('Bộ bài học')).toHaveValue(''); // the set is empty now, so the filter lets go of it
+  await page.getByLabel(/^Chọn cả/).check(); await page.locator('.bulk').getByRole('button', { name: 'Xóa bài' }).click(); await page.getByRole('dialog').getByRole('button', { name: 'Xóa bài' }).click();
+  await count(page, 0); await expect(page.getByText('Thư viện chưa có bài nào.')).toBeVisible(); expect(await mine()).toEqual([]); await page.reload(); await expect(bin).toContainText('Bài đã xóa (4)');
+
+  await bin.locator('summary').click(); await expect(bin.locator('li')).toHaveCount(4); await bin.getByRole('button', { name: 'Khôi phục Phiên chợ của bà' }).click();
+  await told(page, 'Đã khôi phục "Phiên chợ của bà". Bạn thêm lại cho con khi cần nhé.'); await count(page, 1); await expect(bin.locator('li')).toHaveCount(3); await expect(card(page, 'Phiên chợ của bà').locator('.kidchip')).toHaveCount(0); expect(await mine()).toEqual([]);
+  await page.goto('/parent/lesson/vi-pre-ferry'); await expect(page.getByRole('alert')).toContainText('Không tìm thấy');
+});
+
+for (const [width, height] of [[375, 667], [768, 1024], [1440, 900], [320, 568]] as const) {
+  test(`removing lessons fits a ${width}px screen`, async ({ page }) => {
+    const { parent } = HOMES[26]!; await page.setViewportSize({ width, height }); await parentIn(page, parent); await api(page, 'POST', '/parent/lessons/remove', { lessons: ['math-g1-ten', 'en-g1-farm'] });
+    const look = async (name: string, fullPage = true) => { await fits(page, name); await page.screenshot({ path: `test-results/look/remove-${width}-${name}.png`, fullPage }); };
+    await library(page); await count(page, 2); await page.locator('.bin summary').click(); await expect(page.locator('.bin li')).toHaveCount(2); await look('1-bin');
+    await page.getByLabel('Chọn bài Phiên chợ của bà').check(); await look('2-chosen', false); if (width < 700) expect(await page.locator('.bulk .p-btn').evaluateAll(all => all.filter(b => b.clientHeight > 60).length), 'no button of three lines').toBe(0); await page.getByRole('button', { name: 'Xóa bài Đi đò trên hồ' }).click(); await expect(page.getByRole('dialog')).toBeVisible(); await look('3-ask', false);
+  });
+}
+
 test('new lessons are given straight from the home page', async ({ page }) => {
   await parentIn(page, HOMES[7]!.parent); await expect(page.getByText('Có 4 bài mới chưa thêm cho bạn nào.')).toBeVisible();
   await page.getByRole('button', { name: 'Thêm bài Animals on the farm cho Cuội' }).click(); await told(page, 'Đã thêm "Animals on the farm" cho Cuội');

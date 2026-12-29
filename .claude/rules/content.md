@@ -49,4 +49,4 @@ paths:
 ## 7. Mã không đổi
 - Mã bài và mã câu đã lên thư viện thì không đổi, vì kết quả học của bé gắn với mã đó. Chỉ sửa chữ thì giữ mã; thay hẳn bằng câu khác thì đặt mã mới.
 - Không sửa `status`: lệnh `library:sync` tự ghi `published` hoặc `draft`.
-- Xóa bài hoặc đổi thư mục của bài: hỏi người dùng trước.
+- Xóa file bài hoặc đổi thư mục của bài: hỏi người dùng trước. Phụ huynh bấm "Xóa bài" trên website thì chỉ thư viện của gia đình đó mất bài, file trong `library/` vẫn còn và chạy `library:sync` không làm bài hiện lại.

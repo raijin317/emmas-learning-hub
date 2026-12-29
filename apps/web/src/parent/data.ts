@@ -8,7 +8,8 @@ export interface Kid { id: string; name: string; age: number; ageAt: number; ava
 
 export interface ShelfSubject extends Omit<SubjectInfo, 'names'> { names: { vi: string; en: string }; skills: { id: string; name: string }[] }
 export interface ShelfLesson { id: string; subject: string; program: string; set: string; title: string; description: string; cover: string; minutes: number; skills: string[]; /** First published less than two weeks ago. */ fresh: boolean; /** The children who have it. */ kids: string[]; /** The family has its own version. */ edited: boolean; /** The original was improved after the family changed it, and the parent has not chosen yet. */ updated: boolean }
-export interface Shelf { subjects: ShelfSubject[]; programs: { subject: string; id: string; name: string }[]; sets: { id: string; name: string; createdAt: string; source: { type: 'file'; files: string[] } | { type: 'description'; text: string } }[]; lessons: ShelfLesson[] }
+export interface Shelf { subjects: ShelfSubject[]; programs: { subject: string; id: string; name: string }[]; sets: { id: string; name: string; createdAt: string; source: { type: 'file'; files: string[] } | { type: 'description'; text: string } }[]; lessons: ShelfLesson[]; /** What the family has removed, the latest first. */ removed: RemovedLesson[] }
+export type RemovedLesson = Pick<ShelfLesson, 'id' | 'title' | 'subject' | 'cover'>;
 
 /** What the library shows. status: new, none (nobody has it), +child (has it), -child (does not have it yet). */
 export interface Filters { subject: string; program: string; skill: string; set: string; status: string }
@@ -16,6 +17,11 @@ export const NO_FILTERS: Filters = { subject: '', program: '', skill: '', set: '
 export function shownLessons(lessons: readonly ShelfLesson[], f: Filters): ShelfLesson[] {
   const fits = (l: ShelfLesson) => !f.status || (f.status === 'new' ? l.fresh : f.status === 'none' ? !l.kids.length : l.kids.includes(f.status.slice(1)) === (f.status[0] === '+'));
   return lessons.filter(l => (!f.subject || l.subject === f.subject) && (!f.program || l.program === f.program) && (!f.skill || l.skills.includes(f.skill)) && (!f.set || l.set === f.set) && fits(l)).sort((a, b) => Number(b.fresh) - Number(a.fresh));
+}
+/** Without the choices that no lesson of the chosen subject has any more, so a choice never leads to an empty page by itself. */
+export function offered(lessons: readonly ShelfLesson[], f: Filters): Filters {
+  const there = lessons.filter(l => !f.subject || l.subject === f.subject), keep = (key: 'program' | 'set' | 'skill', has: (l: ShelfLesson) => boolean) => (there.some(has) ? f[key] : '');
+  return { ...f, program: keep('program', l => l.program === f.program), set: keep('set', l => l.set === f.set), skill: keep('skill', l => l.skills.includes(f.skill)) };
 }
 export const dayOf = (iso: string) => iso.split('-').reverse().join('/');
 export const names = (list: readonly string[]) => (list.length < 2 ? list.join('') : `${list.slice(0, -1).join(', ')} và ${list.at(-1)}`);

@@ -15,13 +15,15 @@ beforeAll(async () => {
   for (const f of ['a', 'b']) { const familyId = await createFamily(s.db, f); parents[f] = await createParent(s.db, SECRET, { familyId, username: `me-${f}`, displayName: 'Mẹ', password: 'matkhau1' }); cookie[f] = await s.signIn('parent', `me-${f}`, 'matkhau1'); for (const n of [1, 2]) kid[f + n] = await createStudent(s.db, SECRET, { familyId, username: `be-${f}${n}`, name: `Bé ${n}`, age: 6, avatar: 'turtle', password: '4821' }); }
 });
 afterAll(() => s.stop());
-beforeEach(async () => { await s.db.batch(['DELETE FROM answers', 'DELETE FROM study_sessions', 'DELETE FROM badges', 'DELETE FROM assignments', `UPDATE lessons SET status = 'published'`].map(q => s.db.prepare(q))); });
+beforeEach(async () => { await s.db.batch(['DELETE FROM answers', 'DELETE FROM study_sessions', 'DELETE FROM badges', 'DELETE FROM assignments', 'DELETE FROM removed_lessons', 'DELETE FROM lesson_edits', `UPDATE lessons SET status = 'published'`].map(q => s.db.prepare(q))); });
 
-interface Shelf { subjects: { id: string; skills: { id: string }[] }[]; programs: object[]; sets: { id: string }[]; lessons: { id: string; kids: string[]; fresh: boolean }[] }
+interface Shelf { subjects: { id: string; skills: { id: string }[] }[]; programs: object[]; sets: { id: string }[]; lessons: { id: string; kids: string[]; fresh: boolean }[]; removed: { id: string; title: string }[] }
 const ask = (method: string, path: string, body?: object, who = 'a') => s.call(method, `/parent${path}`, { cookie: cookie[who], body });
 const shelf = async (who = 'a') => (await ask('GET', '/library', undefined, who)).data as unknown as Shelf;
 const have = async (lesson: string, who = 'a') => (await shelf(who)).lessons.find(l => l.id === lesson)!.kids;
 const give = (lessons: string[], students: string[], who = 'a') => ask('POST', '/assignments', { lessons, students }, who);
+const drop = (lessons: string[], who = 'a') => ask('POST', '/lessons/remove', { lessons }, who), bring = (lessons: string[], who = 'a') => ask('POST', '/lessons/restore', { lessons }, who);
+const idsOf = async (who = 'a') => { const r = await shelf(who); return { here: r.lessons.map(l => l.id).sort(), gone: r.removed.map(l => l.id).sort() }; };
 const rows = async () => (await s.db.prepare('SELECT * FROM assignments ORDER BY student_id, lesson_id').all()).results;
 
 test('the library shows every published lesson with what a parent needs to choose', async () => {
@@ -76,4 +78,44 @@ test('a lesson cannot be taken from a child of another family', async () => {
 test('a parent can look at a whole lesson before adding it, but not at one that is gone', async () => {
   const r = await ask('GET', `/lessons/${MATH}`); expect(r.data).toMatchObject({ lesson: { id: MATH, title: 'Phiên chợ của bà' } }); expect((r.data.lesson as { stops: object[] }).stops).toHaveLength(8);
   await s.db.prepare(`UPDATE lessons SET status = 'withdrawn' WHERE id = ?1`).bind(MATH).run(); expect((await ask('GET', `/lessons/${MATH}`)).status).toBe(404);
+});
+test('a removed lesson leaves the library of this family and its children only', async () => {
+  await give([MATH, VIET], [kid.a1!, kid.a2!]); await give([MATH], [kid.b1!], 'b');
+  expect((await drop([MATH, TEN])).data).toEqual({ ok: true });
+  expect(await idsOf()).toEqual({ here: [ENG, VIET], gone: [MATH, TEN].sort() }); expect(await idsOf('b')).toEqual({ here: [ENG, MATH, TEN, VIET].sort(), gone: [] });
+  expect((await shelf()).removed.find(l => l.id === MATH)).toEqual({ id: MATH, title: 'Phiên chợ của bà', subject: 'math', cover: 'math-g1-market' });
+  expect(await have(MATH, 'b')).toEqual([kid.b1]); expect(await have(VIET)).toEqual([kid.a1, kid.a2]); expect(await rows()).toHaveLength(3);
+  const mine = async (n: string) => { const child = await s.signIn('student', `be-${n}`, '4821'); return [((await s.call('GET', '/student/home', { cookie: child })).data.lessons as { id: string }[]).map(l => l.id), (await s.call('GET', `/student/lessons/${MATH}`, { cookie: child })).status]; };
+  expect(await mine('a1')).toEqual([[VIET], 404]); expect(await mine('b1')).toEqual([[MATH], 200]);
+  expect((await s.db.prepare('SELECT family_id AS family, lesson_id AS lesson, removed_by AS who FROM removed_lessons WHERE lesson_id = ?1').bind(MATH).all()).results).toEqual([{ family: expect.any(String), lesson: MATH, who: parents.a }]);
+});
+test('a removed lesson can be neither given, looked at nor changed', async () => {
+  await drop([MATH]); const version = (await s.db.prepare('SELECT version FROM lessons WHERE id = ?1').bind(MATH).first<{ version: number }>())!.version, edit = { version, seen: null, changes: { 'title#text': 'Tên khác' }, hidden: [] };
+  for (const lessons of [[MATH], [MATH, VIET]]) expect((await give(lessons, [kid.a1!])).status).toBe(404);
+  expect(await rows()).toEqual([]); expect((await ask('GET', `/lessons/${MATH}`)).status).toBe(404); expect((await ask('PUT', `/lessons/${MATH}/edit`, edit)).status).toBe(404); expect((await ask('POST', `/lessons/${MATH}/edit/keep`, { version })).status).toBe(404);
+  expect((await ask('GET', `/lessons/${MATH}`, undefined, 'b')).status).toBe(200); expect((await give([MATH], [kid.b1!], 'b')).status).toBe(200);
+});
+test('a lesson that is brought back has its changes and results again, and waits to be given', async () => {
+  await give([MATH], [kid.a1!]); const { data } = await ask('GET', `/lessons/${MATH}`), child = await s.signIn('student', 'be-a1', '4821'), now = Date.now();
+  expect((await ask('PUT', `/lessons/${MATH}/edit`, { version: data.version, seen: null, changes: { 'title#text': 'Chợ của ngoại' }, hidden: [] })).status).toBe(200);
+  await s.call('PUT', `/student/rounds/${crypto.randomUUID()}`, { cookie: child, body: { child: kid.a1, lesson: MATH, sentAt: now, finished: true, startedAt: now - 5000, at: now, seconds: 60, stop: null, done: [], tries: {}, answers: [] } });
+  await drop([MATH]); expect((await shelf()).removed).toMatchObject([{ title: 'Chợ của ngoại' }]);
+  const report = ((await ask('GET', '/reports')).data.reports as Record<string, { badges: { id: string }[]; rounds: { title: string }[] }>)[kid.a1!]!;
+  expect(report.badges.map(b => b.id)).toEqual([MATH]); expect(report.rounds.map(r => r.title)).toEqual(['Chợ của ngoại']); expect((await s.call('GET', '/student/home', { cookie: child })).data.badges).toHaveLength(1);
+  expect((await bring([MATH])).data).toEqual({ ok: true });
+  expect((await shelf()).lessons.find(l => l.id === MATH)).toMatchObject({ title: 'Chợ của ngoại', edited: true, kids: [] }); expect(await idsOf()).toMatchObject({ gone: [] });
+  await give([MATH], [kid.a1!]); expect((await s.call('GET', `/student/lessons/${MATH}`, { cookie: child })).data).toMatchObject({ finished: true });
+});
+test('removing twice is fine, but a wrong lesson stops the whole request, and one family cannot bring back for another', async () => {
+  await drop([MATH]); expect((await drop([MATH, VIET, VIET])).status).toBe(200); expect((await idsOf()).gone).toEqual([MATH, VIET]);
+  for (const lessons of [['khong-co'], [ENG, 'khong-co']]) expect((await drop(lessons)).status).toBe(404);
+  await s.db.prepare(`UPDATE lessons SET status = 'withdrawn' WHERE id = ?1`).bind(TEN).run(); expect((await drop([TEN])).status).toBe(404);
+  for (const path of ['remove', 'restore']) for (const wrong of [{}, { lessons: [] }, { lessons: MATH }]) expect((await ask('POST', `/lessons/${path}`, wrong)).status).toBe(400);
+  expect((await bring([MATH], 'b')).status).toBe(404); expect((await bring([ENG])).status).toBe(404); expect(await idsOf()).toEqual({ here: [ENG], gone: [MATH, VIET] });
+  await s.db.prepare(`UPDATE lessons SET status = 'withdrawn' WHERE id = ?1`).bind(VIET).run(); expect((await idsOf()).gone).toEqual([MATH]); // nothing to bring back
+});
+test('a new or improved library never brings a removed lesson back', async () => {
+  await give([MATH], [kid.a1!]); await drop([MATH]);
+  await s.db.prepare(`UPDATE lessons SET content_hash = 'older' WHERE id = ?1`).bind(MATH).run(); const plan = await planSync(s.db, loadLibrary(SAMPLES)); expect(plan.changes).toMatchObject([{ id: MATH, kind: 'updated' }]); await applySync(s.db, plan);
+  expect(await idsOf()).toEqual({ here: [ENG, TEN, VIET].sort(), gone: [MATH] }); expect((await idsOf('b')).here).toContain(MATH); expect(await rows()).toEqual([]);
 });

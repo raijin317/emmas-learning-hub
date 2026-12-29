@@ -36,7 +36,7 @@ Mở thư mục này bằng Claude Code rồi gõ yêu cầu, ví dụ:
 
 File nguồn (ảnh JPG hoặc PNG, PDF, Word, Excel, PowerPoint) để ở `library/_inbox/`. Thư mục này không được đưa lên git.
 
-Claude soạn bài, kiểm tra, chơi thử, đưa vào thư viện trên máy và báo bài nào còn là bản nháp. Bài mới chưa đến với bé cho tới khi phụ huynh vào "Thư viện" để thêm.
+Claude soạn bài, kiểm tra, chơi thử, đưa vào thư viện trên máy và báo bài nào còn là bản nháp. Bài mới chưa đến với bé cho tới khi phụ huynh vào "Thư viện" để thêm. Bài không cần nữa: bấm "Xóa bài" ngay trong "Thư viện", khôi phục được ở cuối trang.
 
 ## Xem prototype
 
