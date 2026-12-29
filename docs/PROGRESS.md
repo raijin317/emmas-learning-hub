@@ -10,7 +10,7 @@ Cập nhật: 2026-12-29 17:22
 | 3. Giao diện học sinh | **Lát 3.1 đến 3.6 xong, bạn nghiệm thu ngày 2026-12-29** |
 | 4. Giao diện phụ huynh | **Lát 4.1 đến 4.5 xong, bạn nghiệm thu ngày 2026-12-29** |
 | 5. Skill create-lesson và 6 bài mẫu | **Lát 5.1 đến 5.3 xong trên máy, chờ bạn nghiệm thu.** Deploy chính thức chờ bạn đồng ý riêng |
-| Sau Phase 5: 7 khuôn game còn lại | Chưa bắt đầu |
+| 6. Bảy khuôn game còn lại, học vần, xóa bài trên website | Đang làm |
 
 ## Quyết định đã chốt (2026-12-27)
 - Chạy trên Cloudflare, học qua internet bằng iPad/iPhone, Android và Windows.
@@ -76,6 +76,9 @@ Cập nhật: 2026-12-29 17:22
 - Bài Tiếng Việt ở 375px, thêm bài, thêm nhiều bài, xem trước, giọng đọc: vẫn chạy như trước.
 
 ### Chốt thêm ngày 2026-12-29
+- **Học vần cho tiền tiểu học** (thay phần "Bỏ đánh vần" ở vòng 1, chỉ cho tiền tiểu học): website không đọc đánh vần, bé tự đánh vần, vần đang học được tô nổi trong từ. Bạn đưa trình tự các vần.
+- **Mỗi bài trung bình 4–5 loại bài tập,** xáo trộn luân phiên, không cấm bài sau giống bài trước.
+- **Mười bài đang có chỉ để minh họa.** Bài chính thức soạn sau, theo mục lục bạn đưa. Cần nút xóa bài trên website.
 - **Không giới hạn số lần đoán mật khẩu theo ngày.** Vẫn giữ bước đã có: sai 5 lần trong 15 phút thì tạm khóa đăng nhập 15 phút.
 
 ## Phase 1 đã làm
@@ -101,7 +104,7 @@ Cập nhật: 2026-12-29 17:22
 - Font lấy từ Google Fonts khi có mạng. Bản thật sẽ chứa font trong website.
 
 ## Việc tiếp theo
-1. Bạn nghiệm thu Phase 5.
+1. Phase 6 theo yêu cầu bổ sung của bạn, rồi bạn nghiệm thu cả Phase 5 và 6.
 2. Lát 2.5 (deploy thử) khi bạn đồng ý riêng.
 
 ## Phase 2 (2026-12-28)

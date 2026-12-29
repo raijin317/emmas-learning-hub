@@ -443,7 +443,7 @@ Nguyên tắc: **thao tác chơi chính là kỹ năng của bài**. Không thua
 | Dữ liệu mỗi lượt | `goal`, `items[]`, `hints[]` | `pairs[]`, `hints[]` | `pieces[]` theo thứ tự đúng, `hints[]` |
 | Một ván | 3 lượt | 4–6 cặp | 3 lượt, mỗi lượt 3–6 tấm |
 
-### Bảy khuôn còn lại, xây sau Phase 5
+### Bảy khuôn còn lại, xây ở Phase 6
 
 | Khuôn | Bé làm gì | Môn |
 |---|---|---|
@@ -570,7 +570,20 @@ Ngưỡng 80%, 60% và tối thiểu 8 câu đã được bạn duyệt ngày 20
 | 3. Học sinh | ✓ 3.1 Con đường bài học, điểm dừng, lưu tiến độ · ✓ 3.2 Năm dạng luyện tập và các dạng học Toán · ✓ 3.3 Giọng đọc · ✓ 3.4 Đọc từ, đọc câu · ✓ 3.5 Đọc đoạn văn, đọc hiểu · ✓ 3.6 Ba khuôn game | Lớn |
 | 4. Phụ huynh | ✓ 4.1 Quản lý học sinh · ✓ 4.2 Thư viện, thêm bài · ✓ 4.3 Sửa bài, khôi phục · ✓ 4.4 Giọng đọc · ✓ 4.5 Báo cáo | Lớn |
 | 5. Nội dung | ✓ 5.1 Rule nội dung, skill create-lesson, thử cả hai dạng đầu vào · ✓ 5.2 Sáu bài mẫu · ✓ 5.3 Test toàn luồng · Deploy chính thức (chờ người dùng đồng ý, làm cùng lát 2.5) | Vừa đến lớn |
-| Sau Phase 5 | Bảy khuôn game còn lại | Vừa |
+| 6. Phong phú và học vần | 6.1 Khuôn dữ liệu và luật kiểm tra của 7 game, bốc thăm dạng bài · 6.2 Game quầy hàng, xếp vào giỏ, cân thăng bằng · 6.3 Game tìm đường, ai lạc đàn, mảnh còn thiếu, nghe và chạm · 6.4 Bài minh họa 7 game · 6.5 Học vần cho tiền tiểu học · 6.6 Xóa bài trên website · 6.7 Kiểm tra cuối | Lớn |
+
+### Phase 6: yêu cầu của bạn (2026-12-29)
+1. **Học vần cho tiền tiểu học.** Dạy vần, rồi luyện với các từ có vần đó. Từ, cặp từ và câu chỉ dùng vần đã học. Website **không đọc đánh vần**: bé tự đánh vần, máy chỉ đọc vần và cả từ. Vần đang học được **tô nổi trong từ**. Bạn đưa trình tự các vần, Raijin soạn bộ bài theo đó.
+2. **Mỗi bài trung bình 4–5 loại bài tập,** xáo trộn luân phiên giữa các bài. Không cấm bài sau giống bài trước.
+3. **Làm đủ 7 khuôn game còn lại.**
+4. **Xóa bài ngay trên website.** 10 bài đang có chỉ để minh họa. Sau khi website hoàn thiện, bạn đưa mục lục và nội dung, Raijin soạn bài chính thức.
+
+Raijin tự chọn (bạn đổi lúc nào cũng được):
+- **"Loại bài tập"** gồm dạng luyện tập và game, ví dụ 3 dạng luyện tập và 2 game. Lệnh `lesson:kit` bốc thăm, ưu tiên dạng ít dùng ở các bài gần nhất. Bài ít hơn 4 loại vẫn được nhận, lệnh kiểm tra chỉ nhắc.
+- **Vần một chữ** (a, e, ê, i, y, o, ô, ơ, u, ư), âm đầu và dấu thanh coi như bé đã biết, cho tới khi trình tự của bạn nói khác.
+- **Tô nổi vần** ở các màn học; ở câu hỏi thì không, để khỏi lộ đáp án.
+- **Luật vần** áp dụng từ bài học vần đầu tiên trở đi, nên hai bài minh họa cũ vẫn dùng được cho tới khi bạn xóa.
+- **Xóa bài** là xóa khỏi thư viện của gia đình bạn, không ảnh hưởng gia đình khác. Bài được gỡ khỏi các bé, kết quả đã học vẫn giữ, và khôi phục được. Cần thêm một bảng mới trong database, không đổi bảng đang có.
 
 Nên mở phiên chat mới cho mỗi phase.
 
