@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import type { Lesson } from '../../../packages/content/src/schema.ts';
 import { scoredItems } from '../../../packages/content/src/items.ts';
+import { voicesOf, type VoiceRow } from './app.ts';
 import type { Who } from './auth.ts';
 import { asSeen } from './edits.ts';
 import type { Database } from './db.ts';
@@ -15,13 +16,14 @@ const EDIT = 'LEFT JOIN lesson_edits e ON e.lesson_id = l.id AND e.family_id = s
 
 export async function studentHome(db: Database, who: Who) {
   const all = async <T>(sql: string) => (await db.prepare(sql).bind(who.id, who.familyId).all<T>()).results;
-  const [listed, open, badges, subjects, programs] = await Promise.all([
+  const [listed, open, badges, voices, subjects, programs] = await Promise.all([
     all<{ id: string; title: string; stops: number; patch: string | null; json: string | null }>(`SELECT l.id, l.subject_id AS subject, l.program_id AS program, l.title, ${COVER} AS cover, ${BADGE} AS badge, json_array_length(l.content_json, '$.stops') AS stops,
       e.patch_json AS patch, CASE WHEN e.patch_json IS NOT NULL THEN l.content_json END AS json FROM students s JOIN assignments a ON a.student_id = s.id JOIN lessons l ON l.id = a.lesson_id ${EDIT} WHERE ${ME} AND l.status = 'published' ORDER BY l.subject_id, l.program_id, l.sort_order`),
     /* The newest unfinished round of each lesson, unless the lesson was finished after it began. */
     all<{ id: string; done: string }>(`SELECT o.lesson_id AS id, o.state_json -> '$.done' AS done, max(o.started_at) AS newest FROM students s JOIN study_sessions o ON o.student_id = s.id
       WHERE ${ME} AND o.completed_at IS NULL AND NOT EXISTS (SELECT 1 FROM study_sessions c WHERE c.student_id = o.student_id AND c.lesson_id = o.lesson_id AND c.completed_at IS NOT NULL AND c.started_at >= o.started_at) GROUP BY o.lesson_id`),
     all<object>(`SELECT l.id, ${BADGE} AS name, ${COVER} AS cover, l.subject_id AS subject FROM students s JOIN badges b ON b.student_id = s.id JOIN lessons l ON l.id = b.badge_id WHERE ${ME} ORDER BY b.earned_at, b.badge_id`),
+    all<VoiceRow>(`SELECT v.student_id AS student, v.lang, v.platform, v.voice_name AS voice, v.rate FROM students s JOIN voice_settings v ON v.student_id = s.id WHERE ${ME}`),
     db.prepare('SELECT config_json AS json FROM subjects ORDER BY sort_order').all<{ json: string }>().then(r => r.results),
     db.prepare('SELECT subject_id AS subject, config_json AS json FROM programs ORDER BY sort_order').all<{ subject: string; json: string }>().then(r => r.results),
   ]);
@@ -30,7 +32,7 @@ export async function studentHome(db: Database, who: Who) {
   const lessons = listed.map(({ patch, json, ...l }) => { if (!json) return l; const { title, stops } = asSeen(json, patch); road[l.id] = stops.map(s => s.id); return { ...l, title, stops: stops.length }; });
   const count = (id: string, done: string[]) => (road[id] ? done.filter(s => road[id]!.includes(s)) : done).length;
   return {
-    child: who.id,
+    child: who.id, voice: voicesOf(voices),
     subjects: subjects.map(s => { const { id, names, uiLanguage, speechLanguage, color, icon, decor } = JSON.parse(s.json); return { id, names, uiLanguage, speechLanguage, color, icon, decor }; }),
     programs: programs.map(p => { const { id, names } = JSON.parse(p.json); return { subject: p.subject, id, names }; }),
     lessons, badges, open: Object.fromEntries(open.map(o => [o.id, count(o.id, JSON.parse(o.done))])),

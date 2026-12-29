@@ -2,8 +2,9 @@
 import type { AVATARS } from '#content'; // only the type: the checking library behind it needs eval, which our pages forbid
 import type { Failure } from '../api.ts';
 import type { SubjectInfo } from '../learn/data.ts';
+import type { VoiceChoice } from '../learn/voice.ts';
 
-export interface Kid { id: string; name: string; age: number; ageAt: number; avatar: string; username: string; status: 'active' | 'locked'; lessons: number }
+export interface Kid { id: string; name: string; age: number; ageAt: number; avatar: string; username: string; status: 'active' | 'locked'; lessons: number; voice: VoiceChoice }
 
 export interface ShelfSubject extends Omit<SubjectInfo, 'names'> { names: { vi: string; en: string }; skills: { id: string; name: string }[] }
 export interface ShelfLesson { id: string; subject: string; program: string; set: string; title: string; description: string; cover: string; minutes: number; skills: string[]; /** First published less than two weeks ago. */ fresh: boolean; /** The children who have it. */ kids: string[]; /** The family has its own version. */ edited: boolean; /** The original was improved after the family changed it, and the parent has not chosen yet. */ updated: boolean }

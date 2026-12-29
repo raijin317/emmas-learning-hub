@@ -1,9 +1,9 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-29 07:31 | Ghi bởi: Raijin
+Cập nhật: 2026-12-29 07:36 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
-- Giai đoạn: Phase 4 (khu phụ huynh) | Trạng thái: ĐANG LÀM lát 4.4. Phase 1, 2 (2.1 đến 2.4) và 3 đã được nghiệm thu; Phase 3 nghiệm thu 2026-12-29
+- Giai đoạn: Phase 4 (khu phụ huynh) | Trạng thái: ĐANG LÀM lát 4.5. Phase 1, 2 (2.1 đến 2.4) và 3 đã được nghiệm thu; Phase 3 nghiệm thu 2026-12-29
 - Người dùng chưa cho số hạn mức: làm từng lát, commit và ghi STATE sau mỗi lát
 
 ## Phase 4: cách làm (không đổi cấu trúc database, không thêm thư viện)
@@ -16,8 +16,8 @@ Cập nhật: 2026-12-29 07:31 | Ghi bởi: Raijin
 | 4.1 Quản lý học sinh, tài khoản | XONG 2026-12-29 |
 | 4.2 Thư viện, thêm bài, xem trước | XONG 2026-12-29 |
 | 4.3 Sửa bài, khôi phục | XONG 2026-12-29 |
-| 4.4 Giọng đọc từng bé | ĐANG LÀM |
-| 4.5 Báo cáo, trang chủ phụ huynh | chưa |
+| 4.4 Giọng đọc từng bé | XONG 2026-12-29 |
+| 4.5 Báo cáo, trang chủ phụ huynh | ĐANG LÀM |
 
 ## Quyết định vòng 3 (người dùng chốt 2026-12-27)
 - Hình chibi: vẽ bằng SVG có chuyển động ngay trong code. Thay cho hướng skill "ve-chibi-hoat-hinh" + Canva, nên việc đó KHÔNG còn bị chặn.

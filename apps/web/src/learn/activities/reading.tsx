@@ -4,7 +4,7 @@ import { Art } from '../../art/index.js';
 import { Icon, Svg } from '../../Svg.tsx';
 import { greet, picture, Pics } from '../parts.tsx';
 import { newWordsIn, split } from '../reading.ts';
-import { sayInTurn, stop, SYLLABLE } from '../voice.ts';
+import { sayInTurn, stop, syllableTime } from '../voice.ts';
 import { usePlay, type Of } from './play.ts';
 
 export function WordCards({ a }: { a: Of<'word-cards'> }) {
@@ -78,7 +78,7 @@ export function Passage({ a }: { a: Of<'passage'> }) {
     quiet(); setHot(null); setNow(null); play.clear();
     const done = await sayInTurn(a.sentences.map((text, s) => ({
       what: text,
-      on() { setNow(s); split(text).words.forEach((w, k) => ticks.current.push(setTimeout(() => { setHot([s, k]); greet(box.current, w); }, k * SYLLABLE))); },
+      on() { setNow(s); split(text).words.forEach((w, k) => ticks.current.push(setTimeout(() => { setHot([s, k]); greet(box.current, w); }, k * syllableTime()))); },
       off() { quiet(); setNow(null); setHot(null); },
     })), play.lang, 350);
     if (done) play.ready();

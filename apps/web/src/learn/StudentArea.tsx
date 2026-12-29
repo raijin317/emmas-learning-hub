@@ -7,6 +7,7 @@ import { withRound, type HomeData } from './data.ts';
 import { Home } from './Home.tsx';
 import { LessonScreen } from './LessonScreen.tsx';
 import { ask, openOutbox, waiting } from './outbox.ts';
+import { NO_CHOICE, speakFor } from './voice.ts';
 import { Waiting } from './Waiting.tsx';
 import { WORDS } from './words.ts';
 
@@ -15,13 +16,14 @@ const startAgain = () => location.assign('/student');
 
 export function StudentArea({ me, path, onLogout }: { me: Me; path: string; onLogout: () => void }) {
   const [home, setHome] = useState<HomeData | null>(null), [failed, setFailed] = useState(false), [, , page = '', id = '', stopId] = path.split('/'), live = useRef(true), t = WORDS.vi;
-  useEffect(() => { live.current = true; const close = openOutbox(me.id, startAgain); return () => { live.current = false; close(); }; }, [me.id]);
+  useEffect(() => { live.current = true; const close = openOutbox(me.id, startAgain); return () => { live.current = false; close(); speakFor(NO_CHOICE); }; }, [me.id]);
   const refresh = useCallback(async () => {
     setFailed(false);
     const r = await ask<HomeData>('/student/home');
     if (!live.current) return;
     if (!r.ok) { setFailed(true); return; }
     if (r.child !== me.id) { startAgain(); return; }
+    speakFor(r.voice);
     /* What could not be sent yet is shown as well. */
     setHome(r.lessons.reduce<HomeData>((h, l) => { const round = waiting(me.id, l.id); return round ? withRound(h, round) : h; }, r));
   }, [me.id]);

@@ -10,7 +10,7 @@ beforeAll(async () => {
   for (const f of ['a', 'b']) { const familyId = await createFamily(s.db, f); parents[f] = await createParent(s.db, SECRET, { familyId, username: `me-${f}`, displayName: `Mẹ ${f}`, password: 'matkhau1' }); cookie[f] = await s.signIn('parent', `me-${f}`, 'matkhau1'); }
 });
 afterAll(() => s.stop());
-beforeEach(async () => { await s.db.batch(['DELETE FROM login_attempts', `DELETE FROM sessions WHERE role = 'student'`, 'DELETE FROM students'].map(q => s.db.prepare(q))); });
+beforeEach(async () => { await s.db.batch(['DELETE FROM login_attempts', 'DELETE FROM voice_settings', `DELETE FROM sessions WHERE role = 'student'`, 'DELETE FROM students'].map(q => s.db.prepare(q))); });
 
 const BI = { name: 'Bi', age: 6, avatar: 'turtle', username: 'bi', password: '4821' };
 const ask = (method: string, path: string, body?: object, who = 'a') => s.call(method, `/parent${path}`, { cookie: cookie[who], body });
@@ -65,6 +65,24 @@ test('a parent cannot change a child of another family, and cannot tell whether 
   expect(await kids()).toEqual([]);
 });
 
+describe('the voice of a child', () => {
+  const choose = (id: string, more: object = {}, who = 'a') => ask('PUT', `/students/${id}/voice`, { rate: 0.7, platform: 'windows', voices: { 'vi-VN': 'HoaiMy', 'en-US': null }, ...more }, who);
+  test('one child gets a slower voice, the other one stays as it was', async () => {
+    const bi = await add(), na = await add({ username: 'na', name: 'Na' }); expect((await choose(bi)).status).toBe(200);
+    expect((await kids()).map(k => k.voice)).toEqual([{ rate: 0.7, voices: { windows: { 'vi-VN': 'HoaiMy' } } }, { rate: 0.9, voices: {} }]); expect(na).not.toBe(bi);
+    const home = async (name: string) => (await s.call('GET', '/student/home', { cookie: await s.signIn('student', name, '4821') })).data.voice;
+    expect([await home('bi'), await home('na')]).toEqual([{ rate: 0.7, voices: { windows: { 'vi-VN': 'HoaiMy' } } }, { rate: 0.9, voices: {} }]);
+  });
+  test('every kind of device keeps its own voice, the speed is the same everywhere', async () => {
+    const id = await add(); await choose(id); await choose(id, { platform: 'ios', rate: 1.1, voices: { 'vi-VN': 'Linh', 'en-US': 'Samantha' } });
+    expect((await kids())[0]!.voice).toEqual({ rate: 1.1, voices: { windows: { 'vi-VN': 'HoaiMy' }, ios: { 'vi-VN': 'Linh', 'en-US': 'Samantha' } } });
+    await choose(id, { rate: 0.9, voices: { 'vi-VN': null } }); expect((await kids())[0]!.voice).toEqual({ rate: 0.9, voices: { ios: { 'vi-VN': 'Linh', 'en-US': 'Samantha' } } });
+  });
+  test('only for the own children, and only sensible values', async () => {
+    const other = await add({}, 'b'), mine = await add({ username: 'na' }); expect((await choose(other)).status).toBe(404); expect((await kids('b'))[0]!.voice).toEqual({ rate: 0.9, voices: {} });
+    for (const wrong of [{ rate: 5 }, { rate: 'nhanh' }, { platform: 'tivi' }, { voices: { 'tiếng Việt': 'x' } }, { voices: { 'vi-VN': 'x'.repeat(201) } }]) expect((await choose(mine, wrong)).status, JSON.stringify(wrong)).toBe(400);
+  });
+});
 describe('the account of the parent', () => {
   const signIn = (password: string) => s.call('POST', '/login', { body: { role: 'parent', username: 'me-a', password } });
   test('the name can be changed', async () => {

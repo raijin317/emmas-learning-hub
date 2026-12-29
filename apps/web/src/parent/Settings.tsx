@@ -1,7 +1,8 @@
-/* "Cài đặt": the account of the parent. */
+/* "Cài đặt": the voices of the children, and the account of the parent. */
 import { useEffect, useState } from 'react';
 import { call } from '../api.ts';
 import { Field, Form, useFamily, useSend } from './ui.tsx';
+import { Voices } from './Voices.tsx';
 
 function Name() {
   const { me, onMe, toast } = useFamily(), { busy, message, send } = useSend(), [name, setName] = useState(me.name), [username, setUsername] = useState('');
@@ -20,4 +21,4 @@ function Password() {
       <Form busy={busy} message={message} submit="Đổi mật khẩu" onSubmit={save}>{field('old', 'Mật khẩu hiện tại')}{field('password', 'Mật khẩu mới', 'Ít nhất 6 ký tự. Đừng dùng lại mật khẩu email hay ngân hàng')}{field('again', 'Gõ lại mật khẩu mới')}</Form></section>
   );
 }
-export const Settings = () => <><div className="head"><h1>Cài đặt</h1></div><div className="cols even"><Name /><Password /></div></>;
+export const Settings = () => <><div className="head"><h1>Cài đặt</h1></div><Voices /><div className="cols even"><Name /><Password /></div></>;

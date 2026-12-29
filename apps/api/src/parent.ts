@@ -4,20 +4,23 @@ import { setCookie } from 'hono/cookie';
 import { z } from 'zod';
 import { AVATARS } from '#content';
 import { createStudent, NewParent, NewStudent, setPassword } from './accounts.ts';
-import { body, COOKIE, cookieOptions, notFound, type App } from './app.ts';
+import { body, COOKIE, cookieOptions, notFound, PLATFORMS, voicesOf, type App, type VoiceRow } from './app.ts';
 import { login, SESSION_DAYS } from './auth.ts';
 import { library } from './library.ts';
 
 const MAX_KIDS = 12;
 const Profile = z.object({ name: NewStudent.shape.name, age: NewStudent.shape.age, avatar: z.enum(AVATARS), username: NewStudent.shape.username }), Newcomer = Profile.extend({ password: NewStudent.shape.password });
+/* voices: language -> the name of a voice on this kind of device; null lets the website choose. */
+const Voices = z.object({ rate: z.number().min(0.5).max(1.5), platform: z.enum(PLATFORMS), voices: z.record(z.string().regex(/^[a-z]{2}-[A-Z]{2}$/), z.string().trim().min(1).max(200).nullable()).refine(v => Object.keys(v).length <= 10) });
 const taken = (error: unknown) => /UNIQUE/.test(String(error));
 
 export const parent = new Hono<App>()
   .route('/', library)
   .get('/students', async c => {
     const { results } = await c.env.DB.prepare(`SELECT s.id, s.name, s.age, s.age_updated_at AS ageAt, s.avatar, s.username, s.status, count(l.id) AS lessons
-      FROM students s LEFT JOIN assignments a ON a.student_id = s.id LEFT JOIN lessons l ON l.id = a.lesson_id AND l.status = 'published' WHERE s.family_id = ?1 GROUP BY s.id ORDER BY s.created_at, s.rowid`).bind(c.get('who').familyId).all();
-    return c.json({ students: results });
+      FROM students s LEFT JOIN assignments a ON a.student_id = s.id LEFT JOIN lessons l ON l.id = a.lesson_id AND l.status = 'published' WHERE s.family_id = ?1 GROUP BY s.id ORDER BY s.created_at, s.rowid`).bind(c.get('who').familyId).all<{ id: string }>();
+    const voices = (await c.env.DB.prepare('SELECT v.student_id AS student, v.lang, v.platform, v.voice_name AS voice, v.rate FROM students s JOIN voice_settings v ON v.student_id = s.id WHERE s.family_id = ?1').bind(c.get('who').familyId).all<VoiceRow>()).results;
+    return c.json({ students: results.map(s => ({ ...s, voice: voicesOf(voices.filter(v => v.student === s.id)) })) });
   })
   .post('/students', async c => {
     const { data, refuse } = await body(c, Newcomer); if (refuse) return refuse;
@@ -54,6 +57,17 @@ export const parent = new Hono<App>()
     const { data, refuse } = await body(c, z.object({ status: z.enum(['active', 'locked']) })); if (refuse) return refuse;
     const r = await c.env.DB.prepare('UPDATE students SET status = ?3 WHERE id = ?1 AND family_id = ?2').bind(c.req.param('id'), c.get('who').familyId, data.status).run();
     return r.meta.changes ? c.json({ ok: true }) : notFound(c);
+  })
+  /* The speed goes for every device of the child, a voice only for the kind of device it was chosen on. */
+  .put('/students/:id/voice', async c => {
+    const { data, refuse } = await body(c, Voices); if (refuse) return refuse;
+    const id = c.req.param('id'), { familyId } = c.get('who'), mine = await c.env.DB.prepare('SELECT id FROM students WHERE id = ?1 AND family_id = ?2').bind(id, familyId).first();
+    if (!mine) return notFound(c);
+    await c.env.DB.batch([
+      ...Object.entries(data.voices).map(([lang, voice]) => c.env.DB.prepare('INSERT INTO voice_settings (student_id, lang, platform, voice_name, rate) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT (student_id, lang, platform) DO UPDATE SET voice_name = ?4').bind(id, lang, data.platform, voice, data.rate)),
+      c.env.DB.prepare('UPDATE voice_settings SET rate = ?2 WHERE student_id = ?1').bind(id, data.rate),
+    ]);
+    return c.json({ ok: true });
   })
 
   .get('/account', async c => c.json({ account: await c.env.DB.prepare('SELECT username, display_name AS name FROM parents WHERE id = ?1 AND family_id = ?2').bind(c.get('who').id, c.get('who').familyId).first() }))

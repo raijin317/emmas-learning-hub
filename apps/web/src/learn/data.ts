@@ -2,11 +2,12 @@
 import type { Lesson } from '#content';
 import type { Round } from './round.ts';
 import type { Badge } from './trophies.ts';
+import type { VoiceChoice } from './voice.ts';
 
 export interface SubjectInfo { id: string; names: { vi: string; en: string }; uiLanguage: 'vi' | 'en'; speechLanguage: string; color: string; icon: string; decor?: string[] }
 export interface LessonInfo { id: string; subject: string; program: string; title: string; cover: string; badge: string; stops: number }
 export interface HomeData {
-  /** The signed-in student. */ child: string;
+  /** The signed-in student. */ child: string; voice: VoiceChoice;
   subjects: SubjectInfo[]; programs: { subject: string; id: string; names: { vi: string; en: string } }[]; lessons: LessonInfo[]; badges: Badge[];
   /** Stops done in lessons that are under way. */ open: Record<string, number>;
 }

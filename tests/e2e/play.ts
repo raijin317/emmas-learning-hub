@@ -9,7 +9,7 @@ const library = loadLibrary();
 export const lessonOf = (id: string): Lesson => library.lessons.find(l => l.id === id)!.lesson!;
 export const wordsOf = (l: Lesson) => WORDS[library.subjects.find(s => s.id === l.subject)!.uiLanguage];
 
-export interface Heard { text: string; lang: string; /** False when something else took over. */ whole: boolean }
+export interface Heard { text: string; lang: string; voice: string; rate: number; /** False when something else took over. */ whole: boolean }
 declare global { interface Window { heard: Heard[]; voicePace: number } }
 
 /* Every test also fails on any script error or blocked resource. Beating buttons never stand still, so these tests ask for less motion. */
@@ -25,18 +25,18 @@ export const test = base.extend<{ problems: string[] }>({
 });
 
 /** A voice nobody hears. It writes down what it is asked to read and how long that would take, much faster than a real one. */
-export const pretendVoice = (page: Page, pace = 1, languages = ['vi-VN', 'en-US']) => page.addInitScript(({ pace, languages }) => {
+export const pretendVoice = (page: Page, pace = 1, languages = ['vi-VN', 'en-US'], names: Record<string, string[]> = {}) => page.addInitScript(({ pace, languages, names }) => {
   let now: { u: SpeechSynthesisUtterance; entry: Heard; timer: number } | null = null; const queue: SpeechSynthesisUtterance[] = [];
   window.heard = []; window.voicePace = pace;
   const next = () => {
     const u = queue.shift(); if (!u) { now = null; return; }
-    const entry = { text: u.text, lang: u.lang, whole: false }; window.heard.push(entry); u.onstart?.(new Event('start') as SpeechSynthesisEvent);
+    const entry = { text: u.text, lang: u.lang, voice: u.voice?.name ?? '', rate: u.rate, whole: false }; window.heard.push(entry); u.onstart?.(new Event('start') as SpeechSynthesisEvent);
     now = { u, entry, timer: window.setTimeout(() => { entry.whole = true; next(); u.onend?.(new Event('end') as SpeechSynthesisEvent); }, u.text.length * window.voicePace) };
   };
-  const synth = { getVoices: () => languages.map(lang => ({ lang, name: lang })), speak(u: SpeechSynthesisUtterance) { queue.push(u); if (!now) next(); }, cancel() { queue.length = 0; if (!now) return; clearTimeout(now.timer); const { u } = now; now = null; u.onerror?.(new Event('error') as SpeechSynthesisErrorEvent); }, addEventListener() {} };
+  const synth = { getVoices: () => languages.flatMap(lang => (names[lang] ?? [lang]).map(name => ({ lang, name }))), speak(u: SpeechSynthesisUtterance) { queue.push(u); if (!now) next(); }, cancel() { queue.length = 0; if (!now) return; clearTimeout(now.timer); const { u } = now; now = null; u.onerror?.(new Event('error') as SpeechSynthesisErrorEvent); }, addEventListener() {} };
   Object.defineProperty(window, 'speechSynthesis', { value: synth });
   Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class { text: string; constructor(text: string) { this.text = text; } } });
-}, { pace, languages });
+}, { pace, languages, names });
 export const heard = (page: Page) => page.evaluate(() => window.heard);
 export const forget = (page: Page) => page.evaluate(() => { window.heard.length = 0; });
 
