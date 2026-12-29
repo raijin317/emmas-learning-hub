@@ -13,10 +13,10 @@ Cập nhật: 2026-12-29 15:45 | Ghi bởi: Raijin
 
 | Lát | Nội dung | Trạng thái |
 |---|---|---|
-| 5.1a | Test dùng bộ bài cố định riêng; test chơi hết mọi bài trong library/ | Sắp làm |
-| 5.1b | Đọc file Word, Excel, PowerPoint; lệnh in thông tin để soạn bài; luật kiểm tra phép tính | Chưa |
-| 5.1c | .claude/rules/content.md, .claude/skills/create-lesson | Chưa |
-| 5.2 | Sáu bài mẫu, soạn từ file và từ mô tả | Chưa |
+| 5.1a | Test dùng bộ bài cố định riêng (tests/library); test chơi hết mọi bài trong library/ (tests/e2e/lessons.spec.ts) | XONG |
+| 5.1b | lesson:read đọc Word, Excel, PowerPoint; lesson:kit in thông tin để soạn; sums.ts tính lại phép tính trong bài | XONG, đã thử với file do Office thật tạo ra |
+| 5.1c | .claude/rules/content.md, .claude/skills/create-lesson | XONG |
+| 5.2 | Sáu bài mẫu. Từ file, giao root-builder làm theo skill: math-g1-scale, en-g1-colours. Từ mô tả, Raijin làm: math-g1-more, en-g1-toys, vi-pre-rain, vi-g1-kite | Đang làm |
 | 5.3 | Test toàn luồng, thẩm định. Deploy chính thức: CHƯA được duyệt | Chưa |
 
 ## Đã xong

@@ -17,7 +17,7 @@ export function Choose({ a, q }: { a: Asked; q: Asked['items'][number] }) {
   };
   return (
     <>
-      {q.groups && <div className={`stage yard ask-pic n${q.groups.counts.length}`}>{q.groups.counts.map((n, i) => <span key={i} className="svg">{i > 0 && <span className="op" aria-hidden="true">+</span>}<Svg draw={Art.basketOf(n, q.groups!.image)} /></span>)}</div>}
+      {q.groups && <div className={`stage yard ask-pic n${q.groups.counts.length}`}>{q.groups.counts.map((n, i) => <span key={i} className="svg">{i > 0 && q.prompt.text.includes('+') && <span className="op" aria-hidden="true">+</span>}<Svg draw={Art.basketOf(n, q.groups!.image)} /></span>)}</div>}
       {!listening && !hasWords(q.prompt.text) && <p className="equation">{q.prompt.text}</p>}
       {q.prompt.image && <div className="stage yard show-pics"><Pics names={[q.prompt.image]} /></div>}
       {listening && <button className="toy sun hear" type="button" onClick={() => void play.name(q.prompt)}><Pics names={['ear']} />{t.again}</button>}

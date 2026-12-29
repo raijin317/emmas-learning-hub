@@ -60,7 +60,7 @@ const Question = { id: Id, skill: Id, hints };
 const Pair = z.strictObject({ id: Id, skill: Id, a: Block, b: Block, praise: Text.nullish(), hint: Text.nullish() });
 const activity = <T extends string, S extends z.ZodRawShape>(type: T, shape: S) => z.strictObject({ id: Id, type: z.literal(type), instruction: Block, praise: Text.nullish(), ...shape });
 
-/** groups: baskets drawn next to the question. reveal: picture shown after the right answer. quote: the sentence to read again after a wrong answer. */
+/** groups: baskets drawn next to the question, with a plus sign between them only when the question is a sum. reveal: picture shown after the right answer. quote: the sentence to read again after a wrong answer. */
 const Groups = z.strictObject({ image: Id, counts: z.array(z.number().int().min(1).max(10)).min(1).max(3) });
 const choice = { items: z.array(z.strictObject({ ...Question, prompt: Block, groups: Groups.nullish(), options: z.array(Option).min(2).max(4), answer: Id, reveal: Id.nullish(), quote: Text.nullish(), praise: Text.nullish() })).min(1) };
 const Choose = activity('choose', choice);
