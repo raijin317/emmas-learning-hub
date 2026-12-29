@@ -62,6 +62,7 @@ test('a parent sees the children of the family', async ({ page }) => {
   await signIn(page, 'parent', PARENT);
   await expect(page.getByRole('heading', { name: 'Chào Mẹ Thử' })).toBeVisible();
   await expect(page.getByRole('article', { name: 'Bi', exact: true })).toBeVisible();
+  await expect(page.getByRole('article')).toHaveCount(4); // the learners of the other tests live elsewhere: they made this page too heavy to take a picture of
   await expect(page.getByText('đang tạm khóa')).toHaveCount(1);
   await page.goto('/student');
   await expect(page).toHaveURL(/\/parent$/);
