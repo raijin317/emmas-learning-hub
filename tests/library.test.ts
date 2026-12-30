@@ -4,9 +4,10 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 import { createFamily, createParent, createStudent } from '../apps/api/src/accounts.ts';
+import { deliver, wrap } from '../apps/api/src/deliver.ts';
 import { loadLibrary } from '../scripts/library/load.ts';
 import { syncLocal } from '../scripts/library/report.ts';
-import { applySync, planSync } from '../scripts/library/sync.ts';
+import { applySync, parcelOf, planSync } from '../scripts/library/sync.ts';
 import { SAMPLES } from './helpers/samples.ts';
 import { SECRET, startServer } from './helpers/server.ts';
 
@@ -104,6 +105,38 @@ describe('bringing lessons into the database', () => {
   const TABLES = ['answers', 'study_sessions', 'badges', 'lesson_edits', 'assignments', 'assets', 'lessons', 'lesson_sets', 'programs', 'subjects', 'sessions', 'login_attempts', 'students', 'parents', 'families'];
   beforeEach(async () => { await s.db.batch(TABLES.map(t => s.db.prepare(`DELETE FROM ${t}`))); });
 
+  /* What npm run build packs and the server unpacks after a deploy. */
+  describe('lessons that travel with a deploy', () => {
+    const deploy = (at: number) => deliver(s.db, wrap(parcelOf(loadLibrary(root)), at));
+    const everything = async () => Promise.all(['subjects', 'programs', 'lesson_sets', 'lessons', 'assets'].map(async t => (await s.db.prepare(`SELECT * FROM ${t} ORDER BY 1, 2`).all()).results));
+    test('they arrive exactly like with library:sync, recordings too', async () => {
+      mkdirSync(join(root, VIET, 'audio')); writeFileSync(join(root, VIET, 'audio/co.mp3'), Buffer.from([1, 2, 3, 255]));
+      edit(`${VIET}/lesson.json`, t => t.replace('{ "text": "cò", "image": "stork" }', '{ "text": "cò", "image": "stork", "audio": "co.mp3" }'));
+      expect((await deploy(1000)).map(c => c.kind)).toEqual(Array(ALL).fill('added'));
+      const online = await everything();
+      expect(online.map(t => t.length)).toEqual([3, 4, 2, ALL, 1]);
+      await s.db.batch(TABLES.map(t => s.db.prepare(`DELETE FROM ${t}`))); await sync(1000);
+      expect(await everything()).toEqual(online);
+    });
+    test('the next deploy brings only what changed, and takes off what is gone from the library', async () => {
+      await deploy(1000);
+      expect(await deploy(2000)).toEqual([]);
+      edit(`${MATH}/lesson.json`, t => t.replace(/"title": "Phiên chợ của bà"/, '"title": "Chợ quê"')); edit('math/subject.json', t => t.replace('"sky"', '"grape"')); rmSync(join(root, VIET), { recursive: true });
+      expect((await deploy(3000)).map(c => `${c.kind} ${c.id}`)).toEqual(['updated math-g1-market', 'withdrawn vi-pre-ferry']);
+      expect(await row('math-g1-market')).toMatchObject({ version: 2, title: 'Chợ quê', first_published_at: 1000, updated_at: 3000 });
+      expect(JSON.stringify(await s.db.prepare(`SELECT config_json FROM subjects WHERE id = 'math'`).first())).toContain('grape');
+    });
+    test('a lesson with a problem keeps its last good version online', async () => {
+      await deploy(1000);
+      edit(`${MATH}/lesson.json`, t => t.slice(0, -5));
+      expect(await deploy(2000)).toEqual([]); expect(await row('math-g1-market')).toMatchObject({ status: 'published', version: 1 });
+    });
+    test('a server of an older deploy that is still running changes nothing', async () => {
+      const old = wrap(parcelOf(loadLibrary(root)), 1000);
+      edit(`${MATH}/lesson.json`, t => t.replace(/"title": "Phiên chợ của bà"/, '"title": "Chợ quê"')); await deploy(2000);
+      expect(await deliver(s.db, old)).toEqual([]); expect((await row('math-g1-market'))!.title).toBe('Chợ quê');
+    });
+  });
   test('first time: subjects, programs, sets and lessons arrive; second time: nothing changes', async () => {
     const first = await sync(1000);
     expect(first.changes.map(c => c.kind)).toEqual(Array(ALL).fill('added'));

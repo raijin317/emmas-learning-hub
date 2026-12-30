@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { AVATARS } from '#content';
 import { createStudent, FamilyFull, NewParent, NewStudent, setPassword } from './accounts.ts';
 import { body, COOKIE, cookieOptions, notFound, PLATFORMS, voicesOf, type App, type VoiceRow } from './app.ts';
-import { login, SESSION_DAYS } from './auth.ts';
+import { cookieAge, login } from './auth.ts';
 import { library } from './library.ts';
 import { reports } from './report.ts';
 
@@ -77,6 +77,6 @@ export const parent = new Hono<App>()
     if (!known.ok) return known.error === 'too-many' ? c.json({ error: known.error, minutes: known.minutes }, 429) : c.json({ error: 'wrong-password' }, 409);
     await setPassword(c.env.DB, c.env.AUTH_SECRET, { role: 'parent', id, familyId }, data.password); // signs out every device
     const again = await login(c.env.DB, c.env.AUTH_SECRET, 'parent', username, data.password);
-    if (again.ok) setCookie(c, COOKIE, again.token, { ...cookieOptions, maxAge: SESSION_DAYS * 24 * 60 * 60 }); // except this one
+    if (again.ok) setCookie(c, COOKIE, again.token, { ...cookieOptions, ...cookieAge('parent') }); // except this one
     return c.json({ ok: true });
   });

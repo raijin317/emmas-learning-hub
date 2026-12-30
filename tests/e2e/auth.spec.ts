@@ -77,7 +77,18 @@ test('kind messages for a wrong password, a locked account and too many tries', 
   await expect(page.getByRole('alert')).toHaveText(/chờ 15 phút/);
 });
 test('strangers are sent to the right door', async ({ page }) => {
-  for (const [from, to] of [['/student', '/login/student'], ['/student/lesson/math-g1-market', '/login/student'], ['/parent', '/login/parent'], ['/khong-co', '/'], ['/login/khac', '/']]) { await page.goto(from!); await expect(page).toHaveURL(new RegExp(`${to}$`)); }
+  const kid = ['', '/trophies', '/lesson/math-g1-market', '/lesson/math-g1-market/game'], parent = ['', '/children', '/children/x', '/library', '/settings', '/edit/math-g1-market', '/lesson/math-g1-market'];
+  for (const [from, to] of [...kid.map(p => [`/student${p}`, '/login/student']), ...parent.map(p => [`/parent${p}`, '/login/parent']), ['/khong-co', '/'], ['/login/khac', '/']]) { await page.goto(from!); await expect(page, from).toHaveURL(new RegExp(`${to}$`)); }
+  await expect(page.locator('.par, .isle')).toHaveCount(0);
+});
+test('a parent who closed the browser has to sign in again, whatever address is typed', async ({ page, context }) => {
+  await signIn(page, 'parent', PARENT);
+  await expect(page).toHaveURL(/\/parent$/);
+  await page.goto('/parent/library'); await expect(page).toHaveURL(/\/parent\/library$/); // still open: no need to sign in again
+  const kept = (await context.cookies()).filter(c => c.expires !== -1); // what a browser still has after it was closed
+  await context.clearCookies(); await context.addCookies(kept);
+  await page.goto('/parent/library'); await expect(page).toHaveURL(/\/login\/parent$/);
+  await expect(page.locator('.par')).toHaveCount(0);
 });
 test('when the session is over, the child is asked to sign in again', async ({ page, context }) => {
   await signIn(page, 'student', KID);

@@ -67,6 +67,18 @@ test('a session ends after 30 days', async () => {
   at(30 * 24 * 60 - 1); expect((await s.call('GET', '/me', { cookie })).status).toBe(200);
   at(30 * 24 * 60); expect((await s.call('GET', '/me', { cookie })).status).toBe(401);
 });
+test('a parent is asked again after an hour without using the site, and using it keeps the door open', async () => {
+  const r = await tryIn('matkhau1', 'me', 'parent'), raw = r.headers.get('Set-Cookie')!, cookie = raw.split(';')[0]!, me = async () => (await s.call('GET', '/me', { cookie })).status;
+  expect(raw).toContain('HttpOnly'); expect(raw).not.toMatch(/Max-Age|Expires/); // gone when the browser closes
+  for (const m of [50, 100, 104, 150]) { at(m); expect(await me(), `${m}`).toBe(200); }
+  at(210); expect(await me()).toBe(401);
+  expect((await s.call('GET', '/parent/students', { cookie })).status).toBe(401);
+});
+test('a parent who signed in before that rule has to sign in again', async () => {
+  const cookie = await s.signIn('parent', 'me', 'matkhau1');
+  await s.db.prepare(`UPDATE sessions SET expires_at = ?1 WHERE role = 'parent'`).bind(START + 30 * 24 * 60 * MIN).run();
+  expect((await s.call('GET', '/me', { cookie })).status).toBe(401);
+});
 test('a new password signs the child out everywhere', async () => {
   const cookie = await s.signIn('student', 'bi', '4821');
   expect(await setPassword(s.db, SECRET, { role: 'student', id: kid, familyId: 'another family' }, '0000')).toBe(false);

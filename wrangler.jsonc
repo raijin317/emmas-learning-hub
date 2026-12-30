@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "emmas-learning-hub",
-  "main": "apps/api/src/index.ts",
+  "main": "apps/api/src/worker.ts",
   "compatibility_date": "2026-12-01",
   "send_metrics": false,
   // Pages and pictures are static files. Only /api/* reaches the server.

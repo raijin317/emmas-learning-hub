@@ -345,3 +345,15 @@ Cập nhật: 2026-12-30 19:57
 - Đã kiểm tra: `npm run check` đạt 1 lần, 791 test và 190 test bấm thử. Sau đó sửa một câu ở Bài 15 và một câu ở Bài 17, nên chạy lại lệnh kiểm tra bài (20/20 đạt), test thư viện và chơi thử Bài 15, 17, 20 ở màn điện thoại và máy tính: đạt. Đã xem ảnh mọi màn điện thoại và màn cuối mỗi hoạt động trên máy tính của cả 15 bài.
 - `library:sync` đã thêm bài vào database trên máy, nhưng đó là database mới, trống, vì `wrangler.jsonc` đã đổi `database_id` (xem docs/STATE.md, "Đang chờ người dùng"). Database cũ có gia đình của người dùng vẫn còn nguyên, chưa có Bài 6 đến 20.
 - Chưa kiểm tra: giọng đọc thật; iPad, iPhone, Android thật.
+
+## Tài khoản phụ huynh mặc định (2026-12-30)
+- Theo yêu cầu của người dùng: tài khoản `emma.admin` có sẵn cả trên máy lẫn sau khi deploy. Server tự tạo ở lần đăng nhập đầu tiên, mật khẩu ban đầu lấy từ khóa bí mật `ADMIN_PASSWORD`, không ghi trong code hay tài liệu. Không đổi database, không thêm dependency.
+- Đã kiểm tra: 2 test mới (chỉ tạo một lần dù 3 lần đăng nhập cùng lúc; không có khóa thì không tạo; đổi mật khẩu rồi thì khóa không ghi đè). Chạy server thật trên database trống ở thư mục tạm: sai mật khẩu bị từ chối, đúng mật khẩu vào được.
+- `npm run check` đạt sau khi sửa: 793 test, 190 test bấm thử.
+- Chưa kiểm tra: trên Cloudflare thật.
+
+## Chặn vào thẳng bằng URL, và bài học tự lên website khi deploy (2026-12-30)
+- **Gõ URL:** người chưa đăng nhập vốn đã bị đưa về trang đăng nhập và server trả lỗi 401. Phần sửa thêm: phiên phụ huynh không còn nhớ 30 ngày mà hết khi đóng trình duyệt hoặc sau 1 giờ không dùng; phiên phụ huynh cũ hết hiệu lực ngay. Phiên của bé giữ 30 ngày.
+- **Bài học:** `npm run build` gói các bài đạt, server tự nạp vào D1 sau khi deploy. Không cần đổi cài đặt build, không đổi cấu trúc database, không thêm dependency. Nội dung bài không nằm trong file công khai.
+- Đã kiểm tra (chỉ phần liên quan, theo yêu cầu của người dùng): 149 test ở 6 file, gồm 6 test mới; 14 lượt bấm thử của `auth.spec`, gồm mọi địa chỉ khi chưa đăng nhập. Chạy bản dựng thật trên database trống ở thư mục tạm: có đủ 20 bài, sửa một bài rồi gói lại thì bài đổi theo. `wrangler deploy --dry-run` đóng gói được.
+- Chưa kiểm tra: trên Cloudflare thật; toàn bộ website (`npm run check`).

@@ -15,4 +15,6 @@ export interface Env {
   DB: Database;
   /** Set with .dev.vars on this computer and with a Cloudflare secret online. Never in code. */
   AUTH_SECRET?: string;
+  /** The first password of the account in ADMIN (accounts.ts). Kept the same way, never in code. */
+  ADMIN_PASSWORD?: string;
 }

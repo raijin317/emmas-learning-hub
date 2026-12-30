@@ -31,6 +31,7 @@ PowerShell trên máy này chặn `npm`, nên gõ `npm.cmd`. Trong Git Bash gõ 
 | Đọc file Word, Excel, PowerPoint; lấy thông tin để soạn bài | `npm.cmd run lesson:read -- <file>`, `npm.cmd run lesson:kit -- <môn> <chương trình> <số bài>` |
 | Lọc từ theo vần; xem hình vẽ; xem các màn của một bài đã chơi thử | `npm.cmd run lesson:words -- "<các vần>" "<từ>"`, `npm.cmd run lesson:art -- <tên hình>`, `npm.cmd run lesson:look -- <mã bài>` |
 | Kiểm tra bài, đưa bài vào database trên máy | `npm.cmd run library:validate`, `npm.cmd run library:sync` |
+| Đưa bài lên Cloudflare | Chỉ cần commit và push: `npm run build` gói bài, website tự nạp vào database |
 | Lint, kiểm tra kiểu | `npm.cmd run lint`, `npm.cmd run typecheck` |
 | Test phần vừa sửa | `npm.cmd test -- <tên file>` |
 | Test bấm thử | `npm.cmd run e2e`; chỉ vài bài: `npm.cmd run e2e -- lessons.spec -g "<mã bài>"` |

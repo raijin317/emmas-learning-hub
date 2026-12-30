@@ -1,6 +1,6 @@
 /* Shared by the commands that work with the copy on this computer. */
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { getPlatformProxy } from 'wrangler';
 import type { Env } from '../apps/api/src/db.ts';
 import { randomCode } from '../apps/api/src/passwords.ts';
@@ -30,7 +30,10 @@ export function runTogether(...commands: { script: string; args: string[]; quiet
   running.forEach(p => p.on('exit', stop));
 }
 export const migrate = () => run(WRANGLER, ['d1', 'migrations', 'apply', 'emma-hub', '--local', '--persist-to', STATE]);
-export const build = () => run(VITE, ['build', '--config', VITE_CONFIG]);
+/** The lessons that go to Cloudflare with a deploy, read by apps/api/src/worker.ts. */
+export function writeParcel(text: string): void { mkdirSync('dist', { recursive: true }); writeFileSync('dist/library.txt', text); }
+/** The pages, for this computer: lessons come from library:sync here, so the server gets none to bring along. */
+export const build = () => { run(VITE, ['build', '--config', VITE_CONFIG]); writeParcel(''); };
 
 export async function openLocal() {
   ensureSecret();

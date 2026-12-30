@@ -3,7 +3,7 @@ Cập nhật: 2026-12-30 19:57 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
-- Giai đoạn: Phase 1 đến 6 đã nghiệm thu (Phase 5 và 6 ngày 2026-12-29) | Trạng thái: Bài 1 và 2 đã nghiệm thu; Bài 3, 4, 5 đã vào thư viện trên máy, người dùng chưa nói riêng là nghiệm thu nhưng đã bảo soạn tiếp; **Bài 6 đến Bài 20 soạn xong, CHỜ NGHIỆM THU, chưa commit**
+- Giai đoạn: Phase 1 đến 6 đã nghiệm thu (Phase 5 và 6 ngày 2026-12-29) | Trạng thái: Bài 1 và 2 đã nghiệm thu; Bài 3, 4, 5 đã vào thư viện trên máy, người dùng chưa nói riêng là nghiệm thu nhưng đã bảo soạn tiếp; **Bài 6 đến Bài 20 soạn xong, CHỜ NGHIỆM THU; người dùng đã tự commit và push (38cf433)**
 - Người dùng chưa cho số hạn mức: làm từng lát, commit và ghi STATE sau mỗi lát
 
 ## Chờ nghiệm thu: Bài 6 đến Bài 20 (người dùng yêu cầu ngày 2026-12-30)
@@ -67,10 +67,16 @@ Phase 1 đến 6, đã nghiệm thu. Ngày 2026-12-29 đã xóa cả 15 bài min
 - Commit ổn định gần nhất: xem git log, commit mới nhất
 - Lịch sử vòng 1 và 2 của prototype (3 commit, mới nhất d503a6a) chỉ có ở D:\Project_Workspace\00_Claude_Code\emmas-learning-hub. Không xóa thư mục đó khi người dùng chưa quyết định.
 
+## Đã làm xong, chờ người dùng thử (2026-12-30): hai yêu cầu mới
+- #1 Gõ URL phải đăng nhập: phiên phụ huynh hết khi đóng trình duyệt hoặc sau 1 giờ không dùng (`auth.ts`). Phiên của bé giữ 30 ngày như thiết kế cũ.
+- #2 Commit và deploy thì bài học tự lên: `npm run build` gói `library/` vào `dist/library.txt`, `apps/api/src/worker.ts` tự nạp vào D1 ở yêu cầu đầu tiên. Token mặc định của Workers Builds không có quyền D1 nên không ghi database lúc build.
+- Người dùng dặn: chỉ test phần tính năng mới, không test cả website. Kết quả: docs/PROGRESS.md, mục cuối. Chưa commit.
+
 ## Đang chờ người dùng
+- Tài khoản mặc định `emma.admin`: code đã có (`ensureAdmin` trong `apps/api/src/accounts.ts`), đã tạo trong database MỚI trên máy, cùng gia đình với `admin`. Trên Cloudflare chưa có: máy này chưa đăng nhập Cloudflare. Người dùng cần push code, đặt hai Secret `AUTH_SECRET` (ít nhất 32 ký tự, đặt một lần rồi giữ nguyên) và `ADMIN_PASSWORD`, chạy migration lên D1 thật. Bài học sẽ tự lên cùng lần deploy, miễn là migration đã chạy trên D1 thật.
 - Tài khoản phụ huynh `admin` (người dùng yêu cầu ngày 2026-12-30): đã tạo trong database MỚI trên máy, gia đình "Gia đình", đã đăng nhập thử được. Mật khẩu do người dùng đặt, ngắn hơn luật 6 ký tự nên tạo bằng lệnh chạy một lần; luật không đổi, không ghi mật khẩu vào file. Chưa có trong database cũ và chưa có trên Cloudflare. Trước khi lên mạng phải đổi mật khẩu mạnh hơn. Nếu quay về database cũ thì phải tạo lại tài khoản này ở đó.
 - `wrangler.jsonc`: người dùng đã tự điền database_id thật (37adcaa) và báo build Cloudflare đã hết lỗi, nhưng thiếu `"preview_database_id": "00000000-0000-0000-0000-000000000000"`, nên website trên máy sẽ mở database mới, không thấy gia đình cũ (đã thử trên bản sao). Hỏi người dùng rồi mới sửa. Sửa xong phải chạy lại `npm run library:sync`, vì Bài 6 đến 20 mới chỉ nằm trong database mới.
 - Mục lục của các môn, chương trình khác
 - Bài nháp: người dùng không chọn nới test, giữ tests/library.test.ts như cũ (mọi bài trong library/ phải đạt). Gặp bài nháp thì hỏi người dùng trước khi xóa
 - Push lên GitHub: người dùng tự làm, Raijin không push
-- Lát 2.5 (deploy thử): người dùng chọn CHƯA LÀM ngày 2026-12-29, không tự bắt đầu. Khi làm cần tài khoản Cloudflare và người dùng đồng ý riêng. Việc phải làm: tạo D1, khóa bí mật, library:publish, giới hạn số lần gọi /api/login
+- Lát 2.5 (deploy thử): người dùng chọn CHƯA LÀM ngày 2026-12-29, không tự bắt đầu. Khi làm cần tài khoản Cloudflare và người dùng đồng ý riêng. Việc phải làm: migration lên D1 thật, khóa bí mật, giới hạn số lần gọi /api/login

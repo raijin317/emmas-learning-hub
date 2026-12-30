@@ -107,7 +107,7 @@ flowchart LR
   B --> C{"validate"}
   C -- "lỗi" --> D["giữ draft<br/>báo lý do"]
   C -- "đạt" --> E["D1 trên máy<br/>(tự đồng bộ)"]
-  E --> F["library:publish<br/>bạn xác nhận"]
+  E --> F["commit, push<br/>npm run build gói bài"]
   F --> G["D1 trên Cloudflare"]
   G --> H["Phụ huynh<br/>xem trước, thêm bài"]
   H --> I["Học sinh học"]
@@ -127,7 +127,7 @@ emmas-learning-hub/
   packages/content/            schema, validate, đối chiếu từ (dùng chung)
   apps/web/                    giao diện học sinh và phụ huynh
   apps/api/                    server, đăng nhập, phân quyền, migrations/
-  scripts/                     create-parent, library-sync, library-publish
+  scripts/                     create-parent, library (validate, sync, pack)
   .claude/skills/create-lesson/, .claude/rules/content.md
   tests/e2e/
 ```
@@ -171,10 +171,11 @@ Raijin tự chọn ở Phase 4 (bạn đổi lúc nào cũng được):
 
 ### Bảo mật
 - Mỗi yêu cầu lấy vai trò và gia đình từ phiên đăng nhập ở server, không tin dữ liệu trình duyệt gửi lên. Truy vấn nào về học sinh cũng kèm điều kiện `family_id`.
-- Cookie `HttpOnly`, `Secure`, `SameSite=Lax`; server chỉ lưu bản băm của mã phiên. Phiên giữ 30 ngày để bé không phải gõ mật khẩu mỗi ngày; đặt lại mật khẩu thì mọi phiên cũ của bé bị đăng xuất.
+- Cookie `HttpOnly`, `Secure`, `SameSite=Lax`; server chỉ lưu bản băm của mã phiên. Phiên của bé giữ 30 ngày để bé không phải gõ mật khẩu mỗi ngày. Phiên của phụ huynh hết khi đóng trình duyệt hoặc sau 1 giờ không dùng, để người khác dùng chung máy không gõ URL mà vào được; đặt lại mật khẩu thì mọi phiên cũ của bé bị đăng xuất.
 - Sai mật khẩu 5 lần trong 15 phút thì tạm khóa đăng nhập tài khoản đó 15 phút.
 - Mật khẩu phụ huynh tối thiểu 6 ký tự, học sinh tối thiểu 4 ký tự (có thể là 4 số). Vì mật khẩu ngắn nên giữ bước tạm khóa ở trên. Phụ huynh không xem lại được mật khẩu của bé nhưng đặt lại được bất cứ lúc nào.
 - Khóa bí mật nằm trong phần Secrets của Cloudflare, không nằm trong code hay git.
+- Tài khoản phụ huynh mặc định `emma.admin` (người dùng yêu cầu ngày 2026-12-30): server tự tạo ở lần đăng nhập đầu tiên bằng tên này, nếu chưa có. Mật khẩu ban đầu lấy từ khóa bí mật `ADMIN_PASSWORD`; không có khóa thì không tạo. Đã đổi mật khẩu trên website thì khóa không ghi đè lại.
 - Chặn công cụ tìm kiếm lập chỉ mục. Không quảng cáo, không công cụ theo dõi, không liên kết ra ngoài trong phần của bé.
 - Tên của bé không bao giờ được đưa vào giọng đọc, vì giọng trực tuyến của Edge và Android có thể gửi văn bản ra máy chủ của hãng.
 
@@ -329,7 +330,9 @@ Kiểm tra thêm: hình, cảnh, ảnh bìa phải có trong bộ hình; đề c
 | `npm run lesson:kit -- <môn> <chương trình> <số bài>` | In giới hạn, kỹ năng, số thứ tự trống, từ bé đã học, hai game bốc thăm, ảnh bìa và hình |
 | `npm run library:validate` | Kiểm tra, không thay đổi database |
 | `npm run library:sync` | Kiểm tra rồi đưa vào database trên máy. Skill `create-lesson` tự chạy lệnh này |
-| `npm run library:publish` | Kiểm tra, liệt kê bài thêm/sửa/gỡ, hỏi xác nhận, rồi đưa lên Cloudflare |
+| `npm run library:pack` | Gói các bài đạt vào `dist/library.txt` để đi cùng lần deploy. `npm run build` tự chạy lệnh này |
+
+**Đưa bài lên Cloudflare (2026-12-30):** chỉ cần commit và push. Bản deploy mang theo các bài đạt; ở yêu cầu đầu tiên, server (`apps/api/src/worker.ts`) so với D1 rồi ghi phần thay đổi trong một transaction. Không ghi D1 lúc build vì khóa mặc định của Workers Builds không có quyền D1. Bài lỗi thì website giữ bản cũ. Bản deploy cũ còn chạy thêm một lúc không ghi đè bản mới, nhờ so giờ đóng gói với `lessons.updated_at`.
 
 ## 6. Soạn bài mới từ hai dạng đầu vào
 

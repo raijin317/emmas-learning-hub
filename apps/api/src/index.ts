@@ -3,8 +3,9 @@ import { Hono, type MiddlewareHandler } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
+import { ADMIN, cleanUsername, ensureAdmin } from './accounts.ts';
 import { COOKIE, cookieOptions, type App } from './app.ts';
-import { login, logout, SESSION_DAYS, whoIs, type Role, type Who } from './auth.ts';
+import { cookieAge, login, logout, whoIs, type Role, type Who } from './auth.ts';
 import { parent } from './parent.ts';
 import { openLesson, Round, RoundId, saveRound, studentHome } from './study.ts';
 
@@ -50,10 +51,11 @@ app.get('/health', c => c.json({ ok: true }));
 app.post('/login', async c => {
   const input = Login.safeParse(await c.req.json().catch(() => null));
   if (!input.success) return c.json({ error: 'bad-input' }, 400);
+  if (input.data.role === 'parent' && cleanUsername(input.data.username) === ADMIN.username) await ensureAdmin(c.env.DB, c.env.AUTH_SECRET, c.env.ADMIN_PASSWORD);
   const result = await login(c.env.DB, c.env.AUTH_SECRET, input.data.role, input.data.username, input.data.password);
   if (!result.ok) return c.json(result.error === 'too-many' ? { error: result.error, minutes: result.minutes } : { error: result.error }, result.error === 'too-many' ? 429 : result.error === 'account-locked' ? 403 : 401);
   await logout(c.env.DB, getCookie(c, COOKIE)); // signing in on top of an old session closes the old one
-  setCookie(c, COOKIE, result.token, { ...cookieOptions, maxAge: SESSION_DAYS * 24 * 60 * 60 });
+  setCookie(c, COOKIE, result.token, { ...cookieOptions, ...cookieAge(input.data.role) });
   const who = await whoIs(c.env.DB, result.token);
   return who ? c.json({ me: me(who) }) : c.json({ error: 'signed-out' }, 401);
 });
