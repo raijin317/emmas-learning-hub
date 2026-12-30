@@ -6,7 +6,7 @@
 import { wrap } from '../apps/api/src/deliver.ts';
 import { loadLibrary } from './library/load.ts';
 import { isClean, printChecks, syncLocal } from './library/report.ts';
-import { parcelOf } from './library/sync.ts';
+import { parcelOf, readMigrations } from './library/sync.ts';
 import { openLocal, writeParcel } from './local.ts';
 
 const args = process.argv.slice(2), empty = args.includes('--empty'), [command, folder] = args.filter(a => a !== '--empty');
@@ -23,7 +23,7 @@ try {
     const library = loadLibrary(folder), parcel = parcelOf(library);
     printChecks(library);
     if (!parcel.lessons.length) throw new Error('Không có bài nào đạt nên không đóng gói, để không gỡ nhầm bài đang có trên website.');
-    writeParcel(wrap(parcel, Date.now()));
+    writeParcel(wrap(parcel, Date.now(), readMigrations()));
     console.log(`Đã gói ${parcel.lessons.length} bài để đưa lên website cùng lần deploy này.`);
   } else { console.error('Dùng: npm run library:validate, library:sync hoặc library:pack'); process.exitCode = 1; }
 } catch (error) { console.error((error as Error).message); process.exitCode = 1; }

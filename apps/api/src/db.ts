@@ -13,8 +13,6 @@ export interface Database {
 }
 export interface Env {
   DB: Database;
-  /** Set with .dev.vars on this computer and with a Cloudflare secret online. Never in code. */
+  /** Set with .dev.vars on this computer. Online it is optional: a Cloudflare secret makes stored passwords harder to guess if the database ever leaks. Changing it later breaks them. */
   AUTH_SECRET?: string;
-  /** The first password of the account in ADMIN (accounts.ts). Kept the same way, never in code. */
-  ADMIN_PASSWORD?: string;
 }

@@ -175,7 +175,9 @@ Raijin tự chọn ở Phase 4 (bạn đổi lúc nào cũng được):
 - Sai mật khẩu 5 lần trong 15 phút thì tạm khóa đăng nhập tài khoản đó 15 phút.
 - Mật khẩu phụ huynh tối thiểu 6 ký tự, học sinh tối thiểu 4 ký tự (có thể là 4 số). Vì mật khẩu ngắn nên giữ bước tạm khóa ở trên. Phụ huynh không xem lại được mật khẩu của bé nhưng đặt lại được bất cứ lúc nào.
 - Khóa bí mật nằm trong phần Secrets của Cloudflare, không nằm trong code hay git.
-- Tài khoản phụ huynh mặc định `emma.admin` (người dùng yêu cầu ngày 2026-12-30): server tự tạo ở lần đăng nhập đầu tiên bằng tên này, nếu chưa có. Mật khẩu ban đầu lấy từ khóa bí mật `ADMIN_PASSWORD`; không có khóa thì không tạo. Đã đổi mật khẩu trên website thì khóa không ghi đè lại.
+- Tài khoản phụ huynh mặc định `emma.admin`: server tự tạo ở lần đăng nhập đầu tiên. Theo yêu cầu của người dùng (2026-12-30), mật khẩu mặc định ghi thẳng trong `apps/api/src/accounts.ts`, không cần biến nào; đây là ngoại lệ duy nhất của quy ước "không ghi mật khẩu vào file". Đổi mật khẩu trên website thì mật khẩu mặc định hết tác dụng.
+- `AUTH_SECRET` trên Cloudflare nay không bắt buộc: thiếu thì dùng khóa có sẵn trong code. Đặt khóa riêng thì an toàn hơn nếu lộ database, nhưng đặt hay đổi sau khi đã có tài khoản thì các mật khẩu cũ (trừ mật khẩu mặc định của admin) hỏng.
+- Bảng trong D1 do server tự tạo sau khi deploy, dùng chung sổ `d1_migrations` với wrangler.
 - Chặn công cụ tìm kiếm lập chỉ mục. Không quảng cáo, không công cụ theo dõi, không liên kết ra ngoài trong phần của bé.
 - Tên của bé không bao giờ được đưa vào giọng đọc, vì giọng trực tuyến của Edge và Android có thể gửi văn bản ra máy chủ của hãng.
 

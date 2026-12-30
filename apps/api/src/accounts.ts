@@ -11,11 +11,8 @@ export const NewParent = z.object({ familyId: z.string().min(1), username, displ
 export const NewStudent = z.object({ familyId: z.string().min(1), username, name, age: z.number('Chưa chọn tuổi').int().min(3).max(15), avatar: z.string().min(1).max(30), password: z.string().min(4, 'Mật khẩu của bé cần ít nhất 4 ký tự').max(100) });
 
 const familyRow = (db: Database, id: string, familyName: string) => db.prepare('INSERT INTO families (id, name, created_at) VALUES (?1, ?2, ?3)').bind(id, name.parse(familyName), Date.now());
-async function parentRow(db: Database, secret: string | undefined, id: string, input: z.input<typeof NewParent>) {
-  const p = NewParent.parse(input), salt = randomCode(16);
-  return db.prepare('INSERT INTO parents (id, family_id, username, display_name, password_salt, password_hash, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)')
-    .bind(id, p.familyId, p.username, p.displayName, salt, await hashPassword(secret, salt, p.password), Date.now());
-}
+const parentRow = (db: Database, id: string, p: { familyId: string; username: string; displayName: string }, salt: string, hash: string) =>
+  db.prepare('INSERT INTO parents (id, family_id, username, display_name, password_salt, password_hash, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)').bind(id, p.familyId, p.username, p.displayName, salt, hash, Date.now());
 
 export async function createFamily(db: Database, familyName: string): Promise<string> {
   const id = crypto.randomUUID();
@@ -24,19 +21,22 @@ export async function createFamily(db: Database, familyName: string): Promise<st
 }
 
 export async function createParent(db: Database, secret: string | undefined, input: z.input<typeof NewParent>): Promise<string> {
-  const id = crypto.randomUUID();
-  await (await parentRow(db, secret, id, input)).run();
+  const p = NewParent.parse(input), id = crypto.randomUUID(), salt = randomCode(16);
+  await parentRow(db, id, p, salt, await hashPassword(secret, salt, p.password)).run();
   return id;
 }
 
-/** The parent account a new copy of the site starts with, so somebody can sign in after a deploy. It manages its own family, like any parent. */
-export const ADMIN = { username: 'emma.admin', displayName: 'Admin', family: 'Gia đình' };
-/** Makes that account when it is missing. Its first password is the server's ADMIN_PASSWORD; without one nothing is made.
-    An account that is already there is left alone, so a password changed on the website stays changed. */
-export async function ensureAdmin(db: Database, secret: string | undefined, password: string | undefined): Promise<void> {
-  if (!password || await db.prepare('SELECT 1 FROM parents WHERE username = ?1').bind(ADMIN.username).first()) return;
-  const familyId = crypto.randomUUID(), { username, displayName } = ADMIN;
-  try { await db.batch([familyRow(db, familyId, ADMIN.family), await parentRow(db, secret, crypto.randomUUID(), { familyId, username, displayName, password })]); }
+/** The parent account every copy of the site starts with, on this computer and online, without anything to set up. It manages its own family, like any parent.
+    The owner asked for the password to be written here (2026-12-30). It counts until another one is chosen on the website. */
+export const ADMIN = { username: 'emma.admin', password: 'Abcd1234$', displayName: 'Admin', family: 'Gia đình' };
+/** Marks a password that was chosen on the website. */
+const CHOSEN = 'chosen-';
+export const hasDefaultPassword = (role: 'parent' | 'student', username: string, salt: string) => role === 'parent' && username === ADMIN.username && !salt.startsWith(CHOSEN);
+/** Makes that account when it is missing. */
+export async function ensureAdmin(db: Database): Promise<void> {
+  if (await db.prepare('SELECT 1 FROM parents WHERE username = ?1').bind(ADMIN.username).first()) return;
+  const familyId = crypto.randomUUID();
+  try { await db.batch([familyRow(db, familyId, ADMIN.family), parentRow(db, crypto.randomUUID(), { ...ADMIN, familyId }, 'default', 'default')]); }
   catch (error) { if (!/UNIQUE/.test(String(error))) throw error; } // another request made it a moment ago, and this one was undone as a whole
 }
 
@@ -52,7 +52,7 @@ export async function createStudent(db: Database, secret: string | undefined, in
 
 /** Sets a new password and signs the account out everywhere. Returns false when the family has no such account. */
 export async function setPassword(db: Database, secret: string | undefined, who: { role: 'parent' | 'student'; id: string; familyId: string }, password: string): Promise<boolean> {
-  const { role, id, familyId } = who, table = role === 'parent' ? 'parents' : 'students', clean = (role === 'parent' ? NewParent : NewStudent).shape.password.parse(password), salt = randomCode(16);
+  const { role, id, familyId } = who, table = role === 'parent' ? 'parents' : 'students', clean = (role === 'parent' ? NewParent : NewStudent).shape.password.parse(password), salt = CHOSEN + randomCode(16);
   const [updated] = await db.batch([
     db.prepare(`UPDATE ${table} SET password_salt = ?1, password_hash = ?2 WHERE id = ?3 AND family_id = ?4`).bind(salt, await hashPassword(secret, salt, clean), id, familyId),
     db.prepare(`DELETE FROM sessions WHERE role = ?1 AND user_id IN (SELECT id FROM ${table} WHERE id = ?2 AND family_id = ?3)`).bind(role, id, familyId),

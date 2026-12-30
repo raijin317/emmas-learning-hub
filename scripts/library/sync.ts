@@ -1,9 +1,9 @@
 /* From the files of library/ to the database: packs the lessons that pass and compares them with what the website has. */
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import type { Database, Statement } from '../../apps/api/src/db.ts';
-import { planDelivery, storedLessons, type Change, type PackedLesson, type Parcel, type Recording } from '../../apps/api/src/deliver.ts';
+import { planDelivery, storedLessons, type Change, type Migration, type PackedLesson, type Parcel, type Recording } from '../../apps/api/src/deliver.ts';
 import type { Library, LoadedLesson } from './load.ts';
 
 export type { ChangeKind } from '../../apps/api/src/deliver.ts';
@@ -24,6 +24,11 @@ function pack({ lesson, folder }: LoadedLesson): PackedLesson {
   });
   return { id, subject, program, setId, order, title, hash: sha(json), json, audio: [...audio.values()] };
 }
+const MIGRATIONS = 'apps/api/migrations';
+/** The tables of the website, one statement at a time. */
+export const readMigrations = (): Migration[] => readdirSync(MIGRATIONS).filter(f => f.endsWith('.sql')).sort().map(name => ({
+  name, statements: readFileSync(join(MIGRATIONS, name), 'utf8').replace(/^\s*--.*$/gm, '').split(/;\s*$/m).map(s => s.trim()).filter(Boolean),
+}));
 /** Everything that may go to the website. */
 export const parcelOf = (library: Library): Parcel => ({
   subjects: library.subjects, programs: library.programs, sets: library.sets, lessons: library.lessons.filter(passed).map(pack),

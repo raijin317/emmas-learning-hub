@@ -6,8 +6,11 @@ const hex = (bytes: ArrayBuffer | Uint8Array) => Array.from(new Uint8Array(bytes
 export const randomCode = (bytes = 32) => hex(crypto.getRandomValues(new Uint8Array(bytes)));
 export const sha256 = async (text: string) => hex(await crypto.subtle.digest('SHA-256', encoder.encode(text)));
 
-export async function hashPassword(secret: string | undefined, salt: string, password: string): Promise<string> {
-  if (!secret || secret.length < 32) throw new Error('AUTH_SECRET is missing or shorter than 32 characters');
+/** For a site that was put online without a secret of its own. */
+const BUILT_IN = 'emmas-learning-hub-built-in-secret-0001';
+export async function hashPassword(own: string | undefined, salt: string, password: string): Promise<string> {
+  const secret = own || BUILT_IN;
+  if (secret.length < 32) throw new Error('AUTH_SECRET is shorter than 32 characters');
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return hex(await crypto.subtle.sign('HMAC', key, encoder.encode(`${salt}:${password.normalize('NFC')}`)));
 }

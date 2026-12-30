@@ -102,9 +102,9 @@ test('locking a student stops the open session and later sign-ins', async () => 
   expect([r.status, r.data]).toEqual([403, { error: 'account-locked' }]);
   await s.db.prepare(`UPDATE students SET status = 'active' WHERE id = ?1`).bind(kid).run();
 });
-test('a server without its secret refuses to sign anyone in', async () => {
+test('a server with a secret that is too short refuses to check passwords', async () => {
   const quiet = vi.spyOn(console, 'error').mockImplementation(() => {});
-  s.env.AUTH_SECRET = undefined;
+  s.env.AUTH_SECRET = 'short';
   const r = await tryIn('4821');
   s.env.AUTH_SECRET = SECRET;
   expect([r.status, r.data]).toEqual([500, { error: 'server' }]);

@@ -51,7 +51,7 @@ app.get('/health', c => c.json({ ok: true }));
 app.post('/login', async c => {
   const input = Login.safeParse(await c.req.json().catch(() => null));
   if (!input.success) return c.json({ error: 'bad-input' }, 400);
-  if (input.data.role === 'parent' && cleanUsername(input.data.username) === ADMIN.username) await ensureAdmin(c.env.DB, c.env.AUTH_SECRET, c.env.ADMIN_PASSWORD);
+  if (input.data.role === 'parent' && cleanUsername(input.data.username) === ADMIN.username) await ensureAdmin(c.env.DB);
   const result = await login(c.env.DB, c.env.AUTH_SECRET, input.data.role, input.data.username, input.data.password);
   if (!result.ok) return c.json(result.error === 'too-many' ? { error: result.error, minutes: result.minutes } : { error: result.error }, result.error === 'too-many' ? 429 : result.error === 'account-locked' ? 403 : 401);
   await logout(c.env.DB, getCookie(c, COOKIE)); // signing in on top of an old session closes the old one

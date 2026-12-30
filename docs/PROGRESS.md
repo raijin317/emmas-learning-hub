@@ -357,3 +357,8 @@ Cập nhật: 2026-12-30 19:57
 - **Bài học:** `npm run build` gói các bài đạt, server tự nạp vào D1 sau khi deploy. Không cần đổi cài đặt build, không đổi cấu trúc database, không thêm dependency. Nội dung bài không nằm trong file công khai.
 - Đã kiểm tra (chỉ phần liên quan, theo yêu cầu của người dùng): 149 test ở 6 file, gồm 6 test mới; 14 lượt bấm thử của `auth.spec`, gồm mọi địa chỉ khi chưa đăng nhập. Chạy bản dựng thật trên database trống ở thư mục tạm: có đủ 20 bài, sửa một bài rồi gói lại thì bài đổi theo. `wrangler deploy --dry-run` đóng gói được.
 - Chưa kiểm tra: trên Cloudflare thật; toàn bộ website (`npm run check`).
+
+## Tài khoản admin mặc định, không cần cài đặt gì (2026-12-30)
+- Người dùng muốn mật khẩu `emma.admin` ghi thẳng trong hệ thống, dùng được cả trên máy lẫn Cloudflare mà không đặt biến. Thay cho cách dùng `ADMIN_PASSWORD` ở mục trên. Server cũng tự tạo bảng khi database còn trống.
+- Đã kiểm tra (chỉ phần đăng nhập, theo yêu cầu): 29 test ở 2 file đăng nhập và tài khoản. Bản dựng thật trên database trống, không có bảng, không có biến: đăng nhập được. Database đang dùng trên máy: đăng nhập được.
+- Chưa kiểm tra: trên Cloudflare thật.

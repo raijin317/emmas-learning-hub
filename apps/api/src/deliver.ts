@@ -46,8 +46,17 @@ export function planDelivery(db: Database, parcel: Parcel, rows: Stored[], now: 
 
 /* ---------- a parcel as text, to travel with a deploy ---------- */
 /* The first line is small and read every time the server starts. Each lesson has a line of its own that stays text, so a big library costs no time. JSON never holds a line break. */
-type Head = Omit<Parcel, 'lessons'> & { packedAt: number; lessons: Omit<PackedLesson, 'json'>[] };
-export const wrap = ({ lessons, ...rest }: Parcel, packedAt: number) => [JSON.stringify({ ...rest, packedAt, lessons: lessons.map(l => ({ ...l, json: undefined })) }), ...lessons.map(l => l.json)].join('\n');
+export interface Migration { name: string; statements: string[] }
+type Head = Omit<Parcel, 'lessons'> & { packedAt: number; migrations: Migration[]; lessons: Omit<PackedLesson, 'json'>[] };
+export const wrap = ({ lessons, ...rest }: Parcel, packedAt: number, migrations: Migration[] = []) => [JSON.stringify({ ...rest, packedAt, migrations, lessons: lessons.map(l => ({ ...l, json: undefined })) }), ...lessons.map(l => l.json)].join('\n');
+
+/** Makes the tables that are still missing, and keeps the same list as "wrangler d1 migrations apply", so either of them can go first. */
+export async function migrate(db: Database, text: string): Promise<void> {
+  const { migrations } = JSON.parse(text.slice(0, text.indexOf('\n'))) as Head;
+  await db.prepare('CREATE TABLE IF NOT EXISTS d1_migrations (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT UNIQUE, applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL)').run();
+  const done = new Set((await db.prepare('SELECT name FROM d1_migrations').all<{ name: string }>()).results.map(r => r.name));
+  for (const m of migrations) if (!done.has(m.name)) await db.batch([...m.statements.map(s => db.prepare(s)), db.prepare('INSERT INTO d1_migrations (name) VALUES (?1)').bind(m.name)]);
+}
 
 /** Puts the lessons of this deploy on the website. A database that already had a newer deploy is left alone, because the old server keeps running for a moment. */
 export async function deliver(db: Database, text: string): Promise<Change[]> {

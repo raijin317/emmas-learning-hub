@@ -1,6 +1,6 @@
 /* Sign-in, lock-out and sessions. */
 import type { Database } from './db.ts';
-import { cleanUsername } from './accounts.ts';
+import { ADMIN, cleanUsername, hasDefaultPassword } from './accounts.ts';
 import { hashPassword, randomCode, sameHash, sha256 } from './passwords.ts';
 
 export type Role = 'parent' | 'student';
@@ -33,8 +33,9 @@ export async function login(db: Database, secret: string | undefined, role: Role
     ? `SELECT id, password_salt AS salt, password_hash AS hash, 'active' AS status FROM parents WHERE username = ?1`
     : 'SELECT id, password_salt AS salt, password_hash AS hash, status FROM students WHERE username = ?1')
     .bind(username).first<{ id: string; salt: string; hash: string; status: string }>();
-  const hash = await hashPassword(secret, account?.salt ?? 'no-such-account', password); // same work either way, so a stranger cannot tell which names exist
-  if (!account || !sameHash(hash, account.hash)) return { ok: false, error: 'wrong-login' };
+  /* The same work either way, so a stranger cannot tell which names exist. */
+  const right = account && hasDefaultPassword(role, username, account.salt) ? password === ADMIN.password : sameHash(await hashPassword(secret, account?.salt ?? 'no-such-account', password), account?.hash ?? '');
+  if (!account || !right) return { ok: false, error: 'wrong-login' };
   if (account.status !== 'active') return { ok: false, error: 'account-locked' };
   const token = randomCode();
   await db.batch([
