@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-11",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 11,
+  "status": "published",
+  "title": "Bài 11: en, ên, in, un",
+  "description": "Học vần en, vần ên, vần in và vần un quanh bức tranh \"Dế mèn thổi kèn\": nghe tên vật trong tranh, tìm vần, nối từ với hình, kéo vần, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-cricket",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần en, vần ên, vần in và vần un; tự đánh vần được từ có bốn vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 11, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Dế mèn thổi kèn",
+      "icon": "cricket",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần en, vần ên, vần in và vần un. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "mudpond",
+          "praise": "Con tìm đủ rồi! Kèn, hoa sen có vần en. Sên, nhện có vần ên. Đèn pin có vần in. Giun có vần un.",
+          "spots": [
+            {"word": "kèn", "x": 53, "y": 41},
+            {"word": "hoa sen", "x": 65, "y": 79},
+            {"word": "sên", "x": 32, "y": 79},
+            {"word": "nhện", "x": 84, "y": 24},
+            {"word": "đèn pin", "x": 80, "y": 52},
+            {"word": "giun", "x": 10, "y": 72}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần en và vần ên!",
+          "rhymes": [
+            {"text": "en", "words": [{"text": "đèn", "image": "lamp"}, {"text": "kèn", "image": "trumpet"}]},
+            {"text": "ên", "words": [{"text": "con sên", "image": "snail"}, {"text": "nhện", "image": "spider"}]}
+          ]
+        },
+        {
+          "id": "rhymes-2",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Con tự đánh vần từng từ, rồi chạm để nghe."},
+          "praise": "Con đã học xong vần in và vần un!",
+          "rhymes": [
+            {"text": "in", "words": [{"text": "pin", "image": "battery"}, {"text": "số chín", "image": "nine"}]},
+            {"text": "un", "words": [{"text": "giun", "image": "worm"}, {"text": "cún con", "image": "puppy"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Tìm vần, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần en?"},
+              "options": [{"id": "a", "text": "sên"}, {"id": "b", "text": "sen"}, {"id": "c", "text": "xin"}],
+              "answer": "b",
+              "reveal": "lotus",
+              "hints": ["Vần en có chữ e đứng trước chữ n. Con nhìn kỹ xem chữ e có mũ không nhé.", "Hoa này nở ở hồ vào mùa hè."],
+              "praise": "Đúng rồi, sen có vần en!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ên?"},
+              "options": [{"id": "a", "text": "khen"}, {"id": "b", "text": "nhìn"}, {"id": "c", "text": "nhện"}],
+              "answer": "c",
+              "reveal": "spider",
+              "hints": ["Vần ên có chữ ê đứng trước chữ n. Con nhìn kỹ dấu mũ của chữ ê nhé.", "Con vật này có tám chân, biết giăng tơ."],
+              "praise": "Đúng rồi, nhện có vần ên!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ hai chữ cuối của từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được kèn, sên và cún rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "kèn"}, "b": {"text": "hình cái kèn", "image": "trumpet"}, "praise": "Đúng rồi, cái kèn!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "sên"}, "b": {"text": "hình con sên", "image": "snail"}, "praise": "Đúng rồi, con sên!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "cún"}, "b": {"text": "hình cún con", "image": "puppy"}, "praise": "Đúng rồi, cún con!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "hoa sen", "images": ["lotus"]},
+            {"text": "mũi tên", "images": ["arrow"]},
+            {"text": "Chú lùn hái quả chín.", "images": ["dwarffruit"]},
+            {"text": "Mẹ đan mũ len cho bé.", "images": ["knithat"]},
+            {"text": "Nhện treo đèn ở cửa.", "images": ["spiderlamp"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo vần, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con nghe rồi kéo vần cho đúng nhé."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ chín nhé."},
+              "before": "ch",
+              "after": "",
+              "pieces": ["én", "ín", "ún"],
+              "answer": "ín",
+              "image": "nine",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần in."],
+              "praise": "Con ghép được từ chín rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ lùn nhé."},
+              "before": "l",
+              "after": "",
+              "pieces": ["ùn", "ền", "ìn"],
+              "answer": "ùn",
+              "image": "dwarf",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần un."],
+              "praise": "Con ghép được từ lùn rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé nhìn đèn đỏ."},
+              "pieces": ["Bé", "nhìn", "đèn", "đỏ"],
+              "images": ["redlight"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
+              "praise": "Bé nhìn đèn đỏ. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Dế mèn thổi kèn",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "mudpond",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Dế mèn thổi kèn ở lá sen.", "Sên đến chơi với giun.", "Cún con có đèn pin."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì thổi kèn?"},
+              "options": [
+                {"id": "a", "images": ["hen"], "label": "Hình 1"},
+                {"id": "b", "images": ["cricket"], "label": "Hình 2"},
+                {"id": "c", "images": ["crab"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Dế mèn thổi kèn ở lá sen.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, dế mèn thổi kèn ở lá sen!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Sên đến chơi với con gì?"},
+              "options": [
+                {"id": "a", "images": ["turtle"], "label": "Hình 1"},
+                {"id": "b", "images": ["butterfly"], "label": "Hình 2"},
+                {"id": "c", "images": ["worm"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Sên đến chơi với giun.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, sên đến chơi với giun!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cún con có gì?"},
+              "options": [
+                {"id": "a", "images": ["torch"], "label": "Hình 1"},
+                {"id": "b", "images": ["whistle"], "label": "Hình 2"},
+                {"id": "c", "images": ["kite"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Cún con có đèn pin.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, cún con có đèn pin!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của dế mèn",
+          "cast": ["snail", "cricketplay", "puppy"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Tiến độ: Emma's Learning Hub
 
-Cập nhật: 2026-12-29 21:14
+Cập nhật: 2026-12-30 19:57
 
 | Phase | Trạng thái |
 |---|---|
@@ -317,4 +317,31 @@ Cập nhật: 2026-12-29 21:14
 - Vẽ mới 53 hình, 3 cảnh, 3 ảnh bìa trong `spelling.js`. Hàm vẽ người trong `cast.js` nay nhận thêm tư thế tay, mắt nhắm và mũ. Đã so mã băm: mọi hình cũ giữ nguyên, trừ gà mái (`hen`) được nới khung vì đuôi bị cắt mép.
 - Lỗi bắt được khi nhìn từng màn, đã sửa: câu xếp chữ có mảnh dài bị thanh nút che trên điện thoại; mặt dơi quá nhỏ ở câu hỏi vui, buồn; tên chặng dài bị ngắt dòng.
 - Đã kiểm tra: `npm run check` đạt 1 lần trong bản sao ở thư mục tạm (vì website đang mở), 746 test và 160 test bấm thử. Ba bài chơi thử hết ở màn điện thoại và máy tính, đã xem ảnh từng màn. `library:sync` đã thêm 3 bài vào database trên máy; bản dựng mới của website có đủ hình.
+- Chưa kiểm tra: giọng đọc thật; iPad, iPhone, Android thật.
+
+## "Đánh vần - tập 2", Bài 6 đến Bài 20 (2026-12-30), chờ nghiệm thu
+- Soạn bằng skill `create-vi-pre-lesson` theo yêu cầu của người dùng, làm liền 3 đợt (6-10, 11-15, 16-20). Mỗi bài một cảnh riêng, mỗi từ và mỗi câu một hình đúng nội dung, dùng đúng các dạng luyện tập đã bốc, không phải đổi sang loại dự phòng.
+
+| Bài | Tên | Luyện tập |
+|---|---|---|
+| 6 (ao, eo) | Ở ao bèo | nghe chọn từ, ghép tiếng, kéo thả, nối từ |
+| 7 (au, âu, êu) | Ở lều của gấu | nghe chọn từ, tìm vần, kéo thả, xếp câu |
+| 8 (iu, ưu) | Mùa lựu | ghép tiếng, nghe chọn từ, nối từ, tìm vần |
+| 9 (an, ăn, ân) | Ở sân nhà | tìm vần, nghe chọn từ, kéo thả, xếp câu |
+| 10 (on, ôn, ơn) | Lợn con sơn nhà | ghép tiếng, nghe chọn từ, xếp câu, nối từ |
+| 11 (en, ên, in, un) | Dế mèn thổi kèn | tìm vần, nối từ, kéo thả, xếp câu |
+| 12 (am, ăm, âm) | Ở nhà nấm | ghép tiếng, nghe chọn từ, kéo thả, tìm vần |
+| 13 (em, êm, im) | Đêm hè | nghe chọn từ, nối từ, kéo thả, xếp câu |
+| 14 (om, ôm, ơm, um) | Ở xóm nhỏ | ghép tiếng, tìm vần, kéo thả, nối từ |
+| 15 (ac, ăc, âc) | Ở nhà bác | nghe chọn từ, tìm vần, xếp câu, nối từ |
+| 16 (oc, ôc) | Sóc mời trà | ghép tiếng, nối từ, kéo thả, xếp câu |
+| 17 (uc, ưc) | Voi là lực sĩ | nghe chọn từ, tìm vần, kéo thả, xếp câu |
+| 18 (at, ăt, ât) | Mùa gặt | ghép tiếng, nghe chọn từ, xếp câu, nối từ |
+| 19 (et, êt) | Đón Tết | nghe chọn từ, tìm vần, kéo thả, nối từ |
+| 20 (ot, ôt, ơt) | Nhổ cà rốt | nghe chọn từ, ghép tiếng, xếp câu, nối từ |
+
+- Vẽ mới 226 hình, 15 cảnh, 15 ảnh bìa trong `spelling-06.js`, `spelling-11.js`, `spelling-16.js`. Không sửa hình cũ nào. Không đổi giao diện, luật kiểm tra hay test.
+- Lỗi bắt được khi nhìn từng màn và đọc lại, đã sửa: con cóc trông như ếch xanh, lật đật trông như búp bê Nga, vài hình bị cắt mép, mặt người bị vật che; thẻ nối có từ hai tiếng làm hình quá nhỏ (Bài 15 và 20); đáp án nhiễu vô tình có nghĩa ("Voi nhấc cúc gỗ", Bài 17).
+- Đã kiểm tra: `npm run check` đạt 1 lần, 791 test và 190 test bấm thử. Sau đó sửa một câu ở Bài 15 và một câu ở Bài 17, nên chạy lại lệnh kiểm tra bài (20/20 đạt), test thư viện và chơi thử Bài 15, 17, 20 ở màn điện thoại và máy tính: đạt. Đã xem ảnh mọi màn điện thoại và màn cuối mỗi hoạt động trên máy tính của cả 15 bài.
+- `library:sync` đã thêm bài vào database trên máy, nhưng đó là database mới, trống, vì `wrangler.jsonc` đã đổi `database_id` (xem docs/STATE.md, "Đang chờ người dùng"). Database cũ có gia đình của người dùng vẫn còn nguyên, chưa có Bài 6 đến 20.
 - Chưa kiểm tra: giọng đọc thật; iPad, iPhone, Android thật.

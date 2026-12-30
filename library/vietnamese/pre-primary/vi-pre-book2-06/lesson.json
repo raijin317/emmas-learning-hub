@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-06",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 6,
+  "status": "published",
+  "title": "Bài 6: ao, eo",
+  "description": "Học vần ao và vần eo quanh bức tranh \"Ở ao bèo\": nghe tên vật trong tranh, nghe chọn từ, ghép tiếng, kéo từ, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-cat",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần ao và vần eo; tự đánh vần được từ có hai vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 6, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Ở ao bèo",
+      "icon": "cat",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần ao và vần eo. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "catpond",
+          "praise": "Con tìm đủ rồi! Áo, cáo, táo có vần ao. Mèo, mái chèo, bèo có vần eo.",
+          "spots": [
+            {"word": "áo", "x": 19, "y": 47},
+            {"word": "cáo", "x": 40, "y": 58},
+            {"word": "mèo", "x": 68, "y": 48},
+            {"word": "táo", "x": 88, "y": 56},
+            {"word": "mái chèo", "x": 58, "y": 80},
+            {"word": "bèo", "x": 17, "y": 80}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ao và vần eo!",
+          "rhymes": [
+            {
+              "text": "ao",
+              "words": [{"text": "sao", "image": "star"}, {"text": "táo", "image": "apple"}, {"text": "áo", "image": "shirt"}, {"text": "cáo", "image": "fox"}]
+            },
+            {
+              "text": "eo",
+              "words": [{"text": "mèo", "image": "cat"}, {"text": "kẹo", "image": "candy"}, {"text": "kéo", "image": "scissors"}, {"text": "bèo", "image": "waterfern"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe, ghép tiếng",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "kéo"},
+              "options": [{"id": "a", "text": "kẹo"}, {"id": "b", "text": "kéo"}, {"id": "c", "text": "keo"}],
+              "answer": "b",
+              "reveal": "scissors",
+              "hints": ["Con nghe lại nhé. Vật này dùng để cắt giấy.", "Từ này có vần eo."],
+              "praise": "Đúng rồi, cái kéo!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "cáo"},
+              "options": [{"id": "a", "text": "cáo"}, {"id": "b", "text": "cá"}, {"id": "c", "text": "cò"}],
+              "answer": "a",
+              "reveal": "fox",
+              "hints": ["Con nghe lại nhé. Con vật này có cái đuôi dài và xù.", "Từ này có vần ao."],
+              "praise": "Đúng rồi, con cáo!"
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "sao",
+              "image": "star",
+              "onsets": ["t", "s"],
+              "rhymes": ["ao", "eo"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: sao."],
+              "praise": "Con ghép được tiếng sao rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "mèo",
+              "image": "cat",
+              "onsets": ["m", "b"],
+              "rhymes": ["ao", "eo"],
+              "tones": ["sắc", "huyền"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: mèo."],
+              "praise": "Con ghép được tiếng mèo rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "mèo béo", "images": ["fatcat"]},
+            {"text": "áo dài", "images": ["aodai"]},
+            {"text": "Cáo hái táo cho mèo.", "images": ["foxapple"]},
+            {"text": "Bà cho bé kẹo dẻo.", "images": ["candygift"]},
+            {"text": "Bé treo sao ở cửa sổ.", "images": ["hangstar"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-word",
+              "before": "Mẹ phơi",
+              "after": "cho bé.",
+              "pieces": ["mèo", "kéo", "áo"],
+              "answer": "áo",
+              "image": "dryclothes",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Bé mặc vật này mỗi ngày."],
+              "praise": "Mẹ phơi áo cho bé. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ dấu ở trên đầu từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được kẹo, kéo và cáo rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "kẹo"}, "b": {"text": "hình cái kẹo", "image": "candy"}, "praise": "Đúng rồi, cái kẹo!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "kéo"}, "b": {"text": "hình cái kéo", "image": "scissors"}, "praise": "Đúng rồi, cái kéo!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "cáo"}, "b": {"text": "hình con cáo", "image": "fox"}, "praise": "Đúng rồi, con cáo!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Ở ao bèo",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "catpond",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Mèo chèo đò qua ao bèo.", "Đò chở táo đỏ.", "Cáo treo áo ở cây."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì chèo đò?"},
+              "options": [
+                {"id": "a", "images": ["hen"], "label": "Hình 1"},
+                {"id": "b", "images": ["cat"], "label": "Hình 2"},
+                {"id": "c", "images": ["rabbit"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Mèo chèo đò qua ao bèo.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, mèo chèo đò qua ao bèo!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Đò chở gì?"},
+              "options": [
+                {"id": "a", "images": ["apple"], "label": "Hình 1"},
+                {"id": "b", "images": ["watermelon"], "label": "Hình 2"},
+                {"id": "c", "images": ["orange"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Đò chở táo đỏ.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, đò chở táo đỏ!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cáo treo gì ở cây?"},
+              "options": [
+                {"id": "a", "images": ["hat"], "label": "Hình 1"},
+                {"id": "b", "images": ["kite"], "label": "Hình 2"},
+                {"id": "c", "images": ["shirt"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Cáo treo áo ở cây.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, cáo treo áo ở cây!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của mèo",
+          "cast": ["cat", "apple", "fox"]
+        }
+      ]
+    }
+  ]
+}

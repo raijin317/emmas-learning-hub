@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-18",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 18,
+  "status": "published",
+  "title": "Bài 18: at, ăt, ât",
+  "description": "Học vần at, vần ăt và vần ât quanh bức tranh \"Mùa gặt\": nghe tên vật trong tranh, ghép tiếng, nghe chọn từ, xếp câu, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-tumbler",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần at, vần ăt và vần ât; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 18, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Mùa gặt",
+      "icon": "rice",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần at, vần ăt và vần ât. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "harvestfield",
+          "praise": "Con tìm đủ rồi! Quạt, bát có vần at. Mặt trời, gặt có vần ăt. Đất, lật đật có vần ât.",
+          "spots": [
+            {"word": "quạt", "x": 65, "y": 55},
+            {"word": "bát", "x": 61, "y": 80},
+            {"word": "mặt trời", "x": 16, "y": 15},
+            {"word": "gặt", "x": 28, "y": 54},
+            {"word": "đất", "x": 18, "y": 80},
+            {"word": "lật đật", "x": 85, "y": 74}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần at, vần ăt và vần ât!",
+          "rhymes": [
+            {"text": "at", "words": [{"text": "quạt", "image": "paperfan"}, {"text": "hát", "image": "singgirl"}, {"text": "cát", "image": "sand"}]},
+            {"text": "ăt", "words": [{"text": "mắt", "image": "bigeye"}, {"text": "mặt trời", "image": "sun"}, {"text": "cắt", "image": "cutpaper"}]},
+            {"text": "ât", "words": [{"text": "đất", "image": "soil"}, {"text": "mật", "image": "honey"}, {"text": "lật đật", "image": "tumbler"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép tiếng, nghe từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "cát",
+              "image": "sand",
+              "onsets": ["c", "g"],
+              "rhymes": ["ăt", "at"],
+              "tones": ["sắc", "nặng"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: cát."],
+              "praise": "Con ghép được tiếng cát rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "đất",
+              "image": "soil",
+              "onsets": ["t", "đ"],
+              "rhymes": ["at", "ăt", "ât"],
+              "tones": ["nặng", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: đất."],
+              "praise": "Con ghép được tiếng đất rồi!"
+            }
+          ]
+        },
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "mắt"},
+              "options": [{"id": "a", "text": "mắt"}, {"id": "b", "text": "mặt"}, {"id": "c", "text": "mất"}],
+              "answer": "a",
+              "reveal": "bigeye",
+              "hints": ["Con nghe lại nhé. Bé dùng bộ phận này để nhìn.", "Từ này có vần ăt."],
+              "praise": "Đúng rồi, con mắt!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "hạt"},
+              "options": [{"id": "a", "text": "hát"}, {"id": "b", "text": "hắt"}, {"id": "c", "text": "hạt"}],
+              "answer": "c",
+              "reveal": "grow0",
+              "hints": ["Con nghe lại nhé. Vật này nhỏ xíu, gieo ở đất thì nảy mầm.", "Từ này có vần at."],
+              "praise": "Đúng rồi, cái hạt!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "mặt nạ", "images": ["mask"]},
+            {"text": "đất nặn", "images": ["clay"]},
+            {"text": "Gấu ăn mật ở gốc cây.", "images": ["bearhoney"]},
+            {"text": "Bố giặt áo ở sân.", "images": ["dadwash"]},
+            {"text": "Bé xúc cát vào xô.", "images": ["digsand"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Xếp câu, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bà có quạt to."},
+              "pieces": ["Bà", "có", "quạt", "to"],
+              "images": ["bigfan"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bà."],
+              "praise": "Bà có quạt to. Con xếp đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ dấu ở trên đầu từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được bát, mắt và mật rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "bát"}, "b": {"text": "hình cái bát", "image": "bowl"}, "praise": "Đúng rồi, cái bát!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "mắt"}, "b": {"text": "hình con mắt", "image": "bigeye"}, "praise": "Đúng rồi, con mắt!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "mật"}, "b": {"text": "hình lọ mật", "image": "honey"}, "praise": "Đúng rồi, lọ mật!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Mùa gặt",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "harvestfield",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Bố mẹ gặt lúa chín.", "Bà quạt mát cho bé.", "Bé có lật đật."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bố mẹ gặt gì?"},
+              "options": [
+                {"id": "a", "images": ["sugarcane"], "label": "Hình 1"},
+                {"id": "b", "images": ["rice"], "label": "Hình 2"},
+                {"id": "c", "images": ["greens"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Bố mẹ gặt lúa chín.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, bố mẹ gặt lúa chín!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bà làm gì cho bé?"},
+              "options": [
+                {"id": "a", "images": ["fangran"], "label": "Hình 1"},
+                {"id": "b", "images": ["candygift"], "label": "Hình 2"},
+                {"id": "c", "images": ["sewgran"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Bà quạt mát cho bé.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, bà quạt mát cho bé!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé có gì?"},
+              "options": [
+                {"id": "a", "images": ["teddy"], "label": "Hình 1"},
+                {"id": "b", "images": ["kite"], "label": "Hình 2"},
+                {"id": "c", "images": ["tumbler"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Bé có lật đật.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, bé có lật đật!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của lật đật",
+          "cast": ["rice", "tumbler", "paperfan"]
+        }
+      ]
+    }
+  ]
+}

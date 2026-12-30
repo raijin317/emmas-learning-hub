@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-07",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 7,
+  "status": "published",
+  "title": "Bài 7: au, âu, êu",
+  "description": "Học vần au, vần âu và vần êu quanh bức tranh \"Ở lều của gấu\": nghe tên vật trong tranh, nghe chọn từ, tìm vần, kéo từ, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-bear",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần au, vần âu và vần êu; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 7, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Ở lều của gấu",
+      "icon": "bear",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần au, vần âu và vần êu. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "campriver",
+          "praise": "Con tìm đủ rồi! Rau, tàu có vần au. Trâu, cầu có vần âu. Lều, sếu có vần êu.",
+          "spots": [
+            {"word": "rau", "x": 11, "y": 78},
+            {"word": "tàu", "x": 80, "y": 70},
+            {"word": "trâu", "x": 80, "y": 44},
+            {"word": "cầu", "x": 56, "y": 66},
+            {"word": "lều", "x": 17, "y": 40},
+            {"word": "sếu", "x": 57, "y": 38}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần au, vần âu và vần êu!",
+          "rhymes": [
+            {"text": "au", "words": [{"text": "rau", "image": "greens"}, {"text": "tàu", "image": "steamer"}, {"text": "lau nhà", "image": "mopping"}]},
+            {"text": "âu", "words": [{"text": "gấu", "image": "bear"}, {"text": "trâu", "image": "buffalo"}, {"text": "cầu", "image": "bridge"}]},
+            {"text": "êu", "words": [{"text": "lều", "image": "tent"}, {"text": "sếu", "image": "crane"}, {"text": "thêu hoa", "image": "embroidery"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe và tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "rau"},
+              "options": [{"id": "a", "text": "râu"}, {"id": "b", "text": "ra"}, {"id": "c", "text": "rau"}],
+              "answer": "c",
+              "reveal": "greens",
+              "hints": ["Con nghe lại nhé. Thứ này màu xanh, mẹ nấu cho cả nhà ăn.", "Từ này có vần au."],
+              "praise": "Đúng rồi, bó rau!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "lều"},
+              "options": [{"id": "a", "text": "lều"}, {"id": "b", "text": "lâu"}, {"id": "c", "text": "lê"}],
+              "answer": "a",
+              "reveal": "tent",
+              "hints": ["Con nghe lại nhé. Đi cắm trại, cả nhà ngủ ở trong vật này.", "Từ này có vần êu."],
+              "praise": "Đúng rồi, cái lều!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần âu?"},
+              "options": [{"id": "a", "text": "cau"}, {"id": "b", "text": "cầu"}, {"id": "c", "text": "cao"}],
+              "answer": "b",
+              "reveal": "bridge",
+              "hints": ["Vần âu có chữ â đứng trước chữ u. Con nhìn kỹ dấu mũ của chữ â nhé.", "Vật này bắc qua sông để mọi người đi."],
+              "praise": "Đúng rồi, cầu có vần âu!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần êu?"},
+              "options": [{"id": "a", "text": "sáu"}, {"id": "b", "text": "sấu"}, {"id": "c", "text": "sếu"}],
+              "answer": "c",
+              "reveal": "crane",
+              "hints": ["Vần êu có chữ ê đứng trước chữ u. Con nhìn kỹ dấu mũ của chữ ê nhé.", "Con vật này có cổ dài và chân dài."],
+              "praise": "Đúng rồi, sếu có vần êu!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "quả bầu", "images": ["gourd"]},
+            {"text": "bà và cháu", "images": ["grankid"]},
+            {"text": "Cá sấu đeo nơ đỏ.", "images": ["crocbow"]},
+            {"text": "Mẹ nấu cháo cho bé.", "images": ["porridge"]},
+            {"text": "Bé đi tàu về quê.", "images": ["steamerkid"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo vần, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ trâu nhé."},
+              "before": "tr",
+              "after": "",
+              "pieces": ["au", "âu", "êu"],
+              "answer": "âu",
+              "image": "buffalo",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần âu."],
+              "praise": "Con ghép được từ trâu rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-word",
+              "before": "Mẹ rửa",
+              "after": "để nấu.",
+              "pieces": ["lều", "cầu", "rau"],
+              "answer": "rau",
+              "image": "washveg",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Thứ này màu xanh, có nhiều lá."],
+              "praise": "Mẹ rửa rau để nấu. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé vẽ gấu nâu."},
+              "pieces": ["Bé", "vẽ", "gấu", "nâu"],
+              "images": ["paintbear"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
+              "praise": "Bé vẽ gấu nâu. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Ở lều của gấu",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "campriver",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Gấu nấu rau ở lều.", "Sếu câu cá ở cầu.", "Trâu đi tàu tới chơi."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Gấu nấu gì?"},
+              "options": [
+                {"id": "a", "images": ["tomato"], "label": "Hình 1"},
+                {"id": "b", "images": ["greens"], "label": "Hình 2"},
+                {"id": "c", "images": ["crab"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Gấu nấu rau ở lều.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, gấu nấu rau ở lều!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Sếu câu cá ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["house"], "label": "Hình 1"},
+                {"id": "b", "images": ["hills"], "label": "Hình 2"},
+                {"id": "c", "images": ["bridge"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Sếu câu cá ở cầu.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, sếu câu cá ở cầu!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Trâu đi gì tới chơi?"},
+              "options": [
+                {"id": "a", "images": ["steamer"], "label": "Hình 1"},
+                {"id": "b", "images": ["plane"], "label": "Hình 2"},
+                {"id": "c", "images": ["horse"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Trâu đi tàu tới chơi.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, trâu đi tàu tới chơi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của gấu",
+          "cast": ["crane", "bear", "buffalo"]
+        }
+      ]
+    }
+  ]
+}

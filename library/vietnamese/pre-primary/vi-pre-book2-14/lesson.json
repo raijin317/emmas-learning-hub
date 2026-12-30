@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-14",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 14,
+  "status": "published",
+  "title": "Bài 14: om, ôm, ơm, um",
+  "description": "Học vần om, vần ôm, vần ơm và vần um quanh bức tranh \"Ở xóm nhỏ\": nghe tên vật trong tranh, ghép tiếng, tìm vần, kéo từ, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-spotdog",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần om, vần ôm, vần ơm và vần um; tự đánh vần được từ có bốn vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 14, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Ở xóm nhỏ",
+      "icon": "spotdog",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần om, vần ôm, vần ơm và vần um. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "hamletyard",
+          "praise": "Con tìm đủ rồi! Khóm hoa có vần om. Chôm chôm, chó đốm có vần ôm. Rơm, bơm có vần ơm. Chum có vần um.",
+          "spots": [
+            {"word": "khóm hoa", "x": 85, "y": 30},
+            {"word": "chôm chôm", "x": 50, "y": 21},
+            {"word": "chó đốm", "x": 20, "y": 80},
+            {"word": "rơm", "x": 16, "y": 45},
+            {"word": "bơm", "x": 70, "y": 78},
+            {"word": "chum", "x": 48, "y": 80}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần om và vần ôm!",
+          "rhymes": [
+            {"text": "om", "words": [{"text": "xóm", "image": "hamlet"}, {"text": "khóm hoa", "image": "flowerclump"}]},
+            {"text": "ôm", "words": [{"text": "tôm", "image": "shrimp"}, {"text": "chó đốm", "image": "spotdog"}]}
+          ]
+        },
+        {
+          "id": "rhymes-2",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Con tự đánh vần từng từ, rồi chạm để nghe."},
+          "praise": "Con đã học xong vần ơm và vần um!",
+          "rhymes": [
+            {"text": "ơm", "words": [{"text": "cơm", "image": "ricebowl"}, {"text": "rơm", "image": "hay"}]},
+            {"text": "um", "words": [{"text": "chum", "image": "waterjar"}, {"text": "chùm nho", "image": "grapes"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép tiếng, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "tôm",
+              "image": "shrimp",
+              "onsets": ["t", "th"],
+              "rhymes": ["ơm", "ôm"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: tôm."],
+              "praise": "Con ghép được tiếng tôm rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "chùm",
+              "image": "grapes",
+              "onsets": ["ch", "tr"],
+              "rhymes": ["ôm", "um", "om"],
+              "tones": ["huyền", "hỏi"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: chùm."],
+              "praise": "Con ghép được tiếng chùm rồi!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần om?"},
+              "options": [{"id": "a", "text": "chôm"}, {"id": "b", "text": "xóm"}, {"id": "c", "text": "sớm"}],
+              "answer": "b",
+              "reveal": "hamlet",
+              "hints": ["Vần om có chữ o đứng trước chữ m. Con nhìn kỹ xem chữ o có mũ, có râu không nhé.", "Nơi này có nhiều nhà ở gần nhau."],
+              "praise": "Đúng rồi, xóm có vần om!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ơm?"},
+              "options": [{"id": "a", "text": "cốm"}, {"id": "b", "text": "cúm"}, {"id": "c", "text": "cơm"}],
+              "answer": "c",
+              "reveal": "ricebowl",
+              "hints": ["Vần ơm có chữ ơ đứng trước chữ m. Con nhìn kỹ cái râu của chữ ơ nhé.", "Cả nhà ăn món này mỗi ngày."],
+              "praise": "Đúng rồi, cơm có vần ơm!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "đom đóm", "images": ["firefly"]},
+            {"text": "cơm tôm", "images": ["shrimprice"]},
+            {"text": "Bé ôm chó đốm.", "images": ["hugdog"]},
+            {"text": "Đom đóm bay ở lùm cây.", "images": ["fireflybush"]},
+            {"text": "Bà cho bé chùm nho.", "images": ["grapegift"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-word",
+              "before": "Bé ăn",
+              "after": "với tôm.",
+              "pieces": ["cơm", "rơm", "ấm"],
+              "answer": "cơm",
+              "image": "eatrice",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Món này nấu từ gạo, để ở bát."],
+              "praise": "Bé ăn cơm với tôm. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ ô, chữ ơ và chữ u trong từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được tôm, rơm và chum rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "tôm"}, "b": {"text": "hình con tôm", "image": "shrimp"}, "praise": "Đúng rồi, con tôm!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "rơm"}, "b": {"text": "hình ụ rơm", "image": "hay"}, "praise": "Đúng rồi, ụ rơm!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "chum"}, "b": {"text": "hình cái chum", "image": "waterjar"}, "praise": "Đúng rồi, cái chum!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Ở xóm nhỏ",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "hamletyard",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Chó đốm nằm ở ổ rơm.", "Bà hái chùm chôm chôm.", "Bố bơm xe cho bé."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì nằm ở ổ rơm?"},
+              "options": [
+                {"id": "a", "images": ["sheep"], "label": "Hình 1"},
+                {"id": "b", "images": ["spotdog"], "label": "Hình 2"},
+                {"id": "c", "images": ["cat"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Chó đốm nằm ở ổ rơm.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, chó đốm nằm ở ổ rơm!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bà hái gì?"},
+              "options": [
+                {"id": "a", "images": ["orange"], "label": "Hình 1"},
+                {"id": "b", "images": ["mango"], "label": "Hình 2"},
+                {"id": "c", "images": ["rambutan"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Bà hái chùm chôm chôm.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, bà hái chùm chôm chôm!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bố bơm gì cho bé?"},
+              "options": [
+                {"id": "a", "images": ["bike"], "label": "Hình 1"},
+                {"id": "b", "images": ["boaticon"], "label": "Hình 2"},
+                {"id": "c", "images": ["kite"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Bố bơm xe cho bé.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, bố bơm xe cho bé!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của chó đốm",
+          "cast": ["shrimp", "spotdog", "rambutan"]
+        }
+      ]
+    }
+  ]
+}

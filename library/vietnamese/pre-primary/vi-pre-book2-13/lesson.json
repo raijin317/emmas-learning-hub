@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-13",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 13,
+  "status": "published",
+  "title": "Bài 13: em, êm, im",
+  "description": "Học vần em, vần êm và vần im quanh bức tranh \"Đêm hè\": nghe tên vật trong tranh, nghe chọn từ, nối từ với hình, kéo vần, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-bird",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần em, vần êm và vần im; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 13, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Đêm hè",
+      "icon": "icecream",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần em, vần êm và vần im. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "nightporch",
+          "praise": "Con tìm đủ rồi! Rèm, kem có vần em. Đêm, thềm có vần êm. Tim, chim có vần im.",
+          "spots": [
+            {"word": "rèm", "x": 16, "y": 42},
+            {"word": "tim", "x": 48, "y": 31},
+            {"word": "đêm", "x": 70, "y": 13},
+            {"word": "chim", "x": 87, "y": 38},
+            {"word": "kem", "x": 78, "y": 64},
+            {"word": "thềm", "x": 16, "y": 80}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần em, vần êm và vần im!",
+          "rhymes": [
+            {"text": "em", "words": [{"text": "kem", "image": "icecream"}, {"text": "rèm", "image": "curtain"}, {"text": "tem", "image": "stamp"}]},
+            {"text": "êm", "words": [{"text": "đêm", "image": "nighttime"}, {"text": "đệm", "image": "mattress"}, {"text": "đếm", "image": "counting"}]},
+            {"text": "im", "words": [{"text": "chim", "image": "bird"}, {"text": "kim", "image": "needle"}, {"text": "tim", "image": "loveheart"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "tem"},
+              "options": [{"id": "a", "text": "têm"}, {"id": "b", "text": "tìm"}, {"id": "c", "text": "tem"}],
+              "answer": "c",
+              "reveal": "stamp",
+              "hints": ["Con nghe lại nhé. Vật này nhỏ, bố dán lên lá thư.", "Từ này có vần em."],
+              "praise": "Đúng rồi, con tem!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "đêm"},
+              "options": [{"id": "a", "text": "đêm"}, {"id": "b", "text": "đệm"}, {"id": "c", "text": "đếm"}],
+              "answer": "a",
+              "reveal": "nighttime",
+              "hints": ["Con nghe lại nhé. Lúc này có trăng sao, cả nhà đi ngủ.", "Từ này có vần êm."],
+              "praise": "Đúng rồi, trời đêm!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ e và chữ i trong từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được kem, kim và chim rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "kem"}, "b": {"text": "hình cây kem", "image": "icecream"}, "praise": "Đúng rồi, cây kem!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "kim"}, "b": {"text": "hình cái kim", "image": "needle"}, "praise": "Đúng rồi, cái kim!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "chim"}, "b": {"text": "hình con chim", "image": "bird"}, "praise": "Đúng rồi, con chim!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "xem phim", "images": ["watchfilm"]},
+            {"text": "đệm êm", "images": ["softbed"]},
+            {"text": "Bố dán tem ở lá thư.", "images": ["stampletter"]},
+            {"text": "Mẹ kéo rèm cho em ngủ.", "images": ["sleepcurtain"]},
+            {"text": "Bé đếm ba con chim.", "images": ["threebirds"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo vần, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con nghe rồi kéo vần cho đúng nhé."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ tim nhé."},
+              "before": "t",
+              "after": "",
+              "pieces": ["im", "em", "êm"],
+              "answer": "im",
+              "image": "loveheart",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần im."],
+              "praise": "Con ghép được từ tim rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ đệm nhé."},
+              "before": "đ",
+              "after": "",
+              "pieces": ["ẹm", "ịm", "ệm"],
+              "answer": "ệm",
+              "image": "mattress",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần êm."],
+              "praise": "Con ghép được từ đệm rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Chim ăn quả to."},
+              "pieces": ["Chim", "ăn", "quả", "to"],
+              "images": ["birdfruit"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Chim."],
+              "praise": "Chim ăn quả to. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Đêm hè",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "nightporch",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Bé đếm sao ở thềm.", "Mẹ mua kem cho em.", "Chim ngủ im ở tổ."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé đếm gì ở thềm?"},
+              "options": [
+                {"id": "a", "images": ["fishblue"], "label": "Hình 1"},
+                {"id": "b", "images": ["apple"], "label": "Hình 2"},
+                {"id": "c", "images": ["star"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Bé đếm sao ở thềm.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, bé đếm sao ở thềm!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Mẹ mua gì cho em?"},
+              "options": [
+                {"id": "a", "images": ["icecream"], "label": "Hình 1"},
+                {"id": "b", "images": ["candy"], "label": "Hình 2"},
+                {"id": "c", "images": ["guava"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Mẹ mua kem cho em.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, mẹ mua kem cho em!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Chim ngủ ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["tent"], "label": "Hình 1"},
+                {"id": "b", "images": ["nest"], "label": "Hình 2"},
+                {"id": "c", "images": ["boat"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Chim ngủ im ở tổ.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, chim ngủ im ở tổ!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của chim",
+          "cast": ["icecream", "sleepbird", "star"]
+        }
+      ]
+    }
+  ]
+}

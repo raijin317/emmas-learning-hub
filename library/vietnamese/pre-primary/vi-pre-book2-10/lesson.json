@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-10",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 10,
+  "status": "published",
+  "title": "Bài 10: on, ôn, ơn",
+  "description": "Học vần on, vần ôn và vần ơn quanh bức tranh \"Lợn con sơn nhà\": nghe tên vật trong tranh, ghép tiếng, nghe chọn từ, xếp câu, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-piglet",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần on, vần ôn và vần ơn; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 10, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Lợn con sơn nhà",
+      "icon": "pig",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần on, vần ôn và vần ơn. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "pighouse",
+          "praise": "Con tìm đủ rồi! Nón lá, mèo con có vần on. Chồn, số bốn có vần ôn. Lợn, sơn có vần ơn.",
+          "spots": [
+            {"word": "nón lá", "x": 13, "y": 46},
+            {"word": "mèo con", "x": 40, "y": 14},
+            {"word": "chồn", "x": 88, "y": 50},
+            {"word": "số bốn", "x": 65, "y": 37},
+            {"word": "lợn", "x": 12, "y": 72},
+            {"word": "sơn", "x": 75, "y": 78}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần on, vần ôn và vần ơn!",
+          "rhymes": [
+            {"text": "on", "words": [{"text": "nón lá", "image": "leafhat"}, {"text": "mèo con", "image": "kitten"}, {"text": "hòn bi", "image": "marbles"}]},
+            {"text": "ôn", "words": [{"text": "chồn", "image": "weasel"}, {"text": "số bốn", "image": "four"}, {"text": "hôn mẹ", "image": "kissmum"}]},
+            {"text": "ơn", "words": [{"text": "lợn", "image": "pig"}, {"text": "sơn", "image": "paintcan"}, {"text": "cơn mưa", "image": "heavyrain"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe, ghép tiếng",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "sơn",
+              "image": "paintcan",
+              "onsets": ["s", "t"],
+              "rhymes": ["ôn", "ơn"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: sơn."],
+              "praise": "Con ghép được tiếng sơn rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "chồn",
+              "image": "weasel",
+              "onsets": ["tr", "ch"],
+              "rhymes": ["on", "ôn", "ơn"],
+              "tones": ["huyền", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: chồn."],
+              "praise": "Con ghép được tiếng chồn rồi!"
+            }
+          ]
+        },
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "nón"},
+              "options": [{"id": "a", "text": "nơ"}, {"id": "b", "text": "nó"}, {"id": "c", "text": "nón"}],
+              "answer": "c",
+              "reveal": "leafhat",
+              "hints": ["Con nghe lại nhé. Bà đội vật này khi trời nắng.", "Từ này có vần on."],
+              "praise": "Đúng rồi, cái nón!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "lợn"},
+              "options": [{"id": "a", "text": "lộn"}, {"id": "b", "text": "lợn"}, {"id": "c", "text": "lon"}],
+              "answer": "b",
+              "reveal": "pig",
+              "hints": ["Con nghe lại nhé. Con vật này có cái mũi tròn, kêu ụt ịt.", "Từ này có vần ơn."],
+              "praise": "Đúng rồi, con lợn!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "lợn con", "images": ["piglet"]},
+            {"text": "bốn quả ổi", "images": ["fourguavas"]},
+            {"text": "Bố sơn cửa sổ.", "images": ["paintwindow"]},
+            {"text": "Bà đón bé ở cửa.", "images": ["welcome"]},
+            {"text": "Chồn trốn ở bụi cây.", "images": ["weaselhide"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Xếp câu, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Lợn con đội nón."},
+              "pieces": ["Lợn", "con", "đội", "nón"],
+              "images": ["piglethat"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Lợn."],
+              "praise": "Lợn con đội nón. Con xếp đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ o, chữ ô và chữ ơ trong từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được lợn, chồn và nón rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "lợn"}, "b": {"text": "hình con lợn", "image": "pig"}, "praise": "Đúng rồi, con lợn!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "chồn"}, "b": {"text": "hình con chồn", "image": "weasel"}, "praise": "Đúng rồi, con chồn!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "nón"}, "b": {"text": "hình cái nón", "image": "leafhat"}, "praise": "Đúng rồi, cái nón!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Lợn con sơn nhà",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "pighouse",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Lợn mẹ đội nón lá.", "Bốn lợn con sơn nhà.", "Chồn có lon sơn đỏ."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì đội nón lá?"},
+              "options": [
+                {"id": "a", "images": ["weasel"], "label": "Hình 1"},
+                {"id": "b", "images": ["pig"], "label": "Hình 2"},
+                {"id": "c", "images": ["kitten"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Lợn mẹ đội nón lá.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, lợn mẹ đội nón lá!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Có mấy lợn con sơn nhà?"},
+              "options": [
+                {"id": "a", "images": ["pigstwo"], "label": "Hình 1"},
+                {"id": "b", "images": ["pigsthree"], "label": "Hình 2"},
+                {"id": "c", "images": ["pigsfour"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Bốn lợn con sơn nhà.",
+              "hints": ["Con đọc lại câu thứ hai, rồi đếm lợn con ở từng hình nhé."],
+              "praise": "Đúng rồi, bốn lợn con sơn nhà!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Chồn có gì?"},
+              "options": [
+                {"id": "a", "images": ["paintcan"], "label": "Hình 1"},
+                {"id": "b", "images": ["marbles"], "label": "Hình 2"},
+                {"id": "c", "images": ["parcel"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Chồn có lon sơn đỏ.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, chồn có lon sơn đỏ!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của lợn con",
+          "cast": ["weasel", "piglethat", "kitten"]
+        }
+      ]
+    }
+  ]
+}

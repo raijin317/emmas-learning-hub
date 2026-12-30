@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-16",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 16,
+  "status": "published",
+  "title": "Bài 16: oc, ôc",
+  "description": "Học vần oc và vần ôc quanh bức tranh \"Sóc mời trà\": nghe tên vật trong tranh, ghép tiếng, nối từ với hình, kéo vần, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-squirrel",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần oc và vần ôc; tự đánh vần được từ có hai vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 16, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Sóc mời trà",
+      "icon": "squirrel",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần oc và vần ôc. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "treeslope",
+          "praise": "Con tìm đủ rồi! Tóc, sóc, cóc có vần oc. Gốc cây, cốc, ốc có vần ôc.",
+          "spots": [
+            {"word": "tóc", "x": 30, "y": 48},
+            {"word": "sóc", "x": 50, "y": 80},
+            {"word": "cóc", "x": 75, "y": 80},
+            {"word": "gốc cây", "x": 14, "y": 72},
+            {"word": "cốc", "x": 61, "y": 55},
+            {"word": "ốc", "x": 90, "y": 50}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần oc và vần ôc!",
+          "rhymes": [
+            {
+              "text": "oc",
+              "words": [{"text": "sóc", "image": "squirrel"}, {"text": "cóc", "image": "toad"}, {"text": "tóc", "image": "hair"}, {"text": "đọc", "image": "readgirl"}]
+            },
+            {
+              "text": "ôc",
+              "words": [
+                {"text": "ốc", "image": "riversnail"},
+                {"text": "cốc", "image": "glass"},
+                {"text": "gốc cây", "image": "treeroot"},
+                {"text": "thợ mộc", "image": "carpenter"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép tiếng, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "sóc",
+              "image": "squirrel",
+              "onsets": ["x", "s"],
+              "rhymes": ["ôc", "oc"],
+              "tones": ["sắc", "nặng"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: sóc."],
+              "praise": "Con ghép được tiếng sóc rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "cốc",
+              "image": "glass",
+              "onsets": ["c", "kh"],
+              "rhymes": ["oc", "ôc", "ac"],
+              "tones": ["nặng", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: cốc."],
+              "praise": "Con ghép được tiếng cốc rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ dấu mũ và chữ đứng đầu từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được cóc, cốc và ốc rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "cóc"}, "b": {"text": "hình con cóc", "image": "toad"}, "praise": "Đúng rồi, con cóc!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "cốc"}, "b": {"text": "hình cái cốc", "image": "glass"}, "praise": "Đúng rồi, cái cốc!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "ốc"}, "b": {"text": "hình con ốc", "image": "riversnail"}, "praise": "Đúng rồi, con ốc!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "tóc dài", "images": ["longhair"]},
+            {"text": "cốc sữa", "images": ["milkglass"]},
+            {"text": "Mẹ chải tóc cho bé.", "images": ["combhair"]},
+            {"text": "Thỏ trốn ở gốc cây.", "images": ["hiderabbit"]},
+            {"text": "Bố rửa cốc cho mẹ.", "images": ["washcups"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo vần, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con nghe rồi kéo vần cho đúng nhé."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ tóc nhé."},
+              "before": "t",
+              "after": "",
+              "pieces": ["ốc", "óc", "ác"],
+              "answer": "óc",
+              "image": "hair",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần oc."],
+              "praise": "Con ghép được từ tóc rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ gốc nhé."},
+              "before": "g",
+              "after": "",
+              "pieces": ["ốc", "ấc", "óc"],
+              "answer": "ốc",
+              "image": "treeroot",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần ôc."],
+              "praise": "Con ghép được từ gốc rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Cóc đội lá sen."},
+              "pieces": ["Cóc", "đội", "lá", "sen"],
+              "images": ["toadlotus"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Cóc."],
+              "praise": "Cóc đội lá sen. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Sóc mời trà",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "treeslope",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Bé đọc thơ ở gốc cây.", "Sóc mời cóc cốc trà.", "Ốc bò lên dốc."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé đọc thơ ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["tent"], "label": "Hình 1"},
+                {"id": "b", "images": ["bridge"], "label": "Hình 2"},
+                {"id": "c", "images": ["treeroot"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Bé đọc thơ ở gốc cây.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, bé đọc thơ ở gốc cây!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Sóc mời cóc gì?"},
+              "options": [
+                {"id": "a", "images": ["teacup"], "label": "Hình 1"},
+                {"id": "b", "images": ["icecream"], "label": "Hình 2"},
+                {"id": "c", "images": ["candy"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Sóc mời cóc cốc trà.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, sóc mời cóc cốc trà!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì bò lên dốc?"},
+              "options": [
+                {"id": "a", "images": ["gecko"], "label": "Hình 1"},
+                {"id": "b", "images": ["riversnail"], "label": "Hình 2"},
+                {"id": "c", "images": ["crab"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Ốc bò lên dốc.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, ốc bò lên dốc!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của sóc",
+          "cast": ["toad", "squirrel", "riversnail"]
+        }
+      ]
+    }
+  ]
+}

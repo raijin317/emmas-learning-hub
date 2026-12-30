@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-08",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 8,
+  "status": "published",
+  "title": "Bài 8: iu, ưu",
+  "description": "Học vần iu và vần ưu quanh bức tranh \"Mùa lựu\": nghe tên vật trong tranh, ghép tiếng, nghe chọn từ, nối từ với hình, tìm vần, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-pomegranate",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần iu và vần ưu; tự đánh vần được từ có hai vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 8, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Mùa lựu",
+      "icon": "sheep",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần iu và vần ưu. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "pomehill",
+          "praise": "Con tìm đủ rồi! Rìu, địu, trĩu quả có vần iu. Cừu, bưu tá, lựu có vần ưu.",
+          "spots": [
+            {"word": "rìu", "x": 11, "y": 58},
+            {"word": "địu", "x": 33, "y": 66},
+            {"word": "trĩu quả", "x": 49, "y": 24},
+            {"word": "cừu", "x": 60, "y": 76},
+            {"word": "bưu tá", "x": 75, "y": 44},
+            {"word": "lựu", "x": 84, "y": 72}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần iu và vần ưu!",
+          "rhymes": [
+            {
+              "text": "iu",
+              "words": [
+                {"text": "rìu", "image": "axe"},
+                {"text": "địu bé", "image": "babywrap"},
+                {"text": "trĩu quả", "image": "laden"},
+                {"text": "nhíu mày", "image": "frown"}
+              ]
+            },
+            {
+              "text": "ưu",
+              "words": [
+                {"text": "cừu", "image": "sheep"},
+                {"text": "quả lựu", "image": "pomegranate"},
+                {"text": "bưu tá", "image": "postman"},
+                {"text": "cứu hỏa", "image": "firetruck"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe, ghép tiếng",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "rìu",
+              "image": "axe",
+              "onsets": ["r", "t"],
+              "rhymes": ["iu", "ưu"],
+              "tones": ["huyền", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: rìu."],
+              "praise": "Con ghép được tiếng rìu rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "cừu",
+              "image": "sheep",
+              "onsets": ["b", "c"],
+              "rhymes": ["iu", "ưu"],
+              "tones": ["nặng", "huyền"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: cừu."],
+              "praise": "Con ghép được tiếng cừu rồi!"
+            }
+          ]
+        },
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "lựu"},
+              "options": [{"id": "a", "text": "lưu"}, {"id": "b", "text": "lựu"}, {"id": "c", "text": "lu"}],
+              "answer": "b",
+              "reveal": "pomegranate",
+              "hints": ["Con nghe lại nhé. Quả này có nhiều hạt đỏ ở trong.", "Từ này có vần ưu."],
+              "praise": "Đúng rồi, quả lựu!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "địu"},
+              "options": [{"id": "a", "text": "đều"}, {"id": "b", "text": "đi"}, {"id": "c", "text": "địu"}],
+              "answer": "c",
+              "reveal": "babywrap",
+              "hints": ["Con nghe lại nhé. Mẹ dùng vật này để mang bé ở trên lưng.", "Từ này có vần iu."],
+              "praise": "Đúng rồi, mẹ địu bé!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "gà bé xíu", "images": ["tinychick"]},
+            {"text": "cừu đội mũ", "images": ["hatsheep"]},
+            {"text": "Bố có rìu để bổ củi.", "images": ["chopwood"]},
+            {"text": "Bưu tá đưa thư cho bà.", "images": ["postgran"]},
+            {"text": "Chú cứu hỏa cứu mèo.", "images": ["catrescue"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Nối từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ i và chữ ư trong từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được rìu, lựu và cừu rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "rìu"}, "b": {"text": "hình cái rìu", "image": "axe"}, "praise": "Đúng rồi, cái rìu!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "lựu"}, "b": {"text": "hình quả lựu", "image": "pomegranate"}, "praise": "Đúng rồi, quả lựu!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "cừu"}, "b": {"text": "hình con cừu", "image": "sheep"}, "praise": "Đúng rồi, con cừu!"}
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần iu?"},
+              "options": [{"id": "a", "text": "trĩu"}, {"id": "b", "text": "lều"}, {"id": "c", "text": "cứu"}],
+              "answer": "a",
+              "reveal": "laden",
+              "hints": ["Vần iu có chữ i đứng trước chữ u. Con tìm trong từng từ nhé.", "Từ này nói về cây có nhiều quả nặng."],
+              "praise": "Đúng rồi, trĩu có vần iu!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Mùa lựu",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "pomehill",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Cây lựu trĩu quả.", "Mẹ địu bé hái lựu.", "Cừu chở lựu về nhà."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cây gì trĩu quả?"},
+              "options": [
+                {"id": "a", "images": ["orange"], "label": "Hình 1"},
+                {"id": "b", "images": ["pomegranate"], "label": "Hình 2"},
+                {"id": "c", "images": ["apple"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Cây lựu trĩu quả.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, cây lựu trĩu quả!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Ai địu bé hái lựu?"},
+              "options": [
+                {"id": "a", "images": ["mum"], "label": "Hình 1"},
+                {"id": "b", "images": ["grandma"], "label": "Hình 2"},
+                {"id": "c", "images": ["dad"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Mẹ địu bé hái lựu.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, mẹ địu bé hái lựu!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì chở lựu về nhà?"},
+              "options": [
+                {"id": "a", "images": ["horse"], "label": "Hình 1"},
+                {"id": "b", "images": ["buffalo"], "label": "Hình 2"},
+                {"id": "c", "images": ["sheep"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Cừu chở lựu về nhà.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, cừu chở lựu về nhà!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của cây lựu",
+          "cast": ["postman", "sheep", "pomegranate"]
+        }
+      ]
+    }
+  ]
+}

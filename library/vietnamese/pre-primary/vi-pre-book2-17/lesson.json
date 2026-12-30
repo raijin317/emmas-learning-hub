@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-17",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 17,
+  "status": "published",
+  "title": "Bài 17: uc, ưc",
+  "description": "Học vần uc và vần ưc quanh bức tranh \"Voi là lực sĩ\": nghe tên vật trong tranh, nghe chọn từ, tìm vần, kéo từ, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-squid",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần uc và vần ưc; tự đánh vần được từ có hai vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 17, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Voi là lực sĩ",
+      "icon": "squid",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần uc và vần ưc. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "strongshore",
+          "praise": "Con tìm đủ rồi! Hoa cúc, khúc gỗ, xe xúc, xúc xắc có vần uc. Mực, lực sĩ có vần ưc.",
+          "spots": [
+            {"word": "hoa cúc", "x": 22, "y": 46},
+            {"word": "khúc gỗ", "x": 47, "y": 28},
+            {"word": "xe xúc", "x": 81, "y": 55},
+            {"word": "xúc xắc", "x": 72, "y": 80},
+            {"word": "mực", "x": 13, "y": 78},
+            {"word": "lực sĩ", "x": 47, "y": 62}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần uc và vần ưc!",
+          "rhymes": [
+            {
+              "text": "uc",
+              "words": [
+                {"text": "hoa cúc", "image": "daisy"},
+                {"text": "xúc xắc", "image": "dice"},
+                {"text": "khúc gỗ", "image": "log"},
+                {"text": "xe xúc", "image": "digger"}
+              ]
+            },
+            {
+              "text": "ưc",
+              "words": [
+                {"text": "mực", "image": "squid"},
+                {"text": "lực sĩ", "image": "strongman"},
+                {"text": "thức dậy", "image": "wakeup"},
+                {"text": "ngực", "image": "chestkid"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "mực"},
+              "options": [{"id": "a", "text": "mục"}, {"id": "b", "text": "mực"}, {"id": "c", "text": "mức"}],
+              "answer": "b",
+              "reveal": "squid",
+              "hints": ["Con nghe lại nhé. Con vật này sống ở biển, có nhiều râu dài.", "Từ này có vần ưc."],
+              "praise": "Đúng rồi, con mực!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "cúc"},
+              "options": [{"id": "a", "text": "cúc"}, {"id": "b", "text": "cục"}, {"id": "c", "text": "cốc"}],
+              "answer": "a",
+              "reveal": "daisy",
+              "hints": ["Con nghe lại nhé. Hoa này có nhiều cánh trắng, nhị vàng.", "Từ này có vần uc."],
+              "praise": "Đúng rồi, hoa cúc!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ưc?"},
+              "options": [{"id": "a", "text": "cúc"}, {"id": "b", "text": "đục"}, {"id": "c", "text": "thức"}],
+              "answer": "c",
+              "reveal": "wakeup",
+              "hints": ["Vần ưc có chữ ư đứng trước chữ c. Con nhìn kỹ cái râu của chữ ư nhé.", "Buổi sáng, bé mở mắt và ngồi dậy."],
+              "praise": "Đúng rồi, thức có vần ưc!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần uc?"},
+              "options": [{"id": "a", "text": "sức"}, {"id": "b", "text": "xúc"}, {"id": "c", "text": "mức"}],
+              "answer": "b",
+              "reveal": "digger",
+              "hints": ["Vần uc có chữ u đứng trước chữ c. Con nhìn kỹ xem chữ u có râu không nhé.", "Từ này nói về việc lấy cát đổ lên xe."],
+              "praise": "Đúng rồi, xúc có vần uc!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "cục tẩy", "images": ["eraser"]},
+            {"text": "lọ mực", "images": ["inkpot"]},
+            {"text": "Bé thức dậy lúc sáu giờ.", "images": ["sixwake"]},
+            {"text": "Bà pha trà hoa cúc.", "images": ["daisytea"]},
+            {"text": "Bố câu con mực to.", "images": ["dadsquid"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-word",
+              "before": "Mẹ",
+              "after": "cơm.",
+              "pieces": ["mực", "cúc", "múc"],
+              "answer": "múc",
+              "image": "scooprice",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Mẹ dùng muôi lấy cơm ra bát."],
+              "praise": "Mẹ múc cơm. Đúng rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-word",
+              "before": "Voi nhấc",
+              "after": "gỗ.",
+              "pieces": ["khúc", "xúc", "mực"],
+              "answer": "khúc",
+              "image": "logvoi",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Vật này là một đoạn cây to và tròn."],
+              "praise": "Voi nhấc khúc gỗ. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé có xe xúc."},
+              "pieces": ["Bé", "có", "xe", "xúc"],
+              "images": ["toydigger"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
+              "praise": "Bé có xe xúc. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Voi là lực sĩ",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "strongshore",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Voi là lực sĩ.", "Voi nhấc khúc gỗ to.", "Mực có hoa cúc cho voi."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì là lực sĩ?"},
+              "options": [
+                {"id": "a", "images": ["bear"], "label": "Hình 1"},
+                {"id": "b", "images": ["elephant"], "label": "Hình 2"},
+                {"id": "c", "images": ["pig"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Voi là lực sĩ.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, voi là lực sĩ!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Voi nhấc gì?"},
+              "options": [
+                {"id": "a", "images": ["log"], "label": "Hình 1"},
+                {"id": "b", "images": ["guitar"], "label": "Hình 2"},
+                {"id": "c", "images": ["table"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Voi nhấc khúc gỗ to.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, voi nhấc khúc gỗ to!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Mực có hoa gì cho voi?"},
+              "options": [
+                {"id": "a", "images": ["lotus"], "label": "Hình 1"},
+                {"id": "b", "images": ["mai"], "label": "Hình 2"},
+                {"id": "c", "images": ["daisy"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Mực có hoa cúc cho voi.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, mực có hoa cúc cho voi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của mực",
+          "cast": ["log", "squid", "strongman"]
+        }
+      ]
+    }
+  ]
+}

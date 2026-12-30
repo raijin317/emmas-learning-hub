@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-20",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 20,
+  "status": "published",
+  "title": "Bài 20: ot, ôt, ơt",
+  "description": "Học vần ot, vần ôt và vần ơt quanh bức tranh \"Nhổ cà rốt\": nghe tên vật trong tranh, nghe chọn từ, ghép tiếng, xếp câu, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-carrot",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần ot, vần ôt và vần ơt; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 20, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Nhổ cà rốt",
+      "icon": "carrot",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần ot, vần ôt và vần ơt. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "carrotgarden",
+          "praise": "Con tìm đủ rồi! Hót, rót có vần ot. Cột, cà rốt có vần ôt. Ớt, vợt có vần ơt.",
+          "spots": [
+            {"word": "hót", "x": 29, "y": 14},
+            {"word": "rót", "x": 62, "y": 64},
+            {"word": "cột", "x": 30, "y": 50},
+            {"word": "cà rốt", "x": 15, "y": 77},
+            {"word": "ớt", "x": 88, "y": 36},
+            {"word": "vợt", "x": 89, "y": 72}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ot, vần ôt và vần ơt!",
+          "rhymes": [
+            {"text": "ot", "words": [{"text": "rót", "image": "pourtea"}, {"text": "giọt mưa", "image": "raindrop"}, {"text": "quả nhót", "image": "oleaster"}]},
+            {"text": "ôt", "words": [{"text": "cột cờ", "image": "flagpole"}, {"text": "cà rốt", "image": "carrot"}, {"text": "số một", "image": "numberone"}]},
+            {"text": "ơt", "words": [{"text": "ớt", "image": "chili"}, {"text": "vợt", "image": "racket"}, {"text": "thớt", "image": "board"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, ghép tiếng",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "bột"},
+              "options": [{"id": "a", "text": "bọt"}, {"id": "b", "text": "bột"}, {"id": "c", "text": "bớt"}],
+              "answer": "b",
+              "reveal": "flour",
+              "hints": ["Con nghe lại nhé. Vật này trắng mịn, mẹ dùng để làm bánh.", "Từ này có vần ôt."],
+              "praise": "Đúng rồi, túi bột!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "thớt"},
+              "options": [{"id": "a", "text": "thốt"}, {"id": "b", "text": "thót"}, {"id": "c", "text": "thớt"}],
+              "answer": "c",
+              "reveal": "board",
+              "hints": ["Con nghe lại nhé. Mẹ để rau củ lên vật này rồi thái.", "Từ này có vần ơt."],
+              "praise": "Đúng rồi, cái thớt!"
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "cột",
+              "image": "flagpole",
+              "onsets": ["c", "g"],
+              "rhymes": ["ôt", "ot"],
+              "tones": ["sắc", "nặng"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: cột."],
+              "praise": "Con ghép được tiếng cột rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "vợt",
+              "image": "racket",
+              "onsets": ["d", "v"],
+              "rhymes": ["ơt", "ôt", "ot"],
+              "tones": ["nặng", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: vợt."],
+              "praise": "Con ghép được tiếng vợt rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "chim hót", "images": ["singbird"]},
+            {"text": "lá lốt", "images": ["pepperleaf"]},
+            {"text": "Mẹ thái cà rốt ở thớt.", "images": ["carrotboard"]},
+            {"text": "Giọt mưa rơi ở mái nhà.", "images": ["rainroof"]},
+            {"text": "Bé có vợt màu đỏ.", "images": ["racketkid"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Xếp câu, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bà rót trà sen."},
+              "pieces": ["Bà", "rót", "trà", "sen"],
+              "images": ["granpour"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bà."],
+              "praise": "Bà rót trà sen. Con xếp đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ o, chữ ô và chữ ơ trong từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được nhót, cột và ớt rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "nhót"}, "b": {"text": "hình quả nhót", "image": "oleaster"}, "praise": "Đúng rồi, quả nhót!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "cột"}, "b": {"text": "hình cột cờ", "image": "flagpole"}, "praise": "Đúng rồi, cái cột cờ!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "ớt"}, "b": {"text": "hình quả ớt", "image": "chili"}, "praise": "Đúng rồi, quả ớt!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Nhổ cà rốt",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "carrotgarden",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Chim hót ở cột cao.", "Thỏ nhổ củ cà rốt.", "Mẹ hái ớt cho bà."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì hót ở cột cao?"},
+              "options": [
+                {"id": "a", "images": ["cat"], "label": "Hình 1"},
+                {"id": "b", "images": ["bird"], "label": "Hình 2"},
+                {"id": "c", "images": ["frog"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Chim hót ở cột cao.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, chim hót ở cột cao!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Thỏ nhổ củ gì?"},
+              "options": [
+                {"id": "a", "images": ["carrot"], "label": "Hình 1"},
+                {"id": "b", "images": ["peanut"], "label": "Hình 2"},
+                {"id": "c", "images": ["sugarcane"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Thỏ nhổ củ cà rốt.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, thỏ nhổ củ cà rốt!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Mẹ hái gì cho bà?"},
+              "options": [
+                {"id": "a", "images": ["plums"], "label": "Hình 1"},
+                {"id": "b", "images": ["greens"], "label": "Hình 2"},
+                {"id": "c", "images": ["chili"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Mẹ hái ớt cho bà.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, mẹ hái ớt cho bà!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của cà rốt",
+          "cast": ["singbird", "carrot", "chili"]
+        }
+      ]
+    }
+  ]
+}

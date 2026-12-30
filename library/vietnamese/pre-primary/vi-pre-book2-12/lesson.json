@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-12",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 12,
+  "status": "published",
+  "title": "Bài 12: am, ăm, âm",
+  "description": "Học vần am, vần ăm và vần âm quanh bức tranh \"Ở nhà nấm\": nghe tên vật trong tranh, ghép tiếng, nghe chọn từ, kéo từ, tìm vần, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-mushroom",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần am, vần ăm và vần âm; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 12, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Ở nhà nấm",
+      "icon": "mushroom",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần am, vần ăm và vần âm. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "mushhome",
+          "praise": "Con tìm đủ rồi! Thảm, cam có vần am. Tằm, tắm có vần ăm. Nấm, ấm trà có vần âm.",
+          "spots": [
+            {"word": "nấm", "x": 19, "y": 28},
+            {"word": "tằm", "x": 62, "y": 17},
+            {"word": "ấm trà", "x": 57, "y": 52},
+            {"word": "tắm", "x": 83, "y": 60},
+            {"word": "thảm", "x": 41, "y": 80},
+            {"word": "cam", "x": 11, "y": 80}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần am, vần ăm và vần âm!",
+          "rhymes": [
+            {"text": "am", "words": [{"text": "cam", "image": "orange"}, {"text": "thảm", "image": "rug"}, {"text": "số tám", "image": "eight"}]},
+            {"text": "ăm", "words": [{"text": "tằm", "image": "silkworm"}, {"text": "tắm", "image": "bathkid"}, {"text": "số năm", "image": "five"}]},
+            {"text": "âm", "words": [{"text": "nấm", "image": "mushroom"}, {"text": "ấm trà", "image": "teapot"}, {"text": "mầm", "image": "grow1"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép tiếng, nghe từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "cam",
+              "image": "orange",
+              "onsets": ["c", "t"],
+              "rhymes": ["ăm", "am"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: cam."],
+              "praise": "Con ghép được tiếng cam rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "nấm",
+              "image": "mushroom",
+              "onsets": ["m", "n"],
+              "rhymes": ["am", "ăm", "âm"],
+              "tones": ["sắc", "nặng"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: nấm."],
+              "praise": "Con ghép được tiếng nấm rồi!"
+            }
+          ]
+        },
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "tằm"},
+              "options": [{"id": "a", "text": "tắm"}, {"id": "b", "text": "tằm"}, {"id": "c", "text": "tăm"}],
+              "answer": "b",
+              "reveal": "silkworm",
+              "hints": ["Con nghe lại nhé. Con vật này ăn lá dâu, nhả ra tơ.", "Từ này có vần ăm."],
+              "praise": "Đúng rồi, con tằm!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "thảm"},
+              "options": [{"id": "a", "text": "thăm"}, {"id": "b", "text": "thầm"}, {"id": "c", "text": "thảm"}],
+              "answer": "c",
+              "reveal": "rug",
+              "hints": ["Con nghe lại nhé. Vật này trải ở nhà, bé hay ngồi chơi ở trên.", "Từ này có vần am."],
+              "praise": "Đúng rồi, cái thảm!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "nắm tay", "images": ["holdhands"]},
+            {"text": "mâm cam", "images": ["orangetray"]},
+            {"text": "Bố tắm cho cún con.", "images": ["washpuppy"]},
+            {"text": "Bé chăm cây cam.", "images": ["careorange"]},
+            {"text": "Bà pha ấm trà sen.", "images": ["lotustea"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ tám nhé."},
+              "before": "t",
+              "after": "",
+              "pieces": ["ám", "ấm", "ắm"],
+              "answer": "ám",
+              "image": "eight",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần am."],
+              "praise": "Con ghép được từ tám rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-word",
+              "before": "Cún nằm ở",
+              "after": ".",
+              "pieces": ["cam", "thảm", "ấm"],
+              "answer": "thảm",
+              "image": "puppyrug",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Vật này mềm, có nhiều tua, trải ở nhà."],
+              "praise": "Cún nằm ở thảm. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần âm?"},
+              "options": [{"id": "a", "text": "mâm"}, {"id": "b", "text": "tám"}, {"id": "c", "text": "chăm"}],
+              "answer": "a",
+              "reveal": "tray",
+              "hints": ["Vần âm có chữ â đứng trước chữ m. Con nhìn kỹ dấu mũ của chữ â nhé.", "Vật này tròn, mẹ dùng để bê cơm."],
+              "praise": "Đúng rồi, mâm có vần âm!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Ở nhà nấm",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "mushhome",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Thỏ trải thảm ở nhà nấm.", "Tằm nằm ở lá dâu.", "Voi tắm ở hồ sen."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Thỏ trải gì ở nhà nấm?"},
+              "options": [
+                {"id": "a", "images": ["mattress"], "label": "Hình 1"},
+                {"id": "b", "images": ["rug"], "label": "Hình 2"},
+                {"id": "c", "images": ["scarf"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Thỏ trải thảm ở nhà nấm.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, thỏ trải thảm ở nhà nấm!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì nằm ở lá dâu?"},
+              "options": [
+                {"id": "a", "images": ["silkworm"], "label": "Hình 1"},
+                {"id": "b", "images": ["frog"], "label": "Hình 2"},
+                {"id": "c", "images": ["snail"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Tằm nằm ở lá dâu.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, tằm nằm ở lá dâu!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Voi làm gì ở hồ sen?"},
+              "options": [
+                {"id": "a", "images": ["elephantpick"], "label": "Hình 1"},
+                {"id": "b", "images": ["sniffvoi"], "label": "Hình 2"},
+                {"id": "c", "images": ["elephantbath"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Voi tắm ở hồ sen.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, voi tắm ở hồ sen!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của nấm",
+          "cast": ["silkworm", "mushroom", "elephantbath"]
+        }
+      ]
+    }
+  ]
+}

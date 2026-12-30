@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-19",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 19,
+  "status": "published",
+  "title": "Bài 19: et, êt",
+  "description": "Học vần et và vần êt quanh bức tranh \"Đón Tết\": nghe tên vật trong tranh, nghe chọn từ, tìm vần, kéo từ, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-parrot",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần et và vần êt; tự đánh vần được từ có hai vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 19, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Đón Tết",
+      "icon": "parrot",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần et và vần êt. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "tetyard",
+          "praise": "Con tìm đủ rồi! Quét, mẹt, vẹt có vần et. Tết, tết tóc có vần êt.",
+          "spots": [
+            {"word": "quét", "x": 17, "y": 76},
+            {"word": "mẹt", "x": 73, "y": 80},
+            {"word": "vẹt", "x": 86, "y": 34},
+            {"word": "Tết", "x": 30, "y": 30},
+            {"word": "tết tóc", "x": 46, "y": 62}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần et và vần êt!",
+          "rhymes": [
+            {
+              "text": "et",
+              "words": [
+                {"text": "vẹt", "image": "parrot"},
+                {"text": "mẹt", "image": "flattray"},
+                {"text": "quét", "image": "dadsweep"},
+                {"text": "đất sét", "image": "potclay"}
+              ]
+            },
+            {
+              "text": "êt",
+              "words": [
+                {"text": "Tết", "image": "tetday"},
+                {"text": "con rết", "image": "centipede"},
+                {"text": "tết tóc", "image": "braid"},
+                {"text": "dệt vải", "image": "weaving"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "rết"},
+              "options": [{"id": "a", "text": "rét"}, {"id": "b", "text": "dệt"}, {"id": "c", "text": "rết"}],
+              "answer": "c",
+              "reveal": "centipede",
+              "hints": ["Con nghe lại nhé. Con vật này dài, có rất nhiều chân.", "Từ này có vần êt."],
+              "praise": "Đúng rồi, con rết!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "vẹt"},
+              "options": [{"id": "a", "text": "vẹt"}, {"id": "b", "text": "vết"}, {"id": "c", "text": "vệt"}],
+              "answer": "a",
+              "reveal": "parrot",
+              "hints": ["Con nghe lại nhé. Con vật này có lông xanh, biết nói theo bé.", "Từ này có vần et."],
+              "praise": "Đúng rồi, con vẹt!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần êt?"},
+              "options": [{"id": "a", "text": "sét"}, {"id": "b", "text": "dệt"}, {"id": "c", "text": "kẹt"}],
+              "answer": "b",
+              "reveal": "weaving",
+              "hints": ["Vần êt có chữ ê đứng trước chữ t. Con nhìn kỹ dấu mũ của chữ ê nhé.", "Từ này nói về việc làm ra tấm vải."],
+              "praise": "Đúng rồi, dệt có vần êt!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần et?"},
+              "options": [{"id": "a", "text": "quét"}, {"id": "b", "text": "nết"}, {"id": "c", "text": "hết"}],
+              "answer": "a",
+              "reveal": "dadsweep",
+              "hints": ["Vần et có chữ e đứng trước chữ t. Con nhìn kỹ xem chữ e có mũ không nhé.", "Từ này nói về việc cầm chổi làm sạch sân."],
+              "praise": "Đúng rồi, quét có vần et!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "kẹt xe", "images": ["trafficjam"]},
+            {"text": "gió rét", "images": ["coldwind"]},
+            {"text": "Vẹt đậu ở vai bé.", "images": ["shoulderparrot"]},
+            {"text": "Rết con đi giày tím.", "images": ["centishoes"]},
+            {"text": "Cả nhà đón Tết ở quê.", "images": ["tethome"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-word",
+              "before": "Bé nặn đất",
+              "after": ".",
+              "pieces": ["rết", "sét", "vẹt"],
+              "answer": "sét",
+              "image": "claykid",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Đất này dẻo, nặn được cái bát, cái lọ."],
+              "praise": "Bé nặn đất sét. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ đứng đầu và dấu mũ trong từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được vẹt, rết và mẹt rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "vẹt"}, "b": {"text": "hình con vẹt", "image": "parrot"}, "praise": "Đúng rồi, con vẹt!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "rết"}, "b": {"text": "hình con rết", "image": "centipede"}, "praise": "Đúng rồi, con rết!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "mẹt"}, "b": {"text": "hình cái mẹt", "image": "flattray"}, "praise": "Đúng rồi, cái mẹt!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Đón Tết",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "tetyard",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Bố quét sân đón Tết.", "Mẹ tết tóc cho bé.", "Vẹt đậu ở cây đào."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bố làm gì để đón Tết?"},
+              "options": [
+                {"id": "a", "images": ["dadwash"], "label": "Hình 1"},
+                {"id": "b", "images": ["dadsweep"], "label": "Hình 2"},
+                {"id": "c", "images": ["chopwood"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Bố quét sân đón Tết.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, bố quét sân đón Tết!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Mẹ làm gì cho bé?"},
+              "options": [
+                {"id": "a", "images": ["braid"], "label": "Hình 1"},
+                {"id": "b", "images": ["knithat"], "label": "Hình 2"},
+                {"id": "c", "images": ["sleepcurtain"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Mẹ tết tóc cho bé.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, mẹ tết tóc cho bé!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì đậu ở cây đào?"},
+              "options": [
+                {"id": "a", "images": ["stork"], "label": "Hình 1"},
+                {"id": "b", "images": ["cock"], "label": "Hình 2"},
+                {"id": "c", "images": ["parrot"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Vẹt đậu ở cây đào.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, vẹt đậu ở cây đào!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của vẹt",
+          "cast": ["tetday", "parrot", "centipede"]
+        }
+      ]
+    }
+  ]
+}

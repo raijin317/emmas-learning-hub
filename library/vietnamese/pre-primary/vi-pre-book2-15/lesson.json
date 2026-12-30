@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-15",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 15,
+  "status": "published",
+  "title": "Bài 15: ac, ăc, âc",
+  "description": "Học vần ac, vần ăc và vần âc quanh bức tranh \"Ở nhà bác\": nghe tên vật trong tranh, nghe chọn từ, tìm vần, xếp câu, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-gecko",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần ac, vần ăc và vần âc; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 15, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Ở nhà bác",
+      "icon": "gecko",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần ac, vần ăc và vần âc. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "uncleyard",
+          "praise": "Con tìm đủ rồi! Bác, lạc có vần ac. Mắc áo, tắc kè có vần ăc. Gấc, bậc thềm có vần âc.",
+          "spots": [
+            {"word": "gấc", "x": 13, "y": 37},
+            {"word": "bác", "x": 27, "y": 64},
+            {"word": "lạc", "x": 53, "y": 80},
+            {"word": "mắc áo", "x": 65, "y": 30},
+            {"word": "tắc kè", "x": 69, "y": 55},
+            {"word": "bậc thềm", "x": 84, "y": 80}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ac, vần ăc và vần âc!",
+          "rhymes": [
+            {"text": "ac", "words": [{"text": "bác sĩ", "image": "doctor"}, {"text": "củ lạc", "image": "peanut"}, {"text": "thác", "image": "waterfall"}]},
+            {"text": "ăc", "words": [{"text": "tắc kè", "image": "gecko"}, {"text": "mắc áo", "image": "hanger"}, {"text": "màu sắc", "image": "colours"}]},
+            {"text": "âc", "words": [{"text": "quả gấc", "image": "gac"}, {"text": "bậc thềm", "image": "doorsteps"}, {"text": "nhấc tạ", "image": "weightlift"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe và tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "bác"},
+              "options": [{"id": "a", "text": "bác"}, {"id": "b", "text": "bạc"}, {"id": "c", "text": "bắc"}],
+              "answer": "a",
+              "reveal": "uncle",
+              "hints": ["Con nghe lại nhé. Người này là anh của bố.", "Từ này có vần ac."],
+              "praise": "Đúng rồi, bác của bé!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "gấc"},
+              "options": [{"id": "a", "text": "gác"}, {"id": "b", "text": "giấc"}, {"id": "c", "text": "gấc"}],
+              "answer": "c",
+              "reveal": "gac",
+              "hints": ["Con nghe lại nhé. Quả này có nhiều gai nhỏ, bà dùng để nấu xôi đỏ.", "Từ này có vần âc."],
+              "praise": "Đúng rồi, quả gấc!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ăc?"},
+              "options": [{"id": "a", "text": "bậc"}, {"id": "b", "text": "mắc"}, {"id": "c", "text": "vạc"}],
+              "answer": "b",
+              "reveal": "hanger",
+              "hints": ["Vần ăc có chữ ă đứng trước chữ c. Con nhìn kỹ dấu ở trên chữ ă nhé.", "Từ này nói về việc treo áo lên."],
+              "praise": "Đúng rồi, mắc có vần ăc!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ac?"},
+              "options": [{"id": "a", "text": "nhạc"}, {"id": "b", "text": "nhấc"}, {"id": "c", "text": "nhắc"}],
+              "answer": "a",
+              "reveal": "musicnotes",
+              "hints": ["Vần ac có chữ a đứng trước chữ c. Con nhìn kỹ xem chữ a có dấu ở trên không nhé.", "Từ này nói về tiếng đàn, tiếng kèn."],
+              "praise": "Đúng rồi, nhạc có vần ac!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "xôi gấc", "images": ["gacrice"]},
+            {"text": "âm nhạc", "images": ["musicnotes"]},
+            {"text": "Bác sĩ khám cho bé.", "images": ["doctorkid"]},
+            {"text": "Mẹ mắc màn cho bé.", "images": ["netbed"]},
+            {"text": "Bố nhấc bé lên cao.", "images": ["dadlift"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Xếp câu, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bác bổ quả gấc."},
+              "pieces": ["Bác", "bổ", "quả", "gấc"],
+              "images": ["gaccut"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bác."],
+              "praise": "Bác bổ quả gấc. Con xếp đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ dấu ở trên đầu từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được thác, mắc và gấc rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "thác"}, "b": {"text": "hình thác nước", "image": "waterfall"}, "praise": "Đúng rồi, thác nước!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "mắc"}, "b": {"text": "hình cái mắc áo", "image": "hanger"}, "praise": "Đúng rồi, cái mắc áo!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "gấc"}, "b": {"text": "hình quả gấc", "image": "gac"}, "praise": "Đúng rồi, quả gấc!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Ở nhà bác",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "uncleyard",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Bác hái quả gấc đỏ.", "Tắc kè bò lên bậc thềm.", "Bé đếm củ lạc ở rổ."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bác hái quả gì?"},
+              "options": [
+                {"id": "a", "images": ["pomelo"], "label": "Hình 1"},
+                {"id": "b", "images": ["gac"], "label": "Hình 2"},
+                {"id": "c", "images": ["mango"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Bác hái quả gấc đỏ.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, bác hái quả gấc đỏ!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì bò lên bậc thềm?"},
+              "options": [
+                {"id": "a", "images": ["snail"], "label": "Hình 1"},
+                {"id": "b", "images": ["turtle"], "label": "Hình 2"},
+                {"id": "c", "images": ["gecko"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Tắc kè bò lên bậc thềm.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, tắc kè bò lên bậc thềm!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé đếm gì ở rổ?"},
+              "options": [
+                {"id": "a", "images": ["peanut"], "label": "Hình 1"},
+                {"id": "b", "images": ["candy"], "label": "Hình 2"},
+                {"id": "c", "images": ["strawberry"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Bé đếm củ lạc ở rổ.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, bé đếm củ lạc ở rổ!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của tắc kè",
+          "cast": ["gac", "gecko", "peanut"]
+        }
+      ]
+    }
+  ]
+}

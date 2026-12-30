@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-09",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 9,
+  "status": "published",
+  "title": "Bài 9: an, ăn, ân",
+  "description": "Học vần an, vần ăn và vần ân quanh bức tranh \"Ở sân nhà\": nghe tên vật trong tranh, tìm vần, nghe chọn từ, kéo từ, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-guitar",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần an, vần ăn và vần ân; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 9, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Ở sân nhà",
+      "icon": "guitar",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần an, vần ăn và vần ân. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "yardline",
+          "praise": "Con tìm đủ rồi! Đàn, bàn có vần an. Chăn, khăn có vần ăn. Quần, sân có vần ân.",
+          "spots": [
+            {"word": "đàn", "x": 50, "y": 79},
+            {"word": "bàn", "x": 80, "y": 80},
+            {"word": "chăn", "x": 15, "y": 38},
+            {"word": "khăn", "x": 60, "y": 30},
+            {"word": "quần", "x": 37, "y": 36},
+            {"word": "sân", "x": 28, "y": 80}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần an, vần ăn và vần ân!",
+          "rhymes": [
+            {"text": "an", "words": [{"text": "bàn", "image": "table"}, {"text": "đàn", "image": "guitar"}, {"text": "hoa lan", "image": "orchid"}]},
+            {"text": "ăn", "words": [{"text": "khăn", "image": "scarf"}, {"text": "chăn", "image": "blanket"}, {"text": "rắn", "image": "snake"}]},
+            {"text": "ân", "words": [{"text": "cân", "image": "scale"}, {"text": "quần", "image": "trousers"}, {"text": "quả mận", "image": "plums"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Tìm vần, nghe từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ăn?"},
+              "options": [{"id": "a", "text": "chân"}, {"id": "b", "text": "chán"}, {"id": "c", "text": "chăn"}],
+              "answer": "c",
+              "reveal": "blanket",
+              "hints": ["Vần ăn có chữ ă đứng trước chữ n. Con nhìn kỹ dấu ở trên chữ ă nhé.", "Con đắp vật này khi ngủ."],
+              "praise": "Đúng rồi, chăn có vần ăn!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ân?"},
+              "options": [{"id": "a", "text": "sân"}, {"id": "b", "text": "sàn"}, {"id": "c", "text": "săn"}],
+              "answer": "a",
+              "reveal": "yard",
+              "hints": ["Vần ân có chữ â đứng trước chữ n. Con nhìn kỹ dấu mũ của chữ â nhé.", "Chỗ này ở trước nhà, bé hay ra chơi."],
+              "praise": "Đúng rồi, sân có vần ân!"
+            }
+          ]
+        },
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "bàn"},
+              "options": [{"id": "a", "text": "bà"}, {"id": "b", "text": "bàn"}, {"id": "c", "text": "bẩn"}],
+              "answer": "b",
+              "reveal": "table",
+              "hints": ["Con nghe lại nhé. Vật này có bốn chân, cả nhà ngồi quanh để ăn cơm.", "Từ này có vần an."],
+              "praise": "Đúng rồi, cái bàn!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "quần"},
+              "options": [{"id": "a", "text": "quán"}, {"id": "b", "text": "quăn"}, {"id": "c", "text": "quần"}],
+              "answer": "c",
+              "reveal": "trousers",
+              "hints": ["Con nghe lại nhé. Vật này có hai ống, bé mặc cùng với áo.", "Từ này có vần ân."],
+              "praise": "Đúng rồi, cái quần!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "bạn thân", "images": ["besties"]},
+            {"text": "thằn lằn", "images": ["lizard"]},
+            {"text": "Rắn quấn khăn đỏ.", "images": ["snakescarf"]},
+            {"text": "Bà cân mận cho mẹ.", "images": ["weighplums"]},
+            {"text": "Bé rửa chân ở sân.", "images": ["washfeet"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo vần, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ khăn nhé."},
+              "before": "kh",
+              "after": "",
+              "pieces": ["ăn", "ân", "an"],
+              "answer": "ăn",
+              "image": "scarf",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần ăn."],
+              "praise": "Con ghép được từ khăn rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-word",
+              "before": "Mẹ trải khăn",
+              "after": ".",
+              "pieces": ["đàn", "bàn", "rắn"],
+              "answer": "bàn",
+              "image": "settable",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Mẹ để lọ hoa ở trên vật này."],
+              "praise": "Mẹ trải khăn bàn. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé Na gảy đàn."},
+              "pieces": ["Bé", "Na", "gảy", "đàn"],
+              "images": ["guitargirl"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
+              "praise": "Bé Na gảy đàn. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Ở sân nhà",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "yardline",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Mẹ phơi chăn ở sân.", "Bố chơi đàn ghi ta.", "Bé ăn mận ở bàn."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Ai phơi chăn ở sân?"},
+              "options": [
+                {"id": "a", "images": ["grandma"], "label": "Hình 1"},
+                {"id": "b", "images": ["mum"], "label": "Hình 2"},
+                {"id": "c", "images": ["girl"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Mẹ phơi chăn ở sân.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, mẹ phơi chăn ở sân!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bố chơi gì?"},
+              "options": [
+                {"id": "a", "images": ["guitar"], "label": "Hình 1"},
+                {"id": "b", "images": ["kite"], "label": "Hình 2"},
+                {"id": "c", "images": ["whistle"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Bố chơi đàn ghi ta.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, bố chơi đàn ghi ta!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé ăn gì ở bàn?"},
+              "options": [
+                {"id": "a", "images": ["apple"], "label": "Hình 1"},
+                {"id": "b", "images": ["stickyrice"], "label": "Hình 2"},
+                {"id": "c", "images": ["plums"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Bé ăn mận ở bàn.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, bé ăn mận ở bàn!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của cây đàn",
+          "cast": ["snakescarf", "guitargirl", "plums"]
+        }
+      ]
+    }
+  ]
+}
