@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-31",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 31,
+  "status": "published",
+  "title": "Bài 31: iên, iêng, iêm",
+  "description": "Học vần iên, vần iêng và vần iêm quanh bức tranh \"Kiến đi biển\": nghe tên vật trong tranh, tìm vần, nối từ với hình, kéo vần, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-ant",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần iên, vần iêng và vần iêm; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 31, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Kiến đi biển",
+      "icon": "shell",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần iên, vần iêng và vần iêm. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "antbeach",
+          "praise": "Con tìm đủ rồi! Cô tiên, biển, kiến có vần iên. Khiêng có vần iêng. Tiệm bánh, dừa xiêm có vần iêm.",
+          "spots": [
+            {"word": "tiệm bánh", "x": 17, "y": 42},
+            {"word": "cô tiên", "x": 48, "y": 24},
+            {"word": "biển", "x": 66, "y": 50},
+            {"word": "dừa xiêm", "x": 86, "y": 34},
+            {"word": "kiến", "x": 32, "y": 80},
+            {"word": "khiêng", "x": 64, "y": 80}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần iên, vần iêng và vần iêm!",
+          "rhymes": [
+            {"text": "iên", "words": [{"text": "biển", "image": "sea"}, {"text": "kiến", "image": "ant"}, {"text": "cô tiên", "image": "fairy"}]},
+            {"text": "iêng", "words": [{"text": "giếng", "image": "well"}, {"text": "miệng", "image": "mouth"}, {"text": "cái chiêng", "image": "gong"}]},
+            {"text": "iêm", "words": [{"text": "tiệm bánh", "image": "bakery"}, {"text": "tiêm", "image": "syringe"}, {"text": "dừa xiêm", "image": "xiemcoco"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Tìm vần, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần iên?"},
+              "options": [{"id": "a", "text": "miệng"}, {"id": "b", "text": "kiến"}, {"id": "c", "text": "tiệm"}],
+              "answer": "b",
+              "reveal": "ant",
+              "hints": ["Vần iên có chữ n đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Con vật này rất nhỏ, đi theo đàn."],
+              "praise": "Đúng rồi, kiến có vần iên!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần iêm?"},
+              "options": [{"id": "a", "text": "biển"}, {"id": "b", "text": "giếng"}, {"id": "c", "text": "tiêm"}],
+              "answer": "c",
+              "reveal": "syringe",
+              "hints": ["Vần iêm có chữ m đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Bác sĩ làm việc này để con khỏe hơn."],
+              "praise": "Đúng rồi, tiêm có vần iêm!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ đứng đầu và các chữ đứng cuối rồi nối nhé."],
+          "praise": "Con phân biệt được giếng, miệng và kiến rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "giếng"}, "b": {"text": "hình cái giếng", "image": "well"}, "praise": "Đúng rồi, cái giếng!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "miệng"}, "b": {"text": "hình cái miệng", "image": "mouth"}, "praise": "Đúng rồi, cái miệng!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "kiến"}, "b": {"text": "hình con kiến", "image": "ant"}, "praise": "Đúng rồi, con kiến!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "đàn kiến", "images": ["antline"]},
+            {"text": "sầu riêng", "images": ["durian"]},
+            {"text": "Bác sĩ tiêm cho cún.", "images": ["jabpup"]},
+            {"text": "Bé há miệng to.", "images": ["openmouth"]},
+            {"text": "Cô tiên cho bé kẹo.", "images": ["fairycandy"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo vần, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con nghe rồi kéo vần cho đúng nhé."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ biển nhé."},
+              "before": "b",
+              "after": "",
+              "pieces": ["iểm", "iển", "iểng"],
+              "answer": "iển",
+              "image": "sea",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần iên."],
+              "praise": "Con ghép được từ biển rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ chiêng nhé."},
+              "before": "ch",
+              "after": "",
+              "pieces": ["iêng", "iên", "iêm"],
+              "answer": "iêng",
+              "image": "gong",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần iêng."],
+              "praise": "Con ghép được từ chiêng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Kiến khiêng lá to."},
+              "pieces": ["Kiến", "khiêng", "lá to"],
+              "images": ["antleaf"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Kiến."],
+              "praise": "Kiến khiêng lá to. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Kiến đi biển",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "antbeach",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Tiệm bánh ở bờ biển.", "Kiến khiêng bánh về tổ.", "Cô tiên bay đến giúp."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Tiệm bánh ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["mountain"], "label": "Hình 1"},
+                {"id": "b", "images": ["road"], "label": "Hình 2"},
+                {"id": "c", "images": ["sea"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Tiệm bánh ở bờ biển.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, tiệm bánh ở bờ biển!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Kiến khiêng gì về tổ?"},
+              "options": [
+                {"id": "a", "images": ["cake"], "label": "Hình 1"},
+                {"id": "b", "images": ["cabbage"], "label": "Hình 2"},
+                {"id": "c", "images": ["watermelon"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Kiến khiêng bánh về tổ.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, kiến khiêng bánh về tổ!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Ai bay đến giúp?"},
+              "options": [
+                {"id": "a", "images": ["doctor"], "label": "Hình 1"},
+                {"id": "b", "images": ["fairy"], "label": "Hình 2"},
+                {"id": "c", "images": ["postman"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Cô tiên bay đến giúp.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, cô tiên bay đến giúp!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của kiến",
+          "cast": ["ant", "cake", "fairy"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-30",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 30,
+  "status": "published",
+  "title": "Bài 30: uê, oe",
+  "description": "Học vần uê và vần oe quanh bức tranh \"Về quê\": nghe tên vật trong tranh, nghe chọn từ, ghép tiếng, kéo từ, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-magpie",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần uê và vần oe; tự đánh vần được từ có hai vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 30, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Về quê",
+      "icon": "orangetree",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần uê và vần oe. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "quegarden",
+          "praise": "Con tìm đủ rồi! Vạn tuế, hoa huệ, xum xuê có vần uê. Khoe, chích chòe có vần oe.",
+          "spots": [
+            {"word": "vạn tuế", "x": 14, "y": 60},
+            {"word": "khoe", "x": 37, "y": 80},
+            {"word": "chích chòe", "x": 60, "y": 22},
+            {"word": "hoa huệ", "x": 52, "y": 54},
+            {"word": "xum xuê", "x": 86, "y": 11}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần uê và vần oe!",
+          "rhymes": [
+            {
+              "text": "uê",
+              "words": [
+                {"text": "hoa huệ", "image": "tuberose"},
+                {"text": "vạn tuế", "image": "cycad"},
+                {"text": "xum xuê", "image": "lushtree"},
+                {"text": "xứ Huế", "image": "huegate"}
+              ]
+            },
+            {
+              "text": "oe",
+              "words": [
+                {"text": "chích chòe", "image": "magpie"},
+                {"text": "xòe ô", "image": "openumbrella"},
+                {"text": "khỏe", "image": "flexkid"},
+                {"text": "khoe váy", "image": "twirldress"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, ghép tiếng",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "khoe"},
+              "options": [{"id": "a", "text": "khe"}, {"id": "b", "text": "kho"}, {"id": "c", "text": "khoe"}],
+              "answer": "c",
+              "reveal": "twirldress",
+              "hints": ["Con nghe lại nhé. Bé cho mọi người xem váy mới.", "Từ này có vần oe."],
+              "praise": "Đúng rồi, bé khoe váy!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "huệ"},
+              "options": [{"id": "a", "text": "huệ"}, {"id": "b", "text": "hẹ"}, {"id": "c", "text": "họa"}],
+              "answer": "a",
+              "reveal": "tuberose",
+              "hints": ["Con nghe lại nhé. Hoa này màu trắng, thơm về đêm.", "Từ này có vần uê."],
+              "praise": "Đúng rồi, hoa huệ!"
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "xuê",
+              "image": "lushtree",
+              "onsets": ["x", "v"],
+              "rhymes": ["oe", "uê"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: xuê."],
+              "praise": "Con ghép được tiếng xuê rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "xòe",
+              "image": "openumbrella",
+              "onsets": ["kh", "x"],
+              "rhymes": ["oe", "uê"],
+              "tones": ["sắc", "huyền"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: xòe."],
+              "praise": "Con ghép được tiếng xòe rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "bó huệ", "images": ["tuberosebunch"]},
+            {"text": "xòe tay", "images": ["openhand"]},
+            {"text": "Voi khỏe kéo khúc gỗ.", "images": ["voipull"]},
+            {"text": "Công xòe cánh múa.", "images": ["peacock"]},
+            {"text": "Mẹ cắm hoa huệ vào lọ.", "images": ["mumtuberose"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ chòe nhé."},
+              "before": "ch",
+              "after": "",
+              "pieces": ["uề", "òe", "è"],
+              "answer": "òe",
+              "image": "magpie",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần oe."],
+              "praise": "Con ghép được từ chòe rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-word",
+              "before": "Bé ăn cho",
+              "after": ".",
+              "pieces": ["xòe", "khỏe", "huệ"],
+              "answer": "khỏe",
+              "image": "eatstrong",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Ăn no thì mình mau lớn và như thế này."],
+              "praise": "Bé ăn cho khỏe. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé xòe ô đỏ."},
+              "pieces": ["Bé", "xòe", "ô", "đỏ"],
+              "images": ["girlumbrella"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
+              "praise": "Bé xòe ô đỏ. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Về quê",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "quegarden",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Chích chòe hót ở cây cam.", "Cây cam xum xuê quả.", "Bé khoe bà bó hoa huệ."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì hót ở cây cam?"},
+              "options": [
+                {"id": "a", "images": ["magpie"], "label": "Hình 1"},
+                {"id": "b", "images": ["cock"], "label": "Hình 2"},
+                {"id": "c", "images": ["frog"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Chích chòe hót ở cây cam.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, chích chòe hót ở cây cam!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cây gì xum xuê quả?"},
+              "options": [
+                {"id": "a", "images": ["palmtree"], "label": "Hình 1"},
+                {"id": "b", "images": ["bamboo"], "label": "Hình 2"},
+                {"id": "c", "images": ["orangetree"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Cây cam xum xuê quả.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, cây cam xum xuê quả!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé khoe bà cái gì?"},
+              "options": [
+                {"id": "a", "images": ["kite"], "label": "Hình 1"},
+                {"id": "b", "images": ["tuberosebunch"], "label": "Hình 2"},
+                {"id": "c", "images": ["hat"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Bé khoe bà bó hoa huệ.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, bé khoe bà bó hoa huệ!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của chích chòe",
+          "cast": ["tuberosebunch", "magpie", "orangetree"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-40",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 40,
+  "status": "published",
+  "title": "Bài 40: oam, oat, oay",
+  "description": "Học vần oam, vần oat và vần oay quanh bức tranh \"Xem hoạt hình\": nghe tên vật trong tranh, nghe chọn từ, tìm vần, kéo từ, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-cartoon",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần oam, vần oat và vần oay; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 40, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Xem hoạt hình",
+      "icon": "cartoon",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần oam, vần oat và vần oay. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "cartoonroom",
+          "praise": "Con tìm đủ rồi! Nhồm nhoàm, ngoạm có vần oam. Hoạt hình có vần oat. Ghế xoay, loay hoay có vần oay.",
+          "spots": [
+            {"word": "hoạt hình", "x": 20, "y": 28},
+            {"word": "ghế xoay", "x": 66, "y": 26},
+            {"word": "nhồm nhoàm", "x": 82, "y": 54},
+            {"word": "ngoạm", "x": 74, "y": 80},
+            {"word": "loay hoay", "x": 24, "y": 76}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần oam, vần oat và vần oay!",
+          "rhymes": [
+            {"text": "oam", "words": [{"text": "ngoạm", "image": "catbite"}, {"text": "nhồm nhoàm", "image": "munchbear"}]},
+            {
+              "text": "oat",
+              "words": [{"text": "hoạt hình", "image": "cartoon"}, {"text": "đoạt cúp", "image": "trophykid"}, {"text": "trốn thoát", "image": "flyaway"}]
+            },
+            {
+              "text": "oay",
+              "words": [{"text": "ghế xoay", "image": "swivelchair"}, {"text": "gió xoáy", "image": "whirlwind"}, {"text": "loay hoay", "image": "stuckkid"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "xoay"},
+              "options": [{"id": "a", "text": "xay"}, {"id": "b", "text": "xoài"}, {"id": "c", "text": "xoay"}],
+              "answer": "c",
+              "reveal": "swivelchair",
+              "hints": ["Con nghe lại nhé. Cái ghế này quay được nhiều vòng.", "Từ này có vần oay."],
+              "praise": "Đúng rồi, ghế xoay!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "ngoạm"},
+              "options": [{"id": "a", "text": "ngoạm"}, {"id": "b", "text": "ngậm"}, {"id": "c", "text": "ngoại"}],
+              "answer": "a",
+              "reveal": "catbite",
+              "hints": ["Con nghe lại nhé. Mèo làm việc này với con cá.", "Từ này có vần oam."],
+              "praise": "Đúng rồi, mèo ngoạm cá!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần oat?"},
+              "options": [{"id": "a", "text": "xoáy"}, {"id": "b", "text": "thoát"}, {"id": "c", "text": "nhoàm"}],
+              "answer": "b",
+              "reveal": "flyaway",
+              "hints": ["Vần oat có chữ t đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Chim làm việc này khi cửa lồng mở ra."],
+              "praise": "Đúng rồi, thoát có vần oat!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần oay?"},
+              "options": [{"id": "a", "text": "xoáy"}, {"id": "b", "text": "đoạt"}, {"id": "c", "text": "ngoạm"}],
+              "answer": "a",
+              "reveal": "whirlwind",
+              "hints": ["Vần oay có chữ y đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Gió này quay tròn, cuốn lá bay lên."],
+              "praise": "Đúng rồi, xoáy có vần oay!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "lối thoát", "images": ["exitdoor"]},
+            {"text": "nước xoáy", "images": ["whirlpool"]},
+            {"text": "Cáo ngoạm chùm nho.", "images": ["foxgrape"]},
+            {"text": "Cô soát vé ở cửa tàu.", "images": ["ticketlady"]},
+            {"text": "Mai xoay quả địa cầu.", "images": ["globegirl"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ hoạt nhé."},
+              "before": "h",
+              "after": "",
+              "pieces": ["oạm", "oạt", "oạy"],
+              "answer": "oạt",
+              "image": "cartoon",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần oat."],
+              "praise": "Con ghép được từ hoạt rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-word",
+              "before": "Bố ngồi ghế",
+              "after": ".",
+              "pieces": ["ngoạm", "thoát", "xoay"],
+              "answer": "xoay",
+              "image": "dadswivel",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Cái ghế này quay được nhiều vòng."],
+              "praise": "Bố ngồi ghế xoay. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé đoạt cúp."},
+              "pieces": ["Bé", "đoạt", "cúp"],
+              "images": ["trophykid"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
+              "praise": "Bé đoạt cúp. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Xem hoạt hình",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "cartoonroom",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Bé xem phim hoạt hình.", "Ông ngồi ghế xoay.", "Cún ngoạm dép của ông."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé xem cái gì?"},
+              "options": [
+                {"id": "a", "images": ["circus"], "label": "Hình 1"},
+                {"id": "b", "images": ["cartoon"], "label": "Hình 2"},
+                {"id": "c", "images": ["peacock"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Bé xem phim hoạt hình.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, bé xem phim hoạt hình!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Ông ngồi ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["swivelchair"], "label": "Hình 1"},
+                {"id": "b", "images": ["mat"], "label": "Hình 2"},
+                {"id": "c", "images": ["hammock"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Ông ngồi ghế xoay.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, ông ngồi ghế xoay!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cún ngoạm cái gì của ông?"},
+              "options": [
+                {"id": "a", "images": ["bone"], "label": "Hình 1"},
+                {"id": "b", "images": ["hat"], "label": "Hình 2"},
+                {"id": "c", "images": ["sandals"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Cún ngoạm dép của ông.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, cún ngoạm dép của ông!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của hoạt hình",
+          "cast": ["cartoon", "swivelchair", "puppy"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-38",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 38,
+  "status": "published",
+  "title": "Bài 38: oac, oach, oai",
+  "description": "Học vần oac, vần oach và vần oai quanh bức tranh \"Thu hoạch khoai\": nghe tên vật trong tranh, nghe chọn từ, tìm vần, xếp câu, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-potato",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần oac, vần oach và vần oai; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 38, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Thu hoạch khoai",
+      "icon": "sweetpotato",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần oac, vần oach và vần oai. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "potatofarm",
+          "praise": "Con tìm đủ rồi! Áo khoác, khoác có vần oac. Thu hoạch, oạch có vần oach. Quả xoài, củ khoai có vần oai.",
+          "spots": [
+            {"word": "áo khoác", "x": 14, "y": 36},
+            {"word": "khoác", "x": 38, "y": 60},
+            {"word": "quả xoài", "x": 82, "y": 20},
+            {"word": "thu hoạch", "x": 64, "y": 60},
+            {"word": "củ khoai", "x": 18, "y": 80},
+            {"word": "oạch", "x": 84, "y": 80}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần oac, vần oach và vần oai!",
+          "rhymes": [
+            {
+              "text": "oac",
+              "words": [{"text": "áo khoác", "image": "coat"}, {"text": "khoác vai", "image": "shoulderarm"}, {"text": "rách toạc", "image": "tornshirt"}]
+            },
+            {
+              "text": "oach",
+              "words": [{"text": "thu hoạch", "image": "harvest"}, {"text": "ngã oạch", "image": "fallpig"}, {"text": "kế hoạch", "image": "planboard"}]
+            },
+            {
+              "text": "oai",
+              "words": [{"text": "củ khoai", "image": "sweetpotato"}, {"text": "quả xoài", "image": "mango"}, {"text": "điện thoại", "image": "phone"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "khoai"},
+              "options": [{"id": "a", "text": "khói"}, {"id": "b", "text": "khoai"}, {"id": "c", "text": "khai"}],
+              "answer": "b",
+              "reveal": "sweetpotato",
+              "hints": ["Con nghe lại nhé. Củ này nằm ở trong đất, nướng lên rất thơm.", "Từ này có vần oai."],
+              "praise": "Đúng rồi, củ khoai!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "khoác"},
+              "options": [{"id": "a", "text": "khác"}, {"id": "b", "text": "khoai"}, {"id": "c", "text": "khoác"}],
+              "answer": "c",
+              "reveal": "coat",
+              "hints": ["Con nghe lại nhé. Con làm việc này với cái áo khi trời lạnh.", "Từ này có vần oac."],
+              "praise": "Đúng rồi, áo khoác!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần oach?"},
+              "options": [{"id": "a", "text": "hoạch"}, {"id": "b", "text": "xoài"}, {"id": "c", "text": "toạc"}],
+              "answer": "a",
+              "reveal": "harvest",
+              "hints": ["Vần oach có chữ c và chữ h đứng cuối. Con nhìn kỹ các chữ cuối của từng từ nhé.", "Cả nhà làm việc này khi củ và quả đã chín."],
+              "praise": "Đúng rồi, hoạch có vần oach!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần oai?"},
+              "options": [{"id": "a", "text": "khoác"}, {"id": "b", "text": "thoại"}, {"id": "c", "text": "oạch"}],
+              "answer": "b",
+              "reveal": "phone",
+              "hints": ["Vần oai có chữ i đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Mẹ cầm vật này để gọi cho bà."],
+              "praise": "Đúng rồi, thoại có vần oai!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "khoai nướng", "images": ["roastpotato"]},
+            {"text": "thoải mái", "images": ["comfycat"]},
+            {"text": "Bé khoác áo cho bà.", "images": ["coatgran"]},
+            {"text": "Bà gọt xoài mời ông.", "images": ["peelmango"]},
+            {"text": "Mẹ gọi điện thoại cho bố.", "images": ["mumphone"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Xếp câu, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Cún khoác áo mưa."},
+              "pieces": ["Cún", "khoác", "áo mưa"],
+              "images": ["pupraincoat"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Cún."],
+              "praise": "Cún khoác áo mưa. Con xếp đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ đứng đầu và chữ đứng cuối rồi nối nhé."],
+          "praise": "Con phân biệt được khoai, toạc và xoài rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "khoai"}, "b": {"text": "hình củ khoai", "image": "sweetpotato"}, "praise": "Đúng rồi, củ khoai!"},
+            {
+              "id": "join-2",
+              "skill": "vi-word",
+              "a": {"text": "toạc"},
+              "b": {"text": "hình cái áo rách toạc", "image": "tornshirt"},
+              "praise": "Đúng rồi, cái áo rách toạc!"
+            },
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "xoài"}, "b": {"text": "hình quả xoài", "image": "mango"}, "praise": "Đúng rồi, quả xoài!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Thu hoạch khoai",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "potatofarm",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Cả nhà thu hoạch khoai.", "Bố khoác bao khoai to.", "Lợn con ngã cái oạch."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cả nhà thu hoạch gì?"},
+              "options": [
+                {"id": "a", "images": ["corn"], "label": "Hình 1"},
+                {"id": "b", "images": ["cabbage"], "label": "Hình 2"},
+                {"id": "c", "images": ["sweetpotato"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Cả nhà thu hoạch khoai.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, cả nhà thu hoạch khoai!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Ai khoác bao khoai to?"},
+              "options": [
+                {"id": "a", "images": ["dad"], "label": "Hình 1"},
+                {"id": "b", "images": ["grandma"], "label": "Hình 2"},
+                {"id": "c", "images": ["doctor"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Bố khoác bao khoai to.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, bố khoác bao khoai to!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì ngã cái oạch?"},
+              "options": [
+                {"id": "a", "images": ["cat"], "label": "Hình 1"},
+                {"id": "b", "images": ["piglet"], "label": "Hình 2"},
+                {"id": "c", "images": ["hen"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Lợn con ngã cái oạch.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, lợn con ngã cái oạch!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của khoai",
+          "cast": ["sweetpotato", "mango", "fallpig"]
+        }
+      ]
+    }
+  ]
+}

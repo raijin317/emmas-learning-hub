@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-24",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 24,
+  "status": "published",
+  "title": "Bài 24: op, ôp, ơp",
+  "description": "Học vần op, vần ôp và vần ơp quanh bức tranh \"Cọp đi học\": nghe tên vật trong tranh, nghe chọn từ, ghép tiếng, kéo từ, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-tiger",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần op, vần ôp và vần ơp; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 24, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Cọp đi học",
+      "icon": "tiger",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần op, vần ôp và vần ơp. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "tigerclass",
+          "praise": "Con tìm đủ rồi! Cọp có vần op. Hộp, lốp có vần ôp. Lớp, chớp có vần ơp.",
+          "spots": [
+            {"word": "lớp", "x": 44, "y": 28},
+            {"word": "chớp", "x": 72, "y": 58},
+            {"word": "cọp", "x": 52, "y": 54},
+            {"word": "hộp", "x": 32, "y": 66},
+            {"word": "lốp", "x": 90, "y": 76}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần op, vần ôp và vần ơp!",
+          "rhymes": [
+            {"text": "op", "words": [{"text": "cọp", "image": "tiger"}, {"text": "họp", "image": "meeting"}, {"text": "chóp núi", "image": "peak"}]},
+            {"text": "ôp", "words": [{"text": "hộp", "image": "lidbox"}, {"text": "lốp xe", "image": "tyre"}, {"text": "nộp bài", "image": "handin"}]},
+            {"text": "ơp", "words": [{"text": "lớp", "image": "classroom"}, {"text": "tia chớp", "image": "lightning"}, {"text": "đớp mồi", "image": "fishbite"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, ghép tiếng",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "chớp"},
+              "options": [{"id": "a", "text": "chóp"}, {"id": "b", "text": "chớp"}, {"id": "c", "text": "chộp"}],
+              "answer": "b",
+              "reveal": "lightning",
+              "hints": ["Con nghe lại nhé. Vật này lóe sáng ở trên trời lúc mưa to.", "Từ này có vần ơp."],
+              "praise": "Đúng rồi, tia chớp!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "họp"},
+              "options": [{"id": "a", "text": "họp"}, {"id": "b", "text": "hợp"}, {"id": "c", "text": "hộp"}],
+              "answer": "a",
+              "reveal": "meeting",
+              "hints": ["Con nghe lại nhé. Mọi người ngồi lại với nhau để nói chuyện.", "Từ này có vần op."],
+              "praise": "Đúng rồi, mọi người họp!"
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "cọp",
+              "image": "tiger",
+              "onsets": ["c", "g"],
+              "rhymes": ["ôp", "op"],
+              "tones": ["nặng", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: cọp."],
+              "praise": "Con ghép được tiếng cọp rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "lốp",
+              "image": "tyre",
+              "onsets": ["n", "l"],
+              "rhymes": ["op", "ôp", "ơp"],
+              "tones": ["sắc", "nặng"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: lốp."],
+              "praise": "Con ghép được tiếng lốp rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "hộp sữa", "images": ["milkbox"]},
+            {"text": "hộp bút", "images": ["pencase"]},
+            {"text": "Bố lợp mái cho gà.", "images": ["roofing"]},
+            {"text": "Bé bóp còi xe đạp.", "images": ["hornkid"]},
+            {"text": "Cô giáo dạy lớp một.", "images": ["teachclass"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ lớp nhé."},
+              "before": "l",
+              "after": "",
+              "pieces": ["ốp", "ợp", "ớp"],
+              "answer": "ớp",
+              "image": "classroom",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần ơp."],
+              "praise": "Con ghép được từ lớp rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-word",
+              "before": "Mẹ mua",
+              "after": "sữa.",
+              "pieces": ["họp", "hộp", "lớp"],
+              "answer": "hộp",
+              "image": "buymilk",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Vật này đựng sữa cho bé uống."],
+              "praise": "Mẹ mua hộp sữa. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bố thay lốp xe."},
+              "pieces": ["Bố", "thay", "lốp", "xe"],
+              "images": ["changetyre"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bố."],
+              "praise": "Bố thay lốp xe. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Cọp đi học",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "tigerclass",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Cọp con vào lớp một.", "Thỏ cho cọp hộp màu.", "Cọp vẽ tia chớp."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cọp con vào lớp mấy?"},
+              "options": [
+                {"id": "a", "images": ["four"], "label": "Hình 1"},
+                {"id": "b", "images": ["five"], "label": "Hình 2"},
+                {"id": "c", "images": ["numberone"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Cọp con vào lớp một.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, cọp con vào lớp một!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Thỏ cho cọp gì?"},
+              "options": [
+                {"id": "a", "images": ["crayons"], "label": "Hình 1"},
+                {"id": "b", "images": ["icecream"], "label": "Hình 2"},
+                {"id": "c", "images": ["kite"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Thỏ cho cọp hộp màu.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, thỏ cho cọp hộp màu!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cọp vẽ gì?"},
+              "options": [
+                {"id": "a", "images": ["flower"], "label": "Hình 1"},
+                {"id": "b", "images": ["lightning"], "label": "Hình 2"},
+                {"id": "c", "images": ["house"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Cọp vẽ tia chớp.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, cọp vẽ tia chớp!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của cọp",
+          "cast": ["crayons", "tigercub", "lightning"]
+        }
+      ]
+    }
+  ]
+}

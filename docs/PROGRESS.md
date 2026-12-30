@@ -1,6 +1,6 @@
 # Tiến độ: Emma's Learning Hub
 
-Cập nhật: 2026-12-30 19:57
+Cập nhật: 2026-12-30 22:40
 
 | Phase | Trạng thái |
 |---|---|
@@ -362,3 +362,44 @@ Cập nhật: 2026-12-30 19:57
 - Người dùng muốn mật khẩu `emma.admin` ghi thẳng trong hệ thống, dùng được cả trên máy lẫn Cloudflare mà không đặt biến. Thay cho cách dùng `ADMIN_PASSWORD` ở mục trên. Server cũng tự tạo bảng khi database còn trống.
 - Đã kiểm tra (chỉ phần đăng nhập, theo yêu cầu): 29 test ở 2 file đăng nhập và tài khoản. Bản dựng thật trên database trống, không có bảng, không có biến: đăng nhập được. Database đang dùng trên máy: đăng nhập được.
 - Chưa kiểm tra: trên Cloudflare thật.
+
+## Bài 21 đến 46 của "Đánh vần - tập 2", hết cả giáo trình (2026-12-30)
+- Người dùng yêu cầu làm hết các bài còn lại trong một lượt. Raijin làm 5 đợt (21-25, 26-30, 31-35, 36-40, 41-45) rồi Bài 46.
+
+| Bài | Tên, cảnh | Đoạn đọc | Luyện tập |
+|---|---|---|---|
+| 21 (it, ut, ưt) | Vịt mò bút, `mitpond` | Bé vẽ ở gốc mít. Bút rơi vào ao. Vịt mò bút cho bé. | nghe chọn từ, tìm vần, kéo thả, nối từ |
+| 22 (ap, ăp, âp) | Thỏ nấp ở đâu, `cabbagefarm` | Gà ấp ở ổ rơm. Thỏ nấp sau bắp cải. Bé đạp xe gặp bà. | nghe chọn từ, ghép tiếng, kéo thả, xếp câu |
+| 23 (ep, êp) | Bếp của bố, `cookroom` | Bố là đầu bếp. Bé xếp dép ở cửa. Mèo ngắm cá chép. | ghép tiếng, tìm vần, kéo thả, nối từ |
+| 24 (op, ôp, ơp) | Cọp đi học, `tigerclass` | Cọp con vào lớp một. Thỏ cho cọp hộp màu. Cọp vẽ tia chớp. | nghe chọn từ, ghép tiếng, kéo thả, xếp câu |
+| 25 (ip, up) | Búp bê mời súp, `dolltent` | Búp bê có túp lều. Bé múc súp cho búp bê. Gà con hát chíp chíp. | nghe chọn từ, tìm vần, kéo thả, nối từ |
+| 26 (ach, êch, ich) | Ếch đọc sách, `frogporch` | Ếch đọc sách ở xích đu. Sên đến nhà làm khách. Sên đội mũ lệch. | ghép tiếng, tìm vần, kéo thả, xếp câu |
+| 27 (anh, ênh, inh) | Bên bờ kênh, `seesawbank` | Thỏ và gấu chơi bập bênh. Bà bán bánh ở bờ kênh. Bé đeo kính xanh. | nghe chọn từ, tìm vần, kéo thả, nối từ |
+| 28 (ang, ăng, âng) | Trăng sáng, `moonvillage` | Vầng trăng sáng cả làng. Thỏ trắng múa ở cửa hang. Gấu bê măng cho thỏ. | ghép tiếng, nối từ, kéo thả, xếp câu |
+| 29 (ong, ông, ung, ưng) | Nhà ông, `grandpafarm` | Ông nằm võng nghe ong hát. Gà trống đứng ở thùng gỗ. Bé nhặt trứng cho ông. | nghe chọn từ, tìm vần, xếp câu, nối từ |
+| 30 (uê, oe) | Về quê, `quegarden` | Chích chòe hót ở cây cam. Cây cam xum xuê quả. Bé khoe bà bó hoa huệ. | nghe chọn từ, ghép tiếng, kéo thả, xếp câu |
+| 31 (iên, iêng, iêm) | Kiến đi biển, `antbeach` | Tiệm bánh ở bờ biển. Kiến khiêng bánh về tổ. Cô tiên bay đến giúp. | tìm vần, nối từ, kéo thả, xếp câu |
+| 32 (iêc, iêp, iêt, iêu) | Voi diễn xiếc, `circusparty` | Thỏ viết thiếp mời voi. Voi diễn xiếc ở bữa tiệc. Khỉ cho thỏ cái diều. | nghe chọn từ, ghép tiếng, xếp câu, chọn từ |
+| 33 (ươc, ươi, ươn, ươm) | Vườn bưởi, `pomelogarden` | Bé tưới nước ở vườn bưởi. Đàn bướm bay đến vườn. Vượn con cười khúc khích. | nghe chọn từ, ghép tiếng, kéo thả, nối từ |
+| 34 (ương, ươp, ươt, ươu) | Hươu đến trường, `slideyard` | Hươu đến trường học. Hươu chơi cầu trượt. Khướu hót ở giàn mướp. | ghép tiếng, tìm vần, xếp câu, nối từ |
+| 35 (uôc, uôi, uôn) | Bên suối, `bananastream` | Bố cuốc đất bên suối. Khỉ cho bố nải chuối. Chuồn chuồn đậu ở đuôi khỉ. | nghe chọn từ, ghép tiếng, kéo thả, tìm vần |
+| 36 (uông, uôm, uôt) | Chuột đi xuồng, `mousesail` | Chuột đi xuồng ra sông. Cánh buồm màu đỏ tươi. Trâu uống nước bên ruộng. | nghe chọn từ, tìm vần, xếp câu, nối từ |
+| 37 (uân, uâng, uât) | Hội mùa xuân, `springshow` | Làng mở hội mùa xuân. Thỏ làm ảo thuật rất vui. Bé bâng khuâng nhìn hoa đào rơi. | ghép tiếng, tìm vần, kéo thả, xếp câu |
+| 38 (oac, oach, oai) | Thu hoạch khoai, `potatofarm` | Cả nhà thu hoạch khoai. Bố khoác bao khoai to. Lợn con ngã cái oạch. | nghe chọn từ, tìm vần, xếp câu, nối từ |
+| 39 (oan, oang, oanh) | Hoàng tử đi tàu, `princetrain` | Đoàn tàu chạy xình xịch. Hoàng tử có áo choàng đỏ. Chim oanh hót ở khoang tàu. | ghép tiếng, tìm vần, kéo thả, nối từ |
+| 40 (oam, oat, oay) | Xem hoạt hình, `cartoonroom` | Bé xem phim hoạt hình. Ông ngồi ghế xoay. Cún ngoạm dép của ông. | nghe chọn từ, tìm vần, kéo thả, xếp câu |
+| 41 (uya, uych, uynh) | Đêm khuya, `owlnight` | Đêm khuya trăng sáng tỏ. Cú mèo bay ra khỏi tổ. Gấu con chạy huỳnh huỵch về nhà. | ghép tiếng, tìm vần, kéo thả, nối từ |
+| 42 (uyt, uyu, uyên, uyêt) | Bên sông chiều, `busriver` | Xe buýt đi đường khúc khuỷu. Thuyền trôi trên sông. Trăng khuyết lên cao. | nghe chọn từ, tìm vần, xếp câu, nối từ |
+| 43 (oăc, oăn, oăng, oăm) | Hoẵng và cừu, `hoangforest` | Hoẵng và cừu ngoắc tay. Cừu có bộ lông xoăn. Chim mỏ khoằm đậu ở cành cây. | ghép tiếng, nối từ, kéo thả, xếp câu |
+| 44 (oen, oet) | Chú hề vui tính, `clownstage` | Chú hề mặc áo lòe loẹt. Chú nhoẻn cười chào bé. Voi con cười toe toét. | nghe chọn từ, ghép tiếng, kéo thả, tìm vần |
+| 45 (uêch, oong) | Trên boong tàu, `shipdeck` | Chuông kêu kính coong. Cả lớp chạy ra boong tàu. Bé vẽ biển nguệch ngoạc. | nghe chọn từ, ghép tiếng, xếp câu, nối từ |
+| 46 (ôn tập) | Đêm hội, `festival` | Đêm trăng sáng, làng mở hội. Chuột ngồi thuyền huýt sáo. Hoẵng kể chuyện cho cừu nghe. | nghe chọn từ, ghép tiếng, kéo thả, tìm vần |
+
+- Vẽ mới 354 hình, 26 cảnh, 26 ảnh bìa trong `spelling-21.js`, `-26`, `-31`, `-36`, `-41`; dụng cụ vẽ dùng chung ở `props.js`. Không đổi giao diện, luật kiểm tra, test hay database, không thêm dependency.
+- Bài 46 không có vần mới nên không có thẻ vần: chặng 2 đọc 6 từ, chặng 4 đọc 5 câu, đều dùng các vần khó và dễ lẫn của cả tập.
+- Vần uâng (Bài 37) gần như chỉ có trong "bâng khuâng", nên thẻ là "khuâng" và "bâng khuâng".
+- Lỗi bắt được khi xem từng màn, đã sửa: mảnh kéo thả đứng cạnh nhau dễ nhầm (iển, iểng), từ hai tiếng quá dài đẩy hàng hình nhỏ xuống dưới thanh nút, nhãn trong tranh đè nhau, vài hình khó nhận ra, tên hình `card` trùng một lớp CSS của website.
+- Đã kiểm tra: lint, kiểm tra kiểu, 878 test, đóng gói 46/46 bài đều đạt. Chơi thử toàn website 243 lượt (có cả 46 bài ở điện thoại và máy tính): 236 đạt, 7 lượt đăng nhập đầu tiên bị quá giờ vì chạy 10 luồng cùng lúc thay vì 6; chạy lại riêng phần đăng nhập ở cấu hình gốc thì 14/14 đạt. Đã xem ảnh mọi màn điện thoại và màn cuối mỗi hoạt động trên máy tính của cả 26 bài.
+- `library:sync`: 26 bài mới vào database trên máy, trạng thái `published`.
+- Mã giao diện nay nặng 276 kB sau khi nén, trong đó hình của 26 bài này ước chừng 85 kB. Ý tưởng giảm nặng: docs/BACKLOG.md.
+- Chưa kiểm tra: giọng đọc thật; iPad, iPhone, Android thật; Cloudflare thật.

@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-32",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 32,
+  "status": "published",
+  "title": "Bài 32: iêc, iêp, iêt, iêu",
+  "description": "Học vần iêc, vần iêp, vần iêt và vần iêu quanh bức tranh \"Voi diễn xiếc\": nghe tên vật trong tranh, nghe chọn từ, ghép tiếng, xếp câu, chọn từ, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-circus",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần iêc, vần iêp, vần iêt và vần iêu; tự đánh vần được từ có bốn vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 32, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Voi diễn xiếc",
+      "icon": "elephant",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần iêc, vần iêp, vần iêt và vần iêu. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "circusparty",
+          "praise": "Con tìm đủ rồi! Xiếc, tiệc có vần iêc. Thiếp có vần iêp. Viết có vần iêt. Chiếu, diều có vần iêu.",
+          "spots": [
+            {"word": "viết", "x": 12, "y": 44},
+            {"word": "thiếp", "x": 24, "y": 66},
+            {"word": "xiếc", "x": 49, "y": 40},
+            {"word": "chiếu", "x": 46, "y": 80},
+            {"word": "tiệc", "x": 76, "y": 66},
+            {"word": "diều", "x": 88, "y": 20}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần iêc và vần iêp!",
+          "rhymes": [
+            {"text": "iêc", "words": [{"text": "xiếc", "image": "circus"}, {"text": "bữa tiệc", "image": "party"}]},
+            {"text": "iêp", "words": [{"text": "tấm thiếp", "image": "wishcard"}, {"text": "rau diếp", "image": "lettuce"}]}
+          ]
+        },
+        {
+          "id": "rhymes-2",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Con tự đánh vần từng từ, rồi chạm để nghe."},
+          "praise": "Con đã học xong vần iêt và vần iêu!",
+          "rhymes": [
+            {"text": "iêt", "words": [{"text": "viết", "image": "writekid"}, {"text": "nhiệt kế", "image": "thermometer"}]},
+            {"text": "iêu", "words": [{"text": "diều", "image": "kite"}, {"text": "chiếu", "image": "mat"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, ghép tiếng",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "xiếc"},
+              "options": [{"id": "a", "text": "xíu"}, {"id": "b", "text": "xiếc"}, {"id": "c", "text": "xiết"}],
+              "answer": "b",
+              "reveal": "circus",
+              "hints": ["Con nghe lại nhé. Voi làm việc này trên quả bóng cho mọi người xem.", "Từ này có vần iêc."],
+              "praise": "Đúng rồi, voi diễn xiếc!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "viết"},
+              "options": [{"id": "a", "text": "việc"}, {"id": "b", "text": "vết"}, {"id": "c", "text": "viết"}],
+              "answer": "c",
+              "reveal": "writekid",
+              "hints": ["Con nghe lại nhé. Bé dùng bút chì để làm việc này.", "Từ này có vần iêt."],
+              "praise": "Đúng rồi, bé viết!"
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "thiếp",
+              "image": "wishcard",
+              "onsets": ["t", "th"],
+              "rhymes": ["iêp", "iêt"],
+              "tones": ["nặng", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: thiếp."],
+              "praise": "Con ghép được tiếng thiếp rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "chiếu",
+              "image": "mat",
+              "onsets": ["ch", "tr"],
+              "rhymes": ["iêc", "iêt", "iêu"],
+              "tones": ["sắc", "hỏi"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: chiếu."],
+              "praise": "Con ghép được tiếng chiếu rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "chiếc ô", "images": ["openumbrella"]},
+            {"text": "biếu quà", "images": ["givegift"]},
+            {"text": "Bé viết thiếp cho bà.", "images": ["writecard"]},
+            {"text": "Bà trải chiếu ở sân.", "images": ["granmat"]},
+            {"text": "Na thả diều ở bãi cỏ.", "images": ["kitegirl"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Xếp câu, chọn từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé tạm biệt bà."},
+              "pieces": ["Bé", "tạm biệt", "bà"],
+              "images": ["wavebye"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
+              "praise": "Bé tạm biệt bà. Con xếp đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "pick",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "pick-1",
+              "skill": "vi-word",
+              "prompt": {"text": "Cái gì bay trên trời?"},
+              "options": [{"id": "a", "text": "chiếu"}, {"id": "b", "text": "diều"}, {"id": "c", "text": "thiếp"}],
+              "answer": "b",
+              "reveal": "kite",
+              "hints": ["Con đọc từng từ rồi nghĩ xem vật đó dùng để làm gì nhé.", "Vật này có dây, bay lên khi có gió."],
+              "praise": "Đúng rồi, diều bay trên trời!"
+            },
+            {
+              "id": "pick-2",
+              "skill": "vi-word",
+              "prompt": {"text": "Bà trải cái gì ở sân?"},
+              "options": [{"id": "a", "text": "diếp"}, {"id": "b", "text": "diều"}, {"id": "c", "text": "chiếu"}],
+              "answer": "c",
+              "reveal": "mat",
+              "hints": ["Con nhớ lại các câu vừa đọc nhé.", "Mình ngồi hoặc nằm lên vật này."],
+              "praise": "Đúng rồi, bà trải chiếu ở sân!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Voi diễn xiếc",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "circusparty",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Thỏ viết thiếp mời voi.", "Voi diễn xiếc ở bữa tiệc.", "Khỉ cho thỏ cái diều."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Thỏ viết thiếp mời con gì?"},
+              "options": [
+                {"id": "a", "images": ["bear"], "label": "Hình 1"},
+                {"id": "b", "images": ["elephant"], "label": "Hình 2"},
+                {"id": "c", "images": ["sheep"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Thỏ viết thiếp mời voi.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, thỏ viết thiếp mời voi!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Voi làm gì ở bữa tiệc?"},
+              "options": [
+                {"id": "a", "images": ["voipull"], "label": "Hình 1"},
+                {"id": "b", "images": ["elephantbath"], "label": "Hình 2"},
+                {"id": "c", "images": ["circus"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Voi diễn xiếc ở bữa tiệc.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, voi diễn xiếc ở bữa tiệc!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Khỉ cho thỏ cái gì?"},
+              "options": [
+                {"id": "a", "images": ["kite"], "label": "Hình 1"},
+                {"id": "b", "images": ["cup"], "label": "Hình 2"},
+                {"id": "c", "images": ["hat"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Khỉ cho thỏ cái diều.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, khỉ cho thỏ cái diều!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của voi",
+          "cast": ["wishcard", "circus", "kite"]
+        }
+      ]
+    }
+  ]
+}

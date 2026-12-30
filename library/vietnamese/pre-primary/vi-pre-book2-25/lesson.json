@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-25",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 25,
+  "status": "published",
+  "title": "Bài 25: ip, up",
+  "description": "Học vần ip và vần up quanh bức tranh \"Búp bê mời súp\": nghe tên vật trong tranh, nghe chọn từ, tìm vần, kéo từ, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-doll",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần ip và vần up; tự đánh vần được từ có hai vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 25, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Búp bê mời súp",
+      "icon": "doll",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần ip và vần up. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "dolltent",
+          "praise": "Con tìm đủ rồi! Gõ nhịp, chíp chíp có vần ip. Túp lều, búp bê, súp có vần up.",
+          "spots": [
+            {"word": "gõ nhịp", "x": 13, "y": 70},
+            {"word": "chíp chíp", "x": 85, "y": 68},
+            {"word": "túp lều", "x": 38, "y": 26},
+            {"word": "búp bê", "x": 37, "y": 68},
+            {"word": "súp", "x": 61, "y": 80}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ip và vần up!",
+          "rhymes": [
+            {
+              "text": "ip",
+              "words": [
+                {"text": "cái nhíp", "image": "tweezers"},
+                {"text": "gõ nhịp", "image": "drumrabbit"},
+                {"text": "chíp chíp", "image": "chirp"},
+                {"text": "bíp bíp", "image": "honk"}
+              ]
+            },
+            {
+              "text": "up",
+              "words": [{"text": "búp bê", "image": "doll"}, {"text": "cúp", "image": "cup"}, {"text": "túp lều", "image": "tent"}, {"text": "súp", "image": "soup"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "súp"},
+              "options": [{"id": "a", "text": "sụp"}, {"id": "b", "text": "súp"}, {"id": "c", "text": "sấp"}],
+              "answer": "b",
+              "reveal": "soup",
+              "hints": ["Con nghe lại nhé. Món này nóng, bé dùng thìa để ăn.", "Từ này có vần up."],
+              "praise": "Đúng rồi, bát súp!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "nhịp"},
+              "options": [{"id": "a", "text": "nhập"}, {"id": "b", "text": "nhíp"}, {"id": "c", "text": "nhịp"}],
+              "answer": "c",
+              "reveal": "drumrabbit",
+              "hints": ["Con nghe lại nhé. Thỏ gõ trống thật đều.", "Từ này có vần ip."],
+              "praise": "Đúng rồi, thỏ gõ nhịp!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần up?"},
+              "options": [{"id": "a", "text": "cúp"}, {"id": "b", "text": "kịp"}, {"id": "c", "text": "tập"}],
+              "answer": "a",
+              "reveal": "cup",
+              "hints": ["Vần up có chữ u đứng trước chữ p. Con tìm trong từng từ nhé.", "Đội nào thắng thì được nhận vật này."],
+              "praise": "Đúng rồi, cúp có vần up!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ip?"},
+              "options": [{"id": "a", "text": "nắp"}, {"id": "b", "text": "súp"}, {"id": "c", "text": "nhíp"}],
+              "answer": "c",
+              "reveal": "tweezers",
+              "hints": ["Vần ip có chữ i đứng trước chữ p. Con tìm trong từng từ nhé.", "Vật này nhỏ, dùng để gắp."],
+              "praise": "Đúng rồi, nhíp có vần ip!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "búp sen", "images": ["lotusbud"]},
+            {"text": "chụp đèn", "images": ["lampshade"]},
+            {"text": "Bé giúp mẹ rửa rau.", "images": ["helpwash"]},
+            {"text": "Na húp bát súp to.", "images": ["slurp"]},
+            {"text": "Gấu gõ nhịp cho cún múa.", "images": ["beatbear"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-word",
+              "before": "Bố mua",
+              "after": "bê cho bé.",
+              "pieces": ["cúp", "búp", "giúp"],
+              "answer": "búp",
+              "image": "dolldad",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Đồ chơi này giống một em bé."],
+              "praise": "Bố mua búp bê cho bé. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ đứng đầu và chữ đứng trước chữ p rồi nối nhé."],
+          "praise": "Con phân biệt được nhíp, súp và cúp rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "nhíp"}, "b": {"text": "hình cái nhíp", "image": "tweezers"}, "praise": "Đúng rồi, cái nhíp!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "súp"}, "b": {"text": "hình bát súp", "image": "soup"}, "praise": "Đúng rồi, bát súp!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "cúp"}, "b": {"text": "hình cái cúp", "image": "cup"}, "praise": "Đúng rồi, cái cúp!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Búp bê mời súp",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "dolltent",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Búp bê có túp lều.", "Bé múc súp cho búp bê.", "Gà con hát chíp chíp."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Búp bê có gì?"},
+              "options": [
+                {"id": "a", "images": ["boat"], "label": "Hình 1"},
+                {"id": "b", "images": ["tent"], "label": "Hình 2"},
+                {"id": "c", "images": ["ship"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Búp bê có túp lều.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, búp bê có túp lều!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé múc gì cho búp bê?"},
+              "options": [
+                {"id": "a", "images": ["soup"], "label": "Hình 1"},
+                {"id": "b", "images": ["icecream"], "label": "Hình 2"},
+                {"id": "c", "images": ["candy"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Bé múc súp cho búp bê.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, bé múc súp cho búp bê!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì hát chíp chíp?"},
+              "options": [
+                {"id": "a", "images": ["frog"], "label": "Hình 1"},
+                {"id": "b", "images": ["cat"], "label": "Hình 2"},
+                {"id": "c", "images": ["chirp"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Gà con hát chíp chíp.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, gà con hát chíp chíp!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của búp bê",
+          "cast": ["chirp", "doll", "soup"]
+        }
+      ]
+    }
+  ]
+}

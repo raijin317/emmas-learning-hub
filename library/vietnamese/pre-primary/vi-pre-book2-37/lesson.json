@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-37",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 37,
+  "status": "published",
+  "title": "Bài 37: uân, uâng, uât",
+  "description": "Học vần uân, vần uâng và vần uât quanh bức tranh \"Hội mùa xuân\": nghe tên vật trong tranh, ghép tiếng, tìm vần, kéo từ, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-magic",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần uân, vần uâng và vần uât; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 37, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Hội mùa xuân",
+      "icon": "peachbloom",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần uân, vần uâng và vần uât. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "springshow",
+          "praise": "Con tìm đủ rồi! Mùa xuân, khuân có vần uân. Bâng khuâng có vần uâng. Võ thuật, ảo thuật có vần uât.",
+          "spots": [
+            {"word": "võ thuật", "x": 14, "y": 66},
+            {"word": "ảo thuật", "x": 36, "y": 46},
+            {"word": "mùa xuân", "x": 80, "y": 18},
+            {"word": "khuân", "x": 62, "y": 80},
+            {"word": "bâng khuâng", "x": 85, "y": 58}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần uân, vần uâng và vần uât!",
+          "rhymes": [
+            {
+              "text": "uân",
+              "words": [{"text": "mùa xuân", "image": "springtree"}, {"text": "khuân gỗ", "image": "bearwood"}, {"text": "tuần tra", "image": "patrol"}]
+            },
+            {"text": "uâng", "words": [{"text": "khuâng", "image": "dreamkid"}, {"text": "bâng khuâng", "image": "dreammum"}]},
+            {"text": "uât", "words": [{"text": "võ thuật", "image": "martial"}, {"text": "ảo thuật", "image": "magic"}, {"text": "khuất", "image": "sunhide"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép tiếng, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "xuân",
+              "image": "springtree",
+              "onsets": ["s", "x"],
+              "rhymes": ["uân", "uâng"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: xuân."],
+              "praise": "Con ghép được tiếng xuân rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "thuật",
+              "image": "magic",
+              "onsets": ["th", "t"],
+              "rhymes": ["uân", "uât", "uâng"],
+              "tones": ["nặng", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: thuật."],
+              "praise": "Con ghép được tiếng thuật rồi!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần uâng?"},
+              "options": [{"id": "a", "text": "khuân"}, {"id": "b", "text": "khuất"}, {"id": "c", "text": "khuâng"}],
+              "answer": "c",
+              "reveal": "dreamkid",
+              "hints": ["Vần uâng có chữ n và chữ g đứng cuối. Con nhìn kỹ các chữ cuối của từng từ nhé.", "Từ này nói về lúc mình ngồi nghĩ và nhớ."],
+              "praise": "Đúng rồi, khuâng có vần uâng!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần uât?"},
+              "options": [{"id": "a", "text": "khuất"}, {"id": "b", "text": "xuân"}, {"id": "c", "text": "tuần"}],
+              "answer": "a",
+              "reveal": "sunhide",
+              "hints": ["Vần uât có chữ t đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Núi che ông mặt trời nên mình không thấy hết."],
+              "praise": "Đúng rồi, khuất có vần uât!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "huân chương", "images": ["medal"]},
+            {"text": "xuất phát", "images": ["startline"]},
+            {"text": "Bố khuân chậu hoa đào.", "images": ["dadpeach"]},
+            {"text": "Bé tập võ thuật ở sân.", "images": ["karateyard"]},
+            {"text": "Chú bộ đội có huân chương.", "images": ["soldiermedal"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ huân nhé."},
+              "before": "h",
+              "after": "",
+              "pieces": ["uân", "uâng", "uât"],
+              "answer": "uân",
+              "image": "medal",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần uân."],
+              "praise": "Con ghép được từ huân rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-word",
+              "before": "Thỏ làm ảo",
+              "after": ".",
+              "pieces": ["xuân", "khuân", "thuật"],
+              "answer": "thuật",
+              "image": "rabbitmagic",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Thỏ cầm đũa thần, hoa hiện ra từ cái mũ."],
+              "praise": "Thỏ làm ảo thuật. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Gấu khuân gỗ."},
+              "pieces": ["Gấu", "khuân", "gỗ"],
+              "images": ["bearwood"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Gấu."],
+              "praise": "Gấu khuân gỗ. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Hội mùa xuân",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "springshow",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Làng mở hội mùa xuân.", "Thỏ làm ảo thuật rất vui.", "Bé bâng khuâng nhìn hoa đào rơi."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Làng mở hội mùa nào?"},
+              "options": [
+                {"id": "a", "images": ["fallleaf"], "label": "Hình 1"},
+                {"id": "b", "images": ["springtree"], "label": "Hình 2"},
+                {"id": "c", "images": ["heavyrain"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Làng mở hội mùa xuân.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, làng mở hội mùa xuân!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì làm ảo thuật?"},
+              "options": [
+                {"id": "a", "images": ["tiger"], "label": "Hình 1"},
+                {"id": "b", "images": ["cricket"], "label": "Hình 2"},
+                {"id": "c", "images": ["rabbit"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Thỏ làm ảo thuật rất vui.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, thỏ làm ảo thuật rất vui!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé nhìn cái gì rơi?"},
+              "options": [
+                {"id": "a", "images": ["peachbloom"], "label": "Hình 1"},
+                {"id": "b", "images": ["coconut"], "label": "Hình 2"},
+                {"id": "c", "images": ["raindrop"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Bé bâng khuâng nhìn hoa đào rơi.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, bé nhìn hoa đào rơi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của thỏ",
+          "cast": ["peachbloom", "rabbitmagic", "martial"]
+        }
+      ]
+    }
+  ]
+}

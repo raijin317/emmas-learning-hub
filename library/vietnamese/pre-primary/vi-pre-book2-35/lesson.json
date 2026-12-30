@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-35",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 35,
+  "status": "published",
+  "title": "Bài 35: uôc, uôi, uôn",
+  "description": "Học vần uôc, vần uôi và vần uôn quanh bức tranh \"Bên suối\": nghe tên vật trong tranh, nghe chọn từ, ghép tiếng, kéo từ, tìm vần, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-monkey",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần uôc, vần uôi và vần uôn; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 35, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Bên suối",
+      "icon": "bamboo",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần uôc, vần uôi và vần uôn. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "bananastream",
+          "praise": "Con tìm đủ rồi! Guốc, cuốc có vần uôc. Suối, chuối có vần uôi. Chuồn chuồn có vần uôn.",
+          "spots": [
+            {"word": "guốc", "x": 10, "y": 80},
+            {"word": "cuốc", "x": 29, "y": 76},
+            {"word": "suối", "x": 54, "y": 66},
+            {"word": "chuối", "x": 74, "y": 34},
+            {"word": "chuồn chuồn", "x": 82, "y": 62}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần uôc, vần uôi và vần uôn!",
+          "rhymes": [
+            {"text": "uôc", "words": [{"text": "cuốc", "image": "hoe"}, {"text": "thuốc", "image": "medicine"}, {"text": "guốc", "image": "clogs"}]},
+            {"text": "uôi", "words": [{"text": "chuối", "image": "bananas"}, {"text": "suối", "image": "stream"}, {"text": "muỗi", "image": "mosquito"}]},
+            {"text": "uôn", "words": [{"text": "chuồn chuồn", "image": "dragonfly"}, {"text": "cuộn len", "image": "yarn"}, {"text": "buồn", "image": "sadkid"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, ghép tiếng",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "muỗi"},
+              "options": [{"id": "a", "text": "muối"}, {"id": "b", "text": "muỗi"}, {"id": "c", "text": "mũi"}],
+              "answer": "b",
+              "reveal": "mosquito",
+              "hints": ["Con nghe lại nhé. Con vật này nhỏ, bay vo ve.", "Từ này có vần uôi."],
+              "praise": "Đúng rồi, con muỗi!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "cuốc"},
+              "options": [{"id": "a", "text": "cuốc"}, {"id": "b", "text": "cuộn"}, {"id": "c", "text": "cúc"}],
+              "answer": "a",
+              "reveal": "hoe",
+              "hints": ["Con nghe lại nhé. Bố dùng vật này để làm đất.", "Từ này có vần uôc."],
+              "praise": "Đúng rồi, cái cuốc!"
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "suối",
+              "image": "stream",
+              "onsets": ["s", "ch"],
+              "rhymes": ["uôc", "uôi"],
+              "tones": ["huyền", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: suối."],
+              "praise": "Con ghép được tiếng suối rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "cuộn",
+              "image": "yarn",
+              "onsets": ["l", "c"],
+              "rhymes": ["uôn", "uôc", "uôi"],
+              "tones": ["nặng", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: cuộn."],
+              "praise": "Con ghép được tiếng cuộn rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "luộc rau", "images": ["boilveg"]},
+            {"text": "cá đuối", "images": ["ray"]},
+            {"text": "Bà nuôi đàn gà con.", "images": ["grandchicks"]},
+            {"text": "Mèo chơi cuộn len.", "images": ["catyarn"]},
+            {"text": "Bé buồn vì vỡ cốc.", "images": ["brokencup"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-word",
+              "before": "Khỉ ăn",
+              "after": "chín.",
+              "pieces": ["suối", "chuối", "guốc"],
+              "answer": "chuối",
+              "image": "monkeybanana",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Quả này dài, vỏ màu vàng."],
+              "praise": "Khỉ ăn chuối chín. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần uôc?"},
+              "options": [{"id": "a", "text": "chuối"}, {"id": "b", "text": "buồn"}, {"id": "c", "text": "guốc"}],
+              "answer": "c",
+              "reveal": "clogs",
+              "hints": ["Vần uôc có chữ c đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Vật này làm bằng gỗ, đi ở chân."],
+              "praise": "Đúng rồi, guốc có vần uôc!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần uôn?"},
+              "options": [{"id": "a", "text": "buồn"}, {"id": "b", "text": "muỗi"}, {"id": "c", "text": "thuốc"}],
+              "answer": "a",
+              "reveal": "sadkid",
+              "hints": ["Vần uôn có chữ n đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Từ này nói về lúc mình không vui."],
+              "praise": "Đúng rồi, buồn có vần uôn!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Bên suối",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "bananastream",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Bố cuốc đất bên suối.", "Khỉ cho bố nải chuối.", "Chuồn chuồn đậu ở đuôi khỉ."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bố cuốc đất ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["school"], "label": "Hình 1"},
+                {"id": "b", "images": ["stream"], "label": "Hình 2"},
+                {"id": "c", "images": ["road"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Bố cuốc đất bên suối.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, bố cuốc đất bên suối!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Khỉ cho bố cái gì?"},
+              "options": [
+                {"id": "a", "images": ["bananas"], "label": "Hình 1"},
+                {"id": "b", "images": ["corn"], "label": "Hình 2"},
+                {"id": "c", "images": ["coconut"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Khỉ cho bố nải chuối.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, khỉ cho bố nải chuối!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì đậu ở đuôi khỉ?"},
+              "options": [
+                {"id": "a", "images": ["butterfly"], "label": "Hình 1"},
+                {"id": "b", "images": ["bird"], "label": "Hình 2"},
+                {"id": "c", "images": ["dragonfly"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Chuồn chuồn đậu ở đuôi khỉ.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, chuồn chuồn đậu ở đuôi khỉ!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của khỉ",
+          "cast": ["bananas", "monkeybanana", "dragonfly"]
+        }
+      ]
+    }
+  ]
+}

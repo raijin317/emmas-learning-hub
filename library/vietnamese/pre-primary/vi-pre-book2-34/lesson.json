@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-34",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 34,
+  "status": "published",
+  "title": "Bài 34: ương, ươp, ươt, ươu",
+  "description": "Học vần ương, vần ươp, vần ươt và vần ươu quanh bức tranh \"Hươu đến trường\": nghe tên vật trong tranh, ghép tiếng, tìm vần, xếp câu, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-deer",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần ương, vần ươp, vần ươt và vần ươu; tự đánh vần được từ có bốn vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 34, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Hươu đến trường",
+      "icon": "backpack",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần ương, vần ươp, vần ươt và vần ươu. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "slideyard",
+          "praise": "Con tìm đủ rồi! Trường, đường có vần ương. Mướp có vần ươp. Cầu trượt có vần ươt. Hươu, khướu có vần ươu.",
+          "spots": [
+            {"word": "trường", "x": 18, "y": 30},
+            {"word": "đường", "x": 18, "y": 72},
+            {"word": "cầu trượt", "x": 41, "y": 74},
+            {"word": "hươu", "x": 54, "y": 46},
+            {"word": "khướu", "x": 86, "y": 16},
+            {"word": "mướp", "x": 87, "y": 54}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ương và vần ươp!",
+          "rhymes": [
+            {"text": "ương", "words": [{"text": "gương", "image": "mirror"}, {"text": "giường", "image": "bedone"}]},
+            {"text": "ươp", "words": [{"text": "mướp", "image": "luffa"}, {"text": "ướp cá", "image": "marinate"}]}
+          ]
+        },
+        {
+          "id": "rhymes-2",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Con tự đánh vần từng từ, rồi chạm để nghe."},
+          "praise": "Con đã học xong vần ươt và vần ươu!",
+          "rhymes": [
+            {"text": "ươt", "words": [{"text": "cầu trượt", "image": "slide"}, {"text": "ướt", "image": "wetcat"}]},
+            {"text": "ươu", "words": [{"text": "hươu", "image": "deer"}, {"text": "khướu", "image": "laughthrush"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép tiếng, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "gương",
+              "image": "mirror",
+              "onsets": ["g", "tr"],
+              "rhymes": ["ươp", "ương"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: gương."],
+              "praise": "Con ghép được tiếng gương rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "trượt",
+              "image": "slide",
+              "onsets": ["t", "tr"],
+              "rhymes": ["ươt", "ươp", "ươu"],
+              "tones": ["nặng", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: trượt."],
+              "praise": "Con ghép được tiếng trượt rồi!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ươp?"},
+              "options": [{"id": "a", "text": "gương"}, {"id": "b", "text": "mướp"}, {"id": "c", "text": "ướt"}],
+              "answer": "b",
+              "reveal": "luffa",
+              "hints": ["Vần ươp có chữ p đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Quả này dài và xanh, bà hay nấu canh."],
+              "praise": "Đúng rồi, mướp có vần ươp!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ươu?"},
+              "options": [{"id": "a", "text": "trượt"}, {"id": "b", "text": "giường"}, {"id": "c", "text": "hươu"}],
+              "answer": "c",
+              "reveal": "deer",
+              "hints": ["Vần ươu có chữ u đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Con vật này có sừng và chạy rất nhanh."],
+              "praise": "Đúng rồi, hươu có vần ươu!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "con đường", "images": ["road"]},
+            {"text": "khúc xương", "images": ["bone"]},
+            {"text": "Bé soi gương chải tóc.", "images": ["mirrorkid"]},
+            {"text": "Bà hái mướp nấu canh.", "images": ["granluffa"]},
+            {"text": "Lạc đà có bướu to.", "images": ["camel"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Xếp câu, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Cún gặm xương."},
+              "pieces": ["Cún", "gặm", "xương"],
+              "images": ["pupbone"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Cún."],
+              "praise": "Cún gặm xương. Con xếp đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ đứng đầu và các chữ đứng cuối rồi nối nhé."],
+          "praise": "Con phân biệt được khướu, giường và ướt rồi!",
+          "items": [
+            {
+              "id": "join-1",
+              "skill": "vi-word",
+              "a": {"text": "khướu"},
+              "b": {"text": "hình chim khướu", "image": "laughthrush"},
+              "praise": "Đúng rồi, chim khướu!"
+            },
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "giường"}, "b": {"text": "hình cái giường", "image": "bedone"}, "praise": "Đúng rồi, cái giường!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "ướt"}, "b": {"text": "hình mèo bị ướt", "image": "wetcat"}, "praise": "Đúng rồi, mèo bị ướt!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Hươu đến trường",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "slideyard",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Hươu đến trường học.", "Hươu chơi cầu trượt.", "Khướu hót ở giàn mướp."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Hươu đến đâu?"},
+              "options": [
+                {"id": "a", "images": ["cave"], "label": "Hình 1"},
+                {"id": "b", "images": ["boat"], "label": "Hình 2"},
+                {"id": "c", "images": ["school"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Hươu đến trường học.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, hươu đến trường học!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Hươu chơi gì?"},
+              "options": [
+                {"id": "a", "images": ["slide"], "label": "Hình 1"},
+                {"id": "b", "images": ["swing"], "label": "Hình 2"},
+                {"id": "c", "images": ["seesaw"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Hươu chơi cầu trượt.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, hươu chơi cầu trượt!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì hót ở giàn mướp?"},
+              "options": [
+                {"id": "a", "images": ["frog"], "label": "Hình 1"},
+                {"id": "b", "images": ["laughthrush"], "label": "Hình 2"},
+                {"id": "c", "images": ["bee"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Khướu hót ở giàn mướp.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, khướu hót ở giàn mướp!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của hươu",
+          "cast": ["school", "deer", "luffa"]
+        }
+      ]
+    }
+  ]
+}

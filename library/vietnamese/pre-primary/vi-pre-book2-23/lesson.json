@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-23",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 23,
+  "status": "published",
+  "title": "Bài 23: ep, êp",
+  "description": "Học vần ep và vần êp quanh bức tranh \"Bếp của bố\": nghe tên vật trong tranh, ghép tiếng, tìm vần, kéo từ, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-chef",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần ep và vần êp; tự đánh vần được từ có hai vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 23, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Bếp của bố",
+      "icon": "chef",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần ep và vần êp. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "cookroom",
+          "praise": "Con tìm đủ rồi! Dép, cá chép có vần ep. Đầu bếp, bếp, gạo nếp có vần êp.",
+          "spots": [
+            {"word": "dép", "x": 16, "y": 80},
+            {"word": "cá chép", "x": 55, "y": 80},
+            {"word": "đầu bếp", "x": 48, "y": 40},
+            {"word": "bếp", "x": 71, "y": 54},
+            {"word": "gạo nếp", "x": 87, "y": 74}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ep và vần êp!",
+          "rhymes": [
+            {
+              "text": "ep",
+              "words": [
+                {"text": "dép", "image": "sandals"},
+                {"text": "tép", "image": "tinyshrimp"},
+                {"text": "cá chép", "image": "carp"},
+                {"text": "kẹp tóc", "image": "hairclip"}
+              ]
+            },
+            {
+              "text": "êp",
+              "words": [
+                {"text": "bếp", "image": "stove"},
+                {"text": "đầu bếp", "image": "chef"},
+                {"text": "xếp áo", "image": "foldclothes"},
+                {"text": "gạo nếp", "image": "stickybag"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép tiếng, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "dép",
+              "image": "sandals",
+              "onsets": ["d", "đ"],
+              "rhymes": ["ep", "êp"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: dép."],
+              "praise": "Con ghép được tiếng dép rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "bếp",
+              "image": "stove",
+              "onsets": ["b", "n"],
+              "rhymes": ["ep", "êp"],
+              "tones": ["nặng", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: bếp."],
+              "praise": "Con ghép được tiếng bếp rồi!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần êp?"},
+              "options": [{"id": "a", "text": "đẹp"}, {"id": "b", "text": "xếp"}, {"id": "c", "text": "tép"}],
+              "answer": "b",
+              "reveal": "foldclothes",
+              "hints": ["Vần êp có chữ ê đứng trước chữ p. Con nhìn kỹ dấu mũ của chữ ê nhé.", "Từ này nói về việc để áo gọn thành một chồng."],
+              "praise": "Đúng rồi, xếp có vần êp!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ep?"},
+              "options": [{"id": "a", "text": "nếp"}, {"id": "b", "text": "bếp"}, {"id": "c", "text": "kẹp"}],
+              "answer": "c",
+              "reveal": "hairclip",
+              "hints": ["Vần ep có chữ e đứng trước chữ p. Con nhìn kỹ xem chữ e có mũ không nhé.", "Vật này giữ cho tóc gọn."],
+              "praise": "Đúng rồi, kẹp có vần ep!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "mũ đẹp", "images": ["hat"]},
+            {"text": "lúa nếp", "images": ["rice"]},
+            {"text": "Mẹ kẹp tóc cho bé.", "images": ["clipmum"]},
+            {"text": "Bố nấu ăn ở bếp.", "images": ["cookdad"]},
+            {"text": "Cá chép bơi ở hồ sen.", "images": ["carppond"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-word",
+              "before": "Bé",
+              "after": "đồ chơi vào hòm.",
+              "pieces": ["xếp", "bếp", "tép"],
+              "answer": "xếp",
+              "image": "tidytoys",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Bé để từng món đồ chơi vào hòm cho gọn."],
+              "praise": "Bé xếp đồ chơi vào hòm. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ đứng đầu và dấu mũ trong từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được dép, tép và bếp rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "dép"}, "b": {"text": "hình đôi dép", "image": "sandals"}, "praise": "Đúng rồi, đôi dép!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "tép"}, "b": {"text": "hình bát tép", "image": "tinyshrimp"}, "praise": "Đúng rồi, bát tép!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "bếp"}, "b": {"text": "hình cái bếp", "image": "stove"}, "praise": "Đúng rồi, cái bếp!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Bếp của bố",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "cookroom",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Bố là đầu bếp.", "Bé xếp dép ở cửa.", "Mèo ngắm cá chép."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Ai là đầu bếp?"},
+              "options": [
+                {"id": "a", "images": ["postman"], "label": "Hình 1"},
+                {"id": "b", "images": ["chef"], "label": "Hình 2"},
+                {"id": "c", "images": ["doctor"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Bố là đầu bếp.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, bố là đầu bếp!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé xếp gì ở cửa?"},
+              "options": [
+                {"id": "a", "images": ["books"], "label": "Hình 1"},
+                {"id": "b", "images": ["shirt"], "label": "Hình 2"},
+                {"id": "c", "images": ["sandals"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Bé xếp dép ở cửa.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, bé xếp dép ở cửa!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Mèo ngắm con gì?"},
+              "options": [
+                {"id": "a", "images": ["carp"], "label": "Hình 1"},
+                {"id": "b", "images": ["crab"], "label": "Hình 2"},
+                {"id": "c", "images": ["bird"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Mèo ngắm cá chép.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, mèo ngắm cá chép!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của đầu bếp",
+          "cast": ["sandals", "chef", "carp"]
+        }
+      ]
+    }
+  ]
+}

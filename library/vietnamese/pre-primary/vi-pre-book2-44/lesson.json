@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-44",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 44,
+  "status": "published",
+  "title": "Bài 44: oen, oet",
+  "description": "Học vần oen và vần oet quanh bức tranh \"Chú hề vui tính\": nghe tên vật trong tranh, nghe chọn từ, ghép tiếng, kéo từ, tìm vần, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-clown",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần oen và vần oet; tự đánh vần được từ có hai vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 44, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Chú hề vui tính",
+      "icon": "circus",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần oen và vần oet. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "clownstage",
+          "praise": "Con tìm đủ rồi! Cái khoen, nhoẻn cười có vần oen. Lòe loẹt, toe toét, khoét có vần oet.",
+          "spots": [
+            {"word": "cái khoen", "x": 50, "y": 11},
+            {"word": "nhoẻn cười", "x": 50, "y": 54},
+            {"word": "lòe loẹt", "x": 50, "y": 79},
+            {"word": "toe toét", "x": 81, "y": 62},
+            {"word": "khoét", "x": 22, "y": 56}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần oen và vần oet!",
+          "rhymes": [
+            {
+              "text": "oen",
+              "words": [{"text": "nhoẻn cười", "image": "smilekid"}, {"text": "cái khoen", "image": "rings"}, {"text": "hoen ố", "image": "stainshirt"}]
+            },
+            {
+              "text": "oet",
+              "words": [{"text": "lòe loẹt", "image": "gaudyshirt"}, {"text": "khoét", "image": "carve"}, {"text": "toe toét", "image": "grinning"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, ghép tiếng",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "khoen"},
+              "options": [{"id": "a", "text": "khoe"}, {"id": "b", "text": "khoen"}, {"id": "c", "text": "khen"}],
+              "answer": "b",
+              "reveal": "rings",
+              "hints": ["Con nghe lại nhé. Vật này tròn, ở giữa có lỗ.", "Từ này có vần oen."],
+              "praise": "Đúng rồi, cái khoen!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "loẹt"},
+              "options": [{"id": "a", "text": "loe"}, {"id": "b", "text": "lọt"}, {"id": "c", "text": "loẹt"}],
+              "answer": "c",
+              "reveal": "gaudyshirt",
+              "hints": ["Con nghe lại nhé. Từ này nói về cái áo có quá nhiều màu.", "Từ này có vần oet."],
+              "praise": "Đúng rồi, áo lòe loẹt!"
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "nhoẻn",
+              "image": "smilekid",
+              "onsets": ["ng", "nh"],
+              "rhymes": ["oen", "oet"],
+              "tones": ["hỏi", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: nhoẻn."],
+              "praise": "Con ghép được tiếng nhoẻn rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "khoét",
+              "image": "carve",
+              "onsets": ["kh", "h"],
+              "rhymes": ["oen", "oet"],
+              "tones": ["nặng", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: khoét."],
+              "praise": "Con ghép được tiếng khoét rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "khoen cửa", "images": ["doorring"]},
+            {"text": "loẹt quẹt", "images": ["dragslipper"]},
+            {"text": "Bà khoét quả bí đỏ.", "images": ["grancarve"]},
+            {"text": "Bố cưa gỗ xoèn xoẹt.", "images": ["dadsaw"]},
+            {"text": "Cún làm áo hoen ố.", "images": ["pupstain"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-word",
+              "before": "Bé",
+              "after": "cười với mẹ.",
+              "pieces": ["nhoẻn", "loẹt", "khoét"],
+              "answer": "nhoẻn",
+              "image": "smilemum",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Bé cười rất tươi, mắt nhắm lại."],
+              "praise": "Bé nhoẻn cười với mẹ. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần oen?"},
+              "options": [{"id": "a", "text": "loẹt"}, {"id": "b", "text": "hoen"}, {"id": "c", "text": "khoe"}],
+              "answer": "b",
+              "reveal": "stainshirt",
+              "hints": ["Vần oen có chữ n đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Từ này nói về cái áo có vết bẩn."],
+              "praise": "Đúng rồi, hoen có vần oen!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần oet?"},
+              "options": [{"id": "a", "text": "toét"}, {"id": "b", "text": "nhoẻn"}, {"id": "c", "text": "tóe"}],
+              "answer": "a",
+              "reveal": "grinning",
+              "hints": ["Vần oet có chữ t đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Từ này nói về bạn nhỏ cười rất to."],
+              "praise": "Đúng rồi, toét có vần oet!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Chú hề vui tính",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "clownstage",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Chú hề mặc áo lòe loẹt.", "Chú nhoẻn cười chào bé.", "Voi con cười toe toét."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Ai mặc áo lòe loẹt?"},
+              "options": [
+                {"id": "a", "images": ["doctor"], "label": "Hình 1"},
+                {"id": "b", "images": ["clown"], "label": "Hình 2"},
+                {"id": "c", "images": ["chef"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Chú hề mặc áo lòe loẹt.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, chú hề mặc áo lòe loẹt!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Chú hề nhoẻn cười chào ai?"},
+              "options": [
+                {"id": "a", "images": ["kid"], "label": "Hình 1"},
+                {"id": "b", "images": ["grandma"], "label": "Hình 2"},
+                {"id": "c", "images": ["postman"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Chú nhoẻn cười chào bé.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, chú nhoẻn cười chào bé!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì cười toe toét?"},
+              "options": [
+                {"id": "a", "images": ["horse"], "label": "Hình 1"},
+                {"id": "b", "images": ["duck"], "label": "Hình 2"},
+                {"id": "c", "images": ["elephant"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Voi con cười toe toét.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, voi con cười toe toét!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của chú hề",
+          "cast": ["clown", "elephant", "grinning"]
+        }
+      ]
+    }
+  ]
+}

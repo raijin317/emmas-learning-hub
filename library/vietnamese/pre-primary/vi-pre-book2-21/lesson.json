@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-21",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 21,
+  "status": "published",
+  "title": "Bài 21: it, ut, ưt",
+  "description": "Học vần it, vần ut và vần ưt quanh bức tranh \"Vịt mò bút\": nghe tên vật trong tranh, nghe chọn từ, tìm vần, kéo từ, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-duck",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần it, vần ut và vần ưt; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 21, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Vịt mò bút",
+      "icon": "duck",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần it, vần ut và vần ưt. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "mitpond",
+          "praise": "Con tìm đủ rồi! Mít, vịt có vần it. Bút, sút có vần ut. Mứt, nứt có vần ưt.",
+          "spots": [
+            {"word": "mít", "x": 14, "y": 42},
+            {"word": "vịt", "x": 74, "y": 64},
+            {"word": "bút", "x": 53, "y": 70},
+            {"word": "sút", "x": 65, "y": 36},
+            {"word": "mứt", "x": 24, "y": 80},
+            {"word": "nứt", "x": 87, "y": 44}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần it, vần ut và vần ưt!",
+          "rhymes": [
+            {"text": "it", "words": [{"text": "vịt", "image": "duck"}, {"text": "mít", "image": "jackfruit"}, {"text": "thịt", "image": "meat"}]},
+            {"text": "ut", "words": [{"text": "bút", "image": "pen"}, {"text": "hút bụi", "image": "vacuum"}, {"text": "nút chai", "image": "cork"}]},
+            {"text": "ưt", "words": [{"text": "mứt", "image": "jam"}, {"text": "vứt rác", "image": "litterdrop"}, {"text": "đứt dây", "image": "snaprope"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "vịt"},
+              "options": [{"id": "a", "text": "vụt"}, {"id": "b", "text": "vịt"}, {"id": "c", "text": "vứt"}],
+              "answer": "b",
+              "reveal": "duck",
+              "hints": ["Con nghe lại nhé. Con vật này bơi giỏi và kêu cạc cạc.", "Từ này có vần it."],
+              "praise": "Đúng rồi, con vịt!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "bút"},
+              "options": [{"id": "a", "text": "bút"}, {"id": "b", "text": "bứt"}, {"id": "c", "text": "bít"}],
+              "answer": "a",
+              "reveal": "pen",
+              "hints": ["Con nghe lại nhé. Bé dùng vật này để viết và vẽ.", "Từ này có vần ut."],
+              "praise": "Đúng rồi, cái bút!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ưt?"},
+              "options": [{"id": "a", "text": "nút"}, {"id": "b", "text": "thịt"}, {"id": "c", "text": "mứt"}],
+              "answer": "c",
+              "reveal": "jam",
+              "hints": ["Vần ưt có chữ ư đứng trước chữ t. Con nhìn kỹ cái râu của chữ ư nhé.", "Món này ngọt, hay có trong ngày Tết."],
+              "praise": "Đúng rồi, mứt có vần ưt!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần it?"},
+              "options": [{"id": "a", "text": "mít"}, {"id": "b", "text": "hút"}, {"id": "c", "text": "đứt"}],
+              "answer": "a",
+              "reveal": "jackfruit",
+              "hints": ["Vần it có chữ i đứng trước chữ t. Con tìm trong từng từ nhé.", "Quả này to, vỏ có nhiều gai."],
+              "praise": "Đúng rồi, mít có vần it!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "mít chín", "images": ["jackopen"]},
+            {"text": "bút chì", "images": ["pencil"]},
+            {"text": "Vịt mẹ dắt vịt con.", "images": ["duckwalk"]},
+            {"text": "Bố hút bụi ở nhà.", "images": ["dadvacuum"]},
+            {"text": "Bé vứt rác vào sọt.", "images": ["litterkid"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-word",
+              "before": "Bà làm",
+              "after": "dừa.",
+              "pieces": ["đứt", "bút", "mứt"],
+              "answer": "mứt",
+              "image": "jamgran",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Món này ngọt, bà làm từ quả dừa."],
+              "praise": "Bà làm mứt dừa. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ đứng đầu và chữ đứng trước chữ t rồi nối nhé."],
+          "praise": "Con phân biệt được mít, bút và mứt rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "mít"}, "b": {"text": "hình quả mít", "image": "jackfruit"}, "praise": "Đúng rồi, quả mít!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "bút"}, "b": {"text": "hình cái bút", "image": "pen"}, "praise": "Đúng rồi, cái bút!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "mứt"}, "b": {"text": "hình khay mứt", "image": "jam"}, "praise": "Đúng rồi, khay mứt!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Vịt mò bút",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "mitpond",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Bé vẽ ở gốc mít.", "Bút rơi vào ao.", "Vịt mò bút cho bé."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé vẽ ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["bridge"], "label": "Hình 1"},
+                {"id": "b", "images": ["jacktree"], "label": "Hình 2"},
+                {"id": "c", "images": ["tent"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Bé vẽ ở gốc mít.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, bé vẽ ở gốc mít!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cái gì rơi vào ao?"},
+              "options": [
+                {"id": "a", "images": ["pen"], "label": "Hình 1"},
+                {"id": "b", "images": ["hat"], "label": "Hình 2"},
+                {"id": "c", "images": ["key"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Bút rơi vào ao.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, bút rơi vào ao!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì mò bút cho bé?"},
+              "options": [
+                {"id": "a", "images": ["frog"], "label": "Hình 1"},
+                {"id": "b", "images": ["turtle"], "label": "Hình 2"},
+                {"id": "c", "images": ["duck"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Vịt mò bút cho bé.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, vịt mò bút cho bé!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của vịt",
+          "cast": ["jackfruit", "duckpen", "pen"]
+        }
+      ]
+    }
+  ]
+}

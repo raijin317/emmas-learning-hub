@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-29",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 29,
+  "status": "published",
+  "title": "Bài 29: ong, ông, ung, ưng",
+  "description": "Học vần ong, vần ông, vần ung và vần ưng quanh bức tranh \"Nhà ông\": nghe tên vật trong tranh, nghe chọn từ, tìm vần, xếp câu, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-bee",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần ong, vần ông, vần ung và vần ưng; tự đánh vần được từ có bốn vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 29, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Nhà ông",
+      "icon": "house",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần ong, vần ông, vần ung và vần ưng. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "grandpafarm",
+          "praise": "Con tìm đủ rồi! Ong, võng có vần ong. Ông, gà trống có vần ông. Thùng có vần ung. Trứng có vần ưng.",
+          "spots": [
+            {"word": "ông", "x": 21, "y": 34},
+            {"word": "ong", "x": 41, "y": 20},
+            {"word": "võng", "x": 36, "y": 56},
+            {"word": "trứng", "x": 67, "y": 80},
+            {"word": "gà trống", "x": 84, "y": 34},
+            {"word": "thùng", "x": 86, "y": 68}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ong và vần ông!",
+          "rhymes": [
+            {"text": "ong", "words": [{"text": "ong", "image": "bee"}, {"text": "võng", "image": "hammock"}]},
+            {"text": "ông", "words": [{"text": "ông", "image": "grandpa"}, {"text": "trống", "image": "bigdrum"}]}
+          ]
+        },
+        {
+          "id": "rhymes-2",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Con tự đánh vần từng từ, rồi chạm để nghe."},
+          "praise": "Con đã học xong vần ung và vần ưng!",
+          "rhymes": [
+            {"text": "ung", "words": [{"text": "thùng", "image": "barrel"}, {"text": "bụng", "image": "belly"}]},
+            {"text": "ưng", "words": [{"text": "trứng", "image": "eggs"}, {"text": "bánh chưng", "image": "chungcake"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "võng"},
+              "options": [{"id": "a", "text": "vững"}, {"id": "b", "text": "võng"}, {"id": "c", "text": "vùng"}],
+              "answer": "b",
+              "reveal": "hammock",
+              "hints": ["Con nghe lại nhé. Vật này đung đưa, mình nằm lên để nghỉ.", "Từ này có vần ong."],
+              "praise": "Đúng rồi, cái võng!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "trống"},
+              "options": [{"id": "a", "text": "trống"}, {"id": "b", "text": "trứng"}, {"id": "c", "text": "trúng"}],
+              "answer": "a",
+              "reveal": "bigdrum",
+              "hints": ["Con nghe lại nhé. Vật này gõ vào thì kêu tùng tùng.", "Từ này có vần ông."],
+              "praise": "Đúng rồi, cái trống!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ung?"},
+              "options": [{"id": "a", "text": "trứng"}, {"id": "b", "text": "bống"}, {"id": "c", "text": "thùng"}],
+              "answer": "c",
+              "reveal": "barrel",
+              "hints": ["Vần ung có chữ u đứng trước hai chữ ng. Con nhìn kỹ, chữ u không có râu nhé.", "Vật này to, dùng để đựng nước hoặc gạo."],
+              "praise": "Đúng rồi, thùng có vần ung!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ưng?"},
+              "options": [{"id": "a", "text": "bụng"}, {"id": "b", "text": "trứng"}, {"id": "c", "text": "ong"}],
+              "answer": "b",
+              "reveal": "eggs",
+              "hints": ["Vần ưng có chữ ư đứng trước hai chữ ng. Con nhìn kỹ cái râu của chữ ư nhé.", "Gà mẹ đẻ ra vật này."],
+              "praise": "Đúng rồi, trứng có vần ưng!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "bóng bay", "images": ["balloons"]},
+            {"text": "củ gừng", "images": ["ginger"]},
+            {"text": "Cún con ôm quả bóng.", "images": ["pupball"]},
+            {"text": "Tê giác có sừng to.", "images": ["rhino"]},
+            {"text": "Ông đánh trống tùng tùng.", "images": ["grandpadrum"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Xếp câu, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Rồng múa ở sân."},
+              "pieces": ["Rồng", "múa", "ở sân"],
+              "images": ["dragondance"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Rồng."],
+              "praise": "Rồng múa ở sân. Con xếp đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ đứng đầu và dấu mũ trong từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được ong, ông và trứng rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "ong"}, "b": {"text": "hình con ong", "image": "bee"}, "praise": "Đúng rồi, con ong!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "ông"}, "b": {"text": "hình ông", "image": "grandpa"}, "praise": "Đúng rồi, ông!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "trứng"}, "b": {"text": "hình ổ trứng", "image": "eggs"}, "praise": "Đúng rồi, ổ trứng!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Nhà ông",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "grandpafarm",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Ông nằm võng nghe ong hát.", "Gà trống đứng ở thùng gỗ.", "Bé nhặt trứng cho ông."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Ông nằm ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["mattress"], "label": "Hình 1"},
+                {"id": "b", "images": ["hammock"], "label": "Hình 2"},
+                {"id": "c", "images": ["rug"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Ông nằm võng nghe ong hát.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, ông nằm võng nghe ong hát!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Gà trống đứng ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["barrel"], "label": "Hình 1"},
+                {"id": "b", "images": ["tileroof"], "label": "Hình 2"},
+                {"id": "c", "images": ["tree"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Gà trống đứng ở thùng gỗ.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, gà trống đứng ở thùng gỗ!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé nhặt gì cho ông?"},
+              "options": [
+                {"id": "a", "images": ["marbles"], "label": "Hình 1"},
+                {"id": "b", "images": ["hat"], "label": "Hình 2"},
+                {"id": "c", "images": ["eggs"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Bé nhặt trứng cho ông.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, bé nhặt trứng cho ông!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của ong",
+          "cast": ["eggs", "bee", "grandpa"]
+        }
+      ]
+    }
+  ]
+}

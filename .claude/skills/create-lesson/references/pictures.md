@@ -139,6 +139,126 @@ Chỉ dùng tên trong bảng này. Cần hình chưa có: chọn từ hoặc t�
 | `pourtea`, `granpour`, `raindrop`, `rainroof` | rót trà; bà rót trà sen; giọt mưa; giọt mưa rơi ở mái nhà |
 | `flagpole`, `numberone`, `singbird`, `flour` | cột cờ; số 1; chim hót; túi bột |
 | `racket`, `racketkid`, `board`, `carrotboard` | vợt cầu lông; bé có vợt đỏ; cái thớt; mẹ thái cà rốt ở thớt |
+| `jackfruit`, `jackopen`, `jacktree` | quả mít; mít chín bổ đôi; cây mít |
+| `pencil`, `pen`, `duckpen` | bút chì; cái bút; vịt ngậm bút |
+| `meat`, `jam`, `jamgran` | miếng thịt; khay mứt; bà làm mứt dừa |
+| `vacuum`, `dadvacuum`, `cork`, `snaprope` | máy hút bụi; bố hút bụi; nút chai; sợi dây đứt |
+| `litterdrop`, `litterkid`, `duckwalk` | tay vứt rác vào thùng; bé vứt rác vào sọt; vịt mẹ dắt vịt con |
+| `pagoda`, `bamboodance`, `shark`, `broody` | tháp; bé múa sạp; cá mập; gà ấp trứng |
+| `cabbage`, `corn`, `rabbitcabbage`, `grancabbage` | bắp cải; bắp ngô; thỏ nấp sau bắp cải; bà ôm bắp cải |
+| `potlid`, `tuckin`, `bikekid`, `fixbike` | nồi và nắp nồi; mẹ đắp chăn cho bé; bé đi xe đạp; bố lắp xe đạp cho bé |
+| `sandals`, `hairclip`, `clipmum`, `foldclothes` | đôi dép; kẹp tóc; mẹ kẹp tóc cho bé; chồng áo đã xếp |
+| `tinyshrimp`, `carp`, `carppond` | bát tép; cá chép; cá chép ở hồ sen |
+| `stove`, `chef`, `cookdad`, `stickybag`, `tidytoys` | cái bếp; đầu bếp; bố nấu ăn; bao gạo nếp; bé xếp đồ chơi vào hòm |
+| `tiger`, `tigercub` | con cọp; cọp con mặc áo đi học |
+| `meeting`, `handin`, `classroom`, `teachclass` | mọi người họp; bé nộp bài cho cô; lớp học; cô dạy lớp một |
+| `peak`, `lightning`, `fishbite` | chóp núi có cờ; tia chớp; cá đớp mồi |
+| `lidbox`, `milkbox`, `buymilk`, `pencase`, `crayons` | cái hộp; hộp sữa; mẹ mua hộp sữa; hộp bút; hộp màu |
+| `tyre`, `changetyre`, `roofing`, `hornkid` | lốp xe; bố thay lốp xe; bố lợp mái cho gà; bé bóp còi xe đạp |
+| `tweezers`, `drumrabbit`, `beatbear`, `chirp`, `honk` | cái nhíp; thỏ gõ nhịp; gấu gõ nhịp cho cún múa; gà con kêu chíp chíp; ô tô kêu bíp bíp |
+| `doll`, `dolldad`, `soup`, `slurp`, `helpwash` | búp bê; bố mua búp bê cho bé; bát súp; bé gái húp súp; bé giúp mẹ rửa rau |
+| `lotusbud`, `lampshade` | búp sen; chụp đèn |
+| `bricks`, `dadwall` | đống gạch; bố xây vách gạch |
+| `handbag`, `mumbag`, `bookshelf`, `readgran` | túi xách; mẹ có túi xách đỏ; giá sách; bé đọc sách cho bà |
+| `tilthat`, `snubnose`, `snailtilt` | bé đội mũ lệch; lợn mũi hếch; sên đội mũ lệch |
+| `swing`, `frogswing` | xích đu; ếch chơi xích đu |
+| `calendar`, `calendarkid`, `flask`, `warbler` | tờ lịch; bé xem lịch Tết; phích nước; chim chích |
+| `cake`, `breadroll`, `lime`, `babybottle` | bánh ngọt; bánh mì; quả chanh; bình sữa |
+| `painting`, `granpicture`, `paintgran` | bức tranh; bà đeo kính xem tranh; bé tặng bà bức tranh |
+| `canal`, `seesaw`, `glasses`, `laptop` | con kênh; bập bênh; cái kính; máy tính |
+| `mumsoup`, `doctorbear`, `mumvase` | mẹ nấu canh cua; bác sĩ khám bệnh cho gấu; mẹ có bình hoa |
+| `chalkboard`, `wipeboard` | cái bảng; bé gái lau bảng |
+| `goldfish`, `catgoldfish`, `cave`, `ladder`, `dadladder` | cá vàng; mèo ngắm cá vàng; cái hang; cái thang; bố bắc thang hái dừa |
+| `tooth`, `brushteeth`, `bambooshoot`, `gloves` | cái răng; bé đánh răng; búp măng; găng tay |
+| `storeyhouse`, `fullmoon`, `trophykid`, `mumlift` | nhà tầng; vầng trăng; bé nâng cúp; mẹ nâng bé |
+| `bee`, `hammock`, `grandpa`, `bigdrum`, `grandpadrum` | con ong; cái võng; ông; cái trống; ông đánh trống |
+| `barrel`, `belly`, `eggs`, `chungcake` | cái thùng; cái bụng; ổ trứng; bánh chưng |
+| `balloons`, `ginger`, `pupball`, `rhino`, `dragondance` | bóng bay; củ gừng; cún ôm bóng; tê giác; rồng múa ở sân |
+| `tuberose`, `tuberosebunch`, `mumtuberose` | hoa huệ; bó hoa huệ; mẹ cắm hoa huệ |
+| `cycad`, `lushtree`, `huegate` | cây vạn tuế; cây xum xuê; cổng thành Huế |
+| `magpie`, `peacock`, `voipull` | chim chích chòe; con công xòe cánh; voi kéo khúc gỗ |
+| `openumbrella`, `girlumbrella`, `openhand` | cái ô xòe; bé gái che ô đỏ; bàn tay xòe |
+| `flexkid`, `eatstrong`, `twirldress` | bé khỏe; bé ăn cơm cho khỏe; bé khoe váy |
+| `sea`, `ant`, `antline`, `antleaf` | biển; con kiến; đàn kiến; kiến khiêng lá to |
+| `fairy`, `fairycandy` | cô tiên; cô tiên cho bé kẹo |
+| `well`, `mouth`, `openmouth`, `gong` | cái giếng; cái miệng; bé há miệng to; cái chiêng |
+| `bakery`, `syringe`, `jabpup` | tiệm bánh; ống tiêm; bác sĩ tiêm cho cún |
+| `xiemcoco`, `durian` | dừa xiêm cắm ống hút; quả sầu riêng |
+| `circus`, `party` | voi diễn xiếc trên bóng; bữa tiệc |
+| `wishcard`, `writecard`, `writekid` | tấm thiếp; bé viết thiếp cho bà; bé viết |
+| `lettuce`, `thermometer`, `mat`, `granmat` | rau diếp; nhiệt kế; cái chiếu; bà trải chiếu |
+| `givegift`, `kitegirl`, `wavebye` | bé biếu ông quà; bé gái thả diều; bé vẫy tay tạm biệt |
+| `comb`, `mumcomb`, `ruler`, `rulerkid` | cái lược; mẹ chải tóc; thước kẻ; bé lấy thước kẻ vở |
+| `watering`, `seedling`, `vegbed`, `pomelotree`, `granpomelo` | bé tưới cây; khay ươm cây; vườn rau; cây bưởi; bà bổ bưởi mời bé |
+| `eel`, `gibbon`, `butterflies`, `dadnet` | con lươn; con vượn; đàn bướm; bố quăng lưới |
+| `mirror`, `mirrorkid`, `bedone` | cái gương; bé soi gương chải tóc; cái giường |
+| `luffa`, `granluffa`, `marinate` | quả mướp; bà hái mướp; ướp cá |
+| `slide`, `school`, `road` | cầu trượt; trường học; con đường |
+| `deer`, `laughthrush`, `camel`, `wetcat` | con hươu; chim khướu; lạc đà; mèo bị ướt |
+| `bone`, `pupbone` | khúc xương; cún gặm khúc xương |
+| `hoe`, `medicine`, `clogs` | cái cuốc; lọ thuốc; đôi guốc |
+| `bananas`, `monkeybanana`, `stream` | nải chuối; khỉ ăn chuối; con suối |
+| `mosquito`, `ray`, `grandchicks` | con muỗi; cá đuối; bà nuôi đàn gà con |
+| `yarn`, `catyarn`, `boilveg` | cuộn len; mèo chơi cuộn len; luộc rau |
+| `sadkid`, `brokencup` | bé buồn; bé buồn vì vỡ cốc |
+| `bell`, `ringbell` | cái chuông; bé rung chuông |
+| `drinkkid`, `voistream` | bé uống nước; voi uống nước ở suối |
+| `ricefield`, `threshrice` | ruộng lúa; mẹ tuốt lúa |
+| `sail`, `mousy` | thuyền có cánh buồm; con chuột |
+| `dyedcloth`, `grandye` | nhuộm vải; bà nhuộm vải màu đỏ |
+| `messykid`, `strokecat`, `strokebeard` | bé luộm thuộm; bé vuốt ve mèo; ông vuốt râu |
+| `morningglory`, `coop` | rau muống; chuồng gà |
+| `springtree`, `peachbloom`, `dadpeach` | mùa xuân (cây đào nở hoa); cành hoa đào; bố khuân chậu hoa đào |
+| `bearwood`, `medal`, `soldiermedal` | gấu khuân gỗ; huân chương; chú bộ đội có huân chương |
+| `dreamkid`, `dreammum` | bé bâng khuâng nhớ hoa; mẹ bâng khuâng nhớ nhà |
+| `martial`, `karateyard` | võ thuật; hai bé tập võ thuật ở sân |
+| `magic`, `rabbitmagic` | ảo thuật (thỏ trong mũ); thỏ làm ảo thuật |
+| `sunhide`, `patrol`, `startline` | mặt trời khuất sau núi; tuần tra; xuất phát |
+| `coat`, `coatgran`, `pupraincoat` | áo khoác; bé khoác áo cho bà; cún khoác áo mưa |
+| `shoulderarm`, `tornshirt` | khoác vai; áo rách toạc |
+| `harvest`, `sweetpotato`, `roastpotato` | mẹ thu hoạch khoai; củ khoai lang; khoai nướng |
+| `fallpig`, `planboard`, `comfycat` | lợn ngã oạch; bảng kế hoạch; mèo thoải mái trên ghế |
+| `phone`, `mumphone`, `peelmango` | điện thoại; mẹ gọi điện thoại cho bố; bà gọt xoài mời ông |
+| `train`, `cabin`, `barracks` | đoàn tàu; khoang tàu; doanh trại |
+| `mathkid`, `drill`, `daddrill` | bé làm toán; cái khoan; bố khoan gỗ làm ghế |
+| `cloak`, `prince`, `princehorse` | áo choàng; hoàng tử; hoàng tử cho ngựa ăn cỏ |
+| `oriole`, `foldarms`, `bowgran` | chim oanh; bé khoanh tay; bé khoanh tay chào bà |
+| `feast`, `sunset` | liên hoan; hoàng hôn trên biển |
+| `catbite`, `foxgrape`, `munchbear` | mèo ngoạm cá; cáo ngoạm chùm nho; gấu ăn nhồm nhoàm |
+| `cartoon`, `flyaway`, `ticketlady` | phim hoạt hình trên ti vi; chim trốn thoát khỏi lồng; cô soát vé ở cửa tàu |
+| `swivelchair`, `dadswivel`, `globegirl` | ghế xoay; bố ngồi ghế xoay; bé xoay quả địa cầu |
+| `whirlwind`, `whirlpool` | gió xoáy; nước xoáy |
+| `stuckkid`, `exitdoor` | bé loay hoay gỡ dây; lối thoát |
+| `latenight`, `stayup`, `dadread` | đêm khuya; bé thức khuya; bố thức khuya đọc sách |
+| `runstomp`, `bumpbear`, `nudge` | gấu chạy huỳnh huỵch; gấu ngã huỵch; hai bé huých tay |
+| `parents`, `parentschool` | phụ huynh; phụ huynh đưa bé đến lớp |
+| `akimbo`, `superkid` | bé khuỳnh tay; bé khuỳnh tay như siêu nhân |
+| `nightlamp`, `owl`, `owlread` | đèn khuya; cú mèo; cú mèo thức khuya đọc truyện |
+| `bus`, `buskid` | xe buýt; bé đi xe buýt |
+| `tunekid`, `dadwhistle` | bé huýt sáo; bố huýt sáo tưới cây |
+| `elbow`, `elbowdesk` | khuỷu tay; bé chống khuỷu tay ở bàn |
+| `windingroad`, `river` | đường khúc khuỷu; con sông |
+| `junkboat`, `tellstory`, `crescent` | con thuyền; bé kể chuyện; trăng khuyết |
+| `snowman`, `snowflake`, `bearsnow` | người tuyết; bông tuyết; gấu đắp người tuyết |
+| `volleyball`, `brackets` | bóng chuyền; dấu ngoặc |
+| `pinkypromise`, `promisemum` | hai bàn tay ngoắc nhau; bé ngoắc tay mẹ |
+| `curlyhair`, `mumcurl` | tóc xoăn; mẹ cuốn tóc xoăn cho bé |
+| `twistcandy`, `pasta` | kẹo xoắn; mì xoắn |
+| `muntjac`, `lambkid` | con hoẵng; con cừu lông xoăn |
+| `squiggle`, `longsnake`, `snakegrass` | nét vẽ loằng ngoằng; con rắn dài ngoằng; rắn bò ở cỏ |
+| `hookbeak`, `deephole` | mỏ khoằm; cái hố sâu hoắm |
+| `smilekid`, `smilemum`, `grinning` | bé nhoẻn cười; bé nhoẻn cười với mẹ; bé cười toe toét |
+| `clown`, `rings`, `doorring` | chú hề; cái khoen; khoen cửa |
+| `gaudyshirt`, `stainshirt`, `pupstain` | áo lòe loẹt; áo hoen ố; cún làm áo hoen ố |
+| `carve`, `grancarve`, `dadsaw` | khoét bí đỏ; bà khoét quả bí đỏ; bố cưa gỗ |
+| `dragslipper` | bé đi dép to loẹt quẹt |
+| `scribble`, `chalkyard` | tranh vẽ nguệch ngoạc; bé vẽ nguệch ngoạc ở sân |
+| `emptyjar`, `emptygift` | cái lọ rỗng tuếch; hộp quà rỗng tuếch |
+| `saucepan`, `scrubpot`, `watercress` | cái xoong; mẹ cọ xoong; cải xoong |
+| `deck`, `doorbell`, `minecart` | boong tàu; bấm chuông kính coong; xe goòng |
+| `cane`, `canegrandpa` | cái ba toong; ông chống ba toong đi chơi |
+| `frogglasses`, `deerdrink` | ếch đeo kính đọc sách; hươu uống nước bên suối |
+| `monkeyyarn`, `bearcloak` | khỉ cuộn len cho mèo; gấu khoác áo choàng đỏ |
 | `grow0`, `grow1`, `grow2`, `grow3` | hạt, mầm, cây 3 lá, cỏ 4 lá |
 
 Màu dễ nhận ra ngay: đỏ `lantern`, vàng `mai`, hồng `peach`, xanh lá `cloverpatch`, cam `orange`, xanh trời `fishblue`, trắng `daisy`, nâu `teddy`.
@@ -173,6 +293,32 @@ Màu dễ nhận ra ngay: đỏ `lantern`, vàng `mai`, hồng `peach`, xanh lá
 | `harvestfield` | ruộng lúa mùa gặt: mặt trời (16, 15), mẹ (12, 58), gặt (28, 54), bố (44, 58), bà (56, 60), quạt (65, 55), bé (76, 60), bát (61, 80), đất (18, 80), lật đật (85, 74). Hợp với vần at, ăt, ât |
 | `tetyard` | sân nhà ngày Tết: Tết (30, 30), bố (11, 60), quét (17, 76), tết tóc (46, 62), mẹ (58, 60), cây đào (82, 40), vẹt (86, 34), mẹt (73, 80). Hợp với vần et, êt |
 | `carrotgarden` | vườn cà rốt: chim hót (29, 14), cột (30, 50), thỏ (15, 55), cà rốt (15, 77), bà (43, 58), rót (62, 64), mẹ (74, 50), ớt (88, 36), vợt (89, 72). Hợp với vần ot, ôt, ơt |
+| `mitpond` | ao cạnh cây mít: mít (14, 42), bé (32, 56), bút (53, 70), vịt (74, 64), cún sút bóng (65, 36), chum nứt (87, 44), mứt (24, 80). Hợp với vần it, ut, ưt |
+| `cabbagefarm` | vườn bắp cải: gà ấp (15, 62), thỏ nấp (43, 50), bắp cải (34, 80), xe đạp (67, 76), bà (90, 68), tháp (89, 30). Hợp với vần ap, ăp, âp |
+| `cookroom` | bếp nhà bé: dép (16, 80), bé (22, 60), bố đầu bếp (48, 40), bếp (71, 54), cá chép (55, 80), mèo (79, 80), gạo nếp (87, 74). Hợp với vần ep, êp |
+| `tigerclass` | lớp học của cọp con: lớp (44, 28), thỏ (20, 60), hộp màu (32, 66), cọp (52, 54), tia chớp (72, 58), lốp (90, 76). Hợp với vần op, ôp, ơp |
+| `dolltent` | lều của búp bê: túp lều (38, 26), thỏ gõ nhịp (13, 70), búp bê (37, 68), súp (61, 80), bé (74, 68), gà con (85, 68). Hợp với vần ip, up |
+| `frogporch` | nhà của ếch: xích đu (13, 42), ếch (34, 42), sách (34, 68), gạch (62, 68), sên đội mũ lệch (71, 58), lịch (74, 36). Hợp với vần ach, êch, ich |
+| `seesawbank` | bờ kênh: bập bênh (24, 58), thỏ (9, 44), gấu (39, 36), kênh (60, 80), bé đeo kính (56, 50), bánh (71, 50), bà (74, 38), bình (87, 52), cây chanh (90, 18). Hợp với vần anh, ênh, inh |
+| `moonvillage` | làng dưới trăng: nhà tầng (15, 34), vầng trăng (50, 24), làng (40, 48), gấu (43, 66), măng (46, 78), thỏ trắng (74, 64), hang (87, 50). Hợp với vần ang, ăng, âng |
+| `grandpafarm` | vườn nhà ông: ông (21, 34), ong (41, 20), võng (36, 56), bé (54, 68), trứng (67, 80), gà trống (84, 34), thùng (86, 68). Hợp với vần ong, ông, ung, ưng |
+| `quegarden` | vườn quê: vạn tuế (14, 60), bé khoe hoa (37, 80), hoa huệ (52, 54), chích chòe (60, 22), bà (68, 72), cây cam xum xuê (86, 11). Hợp với vần uê, oe |
+| `antbeach` | bờ biển: tiệm bánh (17, 42), cô tiên (48, 24), biển (66, 50), dừa xiêm (86, 34), kiến (32, 80), bánh (50, 70), kiến khiêng bánh (64, 80), tổ kiến (85, 86). Hợp với vần iên, iêng, iêm |
+| `circusparty` | bữa tiệc có xiếc: thỏ viết (12, 44), thiếp (24, 66), voi diễn xiếc (49, 40), chiếu (46, 80), tiệc (76, 66), diều (88, 20), khỉ (90, 62). Hợp với vần iêc, iêp, iêt, iêu |
+| `pomelogarden` | vườn bưởi: khay ươm (13, 68), nước (37, 72), bé tưới (56, 58), bướm (41, 22), bưởi (77, 16), vượn (90, 66). Hợp với vần ươc, ươi, ươn, ươm |
+| `slideyard` | sân trường: trường (18, 30), đường (18, 72), cầu trượt (41, 74), hươu (54, 46), thỏ (66, 70), mướp (87, 54), khướu (86, 16). Hợp với vần ương, ươp, ươt, ươu |
+| `bananastream` | bên suối: bố (17, 60), cuốc (29, 76), guốc (10, 80), suối (54, 66), chuối (74, 34), khỉ (84, 74), chuồn chuồn (82, 62). Hợp với vần uôc, uôi, uôn |
+| `mousesail` | trên sông: chuột (19, 52), cánh buồm (43, 30), xuồng (34, 76), ruộng (66, 46), trâu uống nước (76, 72). Hợp với vần uông, uôm, uôt |
+| `springshow` | hội làng: võ thuật (14, 66), ảo thuật (36, 46), mùa xuân (80, 18), gấu khuân gỗ (62, 80), bé bâng khuâng (85, 58). Hợp với vần uân, uâng, uât |
+| `potatofarm` | ruộng khoai: áo khoác (14, 36), bố khoác bao (38, 60), quả xoài (82, 20), thu hoạch (64, 60), củ khoai (18, 80), lợn ngã oạch (84, 80). Hợp với vần oac, oach, oai |
+| `princetrain` | đoàn tàu của hoàng tử: đoàn tàu (16, 62), hoàng tử (51, 32), khoanh tay (49, 58), chim oanh (76, 52), khoang tàu (84, 78), cây xoan (83, 15). Hợp với vần oan, oang, oanh |
+| `cartoonroom` | phòng khách: hoạt hình (20, 28), ghế xoay (66, 26), mèo ăn nhồm nhoàm (82, 54), cún ngoạm dép (74, 80), bé loay hoay (24, 76). Hợp với vần oam, oat, oay |
+| `owlnight` | đêm trong rừng: trăng (54, 14), cú mèo (31, 30), cửa sổ nhà còn sáng (77, 52), gấu con chạy (47, 72), gấu mẹ khuỳnh tay (86, 80). Hợp với vần uya, uych, uynh |
+| `busriver` | chiều bên sông: đường khúc khuỷu (57, 40), xe buýt (33, 62), thuyền (62, 80), bé huýt sáo (85, 54), trăng khuyết (82, 15). Hợp với vần uyt, uyu, uyên, uyêt |
+| `hoangforest` | rừng cây: hoẵng (18, 44), cừu lông xoăn (43, 50), ngoắc tay (31, 76), chim mỏ khoằm (76, 20), rắn bò (78, 76). Hợp với vần oăc, oăn, oăng, oăm |
+| `clownstage` | rạp xiếc: cái khoen (50, 11), chú hề (50, 54), áo lòe loẹt (50, 79), voi con cười (81, 62), quả bí khoét (22, 56). Hợp với vần oen, oet |
+| `shipdeck` | boong tàu: chuông (24, 18), cái xoong (14, 74), lan can boong tàu (55, 44), ông chống ba toong (86, 46), tranh nguệch ngoạc (72, 72). Hợp với vần uêch, oong |
+| `festival` | đêm hội làng: đèn lồng (19, 20), vầng trăng (58, 17), ếch (11, 72), chuột trong thuyền (45, 64), hoẵng kể chuyện cho cừu (83, 68). Dùng cho bài ôn tập |
 | `night` | mặt trăng (89, 15), bầu trời sao. Chỉ có hai thứ, không dùng cho `picture-explore` |
 
 ## Ảnh bìa
@@ -213,6 +359,32 @@ Mỗi ảnh nên dùng cho một bài. Lệnh `lesson:kit` in ra ảnh chưa dù
 | `vi-pre-tumbler` | lật đật |
 | `vi-pre-parrot` | con vẹt và hoa đào |
 | `vi-pre-carrot` | củ cà rốt |
+| `vi-pre-duck` | vịt ngậm bút |
+| `vi-pre-cabbage` | thỏ nấp sau bắp cải |
+| `vi-pre-chef` | bố đội mũ đầu bếp |
+| `vi-pre-tiger` | cọp con đi học |
+| `vi-pre-doll` | búp bê |
+| `vi-pre-frog` | ếch chơi xích đu |
+| `vi-pre-seesaw` | thỏ và gấu bông chơi bập bênh |
+| `vi-pre-moon` | thỏ dưới vầng trăng |
+| `vi-pre-bee` | con ong và hoa |
+| `vi-pre-magpie` | chim chích chòe |
+| `vi-pre-ant` | kiến khiêng lá |
+| `vi-pre-circus` | voi diễn xiếc |
+| `vi-pre-butterfly` | đàn bướm |
+| `vi-pre-deer` | con hươu |
+| `vi-pre-monkey` | khỉ ăn chuối |
+| `vi-pre-mouse` | con chuột |
+| `vi-pre-magic` | thỏ trong mũ ảo thuật |
+| `vi-pre-potato` | củ khoai lang |
+| `vi-pre-prince` | hoàng tử |
+| `vi-pre-cartoon` | ti vi chiếu phim hoạt hình |
+| `vi-pre-owl` | cú mèo |
+| `vi-pre-bus` | xe buýt |
+| `vi-pre-muntjac` | con hoẵng |
+| `vi-pre-clown` | chú hề |
+| `vi-pre-ship` | thủy thủ trên tàu |
+| `vi-pre-festival` | đèn ông sao trong đêm |
 | `en-g1-farm` | bò và chuồng trại |
 | `en-g1-toys` | gấu bông |
 | `en-g1-colours` | bảng màu |

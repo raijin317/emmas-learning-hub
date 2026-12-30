@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-36",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 36,
+  "status": "published",
+  "title": "Bài 36: uông, uôm, uôt",
+  "description": "Học vần uông, vần uôm và vần uôt quanh bức tranh \"Chuột đi xuồng\": nghe tên vật trong tranh, nghe chọn từ, tìm vần, xếp câu, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-mouse",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần uông, vần uôm và vần uôt; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 36, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Chuột đi xuồng",
+      "icon": "boat",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần uông, vần uôm và vần uôt. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "mousesail",
+          "praise": "Con tìm đủ rồi! Xuồng, ruộng, uống có vần uông. Cánh buồm có vần uôm. Chuột có vần uôt.",
+          "spots": [
+            {"word": "chuột", "x": 19, "y": 52},
+            {"word": "cánh buồm", "x": 43, "y": 30},
+            {"word": "xuồng", "x": 34, "y": 76},
+            {"word": "ruộng", "x": 66, "y": 46},
+            {"word": "uống", "x": 76, "y": 72}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần uông, vần uôm và vần uôt!",
+          "rhymes": [
+            {"text": "uông", "words": [{"text": "chuông", "image": "bell"}, {"text": "uống", "image": "drinkkid"}, {"text": "ruộng", "image": "ricefield"}]},
+            {
+              "text": "uôm",
+              "words": [{"text": "cánh buồm", "image": "sail"}, {"text": "nhuộm vải", "image": "dyedcloth"}, {"text": "luộm thuộm", "image": "messykid"}]
+            },
+            {
+              "text": "uôt",
+              "words": [{"text": "chuột", "image": "mousy"}, {"text": "vuốt ve", "image": "strokecat"}, {"text": "tuốt lúa", "image": "threshrice"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "chuột"},
+              "options": [{"id": "a", "text": "chuông"}, {"id": "b", "text": "chuột"}, {"id": "c", "text": "chuối"}],
+              "answer": "b",
+              "reveal": "mousy",
+              "hints": ["Con nghe lại nhé. Con vật này nhỏ, có tai to và đuôi dài.", "Từ này có vần uôt."],
+              "praise": "Đúng rồi, con chuột!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "buồm"},
+              "options": [{"id": "a", "text": "buồn"}, {"id": "b", "text": "buộc"}, {"id": "c", "text": "buồm"}],
+              "answer": "c",
+              "reveal": "sail",
+              "hints": ["Con nghe lại nhé. Vật này đón gió để thuyền chạy.", "Từ này có vần uôm."],
+              "praise": "Đúng rồi, cánh buồm!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần uông?"},
+              "options": [{"id": "a", "text": "uống"}, {"id": "b", "text": "chuột"}, {"id": "c", "text": "buồm"}],
+              "answer": "a",
+              "reveal": "drinkkid",
+              "hints": ["Vần uông có chữ n và chữ g đứng cuối. Con nhìn kỹ các chữ cuối của từng từ nhé.", "Con làm việc này khi khát nước."],
+              "praise": "Đúng rồi, uống có vần uông!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần uôm?"},
+              "options": [{"id": "a", "text": "chuông"}, {"id": "b", "text": "nhuộm"}, {"id": "c", "text": "vuốt"}],
+              "answer": "b",
+              "reveal": "dyedcloth",
+              "hints": ["Vần uôm có chữ m đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Bà làm việc này để vải có màu đẹp."],
+              "praise": "Đúng rồi, nhuộm có vần uôm!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "rau muống", "images": ["morningglory"]},
+            {"text": "chuồng gà", "images": ["coop"]},
+            {"text": "Voi uống nước ở suối.", "images": ["voistream"]},
+            {"text": "Bà nhuộm vải màu đỏ.", "images": ["grandye"]},
+            {"text": "Ông vuốt râu cười.", "images": ["strokebeard"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Xếp câu, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé rung chuông."},
+              "pieces": ["Bé", "rung", "chuông"],
+              "images": ["ringbell"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
+              "praise": "Bé rung chuông. Con xếp đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ đứng đầu và các chữ đứng cuối rồi nối nhé."],
+          "praise": "Con phân biệt được chuông, ruộng và chuột rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "chuông"}, "b": {"text": "hình cái chuông", "image": "bell"}, "praise": "Đúng rồi, cái chuông!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "ruộng"}, "b": {"text": "hình ruộng lúa", "image": "ricefield"}, "praise": "Đúng rồi, ruộng lúa!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "chuột"}, "b": {"text": "hình con chuột", "image": "mousy"}, "praise": "Đúng rồi, con chuột!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Chuột đi xuồng",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "mousesail",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Chuột đi xuồng ra sông.", "Cánh buồm màu đỏ tươi.", "Trâu uống nước bên ruộng."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì đi xuồng ra sông?"},
+              "options": [
+                {"id": "a", "images": ["mousy"], "label": "Hình 1"},
+                {"id": "b", "images": ["frog"], "label": "Hình 2"},
+                {"id": "c", "images": ["pig"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Chuột đi xuồng ra sông.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, chuột đi xuồng ra sông!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cái gì màu đỏ tươi?"},
+              "options": [
+                {"id": "a", "images": ["hat"], "label": "Hình 1"},
+                {"id": "b", "images": ["bell"], "label": "Hình 2"},
+                {"id": "c", "images": ["sail"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Cánh buồm màu đỏ tươi.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, cánh buồm màu đỏ tươi!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Trâu uống nước ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["road"], "label": "Hình 1"},
+                {"id": "b", "images": ["ricefield"], "label": "Hình 2"},
+                {"id": "c", "images": ["well"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Trâu uống nước bên ruộng.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, trâu uống nước bên ruộng!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của chuột",
+          "cast": ["mousy", "sail", "buffalo"]
+        }
+      ]
+    }
+  ]
+}

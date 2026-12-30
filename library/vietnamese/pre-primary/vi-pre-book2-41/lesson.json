@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-41",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 41,
+  "status": "published",
+  "title": "Bài 41: uya, uych, uynh",
+  "description": "Học vần uya, vần uych và vần uynh quanh bức tranh \"Đêm khuya\": nghe tên vật trong tranh, ghép tiếng, tìm vần, kéo từ, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-owl",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần uya, vần uych và vần uynh; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 41, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Đêm khuya",
+      "icon": "owl",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần uya, vần uych và vần uynh. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "owlnight",
+          "praise": "Con tìm đủ rồi! Đêm khuya, thức khuya có vần uya. Huỳnh huỵch có vần uych. Khuỳnh tay có vần uynh.",
+          "spots": [
+            {"word": "đêm khuya", "x": 54, "y": 14},
+            {"word": "cú mèo", "x": 31, "y": 30},
+            {"word": "thức khuya", "x": 77, "y": 52},
+            {"word": "huỳnh huỵch", "x": 47, "y": 72},
+            {"word": "khuỳnh tay", "x": 86, "y": 80}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần uya, vần uych và vần uynh!",
+          "rhymes": [
+            {"text": "uya", "words": [{"text": "đêm khuya", "image": "latenight"}, {"text": "thức khuya", "image": "stayup"}]},
+            {"text": "uych", "words": [{"text": "ngã huỵch", "image": "bumpbear"}, {"text": "huých tay", "image": "nudge"}]},
+            {"text": "uynh", "words": [{"text": "phụ huynh", "image": "parents"}, {"text": "khuỳnh tay", "image": "akimbo"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép tiếng, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "khuya",
+              "image": "latenight",
+              "onsets": ["h", "kh"],
+              "rhymes": ["uya", "uynh"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: khuya."],
+              "praise": "Con ghép được tiếng khuya rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "huých",
+              "image": "nudge",
+              "onsets": ["h", "kh"],
+              "rhymes": ["uynh", "uych", "uya"],
+              "tones": ["sắc", "nặng"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: huých."],
+              "praise": "Con ghép được tiếng huých rồi!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần uynh?"},
+              "options": [{"id": "a", "text": "khuya"}, {"id": "b", "text": "huých"}, {"id": "c", "text": "huynh"}],
+              "answer": "c",
+              "reveal": "parents",
+              "hints": ["Vần uynh có chữ n và chữ h đứng cuối. Con nhìn kỹ các chữ cuối của từng từ nhé.", "Từ này nói về bố và mẹ của các bạn nhỏ."],
+              "praise": "Đúng rồi, huynh có vần uynh!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần uych?"},
+              "options": [{"id": "a", "text": "huỵch"}, {"id": "b", "text": "khuỳnh"}, {"id": "c", "text": "khuya"}],
+              "answer": "a",
+              "reveal": "runstomp",
+              "hints": ["Vần uych có chữ c và chữ h đứng cuối. Con nhìn kỹ các chữ cuối của từng từ nhé.", "Đó là tiếng chân gấu khi chạy."],
+              "praise": "Đúng rồi, huỵch có vần uych!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "đèn khuya", "images": ["nightlamp"]},
+            {"text": "huỳnh huỵch", "images": ["runstomp"]},
+            {"text": "Bố thức khuya đọc sách.", "images": ["dadread"]},
+            {"text": "Phụ huynh đưa bé đến lớp.", "images": ["parentschool"]},
+            {"text": "Bé khuỳnh tay như siêu nhân.", "images": ["superkid"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-word",
+              "before": "Bố thức",
+              "after": "đọc sách.",
+              "pieces": ["huynh", "khuya", "huỵch"],
+              "answer": "khuya",
+              "image": "dadread",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Ngoài cửa sổ có trăng, mà bố chưa đi ngủ."],
+              "praise": "Bố thức khuya đọc sách. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ các chữ đứng cuối rồi nối nhé."],
+          "praise": "Con phân biệt được khuya, huỵch và huynh rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "khuya"}, "b": {"text": "hình đêm khuya", "image": "latenight"}, "praise": "Đúng rồi, đêm khuya!"},
+            {
+              "id": "join-2",
+              "skill": "vi-word",
+              "a": {"text": "huỵch"},
+              "b": {"text": "hình gấu ngã huỵch", "image": "bumpbear"},
+              "praise": "Đúng rồi, gấu ngã huỵch!"
+            },
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "huynh"}, "b": {"text": "hình phụ huynh", "image": "parents"}, "praise": "Đúng rồi, phụ huynh!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Đêm khuya",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "owlnight",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Đêm khuya trăng sáng tỏ.", "Cú mèo bay ra khỏi tổ.", "Gấu con chạy huỳnh huỵch về nhà."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cái gì sáng tỏ?"},
+              "options": [
+                {"id": "a", "images": ["sun"], "label": "Hình 1"},
+                {"id": "b", "images": ["fullmoon"], "label": "Hình 2"},
+                {"id": "c", "images": ["torch"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Đêm khuya trăng sáng tỏ.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, đêm khuya trăng sáng tỏ!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì bay ra khỏi tổ?"},
+              "options": [
+                {"id": "a", "images": ["owl"], "label": "Hình 1"},
+                {"id": "b", "images": ["bird"], "label": "Hình 2"},
+                {"id": "c", "images": ["bee"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Cú mèo bay ra khỏi tổ.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, cú mèo bay ra khỏi tổ!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Gấu con chạy về đâu?"},
+              "options": [
+                {"id": "a", "images": ["cave"], "label": "Hình 1"},
+                {"id": "b", "images": ["school"], "label": "Hình 2"},
+                {"id": "c", "images": ["house"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Gấu con chạy huỳnh huỵch về nhà.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, gấu con chạy huỳnh huỵch về nhà!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của cú mèo",
+          "cast": ["owl", "fullmoon", "superkid"]
+        }
+      ]
+    }
+  ]
+}

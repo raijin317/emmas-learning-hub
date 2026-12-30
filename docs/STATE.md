@@ -1,12 +1,33 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-30 19:57 | Ghi bởi: Raijin
+Cập nhật: 2026-12-30 22:40 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
-- Giai đoạn: Phase 1 đến 6 đã nghiệm thu (Phase 5 và 6 ngày 2026-12-29) | Trạng thái: Bài 1 và 2 đã nghiệm thu; Bài 3, 4, 5 đã vào thư viện trên máy, người dùng chưa nói riêng là nghiệm thu nhưng đã bảo soạn tiếp; **Bài 6 đến Bài 20 soạn xong, CHỜ NGHIỆM THU; người dùng đã tự commit và push (38cf433)**
+- Giai đoạn: Phase 1 đến 6 đã nghiệm thu | Trạng thái: **Bài 1 đến 20 đã nghiệm thu** (người dùng nói "OK rồi" tối 2026-12-30, đã commit và push af0d874); **Bài 21 đến 46 đã soạn xong, CHỜ NGHIỆM THU**. Chưa commit
 - Người dùng chưa cho số hạn mức: làm từng lát, commit và ghi STATE sau mỗi lát
 
-## Chờ nghiệm thu: Bài 6 đến Bài 20 (người dùng yêu cầu ngày 2026-12-30)
+## Đã xong, chờ nghiệm thu: Bài 21 đến Bài 46 (người dùng yêu cầu tối 2026-12-30: "gen và hoàn thành các bài học còn lại")
+- Làm 5 đợt liền nhau: 21-25, 26-30, 31-35, 36-40, 41-45, rồi Bài 46 (ôn tập). Hết mỗi đợt: kiểm tra, chơi thử, xem mọi màn, ghi `pictures.md`. Hết Bài 46 thì dừng chờ nghiệm thu. Không commit khi chưa được yêu cầu.
+- Hình: `apps/web/src/art/spelling-21.js`, `-26`, `-31`, `-36`, `-41`.
+- Dạng luyện tập đã bốc, KHÔNG bốc lại (trong ngoặc là dự phòng):
+  - 21: drag-drop, listen-choose, choose, match (order) | 22: build-word, order, listen-choose, drag-drop (match) | 23: match, choose, build-word, drag-drop (listen-choose)
+  - 24: order, listen-choose, drag-drop, build-word (match) | 25: choose, match, drag-drop, listen-choose (build-word) | 26: build-word, order, choose, drag-drop (listen-choose)
+  - 27: listen-choose, match, choose, drag-drop (order) | 28: order, build-word, match, drag-drop (choose) | 29: choose, listen-choose, match, order (drag-drop)
+  - 30: drag-drop, build-word, order, listen-choose (match) | 31: choose, match, order, drag-drop (listen-choose) | 32: build-word, listen-choose, order, choose (drag-drop)
+  - 33: drag-drop, match, build-word, listen-choose (choose) | 34: choose, order, build-word, match (listen-choose) | 35: drag-drop, listen-choose, build-word, choose (match)
+  - 36: order, match, listen-choose, choose (build-word) | 37: build-word, drag-drop, choose, order (listen-choose) | 38: listen-choose, match, choose, order (drag-drop)
+  - 39: build-word, drag-drop, match, choose (order) | 40: order, listen-choose, drag-drop, choose (match)
+- Tiến độ từng đợt:
+  - **21-25 xong**: vẽ (`spelling-21.js`, dụng cụ vẽ chung `props.js`), viết, chơi thử 10/10, xem mọi màn, ghi `pictures.md`. Bài 22 và 24 đã sửa và chơi lại.
+  - **26-30 xong**: vẽ (`spelling-26.js`), viết, chơi thử 14/14 (cả 22, 24), xem mọi màn, ghi `pictures.md`. Bài 28, 29, 30 sửa nhỏ sau đó (mảnh xếp câu, câu kéo vần), chơi lại cùng đợt sau.
+  - **31-35 xong**: vẽ (`spelling-31.js`), viết, chơi thử đạt cả hai cỡ (28–35), xem mọi màn, ghi `pictures.md`. Lưu ý cho bài sau: hình không đặt tên trùng lớp CSS `.p-…` (đã đổi `card` thành `wishcard`); mảnh đáp án là phần đầu của mảnh khác (iển, iểng) thì đặt trước mảnh đó.
+  - **36-40 xong**: vẽ (`spelling-36.js`), viết, chơi thử 10/10, xem mọi màn, ghi `pictures.md`. Sau đó sửa nhỏ Bài 37 (đổi từ trên thẻ) và Bài 40 (ảnh bìa, huy hiệu): chơi lại cùng đợt sau. Vần uâng chỉ có "bâng khuâng", nên thẻ là "khuâng" và "bâng khuâng".
+  - 41-46: dạng luyện tập đã bốc (không bốc lại): 41 build-word, match, drag-drop, choose (dự phòng order); 42 listen-choose, order, choose, match; 43 build-word, drag-drop, match, order (dự phòng listen-choose); 44 choose, listen-choose, build-word, drag-drop; 45 match, order, listen-choose, build-word; 46 drag-drop, choose, listen-choose, build-word.
+  - **41-46 xong**: vẽ (`spelling-41.js`), viết, chơi thử 16/16 rồi chơi lại 14/14 sau khi sửa, xem mọi màn, ghi `pictures.md`. Bài 46 là bài ôn, không có thẻ vần: chặng 2 đọc 6 từ, chặng 4 đọc 5 câu.
+- Kiểm tra cuối: lint, kiểu, 878 test, đóng gói 46/46 bài đạt; chơi thử 236/243 đạt, 7 lượt đăng nhập quá giờ do chạy 10 luồng, chạy lại ở cấu hình gốc 14/14 đạt. Đã `library:sync`. Chi tiết: docs/PROGRESS.md, mục cuối.
+- Hết giáo trình "Đánh vần - tập 2". Bước kế tiếp: người dùng nghiệm thu, rồi tự commit và push để bài lên website.
+
+## Đã nghiệm thu: Bài 6 đến Bài 20 (người dùng yêu cầu ngày 2026-12-30)
 - **Xong cả 3 đợt.** `npm run check` đạt (791 test, 190 test bấm thử), đã `library:sync`. Kết quả kiểm tra: docs/PROGRESS.md, mục cuối. Không soạn Bài 21 khi người dùng chưa nghiệm thu.
 - Người dùng yêu cầu cả 15 bài trong một lượt. Làm 3 đợt liền nhau: 6-10, 11-15, 16-20; hết mỗi đợt kiểm tra đủ rồi làm tiếp, hết Bài 20 thì dừng chờ nghiệm thu. Không commit khi chưa được yêu cầu.
 - Hình: `apps/web/src/art/spelling-06.js`, `spelling-11.js`, `spelling-16.js`.

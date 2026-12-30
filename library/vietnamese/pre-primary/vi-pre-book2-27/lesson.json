@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-27",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 27,
+  "status": "published",
+  "title": "Bài 27: anh, ênh, inh",
+  "description": "Học vần anh, vần ênh và vần inh quanh bức tranh \"Bên bờ kênh\": nghe tên vật trong tranh, nghe chọn từ, tìm vần, kéo từ, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-seesaw",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần anh, vần ênh và vần inh; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 27, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Bên bờ kênh",
+      "icon": "boaticon",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần anh, vần ênh và vần inh. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "seesawbank",
+          "praise": "Con tìm đủ rồi! Bánh, chanh có vần anh. Bập bênh, kênh có vần ênh. Kính, bình có vần inh.",
+          "spots": [
+            {"word": "bập bênh", "x": 24, "y": 58},
+            {"word": "kênh", "x": 60, "y": 80},
+            {"word": "kính", "x": 56, "y": 50},
+            {"word": "bánh", "x": 71, "y": 50},
+            {"word": "bình", "x": 87, "y": 52},
+            {"word": "chanh", "x": 90, "y": 18}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần anh, vần ênh và vần inh!",
+          "rhymes": [
+            {"text": "anh", "words": [{"text": "bánh", "image": "cake"}, {"text": "quả chanh", "image": "lime"}, {"text": "bức tranh", "image": "painting"}]},
+            {
+              "text": "ênh",
+              "words": [{"text": "con kênh", "image": "canal"}, {"text": "bập bênh", "image": "seesaw"}, {"text": "khám bệnh", "image": "doctorkid"}]
+            },
+            {"text": "inh", "words": [{"text": "kính", "image": "glasses"}, {"text": "máy tính", "image": "laptop"}, {"text": "bình sữa", "image": "babybottle"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "bình"},
+              "options": [{"id": "a", "text": "bánh"}, {"id": "b", "text": "bệnh"}, {"id": "c", "text": "bình"}],
+              "answer": "c",
+              "reveal": "babybottle",
+              "hints": ["Con nghe lại nhé. Vật này đựng sữa cho em bé.", "Từ này có vần inh."],
+              "praise": "Đúng rồi, bình sữa!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "chanh"},
+              "options": [{"id": "a", "text": "chanh"}, {"id": "b", "text": "chênh"}, {"id": "c", "text": "chính"}],
+              "answer": "a",
+              "reveal": "lime",
+              "hints": ["Con nghe lại nhé. Quả này màu xanh, vị rất chua.", "Từ này có vần anh."],
+              "praise": "Đúng rồi, quả chanh!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần ênh?"},
+              "options": [{"id": "a", "text": "bình"}, {"id": "b", "text": "kênh"}, {"id": "c", "text": "xanh"}],
+              "answer": "b",
+              "reveal": "canal",
+              "hints": ["Vần ênh có chữ ê đứng trước hai chữ nh. Con nhìn kỹ dấu mũ của chữ ê nhé.", "Chỗ này có nhiều nước, thuyền bơi qua được."],
+              "praise": "Đúng rồi, kênh có vần ênh!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần anh?"},
+              "options": [{"id": "a", "text": "tính"}, {"id": "b", "text": "bệnh"}, {"id": "c", "text": "tranh"}],
+              "answer": "c",
+              "reveal": "painting",
+              "hints": ["Vần anh có chữ a đứng trước hai chữ nh. Con tìm trong từng từ nhé.", "Vật này treo ở nhà cho đẹp."],
+              "praise": "Đúng rồi, tranh có vần anh!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "bình hoa", "images": ["vase"]},
+            {"text": "bánh mì", "images": ["breadroll"]},
+            {"text": "Mẹ nấu canh cua.", "images": ["mumsoup"]},
+            {"text": "Bác sĩ khám bệnh cho gấu.", "images": ["doctorbear"]},
+            {"text": "Mẹ mua bình hoa xinh.", "images": ["mumvase"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-word",
+              "before": "Bà đeo",
+              "after": "xem tranh.",
+              "pieces": ["kênh", "kính", "chanh"],
+              "answer": "kính",
+              "image": "granpicture",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Bà đeo vật này để nhìn cho rõ."],
+              "praise": "Bà đeo kính xem tranh. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ đứng đầu và chữ đứng trước hai chữ nh rồi nối nhé."],
+          "praise": "Con phân biệt được chanh, bánh và kính rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "chanh"}, "b": {"text": "hình quả chanh", "image": "lime"}, "praise": "Đúng rồi, quả chanh!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "bánh"}, "b": {"text": "hình cái bánh", "image": "cake"}, "praise": "Đúng rồi, cái bánh!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "kính"}, "b": {"text": "hình cái kính", "image": "glasses"}, "praise": "Đúng rồi, cái kính!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Bên bờ kênh",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "seesawbank",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Thỏ và gấu chơi bập bênh.", "Bà bán bánh ở bờ kênh.", "Bé đeo kính xanh."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Thỏ và gấu chơi gì?"},
+              "options": [
+                {"id": "a", "images": ["kite"], "label": "Hình 1"},
+                {"id": "b", "images": ["seesaw"], "label": "Hình 2"},
+                {"id": "c", "images": ["marbles"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Thỏ và gấu chơi bập bênh.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, thỏ và gấu chơi bập bênh!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bà bán bánh ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["house"], "label": "Hình 1"},
+                {"id": "b", "images": ["mountain"], "label": "Hình 2"},
+                {"id": "c", "images": ["canal"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Bà bán bánh ở bờ kênh.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, bà bán bánh ở bờ kênh!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé đeo gì?"},
+              "options": [
+                {"id": "a", "images": ["glasses"], "label": "Hình 1"},
+                {"id": "b", "images": ["scarf"], "label": "Hình 2"},
+                {"id": "c", "images": ["backpack"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Bé đeo kính xanh.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, bé đeo kính xanh!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của thỏ và gấu",
+          "cast": ["cake", "seesaw", "glasses"]
+        }
+      ]
+    }
+  ]
+}

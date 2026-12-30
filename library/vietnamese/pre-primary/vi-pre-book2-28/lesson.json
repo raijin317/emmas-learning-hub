@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-28",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 28,
+  "status": "published",
+  "title": "Bài 28: ang, ăng, âng",
+  "description": "Học vần ang, vần ăng và vần âng quanh bức tranh \"Trăng sáng\": nghe tên vật trong tranh, ghép tiếng, nối từ với hình, kéo vần, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-moon",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần ang, vần ăng và vần âng; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 28, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Trăng sáng",
+      "icon": "moon",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần ang, vần ăng và vần âng. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "moonvillage",
+          "praise": "Con tìm đủ rồi! Làng, hang có vần ang. Măng, trắng có vần ăng. Nhà tầng, vầng trăng có vần âng.",
+          "spots": [
+            {"word": "nhà tầng", "x": 15, "y": 34},
+            {"word": "vầng trăng", "x": 50, "y": 24},
+            {"word": "làng", "x": 40, "y": 48},
+            {"word": "măng", "x": 46, "y": 78},
+            {"word": "trắng", "x": 74, "y": 64},
+            {"word": "hang", "x": 87, "y": 50}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ang, vần ăng và vần âng!",
+          "rhymes": [
+            {"text": "ang", "words": [{"text": "bảng", "image": "chalkboard"}, {"text": "cá vàng", "image": "goldfish"}, {"text": "hang", "image": "cave"}]},
+            {"text": "ăng", "words": [{"text": "trăng", "image": "moon"}, {"text": "răng", "image": "tooth"}, {"text": "măng", "image": "bambooshoot"}]},
+            {
+              "text": "âng",
+              "words": [{"text": "nhà tầng", "image": "storeyhouse"}, {"text": "vầng trăng", "image": "fullmoon"}, {"text": "nâng cúp", "image": "trophykid"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép tiếng, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "trăng",
+              "image": "moon",
+              "onsets": ["tr", "t"],
+              "rhymes": ["ang", "ăng"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: trăng."],
+              "praise": "Con ghép được tiếng trăng rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "tầng",
+              "image": "storeyhouse",
+              "onsets": ["t", "th"],
+              "rhymes": ["ăng", "ang", "âng"],
+              "tones": ["huyền", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: tầng."],
+              "praise": "Con ghép được tiếng tầng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ đứng đầu và dấu mũ trong từng từ rồi nối nhé."],
+          "praise": "Con phân biệt được bảng, răng và măng rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "bảng"}, "b": {"text": "hình cái bảng", "image": "chalkboard"}, "praise": "Đúng rồi, cái bảng!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "răng"}, "b": {"text": "hình cái răng", "image": "tooth"}, "praise": "Đúng rồi, cái răng!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "măng"}, "b": {"text": "hình búp măng", "image": "bambooshoot"}, "praise": "Đúng rồi, búp măng!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "cái thang", "images": ["ladder"]},
+            {"text": "găng tay", "images": ["gloves"]},
+            {"text": "Bé đánh răng trắng tinh.", "images": ["brushteeth"]},
+            {"text": "Mèo ngắm cá vàng.", "images": ["catgoldfish"]},
+            {"text": "Bố bắc thang hái dừa.", "images": ["dadladder"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo vần, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con nghe rồi kéo vần cho đúng nhé."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ vàng nhé."},
+              "before": "v",
+              "after": "",
+              "pieces": ["ầng", "àng", "ằng"],
+              "answer": "àng",
+              "image": "goldfish",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần ang."],
+              "praise": "Con ghép được từ vàng rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ nâng nhé."},
+              "before": "n",
+              "after": "",
+              "pieces": ["ang", "ăng", "âng"],
+              "answer": "âng",
+              "image": "mumlift",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần âng."],
+              "praise": "Con ghép được từ nâng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Na lau bảng xanh."},
+              "pieces": ["Na", "lau", "bảng xanh"],
+              "images": ["wipeboard"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Na."],
+              "praise": "Na lau bảng xanh. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Trăng sáng",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "moonvillage",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Vầng trăng sáng cả làng.", "Thỏ trắng múa ở cửa hang.", "Gấu bê măng cho thỏ."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cái gì sáng cả làng?"},
+              "options": [
+                {"id": "a", "images": ["lamp"], "label": "Hình 1"},
+                {"id": "b", "images": ["firefly"], "label": "Hình 2"},
+                {"id": "c", "images": ["fullmoon"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Vầng trăng sáng cả làng.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, vầng trăng sáng cả làng!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Thỏ trắng múa ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["bridge"], "label": "Hình 1"},
+                {"id": "b", "images": ["cave"], "label": "Hình 2"},
+                {"id": "c", "images": ["boat"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Thỏ trắng múa ở cửa hang.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, thỏ trắng múa ở cửa hang!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Gấu bê gì cho thỏ?"},
+              "options": [
+                {"id": "a", "images": ["bambooshoot"], "label": "Hình 1"},
+                {"id": "b", "images": ["carrot"], "label": "Hình 2"},
+                {"id": "c", "images": ["sugarcane"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Gấu bê măng cho thỏ.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, gấu bê măng cho thỏ!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của trăng",
+          "cast": ["bambooshoot", "fullmoon", "rabbit"]
+        }
+      ]
+    }
+  ]
+}

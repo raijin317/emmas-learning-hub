@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-22",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 22,
+  "status": "published",
+  "title": "Bài 22: ap, ăp, âp",
+  "description": "Học vần ap, vần ăp và vần âp quanh bức tranh \"Thỏ nấp ở đâu\": nghe tên vật trong tranh, nghe chọn từ, ghép tiếng, kéo từ, xếp câu, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-cabbage",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần ap, vần ăp và vần âp; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 22, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Thỏ nấp ở đâu",
+      "icon": "cabbage",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần ap, vần ăp và vần âp. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "cabbagefarm",
+          "praise": "Con tìm đủ rồi! Xe đạp, tháp có vần ap. Bắp cải có vần ăp. Ấp, nấp có vần âp.",
+          "spots": [
+            {"word": "xe đạp", "x": 67, "y": 76},
+            {"word": "tháp", "x": 89, "y": 30},
+            {"word": "bắp cải", "x": 34, "y": 80},
+            {"word": "ấp", "x": 15, "y": 62},
+            {"word": "nấp", "x": 43, "y": 50}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần ap, vần ăp và vần âp!",
+          "rhymes": [
+            {"text": "ap", "words": [{"text": "xe đạp", "image": "bike"}, {"text": "tháp", "image": "pagoda"}, {"text": "múa sạp", "image": "bamboodance"}]},
+            {"text": "ăp", "words": [{"text": "bắp cải", "image": "cabbage"}, {"text": "cặp", "image": "backpack"}, {"text": "nắp", "image": "potlid"}]},
+            {"text": "âp", "words": [{"text": "cá mập", "image": "shark"}, {"text": "gà ấp", "image": "broody"}, {"text": "nấp", "image": "rabbitcabbage"}]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, ghép tiếng",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "nấp"},
+              "options": [{"id": "a", "text": "nắp"}, {"id": "b", "text": "nạp"}, {"id": "c", "text": "nấp"}],
+              "answer": "c",
+              "reveal": "rabbitcabbage",
+              "hints": ["Con nghe lại nhé. Thỏ làm thế này để bạn đi tìm.", "Từ này có vần âp."],
+              "praise": "Đúng rồi, thỏ nấp!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "sạp"},
+              "options": [{"id": "a", "text": "sạp"}, {"id": "b", "text": "sập"}, {"id": "c", "text": "sắp"}],
+              "answer": "a",
+              "reveal": "bamboodance",
+              "hints": ["Con nghe lại nhé. Bé múa cùng những cây tre dài.", "Từ này có vần ap."],
+              "praise": "Đúng rồi, bé múa sạp!"
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "tháp",
+              "image": "pagoda",
+              "onsets": ["th", "t"],
+              "rhymes": ["ăp", "ap"],
+              "tones": ["sắc", "nặng"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: tháp."],
+              "praise": "Con ghép được tiếng tháp rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "mập",
+              "image": "shark",
+              "onsets": ["n", "m"],
+              "rhymes": ["ap", "ăp", "âp"],
+              "tones": ["nặng", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: mập."],
+              "praise": "Con ghép được tiếng mập rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "bắp ngô", "images": ["corn"]},
+            {"text": "nắp nồi", "images": ["potlid"]},
+            {"text": "Mẹ đắp chăn cho bé.", "images": ["tuckin"]},
+            {"text": "Bố lắp xe đạp cho bé.", "images": ["fixbike"]},
+            {"text": "Bé tập đi xe.", "images": ["bikekid"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, xếp câu",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ cặp nhé."},
+              "before": "c",
+              "after": "",
+              "pieces": ["ạp", "ặp", "ập"],
+              "answer": "ặp",
+              "image": "backpack",
+              "hints": ["Con bấm loa để nghe lại nhé.", "Từ này có vần ăp."],
+              "praise": "Con ghép được từ cặp rồi!"
+            },
+            {
+              "id": "fill-2",
+              "skill": "vi-word",
+              "before": "Mẹ đậy",
+              "after": "nồi.",
+              "pieces": ["nắp", "tập", "sạp"],
+              "answer": "nắp",
+              "image": "coverpot",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Vật này ở trên cùng của cái nồi."],
+              "praise": "Mẹ đậy nắp nồi. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bà hái bắp cải."},
+              "pieces": ["Bà", "hái", "bắp cải"],
+              "images": ["grancabbage"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bà."],
+              "praise": "Bà hái bắp cải. Con xếp đúng rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Thỏ nấp ở đâu",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "cabbagefarm",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Gà ấp ở ổ rơm.", "Thỏ nấp sau bắp cải.", "Bé đạp xe gặp bà."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Con gì ấp ở ổ rơm?"},
+              "options": [
+                {"id": "a", "images": ["hen"], "label": "Hình 1"},
+                {"id": "b", "images": ["cow"], "label": "Hình 2"},
+                {"id": "c", "images": ["sheep"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Gà ấp ở ổ rơm.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, gà ấp ở ổ rơm!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Thỏ nấp ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["house"], "label": "Hình 1"},
+                {"id": "b", "images": ["bridge"], "label": "Hình 2"},
+                {"id": "c", "images": ["cabbage"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Thỏ nấp sau bắp cải.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, thỏ nấp sau bắp cải!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé đạp xe gặp ai?"},
+              "options": [
+                {"id": "a", "images": ["doctor"], "label": "Hình 1"},
+                {"id": "b", "images": ["grandma"], "label": "Hình 2"},
+                {"id": "c", "images": ["postman"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Bé đạp xe gặp bà.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, bé đạp xe gặp bà!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của thỏ",
+          "cast": ["broody", "rabbitcabbage", "bikekid"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-45",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 45,
+  "status": "published",
+  "title": "Bài 45: uêch, oong",
+  "description": "Học vần uêch và vần oong quanh bức tranh \"Trên boong tàu\": nghe tên vật trong tranh, nghe chọn từ, ghép tiếng, xếp câu, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-ship",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần uêch và vần oong; tự đánh vần được từ có hai vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 45, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-sentence", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Trên boong tàu",
+      "icon": "ship",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần uêch và vần oong. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "shipdeck",
+          "praise": "Con tìm đủ rồi! Nguệch ngoạc có vần uêch. Kính coong, cái xoong, boong tàu, ba toong có vần oong.",
+          "spots": [
+            {"word": "kính coong", "x": 24, "y": 18},
+            {"word": "cái xoong", "x": 14, "y": 74},
+            {"word": "boong tàu", "x": 55, "y": 44},
+            {"word": "ba toong", "x": 86, "y": 46},
+            {"word": "nguệch ngoạc", "x": 72, "y": 72}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần uêch và vần oong!",
+          "rhymes": [
+            {"text": "uêch", "words": [{"text": "nguệch ngoạc", "image": "scribble"}, {"text": "rỗng tuếch", "image": "emptyjar"}]},
+            {
+              "text": "oong",
+              "words": [
+                {"text": "cái xoong", "image": "saucepan"},
+                {"text": "boong tàu", "image": "deck"},
+                {"text": "kính coong", "image": "doorbell"},
+                {"text": "ba toong", "image": "cane"}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Nghe từ, ghép tiếng",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {
+              "id": "hear-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "xoong"},
+              "options": [{"id": "a", "text": "xong"}, {"id": "b", "text": "xoong"}, {"id": "c", "text": "xông"}],
+              "answer": "b",
+              "reveal": "saucepan",
+              "hints": ["Con nghe lại nhé. Mẹ dùng vật này để nấu canh.", "Từ này có vần oong."],
+              "praise": "Đúng rồi, cái xoong!"
+            },
+            {
+              "id": "hear-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Con nghe thấy từ nào?", "speech": "tuếch"},
+              "options": [{"id": "a", "text": "tuếch"}, {"id": "b", "text": "tích"}, {"id": "c", "text": "tếch"}],
+              "answer": "a",
+              "reveal": "emptyjar",
+              "hints": ["Con nghe lại nhé. Từ này nói về cái lọ không có gì ở trong.", "Từ này có vần uêch."],
+              "praise": "Đúng rồi, rỗng tuếch!"
+            }
+          ]
+        },
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "boong",
+              "image": "deck",
+              "onsets": ["b", "ng"],
+              "rhymes": ["uêch", "oong"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: boong."],
+              "praise": "Con ghép được tiếng boong rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "coong",
+              "image": "doorbell",
+              "onsets": ["x", "c"],
+              "rhymes": ["oong", "ong", "uêch"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: coong."],
+              "praise": "Con ghép được tiếng coong rồi!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "cải xoong", "images": ["watercress"]},
+            {"text": "xe goòng", "images": ["minecart"]},
+            {"text": "Bé vẽ nguệch ngoạc ở sân.", "images": ["chalkyard"]},
+            {"text": "Ông chống ba toong đi chơi.", "images": ["canegrandpa"]},
+            {"text": "Hộp quà rỗng tuếch.", "images": ["emptygift"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Xếp câu, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con xếp các từ thành câu nhé."},
+          "items": [
+            {
+              "id": "order-1",
+              "skill": "vi-sentence",
+              "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Mẹ cọ xoong."},
+              "pieces": ["Mẹ", "cọ", "xoong"],
+              "images": ["scrubpot"],
+              "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Mẹ."],
+              "praise": "Mẹ cọ xoong. Con xếp đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ chữ đứng đầu rồi nối nhé."],
+          "praise": "Con phân biệt được xoong, boong và toong rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "xoong"}, "b": {"text": "hình cái xoong", "image": "saucepan"}, "praise": "Đúng rồi, cái xoong!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "boong"}, "b": {"text": "hình boong tàu", "image": "deck"}, "praise": "Đúng rồi, boong tàu!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "toong"}, "b": {"text": "hình cái ba toong", "image": "cane"}, "praise": "Đúng rồi, cái ba toong!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Trên boong tàu",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "shipdeck",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Chuông kêu kính coong.", "Cả lớp chạy ra boong tàu.", "Bé vẽ biển nguệch ngoạc."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cái gì kêu kính coong?"},
+              "options": [
+                {"id": "a", "images": ["bigdrum"], "label": "Hình 1"},
+                {"id": "b", "images": ["trumpet"], "label": "Hình 2"},
+                {"id": "c", "images": ["bell"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Chuông kêu kính coong.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, chuông kêu kính coong!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cả lớp chạy ra đâu?"},
+              "options": [
+                {"id": "a", "images": ["deck"], "label": "Hình 1"},
+                {"id": "b", "images": ["school"], "label": "Hình 2"},
+                {"id": "c", "images": ["road"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Cả lớp chạy ra boong tàu.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, cả lớp chạy ra boong tàu!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Bé vẽ cái gì?"},
+              "options": [
+                {"id": "a", "images": ["flower"], "label": "Hình 1"},
+                {"id": "b", "images": ["sea"], "label": "Hình 2"},
+                {"id": "c", "images": ["cat"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Bé vẽ biển nguệch ngoạc.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, bé vẽ biển nguệch ngoạc!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của thủy thủ",
+          "cast": ["sailor", "bell", "scribble"]
+        }
+      ]
+    }
+  ]
+}

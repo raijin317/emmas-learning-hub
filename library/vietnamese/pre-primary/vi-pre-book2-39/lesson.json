@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-39",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 39,
+  "status": "published",
+  "title": "Bài 39: oan, oang, oanh",
+  "description": "Học vần oan, vần oang và vần oanh quanh bức tranh \"Hoàng tử đi tàu\": nghe tên vật trong tranh, ghép tiếng, tìm vần, kéo từ, nối từ với hình, rồi tự đọc đoạn 3 câu.",
+  "cover": "vi-pre-prince",
+  "ages": [5, 6],
+  "objective": "Phân biệt được vần oan, vần oang và vần oanh; tự đánh vần được từ có ba vần đó; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, Bài 39, theo mục lục người dùng đưa", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-detail"],
+  "durationMinutes": 10,
+  "stops": [
+    {
+      "id": "s1",
+      "kind": "warm-up",
+      "title": "Hoàng tử đi tàu",
+      "icon": "train",
+      "activities": [
+        {
+          "id": "look",
+          "type": "picture-explore",
+          "instruction": {"text": "Hôm nay mình học vần oan, vần oang và vần oanh. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "scene": "princetrain",
+          "praise": "Con tìm đủ rồi! Đoàn tàu, cây xoan có vần oan. Hoàng tử, khoang tàu có vần oang. Khoanh tay, chim oanh có vần oanh.",
+          "spots": [
+            {"word": "đoàn tàu", "x": 16, "y": 62},
+            {"word": "hoàng tử", "x": 51, "y": 32},
+            {"word": "khoanh tay", "x": 49, "y": 58},
+            {"word": "chim oanh", "x": 76, "y": 52},
+            {"word": "khoang tàu", "x": 84, "y": 78},
+            {"word": "cây xoan", "x": 83, "y": 15}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "learn",
+      "title": "Học vần",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "rhymes",
+          "type": "rhyme-cards",
+          "instruction": {"text": "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
+          "praise": "Con đã học xong vần oan, vần oang và vần oanh!",
+          "rhymes": [
+            {"text": "oan", "words": [{"text": "đoàn tàu", "image": "train"}, {"text": "làm toán", "image": "mathkid"}, {"text": "cái khoan", "image": "drill"}]},
+            {
+              "text": "oang",
+              "words": [{"text": "áo choàng", "image": "cloak"}, {"text": "hoàng tử", "image": "prince"}, {"text": "khoang tàu", "image": "cabin"}]
+            },
+            {
+              "text": "oanh",
+              "words": [{"text": "chim oanh", "image": "oriole"}, {"text": "khoanh tay", "image": "foldarms"}, {"text": "doanh trại", "image": "barracks"}]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "practice",
+      "title": "Ghép tiếng, tìm vần",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "build",
+          "type": "build-word",
+          "instruction": {"text": "Con nghe rồi ghép thành tiếng nhé."},
+          "items": [
+            {
+              "id": "build-1",
+              "skill": "vi-rhyme",
+              "word": "đoàn",
+              "image": "train",
+              "onsets": ["t", "đ"],
+              "rhymes": ["oan", "oang"],
+              "tones": ["huyền", "sắc"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: đoàn."],
+              "praise": "Con ghép được tiếng đoàn rồi!"
+            },
+            {
+              "id": "build-2",
+              "skill": "vi-rhyme",
+              "word": "choàng",
+              "image": "cloak",
+              "onsets": ["ch", "tr"],
+              "rhymes": ["oanh", "oang", "oan"],
+              "tones": ["sắc", "huyền"],
+              "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: choàng."],
+              "praise": "Con ghép được tiếng choàng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {
+              "id": "find-1",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần oanh?"},
+              "options": [{"id": "a", "text": "toán"}, {"id": "b", "text": "khoanh"}, {"id": "c", "text": "hoàng"}],
+              "answer": "b",
+              "reveal": "foldarms",
+              "hints": ["Vần oanh có chữ n và chữ h đứng cuối. Con nhìn kỹ các chữ cuối của từng từ nhé.", "Con làm việc này với hai tay khi chào ông bà."],
+              "praise": "Đúng rồi, khoanh có vần oanh!"
+            },
+            {
+              "id": "find-2",
+              "skill": "vi-rhyme",
+              "prompt": {"text": "Từ nào có vần oan?"},
+              "options": [{"id": "a", "text": "khoang"}, {"id": "b", "text": "oanh"}, {"id": "c", "text": "khoan"}],
+              "answer": "c",
+              "reveal": "drill",
+              "hints": ["Vần oan có chữ n đứng cuối. Con nhìn kỹ chữ cuối của từng từ nhé.", "Bố dùng vật này để làm lỗ nhỏ trên gỗ."],
+              "praise": "Đúng rồi, khoan có vần oan!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kind": "learn",
+      "title": "Đọc từ và câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "sentences",
+          "type": "sentence-cards",
+          "instruction": {"text": "Con tự đọc trước, rồi bấm nghe để so nhé."},
+          "praise": "Con đã đọc xong cả 5 phần!",
+          "sentences": [
+            {"text": "hoàng hôn", "images": ["sunset"]},
+            {"text": "liên hoan", "images": ["feast"]},
+            {"text": "Bé khoanh tay chào bà.", "images": ["bowgran"]},
+            {"text": "Bố khoan gỗ làm ghế.", "images": ["daddrill"]},
+            {"text": "Hoàng tử cho ngựa ăn cỏ.", "images": ["princehorse"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kind": "practice",
+      "title": "Kéo từ, nối từ",
+      "icon": "star",
+      "activities": [
+        {
+          "id": "fill",
+          "type": "drag-drop",
+          "instruction": {"text": "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."},
+          "items": [
+            {
+              "id": "fill-1",
+              "skill": "vi-word",
+              "before": "Bé làm",
+              "after": "ở lớp.",
+              "pieces": ["toán", "khoang", "đoàn"],
+              "answer": "toán",
+              "image": "mathkid",
+              "hints": ["Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé.", "Bé cộng các số với nhau."],
+              "praise": "Bé làm toán ở lớp. Đúng rồi!"
+            }
+          ]
+        },
+        {
+          "id": "join",
+          "type": "match",
+          "instruction": {"text": "Con nối từ với hình nhé."},
+          "hints": ["Con nhìn kỹ các chữ đứng cuối rồi nối nhé."],
+          "praise": "Con phân biệt được khoan, khoang và oanh rồi!",
+          "items": [
+            {"id": "join-1", "skill": "vi-word", "a": {"text": "khoan"}, "b": {"text": "hình cái khoan", "image": "drill"}, "praise": "Đúng rồi, cái khoan!"},
+            {"id": "join-2", "skill": "vi-word", "a": {"text": "khoang"}, "b": {"text": "hình khoang tàu", "image": "cabin"}, "praise": "Đúng rồi, khoang tàu!"},
+            {"id": "join-3", "skill": "vi-word", "a": {"text": "oanh"}, "b": {"text": "hình chim oanh", "image": "oriole"}, "praise": "Đúng rồi, chim oanh!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "kind": "read",
+      "title": "Đọc: Hoàng tử đi tàu",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "princetrain",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Đoàn tàu chạy xình xịch.", "Hoàng tử có áo choàng đỏ.", "Chim oanh hót ở khoang tàu."]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "kind": "comprehension",
+      "title": "Con hiểu bài",
+      "icon": "bulb",
+      "activities": [
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {
+              "id": "ask-1",
+              "skill": "vi-detail",
+              "prompt": {"text": "Cái gì chạy xình xịch?"},
+              "options": [
+                {"id": "a", "images": ["bike"], "label": "Hình 1"},
+                {"id": "b", "images": ["train"], "label": "Hình 2"},
+                {"id": "c", "images": ["plane"], "label": "Hình 3"}
+              ],
+              "answer": "b",
+              "quote": "Đoàn tàu chạy xình xịch.",
+              "hints": ["Con đọc lại câu đầu tiên nhé."],
+              "praise": "Đúng rồi, đoàn tàu chạy xình xịch!"
+            },
+            {
+              "id": "ask-2",
+              "skill": "vi-detail",
+              "prompt": {"text": "Hoàng tử có cái gì màu đỏ?"},
+              "options": [
+                {"id": "a", "images": ["cloak"], "label": "Hình 1"},
+                {"id": "b", "images": ["hat"], "label": "Hình 2"},
+                {"id": "c", "images": ["backpack"], "label": "Hình 3"}
+              ],
+              "answer": "a",
+              "quote": "Hoàng tử có áo choàng đỏ.",
+              "hints": ["Con đọc lại câu thứ hai nhé."],
+              "praise": "Đúng rồi, hoàng tử có áo choàng đỏ!"
+            },
+            {
+              "id": "ask-3",
+              "skill": "vi-detail",
+              "prompt": {"text": "Chim oanh hót ở đâu?"},
+              "options": [
+                {"id": "a", "images": ["nest"], "label": "Hình 1"},
+                {"id": "b", "images": ["house"], "label": "Hình 2"},
+                {"id": "c", "images": ["cabin"], "label": "Hình 3"}
+              ],
+              "answer": "c",
+              "quote": "Chim oanh hót ở khoang tàu.",
+              "hints": ["Con đọc lại câu cuối cùng nhé."],
+              "praise": "Đúng rồi, chim oanh hót ở khoang tàu!"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "kind": "finish",
+      "title": "Nhận huy hiệu",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "end",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Đọc được cả đoạn văn",
+          "badge": "Bạn của hoàng tử",
+          "cast": ["train", "prince", "oriole"]
+        }
+      ]
+    }
+  ]
+}
