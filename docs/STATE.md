@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-31 21:30 | Ghi bởi: Raijin
+Cập nhật: 2026-12-31 21:55 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -23,11 +23,13 @@ Người dùng yêu cầu 5 điểm: (1) đóng website/trình duyệt thì ph�
 
 Người dùng yêu cầu tối 2026-12-31 (khóa Vbee đã có trong `.dev.vars`): thử Bài 1 trước với giọng `ngoc-lan`; để tiết kiệm, **không tạo giọng cho câu cảm thán, câu khen khi hoàn thành**; ưu tiên lời chỉ dẫn, từ và câu trong bài; **từ cuối câu phải có dấu chấm**; chỉ làm các bài sau khi đã duyệt Bài 1.
 
-**Bước kế tiếp:** người dùng nghe `dist/voice-check/index.html` (84 câu của Bài 1) và `dist/voice-check/toc-do.html` (so sánh tốc độ 0,9, 0,8, 0,7), rồi quyết định: từ nào sai, tốc độ nào, câu khen để giọng của máy đọc hay im lặng. Duyệt xong mới làm lát 7.6:
-1. Đổi tốc độ nếu cần (`MANNER.speed` trong `scripts/voice/vbee.ts`; Bài 1 phải đọc lại, 1.528 ký tự).
-2. Thêm dấu chấm vào mảnh cuối của 29 bài xếp câu còn lại (bài 02, 04, 05, 07, 09, 10, 11, 13, 15, 16, 17, 18, 20, 22, 24, 26, 28, 29, 30, 31, 32, 34, 36, 37, 38, 40, 42, 43, 45), `library:validate`, `library:sync`.
-3. `voice:make`: còn 2.288 câu, khoảng 35.200 ký tự, chừng 75 phút (Bài 1: 84 câu mất 168 giây). Đã dùng 1.596 ký tự.
-- Chưa commit gì của Phase 7. Kết quả kiểm tra và phần chưa kiểm tra: docs/PROGRESS.md, mục cuối.
+Người dùng nghe lần 1 và góp ý: đọc phải chậm rãi, to, rõ; **từ đơn bị cụt, không nghe rõ**. Đã sửa cách tạo giọng và đọc lại Bài 1 bằng hai giọng (chi tiết: docs/PROGRESS.md, mục cuối). Giọng Ngọc Lan vốn đọc từ đơn ngắn nhất và chỉ xuất được 22 kHz; Ngọc Huyền dài hơn, 44 kHz, cùng giá.
+
+**Bước kế tiếp:** người dùng nghe hai cột trong `dist/voice-check/index.html` rồi chọn giọng. Website đang dùng Ngọc Lan. Đổi sang Ngọc Huyền: `npm.cmd run voice:make -- --voice ngoc-huyen --lesson vi-pre-book2-01` (không tốn điểm, đã đọc sẵn). Chưa trả lời: câu khen để giọng của máy đọc hay im lặng. Duyệt xong mới làm lát 7.6:
+1. Thêm dấu chấm vào mảnh cuối của 29 bài xếp câu còn lại (bài 02, 04, 05, 07, 09, 10, 11, 13, 15, 16, 17, 18, 20, 22, 24, 26, 28, 29, 30, 31, 32, 34, 36, 37, 38, 40, 42, 43, 45), `library:validate`, `library:sync`.
+2. `voice:make` với giọng đã chọn: còn 2.288 câu, khoảng 43.100 ký tự, chừng 60 đến 80 phút. Đã dùng khoảng 6.200 trong 62.500 ký tự của tháng.
+3. Hỏi người dùng rồi xóa thư mục của giọng không dùng trong `apps/web/public/voice`.
+- Người dùng đã tự commit và push Phase 7 với bản đọc lần 1 của Bài 1 (fe087de, 21:25 ngày 2026-12-31). Phần sửa từ đơn đọc cụt, làm sau đó, **chưa commit**. Kết quả kiểm tra và phần chưa kiểm tra: docs/PROGRESS.md, mục cuối.
 - Vbee nhận địa chỉ webhook mẫu `https://example.com/`. Chưa biết lời báo thật khi hết điểm.
 
 ## Đã xong, chờ nghiệm thu: Bài 21 đến Bài 46 (người dùng yêu cầu tối 2026-12-30: "gen và hoàn thành các bài học còn lại")

@@ -428,3 +428,16 @@ Chưa kiểm tra: gọi Vbee thật; giọng thật đọc "máy bay", "ơ, hỏ
 - Bài 1: mảnh cuối của bài xếp câu đổi từ "nhà" thành "nhà." và đã `library:sync`. Các câu khác trong bài đã có dấu chấm. Thêm quy tắc này vào hai skill soạn bài.
 - Đã kiểm tra: đo từng file (độ dài, độ to, khoảng lặng): không file nào cụt hay vỡ tiếng, độ to đều nhau. Chơi thử Bài 1 và phần giọng đọc 5/5. Raijin không nghe được, nên phát âm và độ tự nhiên do người dùng nghe.
 - Điểm cần người dùng để ý: từ đọc riêng khá nhanh ("có", "bà", "vẽ" khoảng 0,14 giây).
+
+### Sửa lỗi từ đơn đọc cụt, Bài 1 (tối 2026-12-31)
+Nguyên nhân, đo trên file thật: giọng Ngọc Lan đọc một tiếng đứng riêng rất ngắn. Tốc độ 0,4 chỉ kéo "có" từ 0,14 lên 0,20 giây. Ở cùng tốc độ 0,7, đó là giọng ngắn nhất trong 9 giọng nữ miền Bắc. Ngọc Lan cũng chỉ xuất được 22 kHz; Ngọc Huyền 44 kHz.
+
+| Bài 1 | Lần trước, Ngọc Lan | Nay, Ngọc Lan | Nay, Ngọc Huyền |
+|---|---|---|---|
+| Từ đơn, thời gian kêu (giữa) | khoảng 0,17 giây | 0,31 giây | 0,43 giây |
+| Từ đơn ngắn nhất | 0,13 giây | 0,20 giây | 0,30 giây |
+| Câu | khoảng 4,5 tiếng/giây | 3,7 tiếng/giây | 3,5 tiếng/giây |
+
+- Đã sửa: câu chậm hơn, từ đơn đọc hai lần rồi giữ lần sau, vần đánh vần chậm hơn, to hơn (từ 3 dB, câu 1,5 dB), xuất ở chất lượng cao nhất của từng giọng. `voice:make` có thêm `--again`; trang nghe kiểm tra có một cột cho mỗi giọng.
+- Đã kiểm tra: 16 test giọng đọc, kiểm tra kiểu, lint; chơi thử Bài 1 và phần giọng đọc 4/4; đo đủ 168 file, không file nào vỡ tiếng. Test bắt được một lỗi khi tăng âm (sửa cả file gốc), đã sửa.
+- Raijin không nghe được: độ tự nhiên, truyền cảm do người dùng quyết định.

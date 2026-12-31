@@ -1,15 +1,22 @@
 /* The voices of Vbee AIVoice (vbee.vn). Documentation: https://api-docs.vbee.vn. Only the words of the lessons are sent, never anything about a child. */
+import { lastPart, louder } from './mp3.ts';
 
-/** Northern women, the accent in which "ay" and "ai", "n" and "ng" sound different. The first one is used unless another is chosen. */
-export const VOICES: Record<string, { name: string; code: string }> = {
-  'ngoc-huyen': { name: 'Ngọc Huyền', code: 'hn_female_ngochuyen_full_48k-fhg' },
-  'mai-phuong': { name: 'Mai Phương', code: 'hn_female_maiphuong_vdts_48k-fhg' },
-  'ngoc-lan': { name: 'Ngọc Lan', code: 'hn_female_hermer_stor_48k-fhg' },
-  'nguyet-duong': { name: 'Nguyệt Dương', code: 'hn_female_lenka_stor_48k-phg' },
-  'ha-chi': { name: 'Hà Chi', code: 'hn_female_hachi_book_22k-vc' },
+/** Northern women, the accent in which "ay" and "ai", "n" and "ng" sound different. The first one is used unless another is chosen. hz: the best quality Vbee gives for that voice; the higher, the clearer s, x, th and kh. */
+export const VOICES: Record<string, { name: string; code: string; hz: number }> = {
+  'ngoc-huyen': { name: 'Ngọc Huyền', code: 'hn_female_ngochuyen_full_48k-fhg', hz: 44100 },
+  'mai-phuong': { name: 'Mai Phương', code: 'hn_female_maiphuong_vdts_48k-fhg', hz: 22050 },
+  'ngoc-lan': { name: 'Ngọc Lan', code: 'hn_female_hermer_stor_48k-fhg', hz: 22050 },
+  'nguyet-duong': { name: 'Nguyệt Dương', code: 'hn_female_lenka_stor_48k-phg', hz: 22050 },
+  'ha-chi': { name: 'Hà Chi', code: 'hn_female_hachi_book_22k-vc', hz: 22050 },
 };
-/** Calm enough for a child who learns to read: a little slower than usual, with real pauses at commas and between sentences, in seconds. */
-const MANNER = { outputFormat: 'mp3', bitrate: 64, speed: 0.9, clientPause: { mediumBreak: 0.35, majorBreak: 0.5, sentenceBreak: 0.6, paragraphBreak: 0.8 } };
+/** Calm enough for a child of five who learns to read: about three syllables in a second, with real pauses at commas and between sentences, in seconds. */
+const MANNER = { outputFormat: 'mp3', bitrate: 64, speed: 0.65, clientPause: { mediumBreak: 0.5, majorBreak: 0.6, sentenceBreak: 0.7, paragraphBreak: 0.8 } };
+/** How a line is asked for. A word by itself comes out clipped, however slow. Said twice, "có, có.", the second one is drawn out and falls the way the end of a sentence does: only that one is kept. */
+export function askFor(text: string): { text: string; speed: number; clientPause: object; second: boolean } {
+  const { speed, clientPause } = MANNER, words = text.split(/[\s,]+/).filter(Boolean);
+  if (words.length <= 2 && !/[.,:;!?…]/.test(text)) return { text: `${text}, ${text}.`, speed: 0.4, clientPause: { ...clientPause, mediumBreak: 0.8 }, second: true };
+  return /^[\p{L}]+(, [\p{L}]+)+$/u.test(text) ? { text: `${text}.`, speed: 0.4, clientPause: { ...clientPause, mediumBreak: 0.6 }, second: false } : { text, speed, clientPause, second: false }; // a rhyme that is spelt: "i, a, ia"
+}
 /** Requests that may run at the same time in the smallest plan with an API. */
 export const AT_ONCE = 2;
 
@@ -39,9 +46,9 @@ async function ask(key: Key, path: string, body?: object): Promise<Answer> {
 /** Milliseconds between two questions. Tests make it shorter. */
 export const PACE = { poll: 1000, retry: 3000, patience: 180_000 };
 
-/** The recording of one line, as an mp3. */
-export async function record(key: Key, code: string, text: string, speed = MANNER.speed): Promise<Uint8Array> {
-  const { requestId } = await ask(key, '', { text, voiceCode: code, mode: 'async', webhookUrl: key.webhook, ...MANNER, speed });
+/** The recording of one line, as an mp3. once: the word was read twice without a pause in between, so now it is read once. */
+export async function record(key: Key, voice: { code: string; hz: number }, line: string, once = false): Promise<Uint8Array> {
+  const { code, hz } = voice, asked = askFor(line), { second, ...how } = once ? { ...asked, text: `${line}.`, second: false } : asked, { requestId } = await ask(key, '', { voiceCode: code, mode: 'async', webhookUrl: key.webhook, sampleRate: hz, ...MANNER, ...how });
   if (!requestId) throw new VoiceError('Vbee không gửi mã yêu cầu');
   for (let early = 5, until = Date.now() + PACE.patience; Date.now() < until;) {
     await pause(PACE.poll);
@@ -50,7 +57,7 @@ export async function record(key: Key, code: string, text: string, speed = MANNE
     if (status === 'COMPLETED' && audioLink) {
       const r = await fetch(audioLink, { signal: AbortSignal.timeout(60_000) }), bytes = new Uint8Array(await r.arrayBuffer());
       /* An mp3 begins with ID3 or with a frame, whose first eleven bits are ones. */
-      if (r.ok && bytes.length > 400 && (String.fromCharCode(...bytes.subarray(0, 3)) === 'ID3' || (bytes[0] === 0xff && (bytes[1]! & 0xe0) === 0xe0))) return bytes;
+      if (r.ok && bytes.length > 400 && (String.fromCharCode(...bytes.subarray(0, 3)) === 'ID3' || (bytes[0] === 0xff && (bytes[1]! & 0xe0) === 0xe0))) { const kept = second ? lastPart(bytes) : bytes; return kept ? louder(kept, asked.second ? 2 : 1) : await record(key, voice, line, true); }
       throw new VoiceError('File tải về không phải âm thanh mp3');
     }
     if (status && !/PROCESSING|PENDING|QUEUED|IN_PROGRESS|COMPLETED/i.test(status)) throw new VoiceError(`Vbee không đọc được câu này (${status})`);

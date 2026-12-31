@@ -471,8 +471,9 @@ Nguyên tắc: **thao tác chơi chính là kỹ năng của bài**. Không thua
 **Từ Phase 7, tiếng Việt dùng bản đọc tạo sẵn bằng Vbee AIVoice**, giọng nữ miền Bắc, nên mọi máy nghe giống nhau. Bảng giọng của máy ở dưới chỉ còn dùng cho tiếng Anh và cho câu chưa có bản đọc.
 - Lệnh `voice:make` gửi từng câu cho Vbee một lần, lưu mp3 vào `apps/web/public/voice/<giọng>/`, và ghi danh sách vào `apps/web/public/voice.json`. Website không gọi Vbee khi bé học, nên khóa không bao giờ lên trình duyệt và không tốn tiền theo lượt nghe.
 - Câu dài ghép từ các câu nhỏ, mỗi câu nhỏ chỉ đọc một lần.
-- **Câu khen khi làm xong không tạo bản đọc**, để tiết kiệm (người dùng quyết định ngày 2026-12-31). Còn lại lời chỉ dẫn, gợi ý, từ và câu trong bài: cả thư viện là 2.372 câu, 36.735 ký tự.
-- Tốc độ đọc bằng 0,9 lần giọng thường, nghỉ 0,35 giây ở dấu phẩy và 0,6 giây ở cuối câu. Bé vẫn chọn được Chậm, Vừa, Nhanh.
+- **Câu khen khi làm xong không tạo bản đọc**, để tiết kiệm (người dùng quyết định ngày 2026-12-31). Còn lại lời chỉ dẫn, gợi ý, từ và câu trong bài: cả thư viện là 2.372 câu, 44.849 ký tự (đã tính từ đơn gửi hai lần).
+- Câu đọc ở tốc độ 0,65, khoảng 3,5 tiếng một giây, nghỉ 0,5 giây ở dấu phẩy. Vần đánh vần đọc ở 0,4, nghỉ 0,6 giây. Bé vẫn chọn được Chậm, Vừa, Nhanh.
+- **Từ đơn** (1 đến 2 tiếng) gửi hai lần, "có, có.", rồi chỉ giữ lần sau: đọc một lần thì cụt, dù chỉnh chậm đến đâu. Cắt và tăng âm ngay trên mp3 (`scripts/voice/mp3.ts`), không cần phần mềm khác.
 - Từ đọc sai: `voice:fix` đọc lại mọi câu có từ đó theo cách viết khác; cách viết lưu ở `scripts/voice/say-as.json`, chữ trên màn hình không đổi.
 - Vẫn do giọng của máy đọc: câu khen, câu game tự ghép lúc chơi ("Trên thuyền có 5 quả"), và câu phụ huynh tự sửa trên website.
 - Chỉ lời trong bài học được gửi cho Vbee. Tên và thông tin của bé không bao giờ được gửi.
