@@ -4,3 +4,5 @@
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+/voice/*
+  Cache-Control: public, max-age=2592000

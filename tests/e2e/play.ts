@@ -26,8 +26,8 @@ export const test = base.extend<{ problems: string[] }>({
   }, { auto: true }],
 });
 
-/** A voice nobody hears. It writes down what it is asked to read and how long that would take, much faster than a real one. */
-export const pretendVoice = (page: Page, pace = 1, languages = ['vi-VN', 'en-US'], names: Record<string, string[]> = {}) => page.addInitScript(({ pace, languages, names }) => {
+/** A voice nobody hears, and no recordings of the website unless a test brings some. It writes down what it is asked to read and how long that would take, much faster than a real one. */
+export const pretendVoice = async (page: Page, pace = 1, languages = ['vi-VN', 'en-US'], names: Record<string, string[]> = {}, recorded: object = { lines: [] }) => { await page.route('**/voice.json', r => r.fulfill({ json: recorded })); await page.addInitScript(({ pace, languages, names }) => {
   let now: { u: SpeechSynthesisUtterance; entry: Heard; timer: number } | null = null; const queue: SpeechSynthesisUtterance[] = [];
   window.heard = []; window.voicePace = pace;
   const next = () => {
@@ -38,7 +38,7 @@ export const pretendVoice = (page: Page, pace = 1, languages = ['vi-VN', 'en-US'
   const synth = { getVoices: () => languages.flatMap(lang => (names[lang] ?? [lang]).map(name => ({ lang, name }))), speak(u: SpeechSynthesisUtterance) { queue.push(u); if (!now) next(); }, cancel() { queue.length = 0; if (!now) return; clearTimeout(now.timer); const { u } = now; now = null; u.onerror?.(new Event('error') as SpeechSynthesisErrorEvent); }, addEventListener() {} };
   Object.defineProperty(window, 'speechSynthesis', { value: synth });
   Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class { text: string; constructor(text: string) { this.text = text; } } });
-}, { pace, languages, names });
+}, { pace, languages, names }); };
 export const heard = (page: Page) => page.evaluate(() => window.heard);
 export const forget = (page: Page) => page.evaluate(() => { window.heard.length = 0; });
 

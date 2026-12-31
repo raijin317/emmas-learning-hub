@@ -81,14 +81,31 @@ test('strangers are sent to the right door', async ({ page }) => {
   for (const [from, to] of [...kid.map(p => [`/student${p}`, '/login/student']), ...parent.map(p => [`/parent${p}`, '/login/parent']), ['/khong-co', '/'], ['/login/khac', '/']]) { await page.goto(from!); await expect(page, from).toHaveURL(new RegExp(`${to}$`)); }
   await expect(page.locator('.par, .isle')).toHaveCount(0);
 });
-test('a parent who closed the browser has to sign in again, whatever address is typed', async ({ page, context }) => {
-  await signIn(page, 'parent', PARENT);
-  await expect(page).toHaveURL(/\/parent$/);
-  await page.goto('/parent/library'); await expect(page).toHaveURL(/\/parent\/library$/); // still open: no need to sign in again
-  const kept = (await context.cookies()).filter(c => c.expires !== -1); // what a browser still has after it was closed
-  await context.clearCookies(); await context.addCookies(kept);
-  await page.goto('/parent/library'); await expect(page).toHaveURL(/\/login\/parent$/);
-  await expect(page.locator('.par')).toHaveCount(0);
+for (const [role, who, home, deep] of [['parent', PARENT, '.par', '/parent/library'], ['student', KID, '.kid.home', '/student']] as const) {
+  test(`a ${role} who closed the browser has to sign in again, whatever address is typed`, async ({ page, context }) => {
+    await signIn(page, role, who); await expect(page.locator(home)).toBeVisible();
+    await page.goto(deep); await expect(page.locator(home)).toBeVisible(); // still open: no need to sign in again
+    expect((await context.cookies()).filter(c => c.expires !== -1)).toEqual([]); // a browser keeps nothing after it was closed
+  });
+  test(`a ${role} who closed the website has to sign in again, also when the browser stayed open`, async ({ page, context }) => {
+    await signIn(page, role, who); await expect(page.locator(home)).toBeVisible();
+    const second = await context.newPage(); await second.goto(deep); await expect(second.locator(home)).toBeVisible(); // another tab of the same visit
+    await page.close(); await second.reload(); await expect(second.locator(home)).toBeVisible(); // one tab is still open
+    const cookies = await context.cookies(); expect(cookies).toHaveLength(1); await second.close();
+    const later = await context.newPage(); await later.goto(deep); await expect(later).toHaveURL(new RegExp(`/login/${role}$`)); await expect(later.locator(home)).toHaveCount(0);
+    await context.addCookies(cookies); await later.reload(); await expect(later).toHaveURL(new RegExp(`/login/${role}$`)); // the old sign-in is over on the server too
+  });
+}
+test('a tab that the browser opens again later does not bring the old visit back', async ({ page }) => {
+  await signIn(page, 'student', KID); await expect(page.locator('.kid.home')).toBeVisible();
+  await page.goto('/robots.txt'); await page.evaluate(() => sessionStorage.setItem('emma-visit', String(Date.now() - 60_000))); // left a minute ago
+  await page.goto('/student'); await expect(page).toHaveURL(/\/login\/student$/);
+});
+test('a closed website stays shut while there is no network', async ({ page, context }) => {
+  await signIn(page, 'student', KID); await expect(page.locator('.kid.home')).toBeVisible(); await page.close();
+  const later = await context.newPage(); await later.route('**/api/logout', r => r.abort('internetdisconnected')); await later.goto('/student');
+  await expect(later.getByRole('alert')).toHaveText(/Chưa kết nối được/); await later.unroute('**/api/logout'); await later.getByRole('button', { name: 'Thử lại' }).click();
+  await expect(later).toHaveURL(/\/login\/student$/);
 });
 test('when the session is over, the child is asked to sign in again', async ({ page, context }) => {
   await signIn(page, 'student', KID);

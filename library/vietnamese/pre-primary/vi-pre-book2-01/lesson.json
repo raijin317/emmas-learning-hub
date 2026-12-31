@@ -190,7 +190,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé vẽ tòa nhà."},
-              "pieces": ["Bé", "vẽ", "tòa", "nhà"],
+              "pieces": ["Bé", "vẽ", "tòa", "nhà."],
               "images": ["painter"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
               "praise": "Bé vẽ tòa nhà. Con xếp đúng rồi!"

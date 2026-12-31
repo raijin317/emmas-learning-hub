@@ -1,10 +1,34 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-30 22:40 | Ghi bởi: Raijin
+Cập nhật: 2026-12-31 21:30 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
-- Giai đoạn: Phase 1 đến 6 đã nghiệm thu | Trạng thái: **Bài 1 đến 20 đã nghiệm thu** (người dùng nói "OK rồi" tối 2026-12-30, đã commit và push af0d874); **Bài 21 đến 46 đã soạn xong, CHỜ NGHIỆM THU**. Chưa commit
+- Giai đoạn: Phase 1 đến 6 đã nghiệm thu | Trạng thái: **Bài 1 đến 20 đã nghiệm thu** (người dùng nói "OK rồi" tối 2026-12-30, đã commit và push af0d874); Bài 21 đến 46 người dùng đã tự commit (a0f4b27 "upload full bai"). **Phase 7: đã tạo giọng Vbee cho Bài 1, chờ người dùng nghe và duyệt**, xem ngay dưới
 - Người dùng chưa cho số hạn mức: làm từng lát, commit và ghi STATE sau mỗi lát
+
+## Phase 7 (đã có giọng cho Bài 1, chờ duyệt, 2026-12-31): đăng nhập lại khi đóng website, giọng đọc tiếng Việt của Vbee
+Người dùng yêu cầu 5 điểm: (1) đóng website/trình duyệt thì phải đăng nhập lại; (2) dùng công cụ đọc tiếng Việt của bên thứ ba cho đồng bộ; (3) giọng tự nhiên, tốc độ và ngắt nghỉ phù hợp; (4) "ở" phải đọc "ơ, hỏi, ở", "iêm" phải đọc "i, ê, mờ, iêm"; (5) sửa phát âm sai ("máy bay" thành "mái bai"). Chỉ test phần sửa, không test cả website.
+- Người dùng đã chọn: **chỉ dùng Vbee AIVoice**, **giọng nữ miền Bắc**. Không cài VieNeu-TTS. Người dùng tự mua gói và tự tạo khóa; Raijin không mua, không nhận khóa qua chat.
+- Gói miễn phí của Vbee không có API. Gói Tiêu chuẩn: 169.000đ/tháng hoặc 431.000đ/năm, API 62.500 ký tự mỗi tháng, 2 yêu cầu cùng lúc (vbee.vn/pricing, xem ngày 2026-12-31).
+- Cách làm: tạo sẵn file mp3 cho mọi câu tiếng Việt, đặt trong `apps/web/public/voice`. Câu chưa có file thì giọng của máy đọc như cũ.
+
+| Lát | Nội dung | Trạng thái |
+|---|---|---|
+| 7.1 | Phiên đăng nhập hết khi đóng website hoặc sau 1 giờ không dùng, cả bé và phụ huynh (`apps/web/src/visit.ts`, `apps/api/src/auth.ts`) | Xong code và test |
+| 7.2 | Đánh vần khi đọc riêng một vần hoặc từ một chữ cái có dấu (`rhymes.ts`, `learn/spoken.ts`) | Xong code và test |
+| 7.3 | Website phát bản đọc có sẵn trước, giọng của máy sau | Xong code và test |
+| 7.4 | Lệnh `voice:list`, `voice:try`, `voice:make`, `voice:fix` nối Vbee, thử với máy chủ giả | Xong code và test |
+| 7.5 | Tạo bản đọc thật cho **riêng Bài 1**, giọng Ngọc Lan; bỏ câu khen; mảnh cuối của bài xếp câu có dấu chấm | Xong, chờ người dùng nghe |
+| 7.6 | Tạo bản đọc và thêm dấu chấm cho 29 bài xếp câu còn lại | Chỉ làm khi người dùng đã nghe và duyệt Bài 1 |
+
+Người dùng yêu cầu tối 2026-12-31 (khóa Vbee đã có trong `.dev.vars`): thử Bài 1 trước với giọng `ngoc-lan`; để tiết kiệm, **không tạo giọng cho câu cảm thán, câu khen khi hoàn thành**; ưu tiên lời chỉ dẫn, từ và câu trong bài; **từ cuối câu phải có dấu chấm**; chỉ làm các bài sau khi đã duyệt Bài 1.
+
+**Bước kế tiếp:** người dùng nghe `dist/voice-check/index.html` (84 câu của Bài 1) và `dist/voice-check/toc-do.html` (so sánh tốc độ 0,9, 0,8, 0,7), rồi quyết định: từ nào sai, tốc độ nào, câu khen để giọng của máy đọc hay im lặng. Duyệt xong mới làm lát 7.6:
+1. Đổi tốc độ nếu cần (`MANNER.speed` trong `scripts/voice/vbee.ts`; Bài 1 phải đọc lại, 1.528 ký tự).
+2. Thêm dấu chấm vào mảnh cuối của 29 bài xếp câu còn lại (bài 02, 04, 05, 07, 09, 10, 11, 13, 15, 16, 17, 18, 20, 22, 24, 26, 28, 29, 30, 31, 32, 34, 36, 37, 38, 40, 42, 43, 45), `library:validate`, `library:sync`.
+3. `voice:make`: còn 2.288 câu, khoảng 35.200 ký tự, chừng 75 phút (Bài 1: 84 câu mất 168 giây). Đã dùng 1.596 ký tự.
+- Chưa commit gì của Phase 7. Kết quả kiểm tra và phần chưa kiểm tra: docs/PROGRESS.md, mục cuối.
+- Vbee nhận địa chỉ webhook mẫu `https://example.com/`. Chưa biết lời báo thật khi hết điểm.
 
 ## Đã xong, chờ nghiệm thu: Bài 21 đến Bài 46 (người dùng yêu cầu tối 2026-12-30: "gen và hoàn thành các bài học còn lại")
 - Làm 5 đợt liền nhau: 21-25, 26-30, 31-35, 36-40, 41-45, rồi Bài 46 (ôn tập). Hết mỗi đợt: kiểm tra, chơi thử, xem mọi màn, ghi `pictures.md`. Hết Bài 46 thì dừng chờ nghiệm thu. Không commit khi chưa được yêu cầu.

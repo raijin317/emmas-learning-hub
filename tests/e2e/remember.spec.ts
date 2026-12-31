@@ -67,7 +67,7 @@ test('answers given without a network survive closing the page', async ({ page, 
   await page.route('**/api/student/rounds/**', r => r.abort('internetdisconnected'));
   await playStop(page, lessonOf(MATH), 2);
   await page.close();
-  const later = await context.newPage(); await pretendVoice(later); await later.goto(`/student/lesson/${MATH}`);
+  const later = await context.newPage(); await pretendVoice(later); await signInAs(later, kid[3]!); await later.goto(`/student/lesson/${MATH}`); // closing the page also ended the visit
   await expect(later.locator('.stop.done')).toHaveCount(3);
   await expect.poll(() => saved(later, MATH)).toEqual({ finished: false, done: ['s1', 's2', 's3'], answers: [['add-1', 0]] });
 });

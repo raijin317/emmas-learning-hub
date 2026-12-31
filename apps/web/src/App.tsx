@@ -6,13 +6,18 @@ import { StudentArea } from './learn/StudentArea.tsx';
 import { ParentArea } from './parent/ParentArea.tsx';
 import { go, usePath } from './router.ts';
 import { Svg } from './Svg.tsx';
+import { sameVisit } from './visit.ts';
 
 type Session = { state: 'loading' } | { state: 'offline' } | { state: 'out'; expired: boolean } | { state: 'in'; me: Me };
 const homeOf = (me: Me) => `/${me.role}`;
+let entered = false; // whether this page knows that the sign-in it finds belongs to this visit
 
 export function App() {
   const path = usePath(), [session, setSession] = useState<Session>({ state: 'loading' });
   const check = useCallback(async () => {
+    /* The website was closed since: the sign-in that was left behind ends here. Without a network it stays shut. */
+    if (!entered && !(await sameVisit) && !(await call('POST', '/logout')).ok) { setSession({ state: 'offline' }); return; }
+    entered = true;
     const r = await call<{ me: Me }>('GET', '/me');
     setSession(r.ok ? { state: 'in', me: r.me } : r.error === 'signed-out' ? { state: 'out', expired: false } : { state: 'offline' });
   }, []);

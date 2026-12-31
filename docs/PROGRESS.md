@@ -403,3 +403,28 @@ Cập nhật: 2026-12-30 22:40
 - `library:sync`: 26 bài mới vào database trên máy, trạng thái `published`.
 - Mã giao diện nay nặng 276 kB sau khi nén, trong đó hình của 26 bài này ước chừng 85 kB. Ý tưởng giảm nặng: docs/BACKLOG.md.
 - Chưa kiểm tra: giọng đọc thật; iPad, iPhone, Android thật; Cloudflare thật.
+
+## Phase 7: đăng nhập lại khi đóng website, giọng đọc tiếng Việt của Vbee (2026-12-31)
+Theo yêu cầu, chỉ test phần sửa, không test cả website.
+
+**Đăng nhập.** Có hai nguyên nhân: phiên của bé được giữ 30 ngày theo thiết kế cũ, và Edge tự khôi phục cookie khi mở lại trình duyệt. Nay cả hai loại tài khoản hết phiên khi đóng website hoặc sau 1 giờ không dùng; phiên 30 ngày cũ cũng hết hiệu lực. Test `reopen.spec.ts` mở Edge thật, đóng, mở lại với chế độ khôi phục tab: cookie cũ có quay lại, và website bắt đăng nhập lại.
+
+**Đánh vần.** "ở" đọc "ơ, hỏi, ở"; "iêm" đọc "i, ê, mờ, iêm". Áp dụng cho mọi vần đọc riêng và mọi từ một chữ cái có dấu. Khi gửi cho giọng đọc, vần này được viết là "yêm" (đọc giống hệt) vì tiếng Việt không có từ nào bắt đầu bằng "iê".
+
+**Giọng Vbee.** Đã viết phần tạo bản đọc (`scripts/voice.ts`, `scripts/voice/`) và phần phát trên website (`learn/voice.ts`). Chưa có khóa nên **chưa có bản đọc nào**: website vẫn dùng giọng của máy, nên lỗi "máy bay" chưa hết.
+
+Đã kiểm tra:
+- 122 test nhỏ (giọng đọc, đánh vần, đăng nhập, skill), kiểm tra kiểu và lint đều đạt.
+- Bấm thử: đăng nhập, đóng mở lại trình duyệt, giọng đọc, học vần 41/41 (một test mới phải sửa rồi chạy lại 4/4); ghi nhớ bài đang học 24/24; chơi thử 6 bài học vần thật ở điện thoại, câu nào nghe được cũng có trong danh sách sẽ thu.
+- Các lệnh `voice:*` thử với máy chủ giả viết theo tài liệu Vbee: đọc hai câu một lúc, báo bận thì thử lại, hết điểm thì dừng và lần sau làm tiếp, sai khóa hoặc thiếu khóa thì báo rõ, file hỏng không được giữ.
+
+Test cũ phải đổi vì yêu cầu đổi: test "phiên của bé giữ 30 ngày", test "đóng trang rồi mở lại vẫn còn bài đang làm" (nay phải đăng nhập lại trước), và lời đọc của vần.
+
+Chưa kiểm tra: gọi Vbee thật; giọng thật đọc "máy bay", "ơ, hỏi, ở", "yêm" có đúng không (Raijin không nghe được); iPad, Android; Cloudflare thật.
+
+### Bài 1 có giọng Vbee, Ngọc Lan (tối 2026-12-31)
+- Đã gọi Vbee thật: 84 câu, 1.528 ký tự, mất 168 giây, không câu nào lỗi. Thêm 10 mẫu chậm hơn để so sánh tốc độ (68 ký tự). File ở `apps/web/public/voice/ngoc-lan` (1,3 MB).
+- Câu khen không tạo bản đọc nữa. Cả thư viện giảm từ 59.988 còn 36.735 ký tự. `voice:make` và `voice:list` có thêm `--lesson <mã bài>`; `voice:make` viết trang nghe kiểm tra `dist/voice-check/index.html`.
+- Bài 1: mảnh cuối của bài xếp câu đổi từ "nhà" thành "nhà." và đã `library:sync`. Các câu khác trong bài đã có dấu chấm. Thêm quy tắc này vào hai skill soạn bài.
+- Đã kiểm tra: đo từng file (độ dài, độ to, khoảng lặng): không file nào cụt hay vỡ tiếng, độ to đều nhau. Chơi thử Bài 1 và phần giọng đọc 5/5. Raijin không nghe được, nên phát âm và độ tự nhiên do người dùng nghe.
+- Điểm cần người dùng để ý: từ đọc riêng khá nhanh ("có", "bà", "vẽ" khoảng 0,14 giây).

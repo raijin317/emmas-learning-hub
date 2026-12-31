@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest';
 import { Art } from '#art';
 import { rhymeLesson } from '../../../tests/helpers/rhymes.ts';
 import { SAMPLES } from '../../../tests/helpers/samples.ts';
-import { applyPatch, checkEdited, checkLesson, exercisesOf, fieldsOf, joined, makePatch, markRhymes, partsFor, partsOf, Program, RHYMES, rhymesOf, scoredItems, soundOf, Subject, taught, wordTable, type Context, type Lesson } from './index.ts';
+import { applyPatch, checkEdited, checkLesson, exercisesOf, fieldsOf, joined, makePatch, markRhymes, partsFor, partsOf, Program, RHYMES, rhymesOf, scoredItems, soundOf, spellLetter, spellRhyme, Subject, taught, wordTable, type Context, type Lesson } from './index.ts';
 
 describe('a syllable is taken apart', () => {
   test.each([
@@ -31,6 +31,14 @@ describe('a syllable is taken apart', () => {
     expect(partsFor('trâu', ['âu'])).toEqual(partsOf('trâu')); expect(partsFor('boat', ['oat'])).toEqual(partsOf('boat')); expect(partsFor('xyz', ['a'])).toBeNull();
   });
   test('a rhyme that ends in p, t, c or ch is read with a tone', () => { expect(['an', 'at', 'iêp', 'uôc', 'ach', 'oat', 'uyêt', 'uyt', 'âu', 'anh', 'ang'].map(soundOf)).toEqual(['an', 'át', 'iếp', 'uốc', 'ách', 'oát', 'uyết', 'uýt', 'âu', 'anh', 'ang']); });
+  test('a rhyme on its own is spelt, then read as a whole', () => {
+    for (const [rhyme, said] of [['iêm', 'i, ê, mờ, iêm'], ['iêng', 'i, ê, ngờ, iêng'], ['iêt', 'i, ê, tờ, iết'], ['ai', 'a, i, ai'], ['ay', 'a, i, ay'], ['ăn', 'á, nờ, ăn'], ['âu', 'ớ, u, âu'], ['at', 'a, tờ, át'], ['oanh', 'o, a, nhờ, oanh'], ['ach', 'a, chờ, ách'], ['ươp', 'ư, ơ, pờ, ướp'], ['uyên', 'u, i, ê, nờ, uyên'], ['ơ', 'ơ'], ['y', 'y']]) expect(spellRhyme(rhyme!), rhyme).toBe(said);
+    expect(spellRhyme('ia', 'ìa')).toBe('i, a, ìa'); for (const r of RHYMES) expect(spellRhyme(r).split(', ').at(-1), r).toBe(soundOf(r));
+  });
+  test('one letter with a mark is spelt; whole words and sentences are left alone', () => {
+    for (const [text, said] of [['ở', 'ơ, hỏi, ở'], ['Ở', 'ơ, hỏi, ở'], ['ở,', 'ơ, hỏi, ở'], ['à', 'a, huyền, à'], ['ý', 'i, sắc, ý'], ['o\u031b\u0309', 'ơ, hỏi, ở']]) expect(spellLetter(text!), text).toBe(said);
+    for (const same of ['ô', 'ơ', 'áo', 'ổi', 'bà', 'Bà ở nhà.', 'ở nhà', 'a', '3', '', 'máy bay']) expect(spellLetter(same), same).toBe(same);
+  });
   test('the rhyme stands out inside a word', () => {
     const mark = (text: string, ...rhymes: string[]) => markRhymes(text, new Set(rhymes)).map(([part, hot]) => (hot ? `[${part}]` : part)).join('');
     expect(mark('Bàn ghế, bạn Lan.', 'an')).toBe('B[àn] ghế, b[ạn] L[an].'); expect(mark('áo', 'ao')).toBe('[áo]'); expect(mark('giếng', 'iêng')).toBe('g[iếng]'); expect(mark('quyển', 'uyên')).toBe('q[uyển]'); expect(mark('quyển', 'yên')).toBe('qu[yển]');

@@ -13,6 +13,11 @@ const THEMES = [ // Vietnamese name, English name, picture, colour
 const sizeOf = (i: number) => [3, 4][i] ?? 5;
 export const METALS = { bronze: { fill: '#F7B98C', dark: '#C9753F', vi: 'Cúp đồng', en: 'Bronze trophy' }, silver: { fill: '#E9F0F7', dark: '#94A8BD', vi: 'Cúp bạc', en: 'Silver trophy' }, gold: { fill: '#FFDD6E', dark: '#DE9A1B', vi: 'Cúp vàng', en: 'Gold trophy' } };
 export const metalOf = (i: number) => METALS[i < 3 ? 'bronze' : i < 7 ? 'silver' : 'gold'];
+/** What the guide in the trophy room says about the next trophy. */
+export function cupLine({ cups, next }: Album): string {
+  const left = next.size - next.got.length;
+  return cups || next.got.length ? `Học xong ${left} bài nữa là con được cúp ${next.name}!` : `Con học xong ${next.size} bài là được chiếc cúp đầu tiên!`;
+}
 export const pageName = (p: Page, lang: 'vi' | 'en') => (lang === 'en' ? p.nameEn : p.name);
 
 /** There is always one unfinished page at the end, so a child always has a next trophy to walk towards. */

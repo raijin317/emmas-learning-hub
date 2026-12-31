@@ -67,6 +67,19 @@ export function joined(words: readonly string[]): string[] {
 /** What a voice reads for a rhyme. One that ends in p, t, c or ch cannot be said without a tone: "at" is read as "át". */
 export const soundOf = (rhyme: string): string => (STOPPED.test(rhyme) ? rhyme.normalize('NFC').replace(/([aăâeêioôơuưy])(?=[^aăâeêioôơuưy]+$)/u, v => (v + '\u0301').normalize('NFC')) : rhyme);
 
+/** What a letter is called while spelling, when that is not the letter itself. */
+const CALLED: Record<string, string> = { ă: 'á', â: 'ớ', y: 'i', c: 'cờ', ch: 'chờ', m: 'mờ', n: 'nờ', ng: 'ngờ', nh: 'nhờ', p: 'pờ', t: 'tờ' };
+/** A rhyme on its own: its letters one by one, then the whole of it. "iêm" -> "i, ê, mờ, iêm". whole: how the rhyme is read, when a lesson says so. */
+export function spellRhyme(rhyme: string, whole = soundOf(rhyme)): string {
+  const letters = rhyme.normalize('NFC').toLowerCase().match(/ch|ng|nh|\p{L}/gu) ?? [];
+  return letters.length > 1 ? [...letters.map(l => CALLED[l] ?? l), whole].join(', ') : whole;
+}
+/** One letter with a mark, all on its own: "ở" -> "ơ, hỏi, ở". Voices stop after the mark. Any other text stays as it is. */
+export function spellLetter(text: string): string {
+  const word = text.normalize('NFC').toLowerCase().replace(/[^\p{L}]/gu, ''), p = word.length === 1 ? partsOf(word) : null;
+  return p && !p.onset && p.tone !== 'ngang' ? `${CALLED[p.rhyme] ?? p.rhyme}, ${p.tone}, ${word}` : text;
+}
+
 /** Splits a written word so that the rhymes being learnt can be shown in another colour: "Bàn" with "an" -> [["B", false], ["àn", true]]. */
 export function markRhymes(text: string, rhymes: ReadonlySet<string>): [string, boolean][] {
   if (!rhymes.size) return [[text, false]];

@@ -8,10 +8,8 @@ export type Role = 'parent' | 'student';
 export interface Who { role: Role; id: string; familyId: string; name: string; avatar: string | null }
 
 const MINUTE = 60_000, WINDOW = 15 * MINUTE, MAX_ATTEMPTS = 5;
-/** How long a sign-in lasts. A child keeps it for 30 days. A parent, who can change everything, is asked again after an hour without using the site. */
-const LASTS: Record<Role, number> = { student: 30 * 24 * 60 * MINUTE, parent: 60 * MINUTE };
-/** The cookie of a parent has no end date, so it is gone when the browser closes. */
-export const cookieAge = (role: Role) => (role === 'student' ? { maxAge: LASTS.student / 1000 } : {});
+/** A sign-in ends after an hour without using the site. Its cookie has no end date, so it is also gone when the browser closes; apps/web/src/visit.ts takes care of a tab that was closed. */
+const LASTS = 60 * MINUTE;
 
 export type LoginResult = { ok: true; token: string } | { ok: false; error: 'wrong-login' | 'account-locked' } | { ok: false; error: 'too-many'; minutes: number };
 
@@ -39,7 +37,7 @@ export async function login(db: Database, secret: string | undefined, role: Role
   if (account.status !== 'active') return { ok: false, error: 'account-locked' };
   const token = randomCode();
   await db.batch([
-    db.prepare('INSERT INTO sessions (token_hash, role, user_id, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5)').bind(await sha256(token), role, account.id, now, now + LASTS[role]),
+    db.prepare('INSERT INTO sessions (token_hash, role, user_id, created_at, expires_at) VALUES (?1, ?2, ?3, ?4, ?5)').bind(await sha256(token), role, account.id, now, now + LASTS),
     db.prepare('DELETE FROM login_attempts WHERE (role = ?1 AND username = ?2) OR at < ?3').bind(role, username, now - 24 * 60 * MINUTE),
     db.prepare('DELETE FROM sessions WHERE expires_at <= ?1').bind(now),
   ]);
@@ -47,18 +45,18 @@ export async function login(db: Database, secret: string | undefined, role: Role
 }
 
 /** A locked student or a deleted account loses access at once, because the account is checked on every request.
-    Using the site keeps a parent signed in. A parent session with more time left than that is from before this rule and no longer counts. */
+    Using the site keeps somebody signed in. A session with more time left than that is from before this rule and no longer counts. */
 export async function whoIs(db: Database, token: string | undefined, now = Date.now()): Promise<Who | null> {
   if (!token) return null;
   const hash = await sha256(token), found = await db.prepare(`SELECT 'parent' AS role, p.id, p.family_id AS familyId, p.display_name AS name, NULL AS avatar, s.expires_at AS until
       FROM sessions s JOIN parents p ON p.id = s.user_id WHERE s.token_hash = ?1 AND s.role = 'parent' AND s.expires_at > ?2 AND s.expires_at <= ?3
     UNION ALL SELECT 'student', t.id, t.family_id, t.name, t.avatar, s.expires_at
-      FROM sessions s JOIN students t ON t.id = s.user_id WHERE s.token_hash = ?1 AND s.role = 'student' AND s.expires_at > ?2 AND t.status = 'active'`)
-    .bind(hash, now, now + LASTS.parent).first<Who & { until: number }>();
+      FROM sessions s JOIN students t ON t.id = s.user_id WHERE s.token_hash = ?1 AND s.role = 'student' AND s.expires_at > ?2 AND s.expires_at <= ?3 AND t.status = 'active'`)
+    .bind(hash, now, now + LASTS).first<Who & { until: number }>();
   if (!found) return null;
   const { until, ...who } = found;
   /* Written down at most once in five minutes, not on every request. */
-  if (who.role === 'parent' && until < now + LASTS.parent - 5 * MINUTE) await db.prepare('UPDATE sessions SET expires_at = ?2 WHERE token_hash = ?1').bind(hash, now + LASTS.parent).run();
+  if (until < now + LASTS - 5 * MINUTE) await db.prepare('UPDATE sessions SET expires_at = ?2 WHERE token_hash = ?1').bind(hash, now + LASTS).run();
   return who;
 }
 

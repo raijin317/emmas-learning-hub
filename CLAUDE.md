@@ -31,6 +31,7 @@ PowerShell trên máy này chặn `npm`, nên gõ `npm.cmd`. Trong Git Bash gõ 
 | Đọc file Word, Excel, PowerPoint; lấy thông tin để soạn bài | `npm.cmd run lesson:read -- <file>`, `npm.cmd run lesson:kit -- <môn> <chương trình> <số bài>` |
 | Lọc từ theo vần; xem hình vẽ; xem các màn của một bài đã chơi thử | `npm.cmd run lesson:words -- "<các vần>" "<từ>"`, `npm.cmd run lesson:art -- <tên hình>`, `npm.cmd run lesson:look -- <mã bài>` |
 | Kiểm tra bài, đưa bài vào database trên máy | `npm.cmd run library:validate`, `npm.cmd run library:sync` |
+| Giọng đọc tiếng Việt (Vbee, tốn điểm trừ `list`) | `npm.cmd run voice:list` xem còn thiếu câu nào, `voice:try` nghe thử các giọng, `voice:make` đọc câu còn thiếu (một bài: thêm `-- --lesson <mã bài>`), `voice:fix -- "<từ>" "<cách viết>"` đọc lại từ sai |
 | Đưa bài lên Cloudflare | Chỉ cần commit và push: `npm run build` gói bài, website tự nạp vào database |
 | Lint, kiểm tra kiểu | `npm.cmd run lint`, `npm.cmd run typecheck` |
 | Test phần vừa sửa | `npm.cmd test -- <tên file>` |
@@ -43,5 +44,5 @@ PowerShell trên máy này chặn `npm`, nên gõ `npm.cmd`. Trong Git Bash gõ 
 - Mọi truy vấn về học sinh phải kèm `family_id` lấy từ phiên đăng nhập, không lấy từ dữ liệu trình duyệt gửi lên.
 - Không sửa migration đã có, chỉ thêm file mới.
 - Tên của bé không bao giờ được đưa vào giọng đọc.
-- Không ghi khóa hay mật khẩu vào file. Khóa bí mật trên máy nằm ở `.dev.vars`, đã loại khỏi git.
+- Không ghi khóa hay mật khẩu vào file. Khóa bí mật trên máy nằm ở `.dev.vars` (kể cả `VBEE_APP_ID`, `VBEE_TOKEN`), đã loại khỏi git.
 - Hỏi người dùng trước khi: xóa file, thêm dependency, đổi cấu trúc dữ liệu đang có, git push, deploy, dùng dịch vụ trả phí.

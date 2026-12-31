@@ -2,11 +2,13 @@
    Only some of them: npx playwright test lessons.spec -g "math-g1-more" */
 import { expect } from '@playwright/test';
 import { looksVietnamese } from '#content/text';
+import { lineId, sentencesOf } from '../../apps/web/src/learn/spoken.ts';
 import { loadLibrary } from '../../scripts/library/load.ts';
+import { linesOf } from '../../scripts/voice/lines.ts';
 import { HOMES } from './accounts.ts';
-import { api, fits, nothingCut, parentIn, playStop, pretendVoice, test } from './play.ts';
+import { api, fits, heard, nothingCut, parentIn, playStop, pretendVoice, test } from './play.ts';
 
-const { subjects, lessons } = loadLibrary();
+const library = loadLibrary(), { subjects, lessons } = library, lines = new Set(linesOf(library).map(l => l.id));
 for (const { id, lesson, issues } of lessons) for (const [width, height] of [[375, 667], [1440, 900]] as const) {
   if (!lesson || issues.length) continue; // a draft; npm run library:validate says what is wrong with it
   test(`${id} can be played at ${width}px`, async ({ page }) => {
@@ -25,6 +27,8 @@ for (const { id, lesson, issues } of lessons) for (const [width, height] of [[37
     };
     await look('0-road');
     for (let i = 0; i < lesson.stops.length; i++) await playStop(page, lesson, i, { wrong: true, look });
+    /* Whatever was read is on the list of npm run voice:make. Games also say sentences that nobody can know beforehand. */
+    if (!lesson.stops.some(s => s.activities.some(a => a.type === 'game'))) expect.soft([...new Set((await heard(page)).filter(h => h.lang === 'vi-VN').flatMap(h => sentencesOf(h.text, h.lang)))].filter(s => !lines.has(lineId(s)))).toEqual([]);
     await expect(page).toHaveURL(/\/parent\/library$/);
   });
 }

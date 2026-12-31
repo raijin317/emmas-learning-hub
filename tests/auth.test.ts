@@ -22,7 +22,8 @@ test('signs in, says who it is, signs out', async () => {
   expect(r.status).toBe(200);
   expect(r.data).toEqual({ me: { role: 'student', id: kid, name: 'Bi', avatar: 'turtle' } });
   const raw = r.headers.get('Set-Cookie')!;
-  for (const flag of ['HttpOnly', 'Secure', 'SameSite=Lax', 'Path=/', `Max-Age=${30 * 86400}`]) expect(raw).toContain(flag);
+  for (const flag of ['HttpOnly', 'Secure', 'SameSite=Lax', 'Path=/']) expect(raw).toContain(flag);
+  expect(raw).not.toMatch(/Max-Age|Expires/); // gone when the browser closes
   const cookie = raw.split(';')[0]!;
   expect((await s.call('GET', '/me', { cookie })).status).toBe(200);
   expect(JSON.stringify((await s.db.prepare('SELECT * FROM sessions').all()).results)).not.toContain(cookie.split('=')[1]);
@@ -62,21 +63,16 @@ test('forty guesses sent at the same moment still get only five tries', async ()
   expect(all.filter(r => r.status === 401)).toHaveLength(5);
   expect(all.filter(r => r.status === 429)).toHaveLength(35);
 });
-test('a session ends after 30 days', async () => {
-  const cookie = await s.signIn('student', 'bi', '4821');
-  at(30 * 24 * 60 - 1); expect((await s.call('GET', '/me', { cookie })).status).toBe(200);
-  at(30 * 24 * 60); expect((await s.call('GET', '/me', { cookie })).status).toBe(401);
-});
-test('a parent is asked again after an hour without using the site, and using it keeps the door open', async () => {
-  const r = await tryIn('matkhau1', 'me', 'parent'), raw = r.headers.get('Set-Cookie')!, cookie = raw.split(';')[0]!, me = async () => (await s.call('GET', '/me', { cookie })).status;
+test.each([['parent', 'me', 'matkhau1', '/parent/students'], ['student', 'bi', '4821', '/student/home']])('a %s is asked again after an hour without using the site, and using it keeps the door open', async (role, name, password, page) => {
+  const r = await tryIn(password, name, role), raw = r.headers.get('Set-Cookie')!, cookie = raw.split(';')[0]!, me = async () => (await s.call('GET', '/me', { cookie })).status;
   expect(raw).toContain('HttpOnly'); expect(raw).not.toMatch(/Max-Age|Expires/); // gone when the browser closes
   for (const m of [50, 100, 104, 150]) { at(m); expect(await me(), `${m}`).toBe(200); }
   at(210); expect(await me()).toBe(401);
-  expect((await s.call('GET', '/parent/students', { cookie })).status).toBe(401);
+  expect((await s.call('GET', page, { cookie })).status).toBe(401);
 });
-test('a parent who signed in before that rule has to sign in again', async () => {
-  const cookie = await s.signIn('parent', 'me', 'matkhau1');
-  await s.db.prepare(`UPDATE sessions SET expires_at = ?1 WHERE role = 'parent'`).bind(START + 30 * 24 * 60 * MIN).run();
+test.each([['parent', 'me', 'matkhau1'], ['student', 'bi', '4821']] as const)('a %s who signed in before that rule has to sign in again', async (role, name, password) => {
+  const cookie = await s.signIn(role, name, password);
+  await s.db.prepare('UPDATE sessions SET expires_at = ?1 WHERE role = ?2').bind(START + 30 * 24 * 60 * MIN, role).run();
   expect((await s.call('GET', '/me', { cookie })).status).toBe(401);
 });
 test('a new password signs the child out everywhere', async () => {

@@ -1,4 +1,4 @@
-/* Learning rhymes: the voice reads the rhyme and whole words, never the spelling, and the rhyme stands out where a child learns. */
+/* Learning rhymes: the voice spells a rhyme and then reads it, words are read as a whole, and the rhyme stands out where a child learns. */
 import { Lesson } from '#content';
 import { expect, type Page } from '@playwright/test';
 import { FULLEST, rhymeLesson, RHYME_STOPS } from '../helpers/rhymes.ts';
@@ -25,7 +25,7 @@ for (const [k, [width, height]] of SIZES.entries()) test(`a rhyme lesson can be 
 const texts = async (page: Page, whole = true) => (await heard(page)).filter(h => h.whole || !whole).map(h => h.text);
 test('a word is silent until the child wants to hear it, and the last one is read before the praise', async ({ page }) => {
   await pretendVoice(page, .2); await open(page, 5, from(1)); await page.locator('.cta').click();
-  await expect.poll(async () => (await texts(page)).slice(-2)).toEqual(['Con nghe vần, rồi tự đánh vần nhé.', 'ao']); // the screen opens with the rhyme
+  await expect.poll(async () => (await texts(page)).slice(-2)).toEqual(['Con nghe vần, rồi tự đánh vần nhé.', 'a, o, ao']); // the screen opens with the rhyme
   await expect(page.locator('.face .rhyme')).toHaveText('ao'); await forget(page);
   await page.locator('.next').click(); await expect(page.locator('.face strong')).toHaveText('táo'); await expect(page.locator('.face .rhyme')).toHaveText('áo');
   await page.locator('.next').click(); await expect(page.locator('.face strong')).toHaveText('sao'); await page.waitForTimeout(300); expect(await texts(page, false)).toEqual([]);
@@ -42,7 +42,7 @@ test('building a word: only the rhyme and the whole word are read, never the ons
   await tile('tr').click(); await expect(page.locator('.build .count')).toHaveText('Con chọn vần'); await page.waitForTimeout(200); expect(await texts(page, false)).toEqual([]);
   await tile('ao').click(); await expect(page.locator('.feedback.hint')).toBeVisible(); await expect(tile('ao')).toBeDisabled();
   await tile('âu').click(); await expect(page.locator('.built')).toHaveText('trâu'); await expect(page.locator('.built .rhyme')).toHaveText('âu');
-  await expect.poll(() => texts(page)).toContain('Đúng rồi!'); const all = await texts(page, false); expect(all).not.toContain('tr'); expect((await texts(page)).slice(-3)).toEqual(['âu', 'trâu', 'Đúng rồi!']); // the rhyme is read to its end, then the word
+  await expect.poll(() => texts(page)).toContain('Đúng rồi!'); const all = await texts(page, false); expect(all).not.toContain('tr'); expect((await texts(page)).slice(-3)).toEqual(['ớ, u, âu', 'trâu', 'Đúng rồi!']); // the rhyme is read to its end, then the word
   await goOn(page); await expect(page.locator('.part.of-onset')).toHaveText('t'); await forget(page); // what is not asked stands there already
   await tile('ao').click(); await page.getByRole('button', { name: 'dấu huyền' }).click(); await expect(page.locator('.feedback.hint')).toBeVisible(); await page.getByRole('button', { name: 'dấu sắc' }).click();
   await expect.poll(() => texts(page)).toContain('Con ghép được tiếng táo rồi!'); expect((await texts(page, false)).filter(x => /huyền|sắc|dấu/.test(x))).toEqual([]);

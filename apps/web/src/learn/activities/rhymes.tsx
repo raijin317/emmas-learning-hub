@@ -1,8 +1,9 @@
-/* Learning a rhyme (vần). The voice reads the rhyme and whole words; spelling a word out is what the child does. */
+/* Learning a rhyme (vần). The voice spells the rhyme and reads whole words; spelling a word out is what the child does. */
 import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { markRhymes, partsFor, rhymesOf, soundOf, type Tone } from '#content/rhymes';
+import { markRhymes, partsFor, rhymesOf, type Tone } from '#content/rhymes';
 import { Icon, Svg } from '../../Svg.tsx';
 import { picture, Pics } from '../parts.tsx';
+import { rhymeAlone, rhymeInside } from '../spoken.ts';
 import { hintFor, mix } from '../steps.ts';
 import { usePlay, type Of } from './play.ts';
 
@@ -16,11 +17,11 @@ export const longestIn = (text: string) => Math.max(...text.split(/\s+/).map(w =
 /** The rhyme first, then its words one by one. A word stays silent until the child wants to hear whether it was spelt right. */
 export function RhymeCards({ a, item }: { a: Of<'rhyme-cards'>; item: number }) {
   const play = usePlay(), { t } = play, r = a.rhymes[item]!, rhyme = useMemo(() => new Set([r.text]), [r.text]), [at, setAt] = useState(0), [seen, setSeen] = useState([0]), [heard, setHeard] = useState<number[]>([]), [saying, setSaying] = useState(false), turn = useRef(0);
-  const sound = { text: r.text, speech: r.speech ?? soundOf(r.text), audio: r.audio }, word = at ? r.words[at - 1]! : null;
+  const word = at ? r.words[at - 1]! : null;
   const speak = async (i: number) => {
     const mine = ++turn.current, all = !i || heard.includes(i) ? heard : [...heard, i], done = all.length > heard.length && all.length === r.words.length; setSaying(true); setHeard(all);
-    const read = play.name(i ? r.words[i - 1]! : sound);
-    if (done) { const line = item === a.rhymes.length - 1 && a.praise ? a.praise : null; void play.praise(line ?? t.rhymeDone(r.text), line ?? t.rhymeDone(sound.speech)); play.ready(); }
+    const read = play.name(i ? r.words[i - 1]! : rhymeAlone(r));
+    if (done) { const line = item === a.rhymes.length - 1 && a.praise ? a.praise : null; void play.praise(line ?? t.rhymeDone(r.text), line ?? t.rhymeDone(rhymeInside(r))); play.ready(); }
     await read; if (mine === turn.current) setSaying(false);
   };
   const show = (i: number) => {
@@ -61,7 +62,7 @@ export function BuildWord({ a, q }: { a: Of<'build-word'>; q: Of<'build-word'>['
   const ask: Record<Part, string> = { onset: t.pickOnset, rhyme: t.pickRhyme, tone: t.pickTone };
   const tap = (tile: string) => {
     const right = tile === now!.right, built = right && done + 1 === asked.length;
-    const read = [...(now!.part === 'rhyme' ? [soundOf(tile)] : []), ...(built ? [whole] : [])]; if (read.length) void play.name(read); // onsets and tones stay silent: that would be spelling
+    const read = [...(now!.part === 'rhyme' ? [rhymeAlone({ text: tile })] : []), ...(built ? [whole] : [])]; if (read.length) void play.name(read); // onsets and tones stay silent: that would be spelling
     if (!right) { setTried([...tried, tile]); play.miss(q.id); play.hint(hintFor(q.hints, tries.current++)); return; }
     setTried([]); setDone(done + 1);
     if (!built) { play.clear(); return; }

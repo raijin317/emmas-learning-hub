@@ -1,9 +1,8 @@
-/* The voice. A recording comes first, then the voice of the device; without either, highlighting still runs on a timer. */
+/* The voice. A recording comes first, that of a lesson or that of the website; then the voice of the device. Without any of them highlighting still runs on a timer. */
 import { useSyncExternalStore } from 'react';
-import { aloud } from './numbers.ts';
+import { lineId, sentencesOf, spokenForm, type Spoken } from './spoken.ts';
 
-/** What to say: plain text, or a block of a lesson whose spoken form or recording may differ from what is written. */
-export type Spoken = string | { text: string; speech?: string | null; audio?: string | null };
+export type { Spoken };
 interface Say { lang: string; /** The thing the child just touched. */ tapped?: boolean; /** Wait until that thing has been read to the end. */ after?: boolean }
 
 const synth = window.speechSynthesis as SpeechSynthesis | undefined, MUTED = 'emma-muted', NORMAL = 0.9;
@@ -16,7 +15,7 @@ export const NO_CHOICE: VoiceChoice = { rate: NORMAL, voices: {} };
 let choice = NO_CHOICE;
 /** Whoever is learning now. The name of a voice this device does not have is simply not used. */
 export const speakFor = (c: VoiceChoice): void => { choice = c; };
-let run = 0, voices: SpeechSynthesisVoice[] = [], playing: HTMLAudioElement | null = null, searched = !synth;
+let run = 0, voices: SpeechSynthesisVoice[] = [], quit = () => {}, searched = !synth;
 let muted = (() => { try { return localStorage.getItem(MUTED) === '1'; } catch { return false; } })();
 const listeners = new Set<() => void>(), tell = () => listeners.forEach(l => l()), subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 
@@ -25,6 +24,26 @@ if (synth) {
   refresh(); synth.addEventListener?.('voiceschanged', refresh);
   setTimeout(() => { searched = true; refresh(); }, 2500); // some browsers never report that they have no voices
 }
+
+/* ---------- recordings of the website ----------
+   npm run voice:make makes them, for every Vietnamese line of the lessons: one voice that sounds the same on every device. A line without one is read by the device. */
+interface Recorded { /** What parents see. */ name: string; folder: string; /** Goes up when a line is recorded again, so no browser keeps the old one. */ version: number; lines: ReadonlySet<string> }
+let recorded: Recorded | null = null, looked = false;
+const list = fetch('/voice.json').then(r => r.json()).then((r: Omit<Recorded, 'lines'> & { lines: string[] }) => { if (r.lines.length) recorded = { ...r, lines: new Set(r.lines) }; tell(); }).catch(() => { /* none were made yet */ });
+const settled = Promise.race([list, new Promise(r => setTimeout(r, 3000))]).then(() => { looked = true; tell(); });
+const recordingOf = (text: string, lang: string): string | null => { const id = recorded && lang.startsWith('vi') ? lineId(text) : ''; return id && recorded!.lines.has(id) ? `/voice/${recorded!.folder}/${id}.mp3?v=${recorded!.version}` : null; };
+/** A line of several sentences is put together from their recordings, when all of them exist. */
+function piecesOf(what: Spoken, lang: string): Spoken[] {
+  if (!recorded || muted || (typeof what !== 'string' && what.audio)) return [what];
+  const pieces = sentencesOf(what, lang); return pieces.length > 1 && pieces.every(p => recordingOf(p, lang)) ? pieces : [what];
+}
+/** Fetches the recording that comes next while this one is read, so there is no gap in between. */
+const warm = (what: Spoken | undefined, lang: string) => { const next = what === undefined || muted ? null : recordingOf(spokenForm(piecesOf(what, lang)[0]!, lang), lang); if (next) void fetch(next).catch(() => {}); };
+
+/* One player for every recording: an iPad only lets a player go on by itself after a finger has started it once. */
+const player = new Audio();
+const wake = () => { if (player.paused) { player.src = '/silence.wav'; player.play().catch(() => {}); } };
+addEventListener('click', wake, { capture: true, once: true });
 
 /* Best voices first: the exact accent, then natural-sounding ones. */
 const rank = (v: SpeechSynthesisVoice, lang: string) => (v.lang.replace('_', '-') === lang ? 2 : 0) + (/natural|google|enhanced|premium/i.test(v.name) ? 1 : 0);
@@ -35,16 +54,15 @@ const available = (lang: string) => !!synth && (!!pick(lang) || isAndroid);
 
 const talk = (on: boolean) => { document.body.classList.toggle('speaking', on); }; // moves the mouth of bạn Cỏ
 export const isSpeaking = () => document.body.classList.contains('speaking');
-export function stop(): void { run++; talk(false); synth?.cancel(); playing?.pause(); playing = null; }
-
-const textOf = (what: Spoken) => (typeof what === 'string' ? what : what.speech ?? what.text);
+export function stop(): void { run++; talk(false); synth?.cancel(); quit(); quit = () => {}; player.pause(); }
 
 function one(what: Spoken, lang: string, id: number): Promise<void> {
-  const text = aloud(textOf(what), lang), wait = Math.max(450, text.length * 75 / choice.rate), audio = typeof what === 'string' ? null : what.audio;
+  const text = spokenForm(what, lang), wait = Math.max(450, text.length * 75 / choice.rate), audio = typeof what === 'string' ? null : what.audio;
   return new Promise(resolve => {
     let ended = false, guard: ReturnType<typeof setTimeout> | undefined;
     const end = () => { if (ended) return; ended = true; clearTimeout(guard); if (id === run) talk(false); resolve(); };
     if (id !== run) { end(); return; }
+    quit = end;
     const byVoice = () => {
       if (id !== run) { end(); return; }
       if (muted || !available(lang)) { talk(!muted); guard = setTimeout(end, wait); return; }
@@ -55,16 +73,24 @@ function one(what: Spoken, lang: string, id: number): Promise<void> {
       guard = setTimeout(end, wait * 2.5 + 2000); // a voice that never reports back must not block the lesson
       synth!.speak(u);
     };
-    if (!audio || muted) { byVoice(); return; }
-    const sound = playing = new Audio(`/api/audio/${audio}`);
-    /* A recording that is missing or does not start: the voice takes over, once, because a browser may report one failure in two ways. One that gets stuck is ended. */
-    let replaced = false;
-    const instead = () => { if (ended || replaced) return; replaced = true; clearTimeout(guard); sound.onplaying = sound.onended = sound.onpause = sound.onerror = null; sound.pause(); if (playing === sound) playing = null; byVoice(); };
-    guard = setTimeout(instead, 4000); sound.playbackRate = choice.rate / NORMAL;
-    sound.onplaying = () => { clearTimeout(guard); guard = setTimeout(() => sound.pause(), ((Number.isFinite(sound.duration) ? sound.duration : 60) / sound.playbackRate + 4) * 1000); if (id === run) talk(true); };
-    sound.onended = end; sound.onpause = () => { if (!sound.ended) end(); }; sound.onerror = instead;
-    sound.play().catch(instead);
+    const byPlayer = (source: string) => {
+      /* A recording that is missing or does not start: the voice takes over, once, because a browser may report one failure in two ways. One that gets stuck is ended. */
+      let replaced = false;
+      const instead = () => { if (ended || replaced) return; replaced = true; clearTimeout(guard); player.onplaying = player.onended = player.onpause = player.onerror = null; player.removeAttribute('src'); player.load(); byVoice(); };
+      guard = setTimeout(instead, 4000); player.defaultPlaybackRate = choice.rate / NORMAL;
+      player.onplaying = () => { clearTimeout(guard); guard = setTimeout(() => player.pause(), ((Number.isFinite(player.duration) ? player.duration : 60) / player.playbackRate + 4) * 1000); if (id === run) talk(true); };
+      player.onended = end; player.onpause = () => { if (player.paused && !player.ended) end(); }; player.onerror = instead; // a pause that belongs to the line before arrives late
+      player.src = source; player.play().catch(instead);
+    };
+    const begin = () => { const source = id !== run || muted ? null : audio ? `/api/audio/${audio}` : recordingOf(text, lang); if (source) byPlayer(source); else byVoice(); };
+    begin();
   });
+}
+
+async function read(what: Spoken, lang: string, id: number, next?: Spoken): Promise<void> {
+  if (!looked) await settled;
+  const pieces = piecesOf(what, lang);
+  for (const [i, piece] of pieces.entries()) { warm(pieces[i + 1] ?? next, lang); await one(piece, lang, id); if (id !== run) return; }
 }
 
 /* tapped and after work together: praise and hints wait for the name of the last thing, so it is never cut off.
@@ -73,7 +99,7 @@ let tapped: { id: number; done: Promise<boolean> } | null = null;
 export async function say(what: Spoken | readonly Spoken[], { lang, tapped: isTapped, after }: Say): Promise<boolean> {
   if (after && tapped?.id === run && !(await tapped.done)) return false;
   stop();
-  const id = run, done = (async () => { for (const part of [what].flat() as Spoken[]) { await one(part, lang, id); if (id !== run) return false; } return true; })();
+  const id = run, done = (async () => { const parts = [what].flat() as Spoken[]; for (const [i, part] of parts.entries()) { await read(part, lang, id, parts[i + 1]); if (id !== run) return false; } return true; })();
   tapped = isTapped ? { id, done } : null;
   return done;
 }
@@ -81,8 +107,8 @@ export async function say(what: Spoken | readonly Spoken[], { lang, tapped: isTa
 export async function sayInTurn(parts: { what: Spoken; on: () => void; off: () => void }[], lang: string, gap = 180): Promise<boolean> {
   stop();
   const id = run;
-  for (const part of parts) {
-    part.on(); await one(part.what, lang, id); part.off();
+  for (const [i, part] of parts.entries()) {
+    part.on(); await read(part.what, lang, id, parts[i + 1]?.what); part.off();
     if (id !== run) return false;
     await new Promise(r => setTimeout(r, gap));
     if (id !== run) return false;
@@ -114,4 +140,6 @@ export const useMuted = () => useSyncExternalStore(subscribe, () => muted);
 /** The names of the voices this device has for a language, best first. The list is the same text as long as nothing changed. */
 export const useVoiceNames = (lang: string): string[] => { const list = useSyncExternalStore(subscribe, () => [...new Set(fitting(lang).map(v => v.name))].join('\n')); return list ? list.split('\n') : []; };
 /** True once it is certain that this device cannot read the language out loud. */
-export const useSilent = (lang: string) => useSyncExternalStore(subscribe, () => searched && !available(lang));
+export const useSilent = (lang: string) => useSyncExternalStore(subscribe, () => searched && looked && !available(lang) && !(recorded && lang.startsWith('vi')));
+/** Whose voice the recordings of the website have; null when there are none. */
+export const useRecordedVoice = () => useSyncExternalStore(subscribe, () => recorded?.name ?? null);

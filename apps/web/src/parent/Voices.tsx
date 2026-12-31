@@ -2,17 +2,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { call } from '../api.ts';
 import { Art } from '../art/index.js';
-import { NO_CHOICE, platform, say, setMuted, speakFor, stop, useMuted, useVoiceNames, type VoiceChoice } from '../learn/voice.ts';
+import { NO_CHOICE, platform, say, setMuted, speakFor, stop, useMuted, useRecordedVoice, useVoiceNames, type VoiceChoice } from '../learn/voice.ts';
 import { Icon, Pic, Svg } from '../Svg.tsx';
 import { explain, type Kid } from './data.ts';
+import { LANGUAGES } from './samples.ts';
 import { KidPicker, useFamily } from './ui.tsx';
 
 const SPEEDS = [[0.7, 'Chậm', 'Bé mới tập đọc', 'turtle'], [0.9, 'Vừa', 'Phù hợp với đa số bé', 'duck'], [1.1, 'Nhanh', 'Bé đã đọc trôi chảy', 'rabbit']] as const;
-/* Sounds that voices often get wrong, from one syllable to a sentence. The last one is read after every choice. */
-const LANGUAGES = [
-  { lang: 'vi-VN', title: 'Tiếng Việt', samples: [['bà', 'grandma'], ['đò', 'boat'], ['nhỏ', 'smallfish'], ['nghỉ', 'moon'], ['quả bưởi', 'pomelo'], ['con chuồn chuồn', 'dragonfly'], ['Mưa rơi trên mái nhà, cả nhà ngồi bên bếp lửa.', 'raincloud'], ['Bà và bé đi đò.', 'ferry']] },
-  { lang: 'en-US', title: 'Tiếng Anh', samples: [['cow', 'cow'], ['sheep', 'sheep'], ['three ducks', 'duck'], ['Hello, how are you?', 'girl'], ['The hen is in the yard.', 'hen']] },
-] as const;
 const DEVICE: Record<typeof platform, string> = { windows: 'máy tính Windows', mac: 'máy Mac', ios: 'iPad và iPhone', android: 'máy Android', other: 'loại máy này' };
 const HELP: Record<typeof platform, string> = {
   windows: 'Trên Windows, hãy mở trang này bằng Microsoft Edge khi có mạng.', mac: 'Trên máy Mac: vào Cài đặt hệ thống, Trợ năng, Nội dung được đọc để tải thêm giọng.', ios: 'Trên iPad, iPhone: vào Cài đặt, Trợ năng, Nội dung được đọc để tải thêm giọng.',
@@ -22,11 +18,12 @@ const HELP: Record<typeof platform, string> = {
 const nice = (name: string) => name.replace(/^(Microsoft|Google)\s+/, '').replace(/\s+Online \(Natural\).*$/, ', giọng tự nhiên');
 
 function Language({ kid, choice, title, lang, samples, onPick }: { kid: Kid; choice: VoiceChoice; title: string; lang: string; samples: readonly (readonly [string, string])[]; onPick: (name: string) => void }) {
-  const names = useVoiceNames(lang), wanted = choice.voices[platform]?.[lang], gone = wanted !== undefined && !names.includes(wanted);
+  const names = useVoiceNames(lang), own = useRecordedVoice(), recorded = lang === 'vi-VN' ? own : null, wanted = choice.voices[platform]?.[lang], gone = wanted !== undefined && !names.includes(wanted);
   return (
     <section className="p-card"><h3 className="plain">{title}</h3>
+      {recorded && <p className="lead">Bài đã có bản đọc sẵn dùng giọng {recorded}, nghe giống nhau trên mọi máy.{names.length > 0 && ' Giọng chọn dưới đây đọc những câu còn lại, ví dụ lời khen.'}</p>}
       {names.length ? <label className="field">Giọng {title}<select value={gone ? '' : wanted ?? ''} onChange={e => onPick(e.target.value)}><option value="">Để máy tự chọn ({nice(names[0]!)})</option>{names.map(n => <option key={n} value={n}>{nice(n)}</option>)}</select></label>
-        : <p className="warn"><Icon name="mute" /><span>Trình duyệt này không báo có giọng {title.toLowerCase().replace('việt', 'Việt').replace('anh', 'Anh')}. {HELP[platform]} {kid.name} vẫn học được: chữ được tô sáng thay cho tiếng đọc.</span></p>}
+        : !recorded && <p className="warn"><Icon name="mute" /><span>Trình duyệt này không báo có giọng {title.toLowerCase().replace('việt', 'Việt').replace('anh', 'Anh')}. {HELP[platform]} {kid.name} vẫn học được: chữ được tô sáng thay cho tiếng đọc.</span></p>}
       {gone && names.length > 0 && <p className="warn"><Icon name="mute" /><span>Giọng đã chọn cho {DEVICE[platform]} không có trên máy này, nên máy tự chọn giọng khác.</span></p>}
       <h4>Nghe thử</h4><div className="samples">{samples.map(([text, picture]) => <button key={text} className="sample" type="button" onClick={() => void say(text, { lang })}><Pic name={picture} className="sample-pic" /><span lang={lang.slice(0, 2)}>{text}</span><Icon name="sound" /></button>)}</div>
     </section>

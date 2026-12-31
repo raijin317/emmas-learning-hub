@@ -9,14 +9,14 @@ import { CupParty } from './CupParty.tsx';
 import type { HomeData } from './data.ts';
 import { Purse } from './Home.tsx';
 import { Heading, ListenButton, Medal, MuteButton, picture, useGreeting } from './parts.tsx';
-import { album, metalOf, STARS } from './trophies.ts';
+import { album, cupLine, metalOf, STARS } from './trophies.ts';
 import { say } from './voice.ts';
 import { WORDS } from './words.ts';
 
 const VI = 'vi-VN', t = WORDS.vi;
 export function Cabinet({ me, data }: { me: Me; data: HomeData }) {
   const a = album(data.badges), [at, setAt] = useState(a.next.i), [party, setParty] = useState(false), p = a.pages[at] ?? a.next, left = a.next.size - a.next.got.length, stars = data.badges.length * STARS;
-  const line = a.cups || a.next.got.length ? `Học xong ${left} bài nữa là con được cúp ${a.next.name}!` : `Con học xong ${a.next.size} bài là được chiếc cúp đầu tiên!`;
+  const line = cupLine(a);
   const shelves = Array.from({ length: Math.ceil(a.pages.length / 5) }, (_, r) => a.pages.slice(r * 5, r * 5 + 5)), speechOf = (subject: string) => data.subjects.find(s => s.id === subject)?.speechLanguage ?? VI;
   const show = (i: number) => { setAt(i); void say(a.pages[i]!.name, { lang: VI }); };
   useGreeting([line], VI);

@@ -1,7 +1,12 @@
 /* Every child has an own voice and speed. */
 import { expect, type Page } from '@playwright/test';
+import { lineId } from '../../apps/web/src/learn/spoken.ts';
+import { loadLibrary } from '../../scripts/library/load.ts';
+import { linesOf } from '../../scripts/voice/lines.ts';
+import { rhymeLesson } from '../helpers/rhymes.ts';
+import { SAMPLES } from '../helpers/samples.ts';
 import { HOMES } from './accounts.ts';
-import { api, fits, heard, parentIn, pretendVoice, signInAs, test } from './play.ts';
+import { api, fits, heard, lessonOf, parentIn, playStop, pretendVoice, signInAs, test } from './play.ts';
 
 const NAMES = { 'vi-VN': ['Microsoft HoaiMy Online (Natural) - Vietnamese (Vietnam)', 'Microsoft NamMinh Online (Natural) - Vietnamese (Vietnam)'], 'en-US': ['Jenny', 'Guy'] }, NAMMINH = NAMES['vi-VN'][1]!;
 const last = async (page: Page) => (await heard(page)).at(-1), told = (page: Page, text: string) => expect(page.locator('#toast')).toHaveText(text);
@@ -24,6 +29,38 @@ test('voice and speed are heard by the right child, and by nobody else', async (
   }
   /* The same child on a device without that voice still hears something. */
   const other = await (await browser.newContext()).newPage(); await pretendVoice(other, 1, ['vi-VN'], { 'vi-VN': ['An'] }); await signInAs(other, kids[0]); await expect.poll(() => last(other)).toMatchObject({ voice: 'An', rate: 0.7 });
+});
+/* A third of a second of silence for every recording. */
+const WAV = Buffer.alloc(44 + 2666, 128); WAV.write('RIFF', 0); WAV.writeUInt32LE(36 + 2666, 4); WAV.write('WAVEfmt ', 8); [16, 24, 28].forEach((at, i) => WAV.writeUInt32LE([16, 8000, 8000][i]!, at)); WAV.writeUInt16LE(1, 20); WAV.writeUInt16LE(1, 22); WAV.writeUInt16LE(1, 32); WAV.writeUInt16LE(8, 34); WAV.write('data', 36); WAV.writeUInt32LE(2666, 40);
+test('recordings of the website come first, at the speed of the child; what was not recorded is read by the device', async ({ page }) => {
+  const lines = ['máy bay', 'ơ, hỏi, ở', 'Bà và bé đi đò.'], asked: string[] = [], nameOf = (url: string) => lines.find(l => url.includes(`/voice/test/${lineId(l)}.mp3?v=3`)) ?? url;
+  await page.addInitScript(() => { const play = HTMLMediaElement.prototype.play; const w = window as unknown as { rates: number[] }; w.rates = []; HTMLMediaElement.prototype.play = function () { if (this.src.includes('/voice/')) w.rates.push(Math.round(this.defaultPlaybackRate * 100) / 100); return play.call(this); }; });
+  await pretendVoice(page, 1, ['en-US'], {}, { name: 'Ngọc Thử', folder: 'test', version: 3, lines: lines.map(lineId) });
+  let missing = false; await page.route('**/voice/**', async r => { asked.push(nameOf(r.request().url())); await (missing ? r.fulfill({ status: 404, body: '' }) : r.fulfill({ body: WAV, contentType: 'audio/wav' })); });
+  await parentIn(page, HOMES[28]!.parent); await settings(page);
+  await expect(page.getByText('Bài đã có bản đọc sẵn dùng giọng Ngọc Thử, nghe giống nhau trên mọi máy.')).toBeVisible(); await expect(page.getByText('không báo có giọng tiếng Việt')).toHaveCount(0);
+  await page.getByRole('button', { name: 'máy bay' }).click(); await expect.poll(() => asked).toEqual(['máy bay']); // no voice of the device is needed
+  await page.getByRole('button', { name: 'ở', exact: true }).click(); await expect.poll(() => asked).toEqual(['máy bay', 'ơ, hỏi, ở']); expect(await heard(page)).toEqual([]);
+  await page.getByRole('button', { name: 'Chậm' }).click(); await expect.poll(() => asked.at(-1)).toBe('Bà và bé đi đò.'); expect(await page.evaluate(() => (window as unknown as { rates: number[] }).rates)).toEqual([1, 1, .78]);
+  await page.getByRole('button', { name: 'sheep' }).click(); await expect.poll(() => last(page)).toMatchObject({ text: 'sheep', lang: 'en-US' });
+  missing = true; await page.reload(); await expect(page.getByText('giọng Ngọc Thử')).toBeVisible(); await page.getByRole('button', { name: 'máy bay' }).click(); await page.waitForTimeout(500); await page.getByRole('button', { name: 'sheep' }).click(); await expect.poll(() => last(page)).toMatchObject({ text: 'sheep' }); // a missing file blocks nothing
+});
+test('a whole rhyme lesson is heard in the recorded voice, a long line sentence by sentence', async ({ page }) => {
+  const lesson = rhymeLesson(lessonOf('vi-pre-ferry')), library = loadLibrary(SAMPLES), lines = linesOf({ ...library, lessons: [...library.lessons, { ...library.lessons[0]!, id: lesson.id, lesson, issues: [] }] }), said: string[] = [];
+  await pretendVoice(page, .2, undefined, {}, { name: 'Ngọc Thử', folder: 'test', version: 1, lines: lines.map(l => l.id) });
+  await page.exposeFunction('played', (src: string) => { said.push(lines.find(l => src.includes(l.id))?.text ?? src); });
+  await page.addInitScript(() => { const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { if (this.src.includes('/voice/')) (window as unknown as { played: (src: string) => void }).played(this.src); return play.call(this); }; });
+  await page.route('**/voice/**', r => r.fulfill({ body: WAV, contentType: 'audio/wav' }));
+  await signInAs(page, HOMES[29]!.kids[0]!); const child = (await api(page, 'GET', '/me')).me.id as string;
+  await page.route('**/api/student/lessons/*', r => r.fulfill({ json: { child, lesson, version: 1, finished: false, fixed: 0, round: null } }));
+  await page.goto(`/student/lesson/${lesson.id}`); await expect.poll(() => said.slice(0, 2)).toEqual([`Đường này có ${lesson.stops.length} chặng.`, 'Mình đi từng chặng nhé!']);
+  for (const i of lesson.stops.keys()) await playStop(page, lesson, i, { wrong: true });
+  expect(said.length).toBeGreaterThan(15); expect(said.filter(line => line.includes('/voice/'))).toEqual([]); expect(said).toContain('Con nghe vần, rồi tự đánh vần nhé.');
+  expect((await heard(page)).filter(h => h.lang === 'vi-VN').map(h => h.text)).toEqual([]); // the voice of the device had nothing left to say
+});
+test('one letter with a mark is spelt by the voice of the device too', async ({ page }) => {
+  await pretendVoice(page, 1, undefined, NAMES); await parentIn(page, HOMES[29]!.parent); await settings(page);
+  for (const [name, said] of [['ở', 'ơ, hỏi, ở'], ['máy bay', 'máy bay']] as const) { await page.getByRole('button', { name, exact: true }).click(); await expect.poll(() => last(page)).toMatchObject({ text: said }); }
 });
 test('trying speeds quickly keeps the last one', async ({ page }) => {
   await pretendVoice(page, 1, undefined, NAMES); await parentIn(page, HOMES[13]!.parent); await settings(page);

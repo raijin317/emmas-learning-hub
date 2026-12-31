@@ -71,7 +71,7 @@ Tối đa 10 phút. Phần cố định hết khoảng 4,5 phút: khởi động
 - Kéo vần: `prompt` là `{ "text": "Con nghe rồi kéo vần cho đúng nhé.", "speech": "Con kéo vần để có từ đĩa nhé." }`, `before` là âm đầu "đ", mảnh là vần mang dấu ("óa", "ĩa", "á"). Từ chỉ được nghe, không hiện trên màn hình. Kỹ năng `vi-rhyme`.
 - Kéo từ vào câu: câu có chỗ trống, 3 mảnh, chỉ một mảnh làm câu có nghĩa và đúng với tranh. Gợi ý: "Con thử đọc cả câu với từng từ, xem câu nào nghe đúng nhé." Kỹ năng `vi-word`. Hướng dẫn chung: "Con đọc câu, rồi kéo từ còn thiếu vào ô trống."
 
-**`order`**: 1 câu, tối đa 4 mảnh vì mảnh thứ 5 bị che trên điện thoại. `prompt` là `{ "text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé vẽ tòa nhà." }`: câu chỉ được nghe, viết ra màn hình thì bé chỉ việc chép. Có tranh của câu trong `images`. Gợi ý: "Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé." Kỹ năng `vi-sentence`.
+**`order`**: 1 câu, tối đa 4 mảnh vì mảnh thứ 5 bị che trên điện thoại. `prompt` là `{ "text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé vẽ tòa nhà." }`: câu chỉ được nghe, viết ra màn hình thì bé chỉ việc chép. **Mảnh cuối phải có dấu chấm**: `["Bé", "vẽ", "tòa", "nhà."]`, vì câu nào cũng kết thúc bằng dấu chấm. Có tranh của câu trong `images`. Gợi ý: "Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé." Kỹ năng `vi-sentence`.
 
 ## Hiểu bài và về đích
 - Mỗi câu trong đoạn có một câu hỏi, theo đúng thứ tự của đoạn. Ba câu hỏi vào ba điều khác nhau: ai, cái gì, làm gì, ở đâu, thế nào. Người thì hỏi "ai", con vật thì hỏi "con gì". Kỹ năng `vi-detail`.
