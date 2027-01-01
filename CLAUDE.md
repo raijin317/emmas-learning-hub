@@ -31,7 +31,7 @@ PowerShell trên máy này chặn `npm`, nên gõ `npm.cmd`. Trong Git Bash gõ 
 | Đọc file Word, Excel, PowerPoint; lấy thông tin để soạn bài | `npm.cmd run lesson:read -- <file>`, `npm.cmd run lesson:kit -- <môn> <chương trình> <số bài>` |
 | Lọc từ theo vần; xem hình vẽ; xem các màn của một bài đã chơi thử | `npm.cmd run lesson:words -- "<các vần>" "<từ>"`, `npm.cmd run lesson:art -- <tên hình>`, `npm.cmd run lesson:look -- <mã bài>` |
 | Kiểm tra bài, đưa bài vào database trên máy | `npm.cmd run library:validate`, `npm.cmd run library:sync` |
-| Giọng đọc tiếng Việt (Vbee, tốn điểm trừ `list`) | `npm.cmd run voice:list` xem còn thiếu câu nào, `voice:try` nghe thử các giọng, `voice:make` đọc câu còn thiếu (một bài: thêm `-- --lesson <mã bài>`), `voice:fix -- "<từ>" "<cách viết>"` đọc lại từ sai |
+| Giọng đọc tiếng Việt (Vbee, tốn điểm trừ `list`) | `npm.cmd run voice:list` xem còn thiếu câu nào, `voice:try` nghe thử các giọng, `voice:make` đọc câu còn thiếu, tốc độ 0,8, câu và bài đọc 0,65 (một bài: thêm `-- --lesson <mã bài>`), `voice:fix -- "<từ>" "<cách viết>"` đọc lại từ sai |
 | Đưa bài lên Cloudflare | Chỉ cần commit và push: `npm run build` gói bài, website tự nạp vào database |
 | Lint, kiểm tra kiểu | `npm.cmd run lint`, `npm.cmd run typecheck` |
 | Test phần vừa sửa | `npm.cmd test -- <tên file>` |

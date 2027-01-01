@@ -128,6 +128,8 @@ const TILE = 8;
 /** How many things fit in the basket of the market stall. */
 const BASKET = 10;
 function checkActivity(a: Activity, at: string, say: Say) {
+  /* An introduction is only written. The voice reads what the child has to do. */
+  const said = a.instruction.speech ?? a.instruction.text; if (/^(Hôm nay (mình|con|chúng mình) (học|ôn)|(Xin )?[Cc]hào)(?!\p{L})/u.test(said)) say(at, `"${said}" mở đầu bằng lời giới thiệu, máy không đọc lời đó. Hãy thêm speech vào instruction, chỉ ghi phần hướng dẫn`);
   /* Where a picture stands for the words, a number in the words is never seen by the child. */
   const unseen = (where: string, things: readonly Thing[]) => { for (const t of things) if (t.image && /\d/.test(t.text)) say(where, `Bé chỉ thấy hình, không thấy số trong "${t.text}". Hãy bỏ hình đi hoặc dùng dạng khác`); };
   /* The child sees the picture when there is one; a screen reader reads the text. Neither may come twice. */

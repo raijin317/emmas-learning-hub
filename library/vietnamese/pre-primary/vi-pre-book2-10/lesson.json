@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần on, vần ôn và vần ơn. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần on, vần ôn và vần ơn. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "pighouse",
           "praise": "Con tìm đủ rồi! Nón lá, mèo con có vần on. Chồn, số bốn có vần ôn. Lợn, sơn có vần ơn.",
           "spots": [
@@ -156,7 +156,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Lợn con đội nón."},
-              "pieces": ["Lợn", "con", "đội", "nón"],
+              "pieces": ["Lợn", "con", "đội", "nón."],
               "images": ["piglethat"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Lợn."],
               "praise": "Lợn con đội nón. Con xếp đúng rồi!"

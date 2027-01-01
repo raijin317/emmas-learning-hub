@@ -7,7 +7,7 @@ import { Art, Pen } from '#art';
 import { sortWords } from '../scripts/lesson/words.ts';
 
 const SKILL = '.claude/skills/create-lesson', SPELLING = '.claude/skills/create-vi-pre-lesson';
-const FILES = [`${SKILL}/SKILL.md`, ...['activities', 'pictures', 'programs'].map(n => `${SKILL}/references/${n}.md`), `${SPELLING}/SKILL.md`, ...['book-2', 'writing', 'drawing'].map(n => `${SPELLING}/references/${n}.md`), '.claude/rules/content.md'];
+const FILES = [`${SKILL}/SKILL.md`, ...['activities', 'pictures', 'programs'].map(n => `${SKILL}/references/${n}.md`), `${SPELLING}/SKILL.md`, ...['book-2', 'writing', 'drawing', 'voice'].map(n => `${SPELLING}/references/${n}.md`), '.claude/rules/content.md'];
 const read = (path: string) => readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 const examples = (path: string): unknown[] => [...read(path).matchAll(/^ *```json\n([\s\S]*?)^ *```/gm)].map(m => JSON.parse(m[1]!));
 

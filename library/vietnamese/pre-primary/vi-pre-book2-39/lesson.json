@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần oan, vần oang và vần oanh. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần oan, vần oang và vần oanh. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "princetrain",
           "praise": "Con tìm đủ rồi! Đoàn tàu, cây xoan có vần oan. Hoàng tử, khoang tàu có vần oang. Khoanh tay, chim oanh có vần oanh.",
           "spots": [

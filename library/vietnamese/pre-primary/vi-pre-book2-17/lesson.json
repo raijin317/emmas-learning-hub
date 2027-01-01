@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần uc và vần ưc. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần uc và vần ưc. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "strongshore",
           "praise": "Con tìm đủ rồi! Hoa cúc, khúc gỗ, xe xúc, xúc xắc có vần uc. Mực, lực sĩ có vần ưc.",
           "spots": [
@@ -199,7 +199,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé có xe xúc."},
-              "pieces": ["Bé", "có", "xe", "xúc"],
+              "pieces": ["Bé", "có", "xe", "xúc."],
               "images": ["toydigger"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
               "praise": "Bé có xe xúc. Con xếp đúng rồi!"

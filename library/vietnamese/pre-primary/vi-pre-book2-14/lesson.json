@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần om, vần ôm, vần ơm và vần um. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần om, vần ôm, vần ơm và vần um. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "hamletyard",
           "praise": "Con tìm đủ rồi! Khóm hoa có vần om. Chôm chôm, chó đốm có vần ôm. Rơm, bơm có vần ơm. Chum có vần um.",
           "spots": [
@@ -57,7 +57,7 @@
         {
           "id": "rhymes-2",
           "type": "rhyme-cards",
-          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Con tự đánh vần từng từ, rồi chạm để nghe."},
+          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
           "praise": "Con đã học xong vần ơm và vần um!",
           "rhymes": [
             {"text": "ơm", "words": [{"text": "cơm", "image": "ricebowl"}, {"text": "rơm", "image": "hay"}]},

@@ -16,7 +16,7 @@ Hai bài người dùng đã duyệt là chuẩn: `library/vietnamese/pre-primar
 1. **Một bài là một câu chuyện nhỏ quanh một cảnh vẽ riêng.** Cảnh mở đầu bài, từ và câu xoay quanh nó, rồi bé tự đọc một đoạn về chính cảnh đó. Gặp lại cảnh quen, bé 5 tuổi đoán được nghĩa và tự tin đọc.
 2. **Từ nào hình đó, câu nào tranh đó.** Bé dùng hình để biết mình đọc đúng chưa, nên hình gần giống là dạy sai. Chưa có hình thì vẽ; người dùng đã muốn vậy, không cần hỏi lại.
 3. **Khởi động cho bé nghe chính các vần sắp học**, không ôn chuyện khác.
-4. **Bé tự đánh vần.** Máy chỉ đọc vần và đọc cả từ. Không viết lời đánh vần ("mờ - ia - mia") ở bất kỳ chỗ nào, vì máy sẽ đọc lên. Riêng vần đứng một mình ("iêm") và từ một chữ cái có dấu ("ở") thì website tự đánh vần, không cần viết gì thêm.
+4. **Bé tự đánh vần.** Máy chỉ đọc vần và đọc cả từ. Không viết lời đánh vần ("mờ - ia - mia") ở bất kỳ chỗ nào, vì máy sẽ đọc lên. Riêng vần trên thẻ ở phần Học vần ("iêm") thì website tự đánh vần; mọi phần khác đọc nguyên từ, nguyên vần, kể cả từ một chữ cái ("ở").
 5. **Chỉ dùng vần đã học** ở mọi chữ bé phải tự đọc.
 6. **Mỗi bài 4–5 loại bài tập**, thay đổi giữa các bài, và câu hỏi không để lộ đáp án.
 
@@ -61,7 +61,7 @@ Cảnh đã yên vị rồi mới ghi hình, tọa độ và ảnh bìa vào `pi
 
 ## 7. Đưa vào thư viện, báo cáo, dừng
 1. Hết đợt, chạy `npm run check` một lần, vì hình vẽ là code của website. Lệnh mất vài phút, nên chạy nền và đọc kết quả thật.
-2. `npm run library:sync` đưa bài vào database trên máy này. Chạy `npm run voice:list -- --lesson <mã bài>` để biết còn bao nhiêu câu chưa có bản đọc; hỏi người dùng rồi mới chạy `npm run voice:make -- --lesson <mã bài>`, vì lệnh này tốn điểm Vbee. Câu khen không được tạo giọng, theo ý người dùng.
+2. `npm run library:sync` đưa bài vào database trên máy này. Tạo audio theo [voice.md](references/voice.md), đúng chuẩn của Bài 1, dùng lại câu chỉ dẫn đã có audio. Lệnh tạo audio tốn điểm Vbee, nên báo số điểm và hỏi người dùng trước.
 3. Ghi `docs/PROGRESS.md` (bài, hình đã vẽ, đã kiểm tra gì) và `docs/STATE.md` (chờ nghiệm thu bài nào).
 4. Báo người dùng bằng lời ngắn, dễ hiểu: mỗi bài có cảnh gì, từ gì, đoạn đọc, loại bài tập; thư mục bài; từ nào nên nghe thử giọng đọc; cách mở để xem. Phụ huynh phải vào "Thư viện" thêm bài thì bé mới thấy.
 5. Dừng. Không soạn bài sau khi người dùng chưa nghiệm thu. Không commit, không push, không đưa lên Cloudflare khi người dùng chưa yêu cầu.

@@ -74,12 +74,6 @@ export function spellRhyme(rhyme: string, whole = soundOf(rhyme)): string {
   const letters = rhyme.normalize('NFC').toLowerCase().match(/ch|ng|nh|\p{L}/gu) ?? [];
   return letters.length > 1 ? [...letters.map(l => CALLED[l] ?? l), whole].join(', ') : whole;
 }
-/** One letter with a mark, all on its own: "ở" -> "ơ, hỏi, ở". Voices stop after the mark. Any other text stays as it is. */
-export function spellLetter(text: string): string {
-  const word = text.normalize('NFC').toLowerCase().replace(/[^\p{L}]/gu, ''), p = word.length === 1 ? partsOf(word) : null;
-  return p && !p.onset && p.tone !== 'ngang' ? `${CALLED[p.rhyme] ?? p.rhyme}, ${p.tone}, ${word}` : text;
-}
-
 /** Splits a written word so that the rhymes being learnt can be shown in another colour: "Bàn" with "an" -> [["B", false], ["àn", true]]. */
 export function markRhymes(text: string, rhymes: ReadonlySet<string>): [string, boolean][] {
   if (!rhymes.size) return [[text, false]];

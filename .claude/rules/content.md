@@ -39,6 +39,10 @@ paths:
 - Hình phải đúng với chữ: từ nào hình đó, phép tính 5 + 2 thì hình có đúng 5 và 2 quả. Chỉ dùng tên hình có thật, xem [pictures.md](../skills/create-lesson/references/pictures.md).
 - Phép tính có chỗ trống phải có `speech`: "6 + ? = 10" đọc là "Sáu cộng mấy bằng mười?".
 - `speech` viết đúng ngôn ngữ của môn. Không đưa tên bé vào.
+- Audio chỉ dành cho bài học, bài đọc và hướng dẫn của từng mục. Lời chào, lời giới thiệu ("Hôm nay mình học..."), tên bài, tên chặng, lời khen chỉ hiện chữ. `instruction` có lời giới thiệu thì `speech` chỉ ghi phần hướng dẫn.
+- Chỉ thẻ vần ở phần Học vần được đánh vần. Mọi phần khác đọc nguyên từ, nguyên vần.
+- Lời chỉ dẫn và gợi ý dùng lại nguyên văn câu đã có ở bài trước, không viết câu gần giống: câu giống hệt dùng chung audio, khác một chữ là phải tạo mới và tốn điểm.
+- Không tạo audio cho cả thư viện. Chỉ tạo cho bài người dùng yêu cầu, theo [voice.md](../skills/create-vi-pre-lesson/references/voice.md).
 - Câu nghe (`listen-choose`) không để lộ đáp án trong `instruction`, `label` hay gợi ý đầu.
 
 ## 6. Câu hỏi

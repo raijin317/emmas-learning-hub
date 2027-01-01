@@ -165,7 +165,7 @@ Raijin tự chọn ở Phase 4 (bạn đổi lúc nào cũng được):
 - **Nhãn "Mới":** bài mới có trong thư viện chưa quá 14 ngày.
 - **Bản sửa dùng chung cho cả gia đình,** không tách theo từng bé.
 - **Bài gốc có bản mới mà phụ huynh chưa chọn:** bé thấy bản mới kèm những chỗ sửa còn khớp. Câu nào bản mới cũng đổi thì bé thấy chữ của bản mới.
-- **Giọng đọc** lưu theo từng bé và từng loại máy (Windows, iPad...), vì mỗi loại máy có giọng khác nhau. Tốc độ dùng chung cho mọi máy của bé đó.
+- **Tốc độ đọc** lưu theo từng bé, dùng chung cho mọi máy của bé đó. Database vẫn còn chỗ lưu giọng theo từng loại máy từ thiết kế cũ, nay không dùng nữa.
 - **Bỏ bài của bé:** kết quả và huy hiệu vẫn giữ, thêm lại thì học tiếp.
 - **Báo cáo:** chỉ xét kết quả trong 180 ngày gần nhất. Thời gian học chia theo ngày của máy phụ huynh đang xem.
 
@@ -179,7 +179,7 @@ Raijin tự chọn ở Phase 4 (bạn đổi lúc nào cũng được):
 - `AUTH_SECRET` trên Cloudflare nay không bắt buộc: thiếu thì dùng khóa có sẵn trong code. Đặt khóa riêng thì an toàn hơn nếu lộ database, nhưng đặt hay đổi sau khi đã có tài khoản thì các mật khẩu cũ (trừ mật khẩu mặc định của admin) hỏng.
 - Bảng trong D1 do server tự tạo sau khi deploy, dùng chung sổ `d1_migrations` với wrangler.
 - Chặn công cụ tìm kiếm lập chỉ mục. Không quảng cáo, không công cụ theo dõi, không liên kết ra ngoài trong phần của bé.
-- Tên của bé không bao giờ được đưa vào giọng đọc, vì giọng trực tuyến của Edge và Android có thể gửi văn bản ra máy chủ của hãng.
+- Tên của bé không bao giờ được đưa vào giọng đọc, vì lời đọc được gửi cho Vbee để tạo file.
 
 ## 4. Data model
 
@@ -468,29 +468,22 @@ Nguyên tắc: **thao tác chơi chính là kỹ năng của bài**. Không thua
 
 ## 10. Giọng đọc
 
-**Từ Phase 7, tiếng Việt dùng bản đọc tạo sẵn bằng Vbee AIVoice**, giọng nữ miền Bắc, nên mọi máy nghe giống nhau. Bảng giọng của máy ở dưới chỉ còn dùng cho tiếng Anh và cho câu chưa có bản đọc.
+**Website chỉ phát bản đọc tạo sẵn bằng Vbee AIVoice**, giọng nữ miền Bắc **Mai Phương** (bạn chọn ngày 2027-01-01), nên mọi máy nghe giống nhau. Giọng của trình duyệt đã bỏ hẳn (bạn quyết định ngày 2026-12-31). Câu chưa có bản đọc thì im lặng.
 - Lệnh `voice:make` gửi từng câu cho Vbee một lần, lưu mp3 vào `apps/web/public/voice/<giọng>/`, và ghi danh sách vào `apps/web/public/voice.json`. Website không gọi Vbee khi bé học, nên khóa không bao giờ lên trình duyệt và không tốn tiền theo lượt nghe.
-- Câu dài ghép từ các câu nhỏ, mỗi câu nhỏ chỉ đọc một lần.
-- **Câu khen khi làm xong không tạo bản đọc**, để tiết kiệm (người dùng quyết định ngày 2026-12-31). Còn lại lời chỉ dẫn, gợi ý, từ và câu trong bài: cả thư viện là 2.372 câu, 44.849 ký tự (đã tính từ đơn gửi hai lần).
-- Câu đọc ở tốc độ 0,65, khoảng 3,5 tiếng một giây, nghỉ 0,5 giây ở dấu phẩy. Vần đánh vần đọc ở 0,4, nghỉ 0,6 giây. Bé vẫn chọn được Chậm, Vừa, Nhanh.
-- **Từ đơn** (1 đến 2 tiếng) gửi hai lần, "có, có.", rồi chỉ giữ lần sau: đọc một lần thì cụt, dù chỉnh chậm đến đâu. Cắt và tăng âm ngay trên mp3 (`scripts/voice/mp3.ts`), không cần phần mềm khác.
+- Mọi câu dùng giọng Mai Phương **gói cơ bản**, 1 điểm mỗi ký tự (bạn chọn ngày 2027-01-01, sau khi nghe so sánh tốc độ). Có sẵn lựa chọn `--pro` để đọc từ, đánh vần, câu và bài đọc bằng Mai Phương Pro, 3 điểm mỗi ký tự; chỉ dùng khi bạn yêu cầu và gói Vbee có giọng này.
+- Câu dài ghép từ các câu nhỏ, mỗi câu nhỏ chỉ đọc một lần. Thiếu một câu nhỏ thì cả câu dài im lặng, không đọc nửa chừng.
+- **Chỉ có bản đọc cho bài học, bài đọc và hướng dẫn của từng mục** (bạn nhắc lại ngày 2027-01-01): từ, vần, câu, đoạn đọc, câu hỏi, gợi ý, việc phải làm. Cả thư viện là 2.193 câu, 30.817 điểm.
+- **Im lặng, chữ vẫn hiện:** lời chào và lời rủ ở trang môn học, tên bài, lời dẫn đường trên bản đồ, lời giới thiệu bài ("Hôm nay mình học vần..."), câu khen, tiếng Anh, câu game tự ghép lúc chơi ("Trên thuyền có 5 quả"), câu phụ huynh tự sửa trên website. Trang môn học không còn nút loa cạnh tên bài.
+- Bài còn thiếu bản đọc của câu nào bé cần nghe thì hiện dòng "Bài này chưa có đủ giọng đọc. Con nhờ bố mẹ đọc cùng nhé." Bài vẫn học được trong mọi trường hợp.
+- **Tốc độ chuẩn khi tạo giọng cho Tiếng Việt tiền tiểu học là 0,8** (bạn chọn ngày 2027-01-01): từ đơn, đánh vần, lời chỉ dẫn. **Câu và bài đọc** của bé chậm hơn, 0,65, khoảng 3,3 tiếng một giây. Nghỉ 0,5 giây ở dấu phẩy, 0,6 giây khi đánh vần. Giọng nào đọc cụt từ đơn (Ngọc Lan) thì gửi hai lần, "có, có.", rồi giữ lần sau. Cắt và tăng âm ngay trên mp3 (`scripts/voice/mp3.ts`), không cần phần mềm khác.
+- Chuẩn audio, lấy từ Bài 1 bạn đã duyệt, ghi đủ ở `.claude/skills/create-vi-pre-lesson/references/voice.md`.
 - Từ đọc sai: `voice:fix` đọc lại mọi câu có từ đó theo cách viết khác; cách viết lưu ở `scripts/voice/say-as.json`, chữ trên màn hình không đổi.
-- Vẫn do giọng của máy đọc: câu khen, câu game tự ghép lúc chơi ("Trên thuyền có 5 quả"), và câu phụ huynh tự sửa trên website.
 - Chỉ lời trong bài học được gửi cho Vbee. Tên và thông tin của bé không bao giờ được gửi.
 
-| Thiết bị | Giọng Việt theo dữ liệu dự án Readium | Lưu ý |
-|---|---|---|
-| Windows + Edge | HoaiMy (nữ), NamMinh (nam) | Cần có mạng |
-| Windows + Chrome | Không có giọng Google tiếng Việt | Chỉ dùng được giọng "An" nếu Windows đã cài gói tiếng Việt |
-| iPad/iPhone | Linh (nữ) | Mọi trình duyệt trên iOS dùng chung giọng này |
-| Android | 5 giọng Google | Trình duyệt không cho biết chắc giọng nào đã cài; thiếu gói thì có thể tự đọc bằng giọng Anh |
-
-Đã kiểm tra trên máy này: Windows không cài sẵn giọng Việt, nhưng **Edge** có cả Hoài My và Nam Minh. Khi thử hãy mở bằng Edge. Nguồn: [Readium Speech](https://readium.org/speech/docs/WebSpeech.html). Raijin không nghe được âm thanh nên chưa xác nhận giọng nào đọc đúng. Bạn hãy mở trang **Giọng đọc** trong prototype và bấm nghe các mẫu trên từng loại máy.
-
-Ba quyết định thiết kế từ các giới hạn trên:
-1. **Giọng lưu theo từng bé và từng loại thiết bị.** Bé dùng iPad và máy tính sẽ có hai lựa chọn riêng. Tốc độ đọc dùng chung cho cả hai.
-2. **Tô sáng khi đọc không dựa vào tín hiệu của giọng máy**, vì giọng Việt của Edge và Google không báo đang đọc tới từ nào. Website đọc từng câu, tô sáng cả câu, và chạy tô sáng từng tiếng theo thời gian ước lượng. Ở điểm Đọc câu, máy đọc từng tiếng trước rồi đọc cả câu, nên phần từng tiếng tô sáng chính xác.
-3. **Thứ tự ưu tiên khi phát:** file thu âm của bài → bản đọc tạo sẵn (tiếng Việt) → giọng đã chọn → giọng cùng ngôn ngữ → chỉ tô sáng, không tiếng, kèm thông báo rõ cho phụ huynh. Bài vẫn học được trong mọi trường hợp.
+Các quyết định thiết kế:
+1. **Mỗi bé một tốc độ đọc** (Chậm, Vừa, Nhanh), giống nhau trên mọi máy. Giọng thì chung cho cả website.
+2. **Tô sáng khi đọc chạy theo thời gian.** Website đọc từng câu, tô sáng cả câu, và chạy tô sáng từng tiếng theo thời gian ước lượng. Ở điểm Đọc câu, máy đọc từng tiếng trước rồi đọc cả câu, nên phần từng tiếng tô sáng chính xác. Câu im lặng vẫn được tô sáng.
+3. **Thứ tự ưu tiên khi phát:** file thu âm riêng của bài → bản đọc tạo sẵn → im lặng.
 4. **Không cắt ngang vật bé vừa chạm.** Lời khen và gợi ý chờ đọc xong tên vật đó rồi mới phát, kể cả vật cuối cùng của màn.
 
 ## 11. Tiếng Việt tiền tiểu học và lớp 1
@@ -503,7 +496,7 @@ Ba quyết định thiết kế từ các giới hạn trên:
 | Ghép tiếng | Nghe một từ, chọn âm đầu, vần, dấu thanh. Máy đọc vần bé chạm và đọc cả từ khi ghép xong |
 | Cặp từ, câu | Vần của bài vẫn tô nổi. Chỉ dùng vần đã học ở bài này và các bài trước |
 
-- **Đọc riêng một vần thì đánh vần trước** (Phase 7): "iêm" đọc "i, ê, mờ, iêm". Từ chỉ có một chữ cái mang dấu cũng vậy: "ở" đọc "ơ, hỏi, ở". Các từ khác máy đọc cả từ, không đánh vần âm đầu và dấu thanh; vần nằm trong câu thì đọc liền.
+- **Chỉ thẻ vần ở phần Học vần được đánh vần** (bạn chốt ngày 2027-01-01): "iêm" đọc "i, ê, mờ, iêm". Mọi phần khác đọc nguyên từ, nguyên vần: "ở" đọc "ở", ô vần "ua" ở bài ghép tiếng đọc "ua".
 - **Trình tự vần** nằm trong `program.json` (`reading.rhymes.order`), do bạn đưa. Lệnh kiểm tra không cho dạy vượt vần, và báo từng tiếng có vần chưa học.
 - Mỗi tiếng được tách thành âm đầu, vần, dấu thanh bằng luật chính tả (`packages/content/src/rhymes.ts`), kể cả "gì", "giếng", "quyển", "quýt".
 
@@ -619,9 +612,9 @@ Raijin tự chọn (bạn đổi lúc nào cũng được):
 
 ### Phase 7: yêu cầu của bạn (2026-12-31)
 1. Đóng website hoặc trình duyệt thì phải đăng nhập lại.
-2. Tiếng Việt đọc bằng công cụ của bên thứ ba, đồng bộ và chất lượng cao. Bạn chọn **chỉ dùng Vbee AIVoice**, **giọng nữ miền Bắc**.
+2. Tiếng Việt đọc bằng công cụ của bên thứ ba, đồng bộ và chất lượng cao. Bạn chọn **chỉ dùng Vbee AIVoice**, **giọng nữ miền Bắc**. Sau khi nghe thử: bỏ hẳn giọng của trình duyệt, Bài 1 dùng giọng **Mai Phương**.
 3. Giọng tự nhiên, truyền cảm, tốc độ và ngắt nghỉ phù hợp.
-4. "ở" đọc "ơ, hỏi, ở"; "iêm" đọc "i, ê, mờ, iêm". Yêu cầu này thay cho "website không đọc đánh vần" ở Phase 6, trong phạm vi ghi ở mục 11.
+4. "ở" đọc "ơ, hỏi, ở"; "iêm" đọc "i, ê, mờ, iêm". Yêu cầu này thay cho "website không đọc đánh vần" ở Phase 6, trong phạm vi ghi ở mục 11. **Đã thay ngày 2027-01-01:** chỉ thẻ vần ở phần Học vần được đánh vần, "ở" đọc nguyên từ.
 5. Sửa phát âm sai, ví dụ "máy bay" thành "mái bai".
 
 Nên mở phiên chat mới cho mỗi phase.

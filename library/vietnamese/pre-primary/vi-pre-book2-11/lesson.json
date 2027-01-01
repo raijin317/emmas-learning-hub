@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần en, vần ên, vần in và vần un. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần en, vần ên, vần in và vần un. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "mudpond",
           "praise": "Con tìm đủ rồi! Kèn, hoa sen có vần en. Sên, nhện có vần ên. Đèn pin có vần in. Giun có vần un.",
           "spots": [
@@ -57,7 +57,7 @@
         {
           "id": "rhymes-2",
           "type": "rhyme-cards",
-          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Con tự đánh vần từng từ, rồi chạm để nghe."},
+          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
           "praise": "Con đã học xong vần in và vần un!",
           "rhymes": [
             {"text": "in", "words": [{"text": "pin", "image": "battery"}, {"text": "số chín", "image": "nine"}]},
@@ -180,7 +180,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé nhìn đèn đỏ."},
-              "pieces": ["Bé", "nhìn", "đèn", "đỏ"],
+              "pieces": ["Bé", "nhìn", "đèn", "đỏ."],
               "images": ["redlight"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
               "praise": "Bé nhìn đèn đỏ. Con xếp đúng rồi!"

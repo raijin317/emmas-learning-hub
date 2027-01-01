@@ -15,6 +15,8 @@ export function framesOf(b: Uint8Array): Frame[] | null {
   }
   return out.length ? out : null;
 }
+/** How many samples a second the recording has; null when it is no mp3. */
+export function hzOf(b: Uint8Array): number | null { const f = framesOf(b)?.[0]; return f ? RATES[((b[f.at + 1]! >> 3) & 3) === 3 ? 1 : 0][((b[f.at + 2]! >> 2) & 3) as 0] : null; }
 const join = (b: Uint8Array, frames: readonly Frame[]) => Uint8Array.from(frames.flatMap(f => [...b.subarray(f.at, f.at + f.length)]));
 
 /** What is said after the last long silence; null when there is no such silence. A little silence stays around it: a frame may use bytes of the three before it. */

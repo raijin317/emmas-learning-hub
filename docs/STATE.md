@@ -1,35 +1,52 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2026-12-31 21:55 | Ghi bởi: Raijin
+Cập nhật: 2027-01-01 14:25 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
-- Giai đoạn: Phase 1 đến 6 đã nghiệm thu | Trạng thái: **Bài 1 đến 20 đã nghiệm thu** (người dùng nói "OK rồi" tối 2026-12-30, đã commit và push af0d874); Bài 21 đến 46 người dùng đã tự commit (a0f4b27 "upload full bai"). **Phase 7: đã tạo giọng Vbee cho Bài 1, chờ người dùng nghe và duyệt**, xem ngay dưới
+- Giai đoạn: Phase 1 đến 6 đã nghiệm thu | Trạng thái: **Bài 1 đến 20 đã nghiệm thu** (người dùng nói "OK rồi" tối 2026-12-30, đã commit và push af0d874); Bài 21 đến 46 người dùng đã tự commit (a0f4b27 "upload full bai"). **Phase 7: website chỉ còn giọng Vbee; Bài 1 đã duyệt, Bài 2 đến 45 đã có giọng Mai Phương, chờ người dùng nghe**, xem ngay dưới
 - Người dùng chưa cho số hạn mức: làm từng lát, commit và ghi STATE sau mỗi lát
 
 ## Phase 7 (đã có giọng cho Bài 1, chờ duyệt, 2026-12-31): đăng nhập lại khi đóng website, giọng đọc tiếng Việt của Vbee
 Người dùng yêu cầu 5 điểm: (1) đóng website/trình duyệt thì phải đăng nhập lại; (2) dùng công cụ đọc tiếng Việt của bên thứ ba cho đồng bộ; (3) giọng tự nhiên, tốc độ và ngắt nghỉ phù hợp; (4) "ở" phải đọc "ơ, hỏi, ở", "iêm" phải đọc "i, ê, mờ, iêm"; (5) sửa phát âm sai ("máy bay" thành "mái bai"). Chỉ test phần sửa, không test cả website.
 - Người dùng đã chọn: **chỉ dùng Vbee AIVoice**, **giọng nữ miền Bắc**. Không cài VieNeu-TTS. Người dùng tự mua gói và tự tạo khóa; Raijin không mua, không nhận khóa qua chat.
 - Gói miễn phí của Vbee không có API. Gói Tiêu chuẩn: 169.000đ/tháng hoặc 431.000đ/năm, API 62.500 ký tự mỗi tháng, 2 yêu cầu cùng lúc (vbee.vn/pricing, xem ngày 2026-12-31).
-- Cách làm: tạo sẵn file mp3 cho mọi câu tiếng Việt, đặt trong `apps/web/public/voice`. Câu chưa có file thì giọng của máy đọc như cũ.
+- Cách làm: tạo sẵn file mp3 cho mọi câu tiếng Việt, đặt trong `apps/web/public/voice`. Câu chưa có file thì im lặng (7.5b).
 
 | Lát | Nội dung | Trạng thái |
 |---|---|---|
 | 7.1 | Phiên đăng nhập hết khi đóng website hoặc sau 1 giờ không dùng, cả bé và phụ huynh (`apps/web/src/visit.ts`, `apps/api/src/auth.ts`) | Xong code và test |
 | 7.2 | Đánh vần khi đọc riêng một vần hoặc từ một chữ cái có dấu (`rhymes.ts`, `learn/spoken.ts`) | Xong code và test |
-| 7.3 | Website phát bản đọc có sẵn trước, giọng của máy sau | Xong code và test |
+| 7.3 | Website phát bản đọc có sẵn | Xong code và test |
 | 7.4 | Lệnh `voice:list`, `voice:try`, `voice:make`, `voice:fix` nối Vbee, thử với máy chủ giả | Xong code và test |
 | 7.5 | Tạo bản đọc thật cho **riêng Bài 1**, giọng Ngọc Lan; bỏ câu khen; mảnh cuối của bài xếp câu có dấu chấm | Xong, chờ người dùng nghe |
-| 7.6 | Tạo bản đọc và thêm dấu chấm cho 29 bài xếp câu còn lại | Chỉ làm khi người dùng đã nghe và duyệt Bài 1 |
+| 7.5b | Người dùng yêu cầu (tối 2026-12-31): **bỏ hẳn giọng của trình duyệt, chỉ dùng giọng Vbee**; Bài 1 dùng giọng **Ngọc Huyền**, từ đơn nghe rõ, không cụt | Xong code và test, chờ người dùng nghe |
+| 7.5c | Người dùng yêu cầu (22:40 ngày 2026-12-31): (1) thêm dấu chấm cuối câu ở tất cả các bài; (2) xóa hết phần đọc của trình duyệt trong các bài học; (3) Bài 1 đọc chậm và từ đơn **bị nhiễu, rè**, xem lại chất lượng | (1), (2) xong; (3) đã tìm ra nguyên nhân, chờ người dùng chọn giọng |
+| 7.5d | Người dùng chọn (2027-01-01): Bài 1 đọc bằng giọng **Mai Phương**; chỉ tạo giọng cho phần bài học, đọc bài, chỉ dẫn bài học | Xong 84 câu, chờ người dùng nghe |
+| 7.5e | Người dùng quyết định (2027-01-01): nâng lên gói **VIP+**. Lời chỉ dẫn dùng Mai Phương cơ bản (1 điểm/ký tự); đánh vần, từ đơn, câu và bài đọc dùng **Mai Phương Pro** (3 điểm/ký tự) | Code xong, **không dùng nữa**: người dùng chọn gói cơ bản ở tốc độ 0,8 (7.5g). Giữ lại dưới dạng lựa chọn `--pro` |
+| 7.5f | Người dùng yêu cầu (2027-01-01): Bài 1, giọng Mai Phương **cơ bản**, đọc lại phần nội dung bài học (38 từ và câu) ở tốc độ không bị nhiễu, để đánh giá; **không đọc lại chỉ dẫn** | Xong, người dùng chọn 0,8 |
+| 7.5g | Người dùng chốt (2027-01-01): chuẩn tốc độ khi tạo giọng cho Tiếng Việt tiền tiểu học là **0,8**; câu và bài đọc **chậm hơn một chút** | Xong code và test; 6 câu của Bài 1 đổi sang 0,65; chờ người dùng nghe |
+| 7.5h | Người dùng yêu cầu (2027-01-01): tạo lại audio Bài 1 theo chuẩn đã chốt | Xong, người dùng đã duyệt |
+| 7.6a | Người dùng **đã duyệt Bài 1** (2027-01-01) và yêu cầu: ghi nhớ tiêu chuẩn của Bài 1, rồi tạo audio Bài 2 đến 5 | Xong 214 câu, 3.162 điểm; chờ người dùng nghe |
+| 7.6b | Người dùng nghe Bài 2 đến 5 và yêu cầu (2027-01-01): (1) **chỉ đánh vần ở phần Học vần**, mọi phần khác đọc nguyên từ ("ở" đang bị đánh vần ở phần đọc từ và câu), rà soát mọi từ như vậy; (2) **không tạo audio cho câu chào hỏi, giới thiệu**, chỉ bài học, bài đọc, hướng dẫn của từng mục; xóa audio giới thiệu đã tạo; đưa vào rule và skill. Chưa cho tạo toàn bộ | Xong code, test, rule, skill; đã xóa 35 file; chờ người dùng nghe lại Bài 1 đến 5 |
+| 7.6c | Người dùng đồng ý (2027-01-01) và yêu cầu ghi nhớ: bài mới **dùng lại nguyên văn câu chỉ dẫn đã có** để dùng chung audio | Xong, ghi ở `voice.md`, `writing.md`, `.claude/rules/content.md`; không tạo audio |
+| 7.6d | Người dùng yêu cầu (2027-01-01): (1) xóa audio không còn dùng; (2) tạo audio cho **Bài 6 đến 45** | Xong: xóa `voice/ngoc-lan`, `voice/ngoc-huyen`, các bản nghe thử trong `dist`; tạo 1.888 câu, sửa cách đọc vần và chữ cái trong lời chỉ dẫn rồi đọc lại 84 câu. Chờ người dùng nghe |
+| 7.6 | Tạo bản đọc cho Bài 46 | Chưa được yêu cầu |
 
 Người dùng yêu cầu tối 2026-12-31 (khóa Vbee đã có trong `.dev.vars`): thử Bài 1 trước với giọng `ngoc-lan`; để tiết kiệm, **không tạo giọng cho câu cảm thán, câu khen khi hoàn thành**; ưu tiên lời chỉ dẫn, từ và câu trong bài; **từ cuối câu phải có dấu chấm**; chỉ làm các bài sau khi đã duyệt Bài 1.
 
-Người dùng nghe lần 1 và góp ý: đọc phải chậm rãi, to, rõ; **từ đơn bị cụt, không nghe rõ**. Đã sửa cách tạo giọng và đọc lại Bài 1 bằng hai giọng (chi tiết: docs/PROGRESS.md, mục cuối). Giọng Ngọc Lan vốn đọc từ đơn ngắn nhất và chỉ xuất được 22 kHz; Ngọc Huyền dài hơn, 44 kHz, cùng giá.
+Người dùng nghe lần 1 (Ngọc Lan) và góp ý: đọc phải chậm rãi, to, rõ; **từ đơn bị cụt, không nghe rõ**. Sau đó chọn bản Ngọc Huyền cho Bài 1 và bỏ hẳn giọng của trình duyệt.
 
-**Bước kế tiếp:** người dùng nghe hai cột trong `dist/voice-check/index.html` rồi chọn giọng. Website đang dùng Ngọc Lan. Đổi sang Ngọc Huyền: `npm.cmd run voice:make -- --voice ngoc-huyen --lesson vi-pre-book2-01` (không tốn điểm, đã đọc sẵn). Chưa trả lời: câu khen để giọng của máy đọc hay im lặng. Duyệt xong mới làm lát 7.6:
-1. Thêm dấu chấm vào mảnh cuối của 29 bài xếp câu còn lại (bài 02, 04, 05, 07, 09, 10, 11, 13, 15, 16, 17, 18, 20, 22, 24, 26, 28, 29, 30, 31, 32, 34, 36, 37, 38, 40, 42, 43, 45), `library:validate`, `library:sync`.
-2. `voice:make` với giọng đã chọn: còn 2.288 câu, khoảng 43.100 ký tự, chừng 60 đến 80 phút. Đã dùng khoảng 6.200 trong 62.500 ký tự của tháng.
-3. Hỏi người dùng rồi xóa thư mục của giọng không dùng trong `apps/web/public/voice`.
-- Người dùng đã tự commit và push Phase 7 với bản đọc lần 1 của Bài 1 (fe087de, 21:25 ngày 2026-12-31). Phần sửa từ đơn đọc cụt, làm sau đó, **chưa commit**. Kết quả kiểm tra và phần chưa kiểm tra: docs/PROGRESS.md, mục cuối.
+Hiện nay: `voice.json` trỏ tới **Mai Phương**, 2.160 bản đọc (32 MB) của Bài 1 đến 45, chỉ gồm bài học, bài đọc và hướng dẫn của từng mục. Lời chào, lời giới thiệu, tên bài, lời dẫn đường, câu khen im lặng ở mọi bài. Chỉ thẻ vần ở phần Học vần được đánh vần. Bài 46 thiếu 32 câu (760 điểm) nên vẫn hiện dòng nhờ bố mẹ đọc cùng.
+
+Tiếng rè (7.5c): đo thấy **nhiễu nằm sẵn trong giọng Ngọc Huyền thường của Vbee**, không do đọc chậm, nén mp3 hay nút "Chậm". Nguyệt Dương sạch hơn rõ, từ đơn dài hơn, cùng giá. Giọng ngoài gói chỉ được thử 5 lượt mỗi giọng (help.vbee.vn, mục FAQ); **cả ba giọng nữ miền Bắc cao cấp đã hết lượt**, Vbee trả 400 Bad Request. Số đo: docs/PROGRESS.md, mục cuối.
+
+**Bước kế tiếp:** người dùng nghe ở `dist/voice-check/nghe-bai-1-45.html` hoặc trong bài, nhất là từ Bài 15 (vần kết thúc bằng c, ch, p, t). Chuẩn audio: `.claude/skills/create-vi-pre-lesson/references/voice.md`. Bài 46 chưa được yêu cầu.
+1. Từ nào đọc sai thì `voice:fix`. Chỉ chạy `voice:make -- --lesson <mã bài>` cho bài người dùng yêu cầu, không chạy `voice:make` trống. Tháng này đã dùng khoảng 45.500 trong 62.500 điểm (tự tính, chưa đối chiếu với trang Vbee).
+2. Cả 84 câu của Bài 1 nay đúng chuẩn.
+- Giọng Pro (7.5e) không dùng nữa nhưng code vẫn còn: thêm `--pro` vào `voice:make` hoặc `voice:list`. Khóa riêng nếu có: `VBEE_PRO_APP_ID`, `VBEE_PRO_TOKEN`.
+- Câu mẫu ở trang Cài đặt đều dùng lại bản đọc đã có, không cần tạo riêng.
+- Website của người dùng đang mở thì không chạy được test bấm thử trong thư mục này (khóa của Vite): chạy trên một bản sao ở thư mục tạm, không dùng `--bypass-lock`.
+- Người dùng đã tự commit và push fe087de (21:25) và 0828cfe (21:54) ngày 2026-12-31. Lát 7.5b đến 7.6d làm sau đó, **chưa commit**: website trên mạng vẫn là bản cũ (Ngọc Lan và giọng của trình duyệt). Kết quả kiểm tra: docs/PROGRESS.md, mục cuối.
 - Vbee nhận địa chỉ webhook mẫu `https://example.com/`. Chưa biết lời báo thật khi hết điểm.
 
 ## Đã xong, chờ nghiệm thu: Bài 21 đến Bài 46 (người dùng yêu cầu tối 2026-12-30: "gen và hoàn thành các bài học còn lại")

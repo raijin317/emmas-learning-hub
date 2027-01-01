@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần anh, vần ênh và vần inh. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần anh, vần ênh và vần inh. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "seesawbank",
           "praise": "Con tìm đủ rồi! Bánh, chanh có vần anh. Bập bênh, kênh có vần ênh. Kính, bình có vần inh.",
           "spots": [

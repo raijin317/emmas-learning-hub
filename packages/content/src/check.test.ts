@@ -21,9 +21,11 @@ const word = (text: string) => ({ text, image: 'fish' });
 const bridge = (pieces: string[]) => ({ id: 'bridge', type: 'game', template: 'bridge-builder', instruction: { text: 'Build the bridge.' }, hints: ['Listen again.'], items: [1, 2, 3].map(n => ({ id: `bridge-${n}`, skill: 'en-vocab', prompt: { text: 'Listen.' }, pieces: [...pieces] })) });
 
 test.each(['math', 'viet', 'eng'] as const)('the %s sample lesson passes', which => { expect(messages(which)).toEqual([]); });
+test('an introduction may be written when the voice reads only the instruction', () => { expect(messages('viet', l => { const { text } = act(l, 0).instruction; act(l, 0).instruction = { text: `Hôm nay mình học vần ia. ${text}`, speech: text }; })).toEqual([]); });
 
 describe('a lesson is refused when', () => {
   const cases: [name: string, which: Which, damage: (l: Loose) => void, message: RegExp][] = [
+    ['the voice would read an introduction', 'viet', l => { act(l, 0).instruction.text = `Hôm nay mình học vần ia. ${act(l, 0).instruction.text}`; }, /mở đầu bằng lời giới thiệu/],
     ['a field is missing', 'math', l => { delete l.objective; }, /^objective: /],
     ['a field is unknown', 'math', l => { l.colour = 'red'; }, /colour/],
     ['a value has the wrong type', 'math', l => { l.order = 'hai'; }, /^order: /],

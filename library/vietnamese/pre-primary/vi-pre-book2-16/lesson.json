@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần oc và vần ôc. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần oc và vần ôc. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "treeslope",
           "praise": "Con tìm đủ rồi! Tóc, sóc, cóc có vần oc. Gốc cây, cốc, ốc có vần ôc.",
           "spots": [
@@ -183,7 +183,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Cóc đội lá sen."},
-              "pieces": ["Cóc", "đội", "lá", "sen"],
+              "pieces": ["Cóc", "đội", "lá", "sen."],
               "images": ["toadlotus"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Cóc."],
               "praise": "Cóc đội lá sen. Con xếp đúng rồi!"

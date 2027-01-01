@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần uêch và vần oong. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần uêch và vần oong. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "shipdeck",
           "praise": "Con tìm đủ rồi! Nguệch ngoạc có vần uêch. Kính coong, cái xoong, boong tàu, ba toong có vần oong.",
           "spots": [
@@ -161,7 +161,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Mẹ cọ xoong."},
-              "pieces": ["Mẹ", "cọ", "xoong"],
+              "pieces": ["Mẹ", "cọ", "xoong."],
               "images": ["scrubpot"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Mẹ."],
               "praise": "Mẹ cọ xoong. Con xếp đúng rồi!"

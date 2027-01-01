@@ -22,11 +22,12 @@ Tên chặng nói đúng việc bé làm trong chặng đó ("Ghép tiếng, n�
 - Thiếu một hoặc cả hai thì thêm vào chặng 5 `match`, rồi tới `choose`. Ở chặng 5 bé đã đọc câu xong, nên câu hỏi có thêm một từ mang vần cũ.
 - Các dạng còn lại ở chặng 3.
 
-**Lời hướng dẫn đã duyệt**, dùng lại nguyên văn để bé quen:
-- Khởi động: "Hôm nay mình học vần ia và vần oa. Con chạm vào chỗ sáng để nghe tên nhé." Khen: "Con tìm đủ rồi! Mía, đĩa, thìa có vần ia. Hoa, loa, khóa có vần oa."
+**Lời hướng dẫn đã duyệt**, dùng lại nguyên văn để bé quen và để dùng chung audio đã có. Sửa một chữ là phải tạo audio mới, tốn điểm ([voice.md](voice.md)):
+- Khởi động: "Hôm nay mình học vần ia và vần oa. Con chạm vào chỗ sáng để nghe tên nhé." Câu đầu là lời giới thiệu, chỉ hiện chữ: thêm `speech` "Con chạm vào chỗ sáng để nghe tên nhé." Khen: "Con tìm đủ rồi! Mía, đĩa, thìa có vần ia. Hoa, loa, khóa có vần oa."
 - Thẻ vần: "Con nghe vần mới. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."
 - Thẻ câu: "Con tự đọc trước, rồi bấm nghe để so nhé."
 - Đoạn đọc: "Con nhìn tranh rồi thử tự đọc nhé."
+- Hiểu bài: "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé." Gợi ý: "Con đọc lại câu đầu tiên nhé.", "Con đọc lại câu thứ hai nhé.", "Con đọc lại câu cuối cùng nhé."
 
 **Tên bài** "Bài 3: ai, oi, ôi", ngăn bằng dấu phẩy: máy đọc " - " thành "trừ".
 
@@ -57,7 +58,7 @@ Tối đa 10 phút. Phần cố định hết khoảng 4,5 phút: khởi động
 - Tình huống gần với bé Việt Nam. Không chép câu trong sách.
 
 ## Câu mẫu cho từng dạng luyện tập
-Đáp án nhiễu là từ có thật, chỉ có vần đã học, và là lỗi bé hay mắc: khác vần (loa, lá, lo), khác dấu (mưa, mua, múa). Vị trí đáp án đúng thay đổi giữa các câu. Có hai gợi ý: gợi ý đầu chỉ cách nghĩ hoặc tả vật, gợi ý sau nói vần; chưa đọc luôn đáp án.
+Đáp án nhiễu là từ có thật, chỉ có vần đã học, và là lỗi bé hay mắc: khác vần (loa, lá, lo), khác dấu (mưa, mua, múa). Vị trí đáp án đúng thay đổi giữa các câu. Có hai gợi ý: gợi ý đầu chỉ cách nghĩ hoặc tả vật, gợi ý sau nói vần; chưa đọc luôn đáp án. Lời hướng dẫn và gợi ý chung dưới đây cũng dùng lại nguyên văn.
 
 **`listen-choose`**: 2 câu. `prompt` là `{ "text": "Con nghe thấy từ nào?", "speech": "loa" }`, lựa chọn bằng chữ, `reveal` là hình của từ. Gợi ý "Con nghe lại nhé. Vật này phát ra tiếng hát." rồi "Từ này có vần oa." Hướng dẫn: "Con nghe rồi chọn cho đúng nhé."
 

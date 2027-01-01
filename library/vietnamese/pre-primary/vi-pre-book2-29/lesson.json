@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần ong, vần ông, vần ung và vần ưng. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần ong, vần ông, vần ung và vần ưng. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "grandpafarm",
           "praise": "Con tìm đủ rồi! Ong, võng có vần ong. Ông, gà trống có vần ông. Thùng có vần ung. Trứng có vần ưng.",
           "spots": [
@@ -57,7 +57,7 @@
         {
           "id": "rhymes-2",
           "type": "rhyme-cards",
-          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Con tự đánh vần từng từ, rồi chạm để nghe."},
+          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
           "praise": "Con đã học xong vần ung và vần ưng!",
           "rhymes": [
             {"text": "ung", "words": [{"text": "thùng", "image": "barrel"}, {"text": "bụng", "image": "belly"}]},
@@ -164,7 +164,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Rồng múa ở sân."},
-              "pieces": ["Rồng", "múa", "ở sân"],
+              "pieces": ["Rồng", "múa", "ở sân."],
               "images": ["dragondance"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Rồng."],
               "praise": "Rồng múa ở sân. Con xếp đúng rồi!"

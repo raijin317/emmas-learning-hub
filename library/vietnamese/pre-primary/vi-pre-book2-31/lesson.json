@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần iên, vần iêng và vần iêm. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần iên, vần iêng và vần iêm. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "antbeach",
           "praise": "Con tìm đủ rồi! Cô tiên, biển, kiến có vần iên. Khiêng có vần iêng. Tiệm bánh, dừa xiêm có vần iêm.",
           "spots": [
@@ -171,7 +171,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Kiến khiêng lá to."},
-              "pieces": ["Kiến", "khiêng", "lá to"],
+              "pieces": ["Kiến", "khiêng", "lá to."],
               "images": ["antleaf"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Kiến."],
               "praise": "Kiến khiêng lá to. Con xếp đúng rồi!"

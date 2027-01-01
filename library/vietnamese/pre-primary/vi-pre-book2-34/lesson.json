@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần ương, vần ươp, vần ươt và vần ươu. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần ương, vần ươp, vần ươt và vần ươu. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "slideyard",
           "praise": "Con tìm đủ rồi! Trường, đường có vần ương. Mướp có vần ươp. Cầu trượt có vần ươt. Hươu, khướu có vần ươu.",
           "spots": [
@@ -57,7 +57,7 @@
         {
           "id": "rhymes-2",
           "type": "rhyme-cards",
-          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Con tự đánh vần từng từ, rồi chạm để nghe."},
+          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
           "praise": "Con đã học xong vần ươt và vần ươu!",
           "rhymes": [
             {"text": "ươt", "words": [{"text": "cầu trượt", "image": "slide"}, {"text": "ướt", "image": "wetcat"}]},
@@ -165,7 +165,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Cún gặm xương."},
-              "pieces": ["Cún", "gặm", "xương"],
+              "pieces": ["Cún", "gặm", "xương."],
               "images": ["pupbone"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Cún."],
               "praise": "Cún gặm xương. Con xếp đúng rồi!"

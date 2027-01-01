@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần at, vần ăt và vần ât. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần at, vần ăt và vần ât. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "harvestfield",
           "praise": "Con tìm đủ rồi! Quạt, bát có vần at. Mặt trời, gặt có vần ăt. Đất, lật đật có vần ât.",
           "spots": [
@@ -157,7 +157,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bà có quạt to."},
-              "pieces": ["Bà", "có", "quạt", "to"],
+              "pieces": ["Bà", "có", "quạt", "to."],
               "images": ["bigfan"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bà."],
               "praise": "Bà có quạt to. Con xếp đúng rồi!"

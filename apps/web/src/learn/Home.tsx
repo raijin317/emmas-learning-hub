@@ -1,20 +1,19 @@
-/* Student home: subject tabs, program, and a winding road of lesson islands. Labels follow the language of the open subject. */
+/* Student home: subject tabs, program, and a winding road of lesson islands. Labels follow the language of the open subject. Nothing is read out loud here: only lessons have a voice. */
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { Me } from '../api.ts';
 import { Art, road } from '../art/index.js';
 import { go } from '../router.ts';
-import { Icon, Svg } from '../Svg.tsx';
+import { Svg } from '../Svg.tsx';
 import { nextLesson, type HomeData, type LessonInfo } from './data.ts';
-import { cover, MuteButton, picture, useGreeting, usePageLanguage, useWide } from './parts.tsx';
+import { cover, MuteButton, picture, usePageLanguage, useWide } from './parts.tsx';
 import { album, STARS } from './trophies.ts';
-import { say, useSilent } from './voice.ts';
 import { WORDS } from './words.ts';
 
 const ISLES = ['sky', 'orange', 'grape', 'grass', 'berry', 'sun'], DECOR = ['tree', 'flower', 'bush', 'daisy'];
 /* A four-leaf clover fills up, one leaf for every quarter of the lesson. */
 const leavesOf = (n: number, all: number) => (n >= all ? 4 : Math.min(3, Math.ceil(n / all * 4)));
 /* Where the child looked last, kept while the page is open. */
-const last: { subject?: string; /** The tab that was tapped; its name is read out loud. */ tapped?: string; program: Record<string, string> } = { program: {} };
+const last: { subject?: string; program: Record<string, string> } = { program: {} };
 export const lookAt = (subject: string, program: string) => { last.subject = subject; last.program[subject] = program; };
 
 export const Purse = ({ picture: name, n }: { picture: string; n: number }) => <span><Svg draw={picture(name)} />{n}</span>;
@@ -25,10 +24,10 @@ export function Home({ me, data, onLogout }: { me: Me; data: HomeData; onLogout:
   const lang = sub.uiLanguage, t = WORDS[lang], inSubject = data.lessons.filter(l => l.subject === sub.id), programs = data.programs.filter(p => p.subject === sub.id && inSubject.some(l => l.program === p.id));
   const program = programs.find(p => p.id === last.program[sub.id]) ?? programs.find(p => inSubject.some(l => l.program === p.id && !finished(l))) ?? programs[0]!;
   const list = inSubject.filter(l => l.program === program.id), nextI = nextLesson(list, data); // a lesson never leaves its place, in whatever order the child takes them
-  const stars = data.badges.length * STARS, cups = album(data.badges).cups, silent = useSilent(sub.speechLanguage);
+  const stars = data.badges.length * STARS, cups = album(data.badges).cups;
   const ROW = 272, X = wide ? [50, 74, 50, 26] : [36, 64], H = list.length * ROW + 40, pts = list.map((_, k) => ({ x: X[k % X.length]!, y: k * ROW + 104 })), decor = sub.decor ?? DECOR;
   const line = nextI < 0 ? t.allDone : t.go(list[nextI]!.title);
-  usePageLanguage(lang); useGreeting(last.tapped === sub.id ? [sub.names[lang], line] : [line], sub.speechLanguage);
+  usePageLanguage(lang);
 
   /* A decoration that would sit under an island or its name is left out. */
   const ground = useRef<HTMLElement>(null);
@@ -47,10 +46,9 @@ export function Home({ me, data, onLogout }: { me: Me; data: HomeData; onLogout:
       </header>
       <main>
         <nav className="tabs" aria-label={t.subjects}>{subjects.map(s => (
-          <button key={s.id} type="button" className={`toy ${s.color}`} aria-current={s === sub ? 'page' : undefined} onClick={() => { last.subject = last.tapped = s.id; redraw(n => n + 1); }}><i aria-hidden="true"><Svg draw={picture(s.icon)} /></i><span>{s.names[lang]}</span></button>
+          <button key={s.id} type="button" className={`toy ${s.color}`} aria-current={s === sub ? 'page' : undefined} onClick={() => { last.subject = s.id; redraw(n => n + 1); }}><i aria-hidden="true"><Svg draw={picture(s.icon)} /></i><span>{s.names[lang]}</span></button>
         ))}</nav>
         <div className="guide"><Svg draw={Art.mascot(124)} /><p className="bubble">{line}</p></div>
-        {silent && <p className="no-voice" role="note"><Icon name="mute" /> {t.silent}</p>}
         {programs.length > 1
           ? <div className="levels" role="group" aria-label={t.programs}>{programs.map(p => <button key={p.id} type="button" className="chip" aria-pressed={p === program} onClick={() => { last.program[sub.id] = p.id; redraw(n => n + 1); }}>{p.names[lang]}</button>)}</div>
           : <p className="levels"><span className="chip flat">{program.names[lang]}</span></p>}
@@ -69,7 +67,7 @@ export function Home({ me, data, onLogout }: { me: Me; data: HomeData; onLogout:
                   <button type="button" className={`land ${ISLES[k % ISLES.length]}`} aria-label={`${l.title}, ${t.status(n, l.stops)}`} onClick={() => go(`/student/lesson/${l.id}`)}>
                     <Svg className="disc" draw={cover(l.cover)} /><b className="num">{k + 1}</b><Svg className="leafs" draw={Art.clover(50, leavesOf(n, l.stops))} />
                   </button>
-                  <span className="name">{l.title}<button className="mini" type="button" aria-label={`${t.listen}: ${l.title}`} onClick={() => void say(l.title, { lang: sub.speechLanguage })}><Icon name="sound" /></button></span>
+                  <span className="name">{l.title}</span>
                   {k === nextI && <em className="start">{t.here}</em>}
                 </div>
               </div>

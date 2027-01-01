@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần ơi, vần ui và vần ưi. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần ơi, vần ui và vần ưi. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "postlake",
           "praise": "Con tìm đủ rồi! Dơi, bơi có vần ơi. Núi, túi có vần ui. Gửi, ngửi có vần ưi.",
           "spots": [
@@ -176,7 +176,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Dơi ngủ ở núi."},
-              "pieces": ["Dơi", "ngủ", "ở", "núi"],
+              "pieces": ["Dơi", "ngủ", "ở", "núi."],
               "images": ["batsleep"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Dơi."],
               "praise": "Dơi ngủ ở núi. Con xếp đúng rồi!"

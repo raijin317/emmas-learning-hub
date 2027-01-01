@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần iu và vần ưu. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần iu và vần ưu. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "pomehill",
           "praise": "Con tìm đủ rồi! Rìu, địu, trĩu quả có vần iu. Cừu, bưu tá, lựu có vần ưu.",
           "spots": [

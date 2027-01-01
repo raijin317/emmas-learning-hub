@@ -1,7 +1,8 @@
 /* What a child did is never lost, never counted twice, and always read to the end. */
 import { expect, type Page } from '@playwright/test';
 import { LEARNERS, PARENT } from './accounts.ts';
-import { api, forget, goOn, heard, lessonOf, playStop, pretendVoice, signInAs, solve, test, type Heard } from './play.ts';
+import { sentencesOf } from '../../apps/web/src/learn/spoken.ts';
+import { api, forget, goOn, heard, lessonOf, playStop, pretendVoice, signInAs, solve, test, WAV } from './play.ts';
 import { stepsOf } from '../../apps/web/src/learn/steps.ts';
 
 const FIRST = 16; // the ones before study in learn.spec.ts
@@ -78,7 +79,7 @@ test('the third badge brings a trophy, in the language of the lesson; doing it a
   const party = page.getByRole('dialog', { name: 'You won a trophy!' });
   await expect(party).toContainText('Bronze trophy "Grandma\'s garden"');
   await expect(party.locator('.medal')).toHaveCount(3);
-  await expect.poll(async () => (await heard(page)).at(-1)).toMatchObject({ text: "You won the Grandma's garden trophy! You finished 3 lessons.", lang: 'en-US' });
+  await expect.poll(async () => (await heard(page)).at(-1)).toMatchObject({ text: 'You finished 3 lessons.', lang: 'en-US' }); expect((await heard(page)).at(-2)).toMatchObject({ text: "You won the Grandma's garden trophy!", whole: true });
   await page.screenshot({ path: 'test-results/look/cup-party.png' });
   await party.getByRole('button', { name: 'Hooray!' }).click();
   await goOn(page);
@@ -194,14 +195,14 @@ test('the hints of a bridge fit what the round asks for', async ({ page }) => {
 });
 
 /* ---------- the voice ---------- */
-const lastTwo = (list: Heard[]) => list.slice(-2).map(h => [h.text, h.whole]);
 test('the last thing a child touches is read to the end before the praise', async ({ page }) => {
   await start(page, 8, MATH, 0, 12);
   const check = async (id: string, stop: number, n: number, act: () => Promise<void>, want: [string, string]) => {
     await page.goto(`/student/lesson/${id}/s${stop + 1}`); await expect(page.locator('.player')).toBeVisible();
     if (n) { await page.evaluate(() => { window.voicePace = 1; }); for (let i = 0; i < n; i++) { await solve(page, step(id, stop, i)); await goOn(page); } await page.evaluate(() => { window.voicePace = 12; }); }
     await act();
-    await expect.poll(async () => lastTwo(await heard(page)), { message: `${id} ${stop}`, timeout: 8000 }).toEqual(want.map(t => [t, true]));
+    const lines = [want[0], ...sentencesOf(want[1], 'vi-VN')]; // a long line is played sentence by sentence
+    await expect.poll(async () => (await heard(page)).slice(-lines.length).map(h => [h.text, h.whole]), { message: `${id} ${stop}`, timeout: 8000 }).toEqual(lines.map(t => [t, true]));
   };
   await check(MATH, 0, 0, () => solve(page, step(MATH, 0)), ['bốn', 'Bốn quả cam. Con đếm đủ rồi!']);
   await walk(page, MATH, 3);
@@ -243,17 +244,17 @@ test('sentences and the passage can be left before they are read to the end', as
   await goOn(page); await expect(page.locator('.stop.done')).toHaveCount(6);
 });
 test('the whole passage is read sentence by sentence, then the button beats', async ({ page }) => {
-  await start(page, 11, VIET, 5); await page.locator('.cta').click(); await expect.poll(async () => (await heard(page)).length).toBeGreaterThan(1);
+  await start(page, 11, VIET, 5); await page.locator('.cta').click(); await expect.poll(async () => (await heard(page)).length).toBeGreaterThan(0);
   await forget(page); await page.getByRole('button', { name: 'Nghe cả đoạn' }).click();
   await expect(page.locator('.go.ready')).toBeVisible();
   expect((await heard(page)).map(h => [h.text, h.whole])).toEqual([['Bà và bé đi đò.', true], ['Cò có cá to.', true], ['Bé có cá nhỏ.', true]]);
 });
 
-test('without a voice for the language the child is told, and the lesson still works', async ({ page }) => {
-  await pretendVoice(page, 1, ['vi-VN']); await signInAs(page, kid[12]!);
+test('without recordings for the language the child is told, and the lesson still works', async ({ page }) => {
+  await pretendVoice(page, 1, ['*vi']); await signInAs(page, kid[12]!);
   await expect(page.getByRole('note')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Tiếng Anh' }).click(); await expect(page.getByRole('note')).toHaveText(/ask your parents/);
-  await page.goto(`/student/lesson/${ENG}`); for (let i = 0; i < 2; i++) await playStop(page, lessonOf(ENG), i);
+  await page.getByRole('button', { name: 'Tiếng Anh' }).click(); await expect(page.locator('.bubble')).toContainText('Animals on the farm'); await expect(page.getByRole('note')).toHaveCount(0); expect(await heard(page)).toEqual([]); // nothing is read here, so nothing is missing
+  await page.goto(`/student/lesson/${ENG}`); await expect(page.getByRole('note')).toHaveText(/Ask your parents/); for (let i = 0; i < 2; i++) await playStop(page, lessonOf(ENG), i);
   expect((await heard(page)).filter(h => h.lang.startsWith('en'))).toEqual([]);
   await expect(page.locator('.stop.done')).toHaveCount(2);
 });
@@ -265,18 +266,17 @@ test('sound off stays off, and the name of the child is never read', async ({ pa
   expect(JSON.stringify(await heard(page))).not.toContain('Bông');
 });
 
-test('a recording is played instead of the voice; one that hangs or is missing is replaced by the voice', async ({ page }) => {
+test('the own recording of a lesson comes before that of the website; one that hangs or is missing blocks nothing', async ({ page }) => {
   const lesson = structuredClone(lessonOf(MATH)), ask = lesson.stops[0]!.activities[0]!.instruction; ask.audio = 'f'.repeat(64);
-  /* A third of a second of silence. */
-  const wav = Buffer.alloc(44 + 2666, 128); wav.write('RIFF', 0); wav.writeUInt32LE(36 + 2666, 4); wav.write('WAVEfmt ', 8); [[16, 4], [8000, 4], [8000, 4]].forEach(([v], i) => wav.writeUInt32LE(v!, [16, 24, 28][i]!)); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt16LE(1, 32); wav.writeUInt16LE(8, 34); wav.write('data', 36); wav.writeUInt32LE(2666, 40);
   let how: 'good' | 'missing' | 'hangs' = 'good', played = 0;
-  await page.route('**/api/audio/**', async r => { played++; if (how === 'good') await r.fulfill({ body: wav, contentType: 'audio/wav' }); else if (how === 'missing') await r.fulfill({ status: 404, json: {} }); });
+  await page.route('**/api/audio/**', async r => { played++; if (how === 'good') await r.fulfill({ body: WAV, contentType: 'audio/wav' }); else if (how === 'missing') await r.fulfill({ status: 404, json: {} }); });
   await page.route('**/api/student/lessons/*', async r => { const a = await r.fetch(); await r.fulfill({ json: { ...await a.json(), lesson } }); });
   await start(page, 21, MATH); await forget(page); await page.locator('.cta').click();
   await expect.poll(() => played).toBe(1); await page.waitForTimeout(1500); expect(await heard(page)).toEqual([]);
-  const listen = page.getByRole('button', { name: 'Nghe hướng dẫn' }), byVoice = async () => (await heard(page)).filter(h => h.text === ask.text && h.whole).length;
-  how = 'missing'; for (let n = 1; n <= 5; n++) { await listen.click(); await expect.poll(byVoice).toBe(n); await page.waitForTimeout(300); expect(await byVoice(), 'read once').toBe(n); }
-  how = 'hangs'; await listen.click(); await expect.poll(byVoice, { timeout: 7000 }).toBe(6);
+  /* Without it the line is silent. Whatever the child touches next is heard, and the stop can be finished. */
+  const listen = page.getByRole('button', { name: 'Nghe hướng dẫn' }), speaking = () => page.evaluate(() => document.body.classList.contains('speaking'));
+  how = 'missing'; for (let n = 2; n <= 5; n++) { await listen.click(); await expect.poll(() => played).toBeGreaterThanOrEqual(n); await page.waitForTimeout(200); expect(await speaking()).toBe(false); expect(await heard(page)).toEqual([]); }
+  how = 'hangs'; await listen.click(); await page.waitForTimeout(4500); expect(await speaking()).toBe(false); await solve(page, step(MATH, 0)); await expect.poll(async () => (await heard(page)).length).toBeGreaterThan(0); await goOn(page); await expect(page.locator('.stop.done')).toHaveCount(1);
 });
 
 test('a number can be dragged into the gap, and falls back when it is dropped elsewhere', async ({ page }) => {

@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần it, vần ut và vần ưt. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần it, vần ut và vần ưt. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "mitpond",
           "praise": "Con tìm đủ rồi! Mít, vịt có vần it. Bút, sút có vần ut. Mứt, nứt có vần ưt.",
           "spots": [

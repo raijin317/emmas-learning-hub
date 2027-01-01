@@ -75,7 +75,7 @@ describe('reading', () => {
   });
 });
 test('the home follows a round: leaves while it is open, one badge when it is done, no second badge', () => {
-  const start: HomeData = { voice: { rate: 0.9, voices: {} }, child: 'k', subjects: [], programs: [], badges: [], open: {}, lessons: [{ id: 'm', subject: 'math', program: 'g', title: 'M', cover: 'c', badge: 'B', stops: 2 }] };
+  const start: HomeData = { voice: { rate: 0.9 }, child: 'k', subjects: [], programs: [], badges: [], open: {}, lessons: [{ id: 'm', subject: 'math', program: 'g', title: 'M', cover: 'c', badge: 'B', stops: 2 }] };
   const half = withRound(start, pass(newRound('m'), 's1')), done = withRound(half, finish(pass(newRound('m'), 's1'), 's2'));
   expect([half.open, half.badges]).toEqual([{ m: 1 }, []]);
   expect([done.open, done.badges]).toEqual([{}, [{ id: 'm', name: 'B', cover: 'c', subject: 'math' }]]);

@@ -70,7 +70,7 @@ Sửa quá 3 vòng mà bài vẫn chưa đạt: để bài ở dạng nháp và 
 ## 7. Đưa vào thư viện và báo cáo
 `npm run library:sync` đưa bài vào database trên máy này. Bài đạt tự thành `published`; bài lỗi ở lại `draft`, phụ huynh không thấy.
 
-Bài Tiếng Việt, hoặc bài đọc bằng tiếng Việt: chạy `npm run voice:list -- --lesson <mã bài>` để biết còn bao nhiêu câu chưa có bản đọc. Hỏi người dùng rồi mới chạy `npm run voice:make -- --lesson <mã bài>`, vì lệnh này tốn điểm Vbee. Chưa có bản đọc thì giọng của máy đọc thay.
+Bài Tiếng Việt, hoặc bài đọc bằng tiếng Việt: chạy `npm run voice:list -- --lesson <mã bài>` để biết còn bao nhiêu câu chưa có bản đọc. Hỏi người dùng rồi mới chạy `npm run voice:make -- --lesson <mã bài>`, vì lệnh này tốn điểm Vbee. Câu chưa có bản đọc thì website im lặng, vì không dùng giọng của trình duyệt. Câu nào có audio, câu nào không: [voice.md](../create-vi-pre-lesson/references/voice.md).
 
 Báo người dùng:
 - Số bài đã lên thư viện, số bài còn nháp kèm lý do.

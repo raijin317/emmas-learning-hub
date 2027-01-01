@@ -1,6 +1,7 @@
 /* Where the recordings live: one mp3 for every line in apps/web/public/voice/<voice>, and apps/web/public/voice.json, which tells the website what there is. */
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { hzOf } from './mp3.ts';
 
 export interface Shelf { name: string; folder: string; version: number; lines: string[] }
 const readJson = <T>(file: string): T | null => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) as T : null);
@@ -10,6 +11,8 @@ export function openStore(root: string, sayAsFile: string) {
   const have = (voice: string) => new Set(existsSync(folderOf(voice)) ? readdirSync(folderOf(voice)).filter(f => f.endsWith('.mp3')).map(f => f.slice(0, -4)) : []);
   return {
     have, shelf: () => readJson<Shelf>(index),
+    /** Samples a second of a recording, which tells the better voice from the ordinary one. */
+    hz: (voice: string, id: string) => (existsSync(fileOf(voice, id)) ? hzOf(readFileSync(fileOf(voice, id))) : null),
     keep(voice: string, id: string, bytes: Uint8Array) { mkdirSync(folderOf(voice), { recursive: true }); const file = fileOf(voice, id); writeFileSync(`${file}.part`, bytes); renameSync(`${file}.part`, file); }, // never half a file
     /** The website uses this voice from now on. again: something was recorded anew, so browsers must fetch it again. */
     publish(voice: string, name: string, again = false) { const old = readJson<Shelf>(index); mkdirSync(root, { recursive: true }); writeFileSync(index, `${JSON.stringify({ name, folder: voice, version: (old?.version ?? 1) + (again ? 1 : 0), lines: [...have(voice)].sort() } satisfies Shelf)}\n`); },

@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần ia và vần oa. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần ia và vần oa. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "kitchen",
           "praise": "Con tìm đủ rồi! Mía, đĩa, thìa có vần ia. Hoa, loa, khóa có vần oa.",
           "spots": [

@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần ap, vần ăp và vần âp. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần ap, vần ăp và vần âp. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "cabbagefarm",
           "praise": "Con tìm đủ rồi! Xe đạp, tháp có vần ap. Bắp cải có vần ăp. Ấp, nấp có vần âp.",
           "spots": [
@@ -186,7 +186,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bà hái bắp cải."},
-              "pieces": ["Bà", "hái", "bắp cải"],
+              "pieces": ["Bà", "hái", "bắp cải."],
               "images": ["grancabbage"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bà."],
               "praise": "Bà hái bắp cải. Con xếp đúng rồi!"

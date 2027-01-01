@@ -54,7 +54,7 @@ export function Piece({ children, disabled = false, look = '', targets, onPlace,
   );
 }
 export function DragDrop({ a, q }: { a: Of<'drag-drop'>; q: Of<'drag-drop'>['items'][number] }) {
-  const play = usePlay(), { t } = play, tries = useRef(0), slot = useRef<HTMLSpanElement>(null), [placed, setPlaced] = useState<number | null>(null), total = q.total ?? 0, have = q.have ?? 0;
+  const play = usePlay(), { t } = play, tries = useRef(0), slot = useRef<HTMLSpanElement>(null), [placed, setPlaced] = useState<number | null>(null), total = q.total ?? 0, have = q.have ?? 0, mark = /^[.,!?…]*/.exec(q.after)![0]; // a full stop stays right behind the word
   const place = (i: number) => {
     if (q.pieces[i] !== q.answer) { play.hint(hintFor(q.hints, tries.current++)); play.miss(q.id); return; }
     setPlaced(i); play.solve(q.id); void play.praise(q.praise ?? a.praise ?? t.right); play.ready();
@@ -63,7 +63,7 @@ export function DragDrop({ a, q }: { a: Of<'drag-drop'>; q: Of<'drag-drop'>['ite
     <>
       {q.image && total > 0 && <div className="egg-tray" aria-hidden="true" style={{ '--n': Math.min(total, 10) } as object}>{Array.from({ length: total }, (_, i) => <span key={i} className={i < have ? '' : placed === null ? 'empty' : 'full'} style={i >= have && placed !== null ? { animationDelay: `${(i - have) * .16}s` } : undefined}><Svg draw={picture(q.image!)} /></span>)}</div>}
       {q.image && !total && <div className="stage yard show-pics"><Pics names={[q.image]} className={placed === null ? '' : 'yay'} /></div>}
-      <p className={`equation ${hasWords(q.before + q.after) || roomy(q.pieces) ? 'long' : ''}`}>{q.before} <span ref={slot} className={placed === null ? 'slot' : 'slot filled'} aria-label={placed === null ? t.emptySlot : undefined}>{placed !== null && q.pieces[placed]}</span> {q.after}</p>
+      <p className={`equation ${hasWords(q.before + q.after) || roomy(q.pieces) ? 'long' : ''}`}>{q.before} <span className="held"><span ref={slot} className={placed === null ? 'slot' : 'slot filled'} aria-label={placed === null ? t.emptySlot : undefined}>{placed !== null && q.pieces[placed]}</span>{mark}</span> {q.after.slice(mark.length)}</p>
       <div className={`tray${roomy(q.pieces)}`}>{q.pieces.map((p, i) => <Piece key={i} disabled={placed !== null} look={placed === i ? 'gone' : ''} targets={() => [slot.current]} onPlace={() => place(i)} onTap={() => place(i)}>{p}</Piece>)}</div>
     </>
   );

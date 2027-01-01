@@ -28,6 +28,10 @@ describe('checking the folders', () => {
     expect(l.problems).toEqual([]); expect(l.lessons.flatMap(x => x.issues)).toEqual([]);
     expect(l.subjects.length).toBeGreaterThanOrEqual(3); expect(l.lessons).toHaveLength(files.length); // every lesson is looked at; there may be none yet
   });
+  test('a sentence that is put together ends with a mark, and pieces that go inside a sentence have none', () => {
+    const pieces = (type: string) => loadLibrary().lessons.flatMap(l => l.lesson!.stops.flatMap(s => s.activities.flatMap(a => (a.type === type && 'items' in a ? (a.items as { pieces: string[] }[]).map(q => [l.id, q.pieces] as const) : []))));
+    expect(pieces('order').filter(([, p]) => !/[.!?]$/.test(p.at(-1)!) || p.slice(0, -1).some(x => /[.!?]$/.test(x)))).toEqual([]); expect(pieces('drag-drop').filter(([, p]) => p.some(x => /[.!?]$/.test(x)))).toEqual([]);
+  });
   test('a lesson id in two folders is refused in both', () => {
     cpSync(join(root, MATH), join(root, 'english/grade-1/math-g1-market'), { recursive: true });
     const twins = loadLibrary(root).lessons.filter(l => l.id === 'math-g1-market');

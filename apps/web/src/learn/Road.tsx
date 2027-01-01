@@ -1,10 +1,11 @@
-/* The road inside a lesson. Learning stops alternate with practice stops, so a child never studies long without trying. */
+/* The road inside a lesson. Learning stops alternate with practice stops, so a child never studies long without trying. What the guide says here is only written: the voice belongs to the stops. */
 import { useEffect, useState } from 'react';
 import type { Lesson } from '#content';
 import { Art, road } from '../art/index.js';
 import { Icon, Svg } from '../Svg.tsx';
-import { cover, Heading, MuteButton, picture, useGreeting, useWide } from './parts.tsx';
-import { say } from './voice.ts';
+import { cover, Heading, MuteButton, picture, useWide } from './parts.tsx';
+import { stepsOf } from './steps.ts';
+import { useSilent } from './voice.ts';
 import { LOOK, type Words } from './words.ts';
 
 interface Props {
@@ -21,7 +22,8 @@ export function Road({ t, lang, tone, lesson, done, here, from, free, onExit, on
   const pts = stops.map((_, i) => { const r = Math.floor(i / cols), c = r % 2 ? cols - 1 - i % cols : i % cols; return { x: (c + .5) / cols * 100, y: r * rowH + 84 + (cols === 4 && c % 2 ? 34 : 0) }; });
   const next = stops[at]!, line = all ? t.walkedAll : !here ? t.first(stops.length) : next.kind === 'practice' ? t.toPractice : next.kind === 'game' ? t.toGame : next.kind === 'finish' ? t.toFinish : t.nextIs(next.title);
   const [warned, setWarned] = useState(false), [walk, setWalk] = useState<'waits' | 'walks' | 'there'>(from === null ? 'there' : 'waits');
-  useGreeting([line], lang);
+  /* Lessons share instructions, so one can be read in part: "listen and choose", and then nothing. The praise at the end is only written. */
+  const silent = useSilent(stops.filter(s => s.kind !== 'finish').flatMap(s => stepsOf(s).flatMap(step => step.say)), lang);
   useEffect(() => {
     if (from === null) return;
     const start = setTimeout(() => setWalk('walks'), 280), end = setTimeout(() => setWalk('there'), 1480);
@@ -33,7 +35,7 @@ export function Road({ t, lang, tone, lesson, done, here, from, free, onExit, on
     <div className={`kid tone-${tone} trip`}>
       <Svg draw={Art.sky()} />
       <header className="topbar"><button className="round exit" type="button" aria-label={t.home} onClick={onExit}><Icon name="back" /></button><Heading>{lesson.title}</Heading><MuteButton t={t} /></header>
-      <main><div className="guide"><Svg draw={Art.mascot(108)} /><p className="bubble" role="status">{warned ? t.later : line}</p><Svg className="trip-cover" draw={cover(lesson.cover)} /></div></main>
+      <main><div className="guide"><Svg draw={Art.mascot(108)} /><p className="bubble" role="status">{warned ? t.later : line}</p><Svg className="trip-cover" draw={cover(lesson.cover)} /></div>{silent && <p className="no-voice" role="note"><Icon name="mute" /> {t.silent}</p>}</main>
       <section className="ground">
         <Svg draw={Art.hills()} />
         <div className="map" style={{ height }}>
@@ -42,7 +44,7 @@ export function Road({ t, lang, tone, lesson, done, here, from, free, onExit, on
             const passed = all || done.includes(s.id), state = passed ? 'done' : i === here ? 'here' : 'later', look = LOOK[s.kind];
             return (
               <button key={s.id} className={`stop ${look} ${state}`} type="button" style={{ left: `${pts[i]!.x}%`, top: pts[i]!.y }} aria-label={t.stopName(i + 1, t.kinds[s.kind], s.title, passed)}
-                onClick={() => { if (free || state !== 'later') onOpen(i); else { setWarned(true); void say(t.later, { lang }); } }}>
+                onClick={() => { if (free || state !== 'later') onOpen(i); else setWarned(true); }}>
                 <Svg className="shape" draw={`${Art.stopShape(look)}<span class="pic">${picture(s.icon)}</span>`} />{passed && <Svg className="tick" draw={Art.clover(38)} />}<span className="name"><small>{t.kinds[s.kind]}</small>{s.title}</span>
               </button>
             );

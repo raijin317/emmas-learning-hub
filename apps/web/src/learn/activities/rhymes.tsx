@@ -1,9 +1,9 @@
-/* Learning a rhyme (vần). The voice spells the rhyme and reads whole words; spelling a word out is what the child does. */
+/* Learning a rhyme (vần). The voice spells the rhyme on its card, and everywhere else reads whole rhymes and whole words; spelling a word out is what the child does. */
 import { useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { markRhymes, partsFor, rhymesOf, type Tone } from '#content/rhymes';
 import { Icon, Svg } from '../../Svg.tsx';
 import { picture, Pics } from '../parts.tsx';
-import { rhymeAlone, rhymeInside } from '../spoken.ts';
+import { rhymeAlone, rhymeInside, rhymeWhole } from '../spoken.ts';
 import { hintFor, mix } from '../steps.ts';
 import { usePlay, type Of } from './play.ts';
 
@@ -62,7 +62,7 @@ export function BuildWord({ a, q }: { a: Of<'build-word'>; q: Of<'build-word'>['
   const ask: Record<Part, string> = { onset: t.pickOnset, rhyme: t.pickRhyme, tone: t.pickTone };
   const tap = (tile: string) => {
     const right = tile === now!.right, built = right && done + 1 === asked.length;
-    const read = [...(now!.part === 'rhyme' ? [rhymeAlone({ text: tile })] : []), ...(built ? [whole] : [])]; if (read.length) void play.name(read); // onsets and tones stay silent: that would be spelling
+    const read = [...(now!.part === 'rhyme' ? [rhymeWhole(tile)] : []), ...(built ? [whole] : [])]; if (read.length) void play.name(read); // onsets and tones stay silent: that would be spelling
     if (!right) { setTried([...tried, tile]); play.miss(q.id); play.hint(hintFor(q.hints, tries.current++)); return; }
     setTried([]); setDone(done + 1);
     if (!built) { play.clear(); return; }

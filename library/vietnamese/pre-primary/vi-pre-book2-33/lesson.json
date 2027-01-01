@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần ươc, vần ươi, vần ươn và vần ươm. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần ươc, vần ươi, vần ươn và vần ươm. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "pomelogarden",
           "praise": "Con tìm đủ rồi! Nước có vần ươc. Tưới, bưởi có vần ươi. Vượn có vần ươn. Ươm, bướm có vần ươm.",
           "spots": [
@@ -57,7 +57,7 @@
         {
           "id": "rhymes-2",
           "type": "rhyme-cards",
-          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Con tự đánh vần từng từ, rồi chạm để nghe."},
+          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
           "praise": "Con đã học xong vần ươn và vần ươm!",
           "rhymes": [
             {"text": "ươn", "words": [{"text": "lươn", "image": "eel"}, {"text": "vượn", "image": "gibbon"}]},

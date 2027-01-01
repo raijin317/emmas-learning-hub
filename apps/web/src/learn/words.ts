@@ -4,7 +4,7 @@ import type { StopKind } from '#content';
 const VI = {
   hello: 'Chào', listen: 'Nghe', logout: 'Thoát', soundOn: 'Bật tiếng', soundOff: 'Tắt tiếng', subjects: 'Môn học', programs: 'Chương trình', wait: 'Con chờ một chút nhé.', retry: 'Thử lại',
   go: (t: string) => `Mình đi tới "${t}" nhé!`, allDone: 'Con đã đi hết đường rồi. Mình học lại bài nào nhé?', here: 'Học ở đây', status: (n: number, all: number) => `${n} trên ${all} chặng`,
-  empty: 'Chưa có bài ở đây. Con nhờ bố mẹ thêm bài nhé!', offline: 'Chưa tải được bài. Con xem lại mạng rồi bấm thử lại nhé.', gone: 'Bài này không còn ở đây nữa. Mình chọn bài khác nhé!', silent: 'Máy này chưa có giọng đọc cho môn này. Con nhờ bố mẹ xem giúp nhé.',
+  empty: 'Chưa có bài ở đây. Con nhờ bố mẹ thêm bài nhé!', offline: 'Chưa tải được bài. Con xem lại mạng rồi bấm thử lại nhé.', gone: 'Bài này không còn ở đây nữa. Mình chọn bài khác nhé!', silent: 'Bài này chưa có đủ giọng đọc. Con nhờ bố mẹ đọc cùng nhé.',
   cups: (stars: number, cups: number) => `Tủ cúp của con: ${stars} sao, ${cups} cúp`,
   kinds: { 'warm-up': 'Khởi động', learn: 'Học', practice: 'Luyện tập', read: 'Đọc', comprehension: 'Hiểu bài', game: 'Trò chơi', finish: 'Về đích' } as Record<StopKind, string>,
   home: 'Về trang chủ', toMap: 'Về bản đồ', hearAsk: 'Nghe hướng dẫn', stopName: (i: number, kind: string, title: string, done: boolean) => `Chặng ${i}, ${kind}: ${title}${done ? ', đã xong' : ''}`, stopOf: (i: number, n: number, title: string) => `Chặng ${i} trong ${n}: ${title}`,
@@ -27,7 +27,7 @@ export type Words = typeof VI;
 const EN: Words = {
   hello: 'Hello', listen: 'Listen', logout: 'Exit', soundOn: 'Sound on', soundOff: 'Sound off', subjects: 'Subjects', programs: 'Level', wait: 'Just a moment.', retry: 'Try again',
   go: t => `Let's go to "${t}"!`, allDone: 'You did them all. Which one shall we play again?', here: 'Start here', status: (n, all) => `${n} of ${all} steps`,
-  empty: 'No lessons here yet. Ask your parents to add one!', offline: 'The lesson did not load. Check the network, then try again.', gone: 'This lesson is not here any more. Let\'s pick another one!', silent: 'This device has no voice for this subject yet. Please ask your parents to help.',
+  empty: 'No lessons here yet. Ask your parents to add one!', offline: 'The lesson did not load. Check the network, then try again.', gone: 'This lesson is not here any more. Let\'s pick another one!', silent: 'Not all of this lesson is read out loud yet. Ask your parents to read it with you.',
   cups: (stars, cups) => `My trophies: ${stars} stars, ${cups} ${cups === 1 ? 'trophy' : 'trophies'}`,
   kinds: { 'warm-up': 'Warm up', learn: 'Learn', practice: 'Practice', read: 'Read', comprehension: 'Think', game: 'Play', finish: 'Finish' },
   home: 'Back home', toMap: 'Back to the map', hearAsk: 'Listen', stopName: (i, kind, title, done) => `Step ${i}, ${kind}: ${title}${done ? ', done' : ''}`, stopOf: (i, n, title) => `Step ${i} of ${n}: ${title}`,

@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần ach, vần êch và vần ich. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần ach, vần êch và vần ich. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "frogporch",
           "praise": "Con tìm đủ rồi! Sách, gạch có vần ach. Ếch, lệch có vần êch. Xích đu, lịch có vần ich.",
           "spots": [
@@ -187,7 +187,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Ếch chơi xích đu."},
-              "pieces": ["Ếch", "chơi", "xích đu"],
+              "pieces": ["Ếch", "chơi", "xích đu."],
               "images": ["frogswing"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Ếch."],
               "praise": "Ếch chơi xích đu. Con xếp đúng rồi!"

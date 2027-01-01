@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần op, vần ôp và vần ơp. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần op, vần ôp và vần ơp. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "tigerclass",
           "praise": "Con tìm đủ rồi! Cọp có vần op. Hộp, lốp có vần ôp. Lớp, chớp có vần ơp.",
           "spots": [
@@ -186,7 +186,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bố thay lốp xe."},
-              "pieces": ["Bố", "thay", "lốp", "xe"],
+              "pieces": ["Bố", "thay", "lốp", "xe."],
               "images": ["changetyre"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bố."],
               "praise": "Bố thay lốp xe. Con xếp đúng rồi!"

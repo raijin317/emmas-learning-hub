@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần uyt, vần uyu, vần uyên và vần uyêt. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần uyt, vần uyu, vần uyên và vần uyêt. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "busriver",
           "praise": "Con tìm đủ rồi! Xe buýt, huýt sáo có vần uyt. Khúc khuỷu có vần uyu. Thuyền có vần uyên. Trăng khuyết có vần uyêt.",
           "spots": [
@@ -56,7 +56,7 @@
         {
           "id": "rhymes-2",
           "type": "rhyme-cards",
-          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Con tự đánh vần từng từ, rồi chạm để nghe."},
+          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
           "praise": "Con đã học xong vần uyên và vần uyêt!",
           "rhymes": [
             {"text": "uyên", "words": [{"text": "thuyền", "image": "junkboat"}, {"text": "kể chuyện", "image": "tellstory"}]},
@@ -163,7 +163,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé đi xe buýt."},
-              "pieces": ["Bé", "đi", "xe buýt"],
+              "pieces": ["Bé", "đi", "xe buýt."],
               "images": ["buskid"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
               "praise": "Bé đi xe buýt. Con xếp đúng rồi!"

@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần ua và vần ưa. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần ua và vần ưa. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "rainlake",
           "praise": "Con tìm đủ rồi! Cua, rùa có vần ua. Mưa, ngựa, dưa, dừa có vần ưa.",
           "spots": [
@@ -187,7 +187,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Cua bò ra hồ."},
-              "pieces": ["Cua", "bò", "ra", "hồ"],
+              "pieces": ["Cua", "bò", "ra", "hồ."],
               "images": ["crab"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Cua."],
               "praise": "Cua bò ra hồ. Con xếp đúng rồi!"

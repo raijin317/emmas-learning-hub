@@ -441,3 +441,149 @@ Nguyên nhân, đo trên file thật: giọng Ngọc Lan đọc một tiếng đ
 - Đã sửa: câu chậm hơn, từ đơn đọc hai lần rồi giữ lần sau, vần đánh vần chậm hơn, to hơn (từ 3 dB, câu 1,5 dB), xuất ở chất lượng cao nhất của từng giọng. `voice:make` có thêm `--again`; trang nghe kiểm tra có một cột cho mỗi giọng.
 - Đã kiểm tra: 16 test giọng đọc, kiểm tra kiểu, lint; chơi thử Bài 1 và phần giọng đọc 4/4; đo đủ 168 file, không file nào vỡ tiếng. Test bắt được một lỗi khi tăng âm (sửa cả file gốc), đã sửa.
 - Raijin không nghe được: độ tự nhiên, truyền cảm do người dùng quyết định.
+
+### Bỏ giọng của trình duyệt, Bài 1 dùng Ngọc Huyền (tối 2026-12-31)
+- `learn/voice.ts` không còn gọi giọng của trình duyệt. Câu chưa có bản đọc thì im lặng, tô sáng vẫn chạy. Bài còn thiếu bản đọc hiện dòng nhờ bố mẹ đọc cùng. Trang Cài đặt chỉ còn chọn tốc độ và nghe thử.
+- Ngọc Huyền: 29 từ đơn của Bài 1 đọc lại một lần ở tốc độ 0,3 (129 ký tự), thêm 5 câu của website, có "máy bay" (73 ký tự). Thời gian kêu của một tiếng: ngắn nhất 0,32 giây, ở giữa 0,47, dài nhất 0,62 (lần đầu, Ngọc Lan: khoảng 0,17). Không file nào vỡ tiếng.
+- Đã kiểm tra bằng file thật trên Edge, chơi hết 8 chặng của Bài 1: không thiếu file, không lỗi phát, giọng của trình duyệt không bị gọi lần nào. Câu nào không bị bấm ngắt thì phát trọn, đúng độ dài file. 6 câu mẫu ở trang Cài đặt cũng vậy.
+- Lỗi tự bắt được, đã sửa: Bài 2 đến 46 dùng chung 26 đến 31 câu chỉ dẫn với Bài 1, nên lúc đầu website coi là đã có giọng và không nhắc gì, dù từ cần nghe thì im lặng. Nay chỉ Bài 1 không hiện dòng nhắc, 45 bài kia đều hiện.
+- Test: 131 lượt bấm thử ở các phần có giọng đọc (giọng đọc, học vần, ghi nhớ, game, bài học, thư viện, sửa bài, báo cáo, hành trình đầy đủ) và các test nhỏ về giọng đọc, bước học, skill, gia đình đều đạt; kiểm tra kiểu và lint đạt.
+- Test cũ phải đổi vì yêu cầu đổi: mọi test trước đây giả lập giọng của trình duyệt nay giả lập bản đọc. Bỏ test chọn giọng theo từng máy (chức năng không còn). Thêm test: trình duyệt không được đọc câu nào; bài chỉ đọc được vài câu thì báo và vẫn chơi được; file thiếu hoặc treo không làm kẹt bài.
+- Chưa kiểm tra: nghe bằng tai (Raijin không nghe được); iPad, Android; Cloudflare thật.
+
+### Dấu chấm cuối câu, giọng trình duyệt, tiếng rè (khuya 2026-12-31)
+**Dấu chấm.** Thêm vào mảnh cuối của 29 bài xếp câu còn lại; so từng giá trị với git: đúng 29 chỗ đổi, mỗi chỗ chỉ thêm một dấu chấm. Ở bài điền từ, dấu chấm trước đây đứng cách chữ một khoảng ("nhảy dây ."), nay đứng sát. Câu đọc, đoạn văn, gợi ý, lời khen đều đã có dấu câu từ trước. Đã `library:sync`. Thêm test: câu xếp phải kết thúc bằng dấu câu, mảnh điền vào giữa câu thì không có.
+
+**Giọng trình duyệt.** Chơi hết cả 46 bài thật trong Edge: không bài nào gọi giọng của trình duyệt (46/46). Thêm test: mã website không được nhắc tới giọng của trình duyệt.
+
+**Tiếng rè.** Đo độ sạch: tiếng của giọng nổi hơn phần nhiễu xen giữa bao nhiêu dB, ở dải 1,5 đến 4 kHz, trung bình các từ đơn (càng cao càng sạch).
+
+| Giọng hoặc khâu | Độ sạch | Ghi chú |
+|---|---|---|
+| Ngọc Huyền thường, tốc độ 0,3 đến 1,0 | 16,6 đến 18,0 | Chậm hay nhanh gần như nhau |
+| Nén mp3 64 và 128 | 17,9 và 17,8 | Không khác file gốc |
+| Website phát ở mức Chậm trên Edge | 19,7 | Không tệ hơn |
+| Mai Phương; Hà Chi | 15,6; 15,2 | Nhiều nhiễu như Ngọc Huyền |
+| Ngọc Lan | 25,9 | Sạch, nhưng từ đơn bị cụt |
+| **Nguyệt Dương** | **24,4** | Từ đơn 0,40 đến 0,62 giây; Ngọc Huyền 0,32 đến 0,49 |
+| Ngọc Huyền nâng cao (giá gấp đôi) | 24,4 | Mới đo được 2 từ, Vbee từ chối các câu sau |
+
+- Đã kiểm tra: 29 bài vừa sửa chơi được ở cỡ điện thoại, xem ảnh màn xếp câu, các mảnh vẫn nằm trên một hàng; 10 bài có câu điền từ ở hai cỡ màn hình và phần học của bé 36/36; 49 test nhỏ, kiểm tra kiểu, lint đạt.
+- Số đo không thay được tai người: giọng nào dễ nghe, truyền cảm do người dùng chọn.
+
+### Thử giọng cao cấp của Vbee (2027-01-01)
+Vbee chỉ cho thử 5 lượt với mỗi giọng ngoài gói, và 5 lượt của cả ba giọng nữ miền Bắc đã dùng hết. So đúng 5 lượt đó ("có", "mía" ở tốc độ 0,5; "có", "mía", "vẽ" ở 0,7), độ sạch dải 1,5 đến 4 kHz:
+
+| Giọng | Từ đơn | Đoạn mẫu của Vbee (bài khác nhau, chỉ tham khảo) |
+|---|---|---|
+| Ngọc Huyền thường | 15,5 | 18,2 |
+| **Nguyệt Dương** | **23,9** | **22,5** |
+| Ngọc Huyền nâng cao | 22,5 | 16,5 |
+| Ngọc Huyền 2.0 | 20,7 | 14,2 |
+| Mai Phương Pro | 18,8 | 16,3 |
+
+Giọng cao cấp sạch hơn Ngọc Huyền thường ở từ đơn, nhưng không hơn Nguyệt Dương, và chưa có bằng chứng là sạch hơn khi đọc câu. Ít mẫu: chỉ 5 lượt mỗi giọng.
+
+### Đánh giá 11 giọng nữ gói cơ bản (2027-01-01)
+Người dùng yêu cầu thêm các giọng nữ gói cơ bản, với từ có thanh điệu và vần khó. Đã đọc 234 bản, 2.105 ký tự, không câu nào lỗi.
+
+| Giọng | Độ sạch, từ / câu | Từ một tiếng dài, giữa / ngắn nhất | Thanh sắc lên (nửa cung) |
+|---|---|---|---|
+| Nguyệt Dương | 24,6 / 21,8 | 0,52 / 0,33 giây | 6,1 ("má" chỉ 2,6) |
+| Ngân Hà (trẻ em) | 28,4 / 27,6 | 0,42 / 0,26 | 7,6 |
+| Ngọc Huyền | 18,6 / 16,7 | 0,48 / 0,22 | 8,0 |
+| Ngọc Lan | 25,0 / 22,1 | 0,37 / 0,22 | 4,6 |
+| Mai Phương | 16,5 / 15,3 | 0,48 / 0,18 | 12,5 |
+| Hà Chi | 15,8 / 15,8 | 0,31 / 0,15 | 9,7 |
+
+- Bốn bản giọng Sài Gòn: đường lên xuống của "mả" và "mã" gần như trùng nhau; Lan Trinh và Tường Vy còn đọc "khuân", "khuâng" gần như một. Không hợp để dạy vần. Hương Giang có thanh điệu kiểu Huế.
+- Cả sáu giọng miền Bắc đều phân biệt "mả" (xuống) và "mã" (lên).
+- Từ kết thúc bằng t, ch ("tuyết", "buýt", "tuếch") ngắn nhất ở hầu hết các giọng.
+- Mức tăng âm của website làm Ngân Hà, Hà Chi và Lan Trinh vỡ tiếng ở vài câu; bản trong trang nghe đã hạ âm.
+
+### Bài 1 giọng Mai Phương (2027-01-01)
+Người dùng chọn Mai Phương sau khi nghe so sánh. Đã đọc 84 câu, 1.560 ký tự, không câu nào lỗi; 20 câu khen của bài không tạo. Website đã chuyển sang giọng này.
+
+| Bài 1, đo trên file thật | Mai Phương | Ngọc Huyền (trước đó) |
+|---|---|---|
+| Từ một tiếng, ngắn nhất / giữa / dài nhất | 0,31 / 0,43 / 0,51 giây | 0,32 / 0,47 / 0,62 giây |
+| Câu | 3,6 tiếng/giây | 3,5 tiếng/giây |
+| Độ sạch, từ / câu | 15,7 / 15,2 | 16,5 / 16,5 |
+| File vỡ tiếng | 0 | 0 |
+
+- Đã kiểm tra bằng file thật trên Edge, chơi cả 8 chặng: không thiếu file, không lỗi, mọi file đều là giọng Mai Phương, giọng trình duyệt không bị gọi, dòng "chưa có đủ giọng đọc" không hiện ở Bài 1. Bấm thử phần giọng đọc và Bài 1 đạt 22/22; 17 test nhỏ đạt.
+- Mai Phương không sạch hơn Ngọc Huyền, nên tiếng rè có thể vẫn còn: cần người dùng nghe.
+
+### Chia giọng cơ bản và giọng Pro (2027-01-01)
+Người dùng quyết định nâng lên VIP+, chỉ dẫn dùng Mai Phương cơ bản, đánh vần, từ đơn, câu và bài đọc dùng Mai Phương Pro.
+- Đã làm: tự chia từng câu, tính điểm riêng hai loại, đọc lại từ nào còn là bản cơ bản, khóa riêng cho giọng Pro (không bắt buộc), `--at-once`, dừng ngay khi gói chưa có giọng Pro hoặc file trả về khác loại. `voice:make` không còn đọc các câu riêng của website.
+- Số điểm, tính từ bài thật: Bài 1 là 2.108 điểm, còn thiếu 822. Cả thư viện 64.779 điểm, còn thiếu 63.493.
+- Kiểm tra với máy chủ giả: voice, library, skill 61/61; typecheck và lint sạch. Bốn test cũ đổi số câu mong đợi, vì câu riêng của website không còn nằm trong lần đọc mặc định. Không sửa giao diện nên không chạy test bấm thử.
+- Chạy thật cho Bài 1 lúc 10:19: Vbee từ chối giọng Pro vì gói chưa nâng, lệnh dừng ở câu đầu, không file nào đổi. **Chưa có bản Pro nào của bài học.**
+
+### Bài 1, Mai Phương cơ bản ở nhiều tốc độ (2027-01-01)
+Người dùng yêu cầu đọc lại phần nội dung bài học bằng gói cơ bản, ở tốc độ không bị nhiễu, không đọc lại chỉ dẫn. Đã đọc 38 từ và câu ở 0,5, 0,8 và 1,0: 114 bản, 822 điểm, không bản nào lỗi.
+
+| Từ đơn (29 từ) | Bản cũ (0,3) | 0,5 | **0,8** | 1,0 |
+|---|---|---|---|---|
+| Thời gian bị rè trong một từ | 82 ms | 74 ms | 73 ms | 79 ms |
+| Phần từ bị rè | 18% | 19% | 22% | 28% |
+| Tiếng xì sau từ | 68 ms | 59 ms | 46 ms | 36 ms |
+| Nhiễu ở khoảng lặng | -45,9 dB | -46,4 dB | -47,9 dB | -48,6 dB |
+| Độ sạch 1,5 đến 4 kHz | 15,7 | 16,0 | 15,9 | 15,6 |
+
+- **Không có tốc độ nào hết rè**: phần rè nằm sẵn trong giọng. Đọc chậm chỉ làm tiếng xì cuối từ dài hơn và khoảng lặng ồn hơn một chút.
+- Chọn 0,8: rè ngắn nhất, xì ít, chưa quá nhanh. Đổi lại từ một tiếng ngắn đi: 0,22 đến 0,39 giây, giữa 0,32 (bản cũ giữa 0,43). Câu 3,7 tiếng/giây.
+- Đã kiểm tra: đúng 38 file đổi, 46 file chỉ dẫn giữ nguyên từng byte; không vỡ tiếng; `voice.json` lên version 4; website trên máy (cổng 8787) phát đúng cả 84 file; trang nghe đủ 152 nút có âm thanh.
+- **Chưa chạy test bấm thử**: `npm run dev` của người dùng đang mở nên Vite không cho dựng bản thứ hai. Lần này không sửa code website.
+
+### Chốt tốc độ chuẩn (2027-01-01)
+Người dùng chọn 0,8 làm chuẩn khi tạo giọng cho Tiếng Việt tiền tiểu học; câu và bài đọc chậm hơn một chút.
+- Code: mọi câu 0,8; câu và bài đọc của bé 0,65 (316 câu trong cả thư viện). Cả 2.363 câu đều thuộc 46 bài tiền tiểu học, nên chuẩn này không đụng môn khác. Giọng Pro chỉ dùng khi thêm `--pro`.
+- Bài 1: 6 câu đổi từ 0,8 sang 0,65, dài hơn 8 đến 13%. Dùng lại bản đã có, không tốn điểm. 78 file còn lại giữ nguyên, `voice.json` lên version 5, website trên máy phát đúng 84/84 file.
+- Kiểm tra: voice.test 25/25, typecheck và lint sạch. Chưa chạy test bấm thử vì website của người dùng đang mở.
+
+### Bài 1 tạo lại theo chuẩn (2027-01-01)
+- Đọc lại 46 câu chỉ dẫn ở 0,8: 1.286 điểm, không lỗi. 38 từ và câu đã đúng chuẩn từ trước nên giữ nguyên, không trả điểm lần nữa. `voice.json` lên version 6.
+- Đo cả 84 file: không vỡ tiếng. Chỉ dẫn 4,05 tiếng/giây (trước 3,65), câu và bài đọc 3,34, từ đơn như mục trên.
+- Website của người dùng đã tắt nên chạy được test bấm thử: Bài 1 ở hai cỡ màn hình và phần giọng đọc đạt 14/14 (test dùng âm thanh giả). Bản website vừa dựng chứa đúng 84/84 file mới.
+
+### Audio Bài 2 đến 5 theo chuẩn Bài 1 (2027-01-01)
+Người dùng duyệt Bài 1. Chuẩn đã ghi ở `.claude/skills/create-vi-pre-lesson/references/voice.md`. Đã đọc 214 câu, 3.162 điểm, không câu nào lỗi; 84 file của Bài 1 giữ nguyên.
+
+| Bài | Từ một tiếng, ngắn nhất / giữa / dài nhất | Câu và bài đọc | Chỉ dẫn | Vỡ tiếng |
+|---|---|---|---|---|
+| 1 (chuẩn) | 0,22 / 0,32 / 0,39 giây | 3,3 tiếng/giây | 4,1 | 0 |
+| 2 | 0,25 / 0,31 / 0,38 | 3,4 | 4,0 | 0 |
+| 3 | 0,25 / 0,34 / 0,39 | 3,3 | 4,0 | 0 |
+| 4 | 0,27 / 0,33 / 0,39 | 3,3 | 4,1 | 0 |
+| 5 | 0,21 / 0,32 / 0,37 | 3,5 | 4,0 | 0 |
+
+- Sửa một lỗi trước khi tạo: mảnh xếp câu có dấu chấm ("tổ.") bị tính là câu nên đọc ở 0,65; nay đọc như từ đơn. Có test.
+- Kiểm tra: voice.test 25/25, skill.test 5/5, typecheck và lint sạch; chơi thử bốn bài ở hai cỡ màn hình 8/8 (âm thanh giả). Test tạm với file thật: cả bốn bài không còn dòng "chưa có đủ giọng đọc", không file nào lỗi, không giọng khác; Bài 6 vẫn hiện dòng đó. Test tạm chuyển màn nhanh nên phần lớn câu không được phát hết; việc mở được và độ dài của cả 298 file thì đo riêng bằng Edge.
+- Máy không biết phát âm đúng hay sai: cần người dùng nghe.
+
+### Chỉ Học vần mới đánh vần, bỏ audio lời chào và giới thiệu (2027-01-01)
+Người dùng nghe Bài 2 đến 5 và báo hai lỗi.
+
+**1. Đánh vần sai chỗ.** Website tự đánh vần mọi từ một chữ cái có dấu, dù ở phần nào. Rà cả 46 bài: "ở" ở phần đọc từ và câu hoặc đoạn đọc của phần lớn các bài, "ổ" ở Bài 14 và 22, "ố" ở Bài 44; ô vần trong bài ghép tiếng cũng bị đánh vần, ở 28 bài. Nay chỉ thẻ vần (`rhyme-cards`) đánh vần. Yêu cầu này thay cho yêu cầu cũ `"ở" đọc "ơ, hỏi, ở"`.
+
+**2. Audio lời chào, giới thiệu.** Raijin đã xếp nhầm lời dẫn đường vào "chỉ dẫn". Nay trang môn học và bản đồ bài không đọc gì; bỏ nút loa cạnh tên bài vì không còn gì để nghe. 46 bài thêm `speech` để câu "Hôm nay mình học vần..." chỉ hiện chữ. `library:validate` từ chối bài quên điều này.
+
+- Đã xóa 35 file trong `voice/mai-phuong` (34 câu chào, giới thiệu, dẫn đường, tên bài; 1 bản đánh vần "ở"). Đọc bù 9 từ và vần đọc nguyên, 26 điểm. Còn 272 file.
+- Vbee đọc "ở", "ổ", "ua"... thành đúng một tiếng, 0,25 đến 0,32 giây; đường cao độ của "ở" và "ố" giống từ cùng kiểu thanh.
+- Kiểm tra: test nhỏ liên quan 471/471; test bấm thử 109/109 trên bản sao (games, shelf, edit, voices, rhymes, remember, Bài 6, 14, 22, 44), trước đó learn và Bài 1 đến 5 đạt. Nghe lỏm từng phần của Bài 1 đến 5 với danh sách bản đọc thật: câu "Rùa và cua đùa ở hồ." đọc Rùa, và, cua, đùa, ở, hồ; chỉ phần Học vần có đánh vần; trang môn học và bản đồ im lặng. typecheck và lint sạch.
+- Test đổi theo yêu cầu mới: các test chờ "ơ, hỏi, ở", chờ lời chào ở bản đồ, chờ dòng nhắc ở trang môn học. Thêm 4 test mới.
+
+### Quy tắc dùng lại audio đã có (2027-01-01)
+Câu giống hệt nhau giữa các bài vốn đã dùng chung một file. Người dùng đồng ý thêm quy tắc cho người soạn bài: dùng lại nguyên văn câu chỉ dẫn và gợi ý đã có, không viết câu gần giống. Ghi ở `voice.md` (mục "Dùng lại audio đã có"), `writing.md` và `.claude/rules/content.md`. Chỉ đổi tài liệu, không tạo audio. skill.test 5/5.
+
+### Audio Bài 6 đến 45, xóa audio cũ (2027-01-01)
+Đã xóa `voice/ngoc-lan` (84 file), `voice/ngoc-huyen` (89 file) và các bản nghe thử trong `dist`. Đã tạo 1.888 câu, 26.179 điểm, không câu nào lỗi, hết 64 phút. 8 bài bốn vần đổi một câu chỉ dẫn cho giống câu đã thu ở Bài 1.
+
+**Lỗi tìm thấy khi đo:** vần kết thúc bằng c, ch, p, t viết không dấu thì Vbee đọc rời từng chữ và bỏ dấu của chữ: "vần ac" và "vần âc" ra âm thanh giống hệt nhau, "vần oach" giống "vần oanh". Tên chữ c, t, p, h trong gợi ý đọc là "xê, tê, pê, hát", khác với thẻ vần ("cờ, tờ, pờ, hờ"). Bài 1 đến 5 chưa có các vần này nên không lộ ra. Nay `spokenForm` tự viết lại lời gửi đi ("vần ác", "chữ cờ", "hai chữ cờ hờ"), chữ trên màn hình giữ nguyên. Đọc lại 84 câu, 2.062 điểm; thử cách đọc hết 800 điểm. Cách kiểm tra: Vbee đọc cùng một chữ luôn ra cùng một âm thanh, nên gửi cả hai cách viết rồi so.
+
+- Đo 2.160 file: không file nào vỡ tiếng; thẻ vần đủ nhịp; 55 câu "Từ này/nào có vần..." sau khi sửa dài 1,0 đến 1,1 giây (trước đó tới 1,7). Cặp khác chữ mà giống tiếng chỉ còn từ đồng âm giọng Bắc (sách/xách, rác/giác, dâu/râu, dơi/rơi, chanh/tranh, trống/chống, trải/chải).
+- Từ kết thúc bằng c, ch, p, t rất ngắn, 0,10 đến 0,25 giây ("ốc", "ấp", "cắt"). Thử 10 từ ở 0,65 và 0,5: chỉ dài thêm 0,02 đến 0,05 giây; đọc hai lần, thêm dấu ba chấm, chấm than, chấm hỏi trên 4 từ cũng không dài hơn. Nên giữ 0,8. Có 218 từ một tiếng như vậy. Trước đây người dùng từng chê từ kêu 0,14 giây là "cụt", nên đã báo để người dùng nghe riêng nhóm này.
+- Kiểm tra: chơi thử Bài 5 đến 45 với danh sách bản đọc thật, mọi file mở được, không còn dòng "chưa có đủ giọng đọc" (Bài 6 trượt một lần vì màn hình đăng nhập của test mở chậm, chạy lại 3 lần đều đạt); 8 bài đổi câu chỉ dẫn 16/16; voices và rhymes 21/21; test nhỏ liên quan 570/570, có 1 test mới; typecheck, lint sạch; library:validate đạt 46 bài.
+- Chưa kiểm tra: phát âm đúng hay sai (cần người nghe), iPad, Android, Cloudflare.

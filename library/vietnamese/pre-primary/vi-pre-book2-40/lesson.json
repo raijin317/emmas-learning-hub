@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần oam, vần oat và vần oay. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần oam, vần oat và vần oay. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "cartoonroom",
           "praise": "Con tìm đủ rồi! Nhồm nhoàm, ngoạm có vần oam. Hoạt hình có vần oat. Ghế xoay, loay hoay có vần oay.",
           "spots": [
@@ -190,7 +190,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé đoạt cúp."},
-              "pieces": ["Bé", "đoạt", "cúp"],
+              "pieces": ["Bé", "đoạt", "cúp."],
               "images": ["trophykid"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
               "praise": "Bé đoạt cúp. Con xếp đúng rồi!"

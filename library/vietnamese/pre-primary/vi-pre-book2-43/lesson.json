@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần oăc, vần oăn, vần oăng và vần oăm. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần oăc, vần oăn, vần oăng và vần oăm. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "hoangforest",
           "praise": "Con tìm đủ rồi! Ngoắc tay có vần oăc. Lông xoăn có vần oăn. Hoẵng, loằng ngoằng có vần oăng. Mỏ khoằm có vần oăm.",
           "spots": [
@@ -56,7 +56,7 @@
         {
           "id": "rhymes-2",
           "type": "rhyme-cards",
-          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Con tự đánh vần từng từ, rồi chạm để nghe."},
+          "instruction": {"text": "Con học tiếp hai vần nữa nhé. Sau đó con tự đánh vần từng từ, rồi chạm để nghe nhé."},
           "praise": "Con đã học xong vần oăng và vần oăm!",
           "rhymes": [
             {"text": "oăng", "words": [{"text": "con hoẵng", "image": "muntjac"}, {"text": "dài ngoằng", "image": "longsnake"}]},
@@ -191,7 +191,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé ngoắc tay mẹ."},
-              "pieces": ["Bé", "ngoắc tay", "mẹ"],
+              "pieces": ["Bé", "ngoắc tay", "mẹ."],
               "images": ["promisemum"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
               "praise": "Bé ngoắc tay mẹ. Con xếp đúng rồi!"

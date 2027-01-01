@@ -11,7 +11,7 @@ const library = loadLibrary(SAMPLES);
 export const lessonOf = (id: string): Lesson => library.lessons.find(l => l.id === id)!.lesson!;
 export const wordsOf = (l: Lesson) => WORDS[library.subjects.find(s => s.id === l.subject)!.uiLanguage];
 
-export interface Heard { text: string; lang: string; voice: string; rate: number; /** False when something else took over. */ whole: boolean }
+export interface Heard { text: string; lang: string; rate: number; /** False when something else took over. */ whole: boolean }
 declare global { interface Window { heard: Heard[]; voicePace: number } }
 
 /* Every test also fails on any script error or blocked resource. Beating buttons never stand still, so these tests ask for less motion. */
@@ -26,19 +26,24 @@ export const test = base.extend<{ problems: string[] }>({
   }, { auto: true }],
 });
 
-/** A voice nobody hears, and no recordings of the website unless a test brings some. It writes down what it is asked to read and how long that would take, much faster than a real one. */
-export const pretendVoice = async (page: Page, pace = 1, languages = ['vi-VN', 'en-US'], names: Record<string, string[]> = {}, recorded: object = { lines: [] }) => { await page.route('**/voice.json', r => r.fulfill({ json: recorded })); await page.addInitScript(({ pace, languages, names }) => {
-  let now: { u: SpeechSynthesisUtterance; entry: Heard; timer: number } | null = null; const queue: SpeechSynthesisUtterance[] = [];
-  window.heard = []; window.voicePace = pace;
-  const next = () => {
-    const u = queue.shift(); if (!u) { now = null; return; }
-    const entry = { text: u.text, lang: u.lang, voice: u.voice?.name ?? '', rate: u.rate, whole: false }; window.heard.push(entry); u.onstart?.(new Event('start') as SpeechSynthesisEvent);
-    now = { u, entry, timer: window.setTimeout(() => { entry.whole = true; next(); u.onend?.(new Event('end') as SpeechSynthesisEvent); }, u.text.length * window.voicePace) };
-  };
-  const synth = { getVoices: () => languages.flatMap(lang => (names[lang] ?? [lang]).map(name => ({ lang, name }))), speak(u: SpeechSynthesisUtterance) { queue.push(u); if (!now) next(); }, cancel() { queue.length = 0; if (!now) return; clearTimeout(now.timer); const { u } = now; now = null; u.onerror?.(new Event('error') as SpeechSynthesisErrorEvent); }, addEventListener() {} };
-  Object.defineProperty(window, 'speechSynthesis', { value: synth });
-  Object.defineProperty(window, 'SpeechSynthesisUtterance', { value: class { text: string; constructor(text: string) { this.text = text; } } });
-}, { pace, languages, names }); };
+/** A third of a second of silence, for every recording. */
+export const WAV = Buffer.alloc(44 + 2666, 128); WAV.write('RIFF', 0); WAV.writeUInt32LE(36 + 2666, 4); WAV.write('WAVEfmt ', 8); [16, 24, 28].forEach((at, i) => WAV.writeUInt32LE([16, 8000, 8000][i]!, at)); WAV.writeUInt16LE(1, 20); WAV.writeUInt16LE(1, 22); WAV.writeUInt16LE(1, 32); WAV.writeUInt16LE(8, 34); WAV.write('data', 36); WAV.writeUInt32LE(2666, 40);
+/** Which lines have a recording. '*' stands for every line there can be, '*vi' for every Vietnamese one. */
+export const shelfOf = (lines: readonly string[]) => ({ name: 'Ngọc Thử', folder: 'test', version: 1, lines });
+/** A voice nobody hears. It writes down what is played and how long that would take, much faster than a real one. */
+export const pretendVoice = async (page: Page, pace = 1, lines: readonly string[] = ['*']) => {
+  await page.route('**/voice.json', r => r.fulfill({ json: shelfOf(lines) })); await page.route('**/voice/test/**', r => r.fulfill({ body: WAV, contentType: 'audio/wav' }));
+  await page.addInitScript(pace => {
+    window.heard = []; window.voicePace = pace; const { play, pause } = HTMLMediaElement.prototype, has = Set.prototype.has; let timer = 0;
+    Set.prototype.has = function (x) { return has.call(this, x) || (typeof x === 'string' && (has.call(this, '*') || (has.call(this, '*vi') && !x.startsWith('en-')))); };
+    HTMLMediaElement.prototype.pause = function () { clearTimeout(timer); pause.call(this); };
+    HTMLMediaElement.prototype.play = function () {
+      clearTimeout(timer); if (!this.src.includes('/voice/')) return play.call(this);
+      const entry = { text: this.title, lang: this.lang, rate: Math.round(this.defaultPlaybackRate * 90) / 100, whole: false }; window.heard.push(entry); this.onplaying?.(new Event('playing'));
+      timer = window.setTimeout(() => { entry.whole = true; this.onended?.(new Event('ended')); }, entry.text.length * window.voicePace); return Promise.resolve();
+    };
+  }, pace);
+};
 export const heard = (page: Page) => page.evaluate(() => window.heard);
 export const forget = (page: Page) => page.evaluate(() => { window.heard.length = 0; });
 
@@ -119,7 +124,7 @@ export async function solve(page: Page, { activity: a, item }: Step, wrong = fal
     case 'drag-drop': {
       const q = a.items[item]!;
       if (wrong) { await host.locator('.piece', { hasNotText: q.answer }).first().click(); await hinted(page); }
-      await host.locator('.piece', { hasText: q.answer }).first().click(); break;
+      await host.locator('.piece', { hasText: q.answer }).first().click(); if (/^[.!?]/.test(q.after)) await expect(host.locator('.held')).toHaveText(q.answer + q.after[0]!); break; // the full stop is right behind the word
     }
     case 'order': await putInOrder(page, a.items[item]!.pieces, wrong); break;
     case 'match': await pairUp(page, a.items, '.match', wrong); break;

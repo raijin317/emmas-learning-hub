@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần uya, vần uych và vần uynh. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần uya, vần uych và vần uynh. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "owlnight",
           "praise": "Con tìm đủ rồi! Đêm khuya, thức khuya có vần uya. Huỳnh huỵch có vần uych. Khuỳnh tay có vần uynh.",
           "spots": [

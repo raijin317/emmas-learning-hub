@@ -24,7 +24,7 @@
         {
           "id": "look",
           "type": "picture-explore",
-          "instruction": {"text": "Hôm nay mình học vần uông, vần uôm và vần uôt. Con chạm vào chỗ sáng để nghe tên nhé."},
+          "instruction": {"text": "Hôm nay mình học vần uông, vần uôm và vần uôt. Con chạm vào chỗ sáng để nghe tên nhé.", "speech": "Con chạm vào chỗ sáng để nghe tên nhé."},
           "scene": "mousesail",
           "praise": "Con tìm đủ rồi! Xuồng, ruộng, uống có vần uông. Cánh buồm có vần uôm. Chuột có vần uôt.",
           "spots": [
@@ -160,7 +160,7 @@
               "id": "order-1",
               "skill": "vi-sentence",
               "prompt": {"text": "Con nghe câu rồi xếp cho đúng nhé.", "speech": "Con nghe câu rồi xếp cho đúng nhé. Bé rung chuông."},
-              "pieces": ["Bé", "rung", "chuông"],
+              "pieces": ["Bé", "rung", "chuông."],
               "images": ["ringbell"],
               "hints": ["Con bấm loa để nghe lại câu nhé.", "Câu bắt đầu bằng từ Bé."],
               "praise": "Bé rung chuông. Con xếp đúng rồi!"
