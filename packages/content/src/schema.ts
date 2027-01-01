@@ -12,7 +12,8 @@ export const GAMES = ['load-the-boat', 'lantern-pairs', 'bridge-builder', 'marke
 export type GameName = (typeof GAMES)[number];
 
 /* ---------- subjects, programs, sets ---------- */
-export const STOP_KINDS = ['warm-up', 'learn', 'practice', 'read', 'comprehension', 'game', 'finish'] as const;
+/** sheet: a worksheet of a review or a test; ordinary lessons have none. */
+export const STOP_KINDS = ['warm-up', 'learn', 'practice', 'read', 'comprehension', 'game', 'sheet', 'finish'] as const;
 const Kind = z.enum(STOP_KINDS);
 /** opening, then the cycle repeated min to max times, then middle (may be left out when optional), then closing. */
 export const Structure = z.strictObject({
@@ -66,7 +67,9 @@ export const Block = z.strictObject({ text: Text, speech: Text.nullish(), audio:
 const Option = z.strictObject({ id: Id, text: Text.nullish(), speech: Text.nullish(), images: z.array(Id).min(1).nullish(), label: Text.nullish() })
   .refine(o => o.text || o.images, 'Lựa chọn cần có chữ hoặc hình').refine(o => o.text || o.label, 'Lựa chọn chỉ có hình cần thêm label cho trình đọc màn hình');
 const hints = z.array(Text).min(1, 'Câu hỏi chưa có gợi ý');
-const Question = { id: Id, skill: Id, hints };
+/** Only a test may leave its hints out; check.ts looks after that. */
+const helps = z.array(Text).default([]);
+const Question = { id: Id, skill: Id, hints: helps };
 /** A side with an image shows only the picture; its text is then the name for screen readers. */
 const Pair = z.strictObject({ id: Id, skill: Id, a: Block, b: Block, praise: Text.nullish(), hint: Text.nullish() });
 const activity = <T extends string, S extends z.ZodRawShape>(type: T, shape: S) => z.strictObject({ id: Id, type: z.literal(type), instruction: Block, praise: Text.nullish(), ...shape });
@@ -80,7 +83,7 @@ const ListenChoose = activity('listen-choose', choice);
 const ownPrompt = Block.nullish();
 /** have, total and image draw a tray that is partly full. */
 const DragDrop = activity('drag-drop', { items: z.array(z.strictObject({ ...Question, prompt: ownPrompt, before: z.string().normalize('NFC'), after: z.string().normalize('NFC'), pieces: z.array(Text).min(2).max(5), answer: Text, have: z.number().int().min(0).nullish(), total: z.number().int().min(1).nullish(), image: Id.nullish(), praise: Text.nullish() })).min(1) });
-const Match = activity('match', { items: z.array(Pair).min(2).max(6), hints });
+const Match = activity('match', { items: z.array(Pair).min(2).max(6), hints: helps });
 /** pieces are in the right order here; the player shuffles them. */
 const Order = activity('order', { items: z.array(z.strictObject({ ...Question, prompt: ownPrompt, pieces: z.array(Text).min(2).max(8), images: z.array(Id).nullish(), praise: Text.nullish() })).min(1) });
 
@@ -94,6 +97,14 @@ const WordCards = activity('word-cards', { words: z.array(z.strictObject({ text:
 const RhymeCards = activity('rhyme-cards', { rhymes: z.array(z.strictObject({ text: Rhyme, speech: Text.nullish(), audio: Block.shape.audio, words: z.array(z.strictObject({ text: Text, image: Id, speech: Text.nullish(), audio: Block.shape.audio })).min(2, 'Mỗi vần cần ít nhất 2 từ').max(6, 'Mỗi vần tối đa 6 từ') })).min(1).max(3, 'Mỗi lượt học tối đa 3 vần') });
 /** The child hears a word and puts it together. A part that is left out already stands in its place. */
 const BuildWord = activity('build-word', { items: z.array(z.strictObject({ ...Question, word: Text, image: Id, speech: Text.nullish(), audio: Block.shape.audio, onsets: z.array(z.string().min(1)).min(2).max(4).nullish(), rhymes: z.array(Rhyme).min(2).max(4), tones: z.array(z.enum(TONES)).min(2).max(6).nullish(), praise: Text.nullish() })).min(1) });
+/* ----- worksheets. A word with a slip in it is never shown, not even after a wrong try. ----- */
+/** Two columns that are joined by lines: two syllables to a word, or two halves to a sentence. The pictures appear when a pair is found. */
+const Columns = activity('columns', { look: z.enum(['words', 'sentences']), items: z.array(z.strictObject({ id: Id, skill: Id, a: Text, b: Text, images: z.array(Id).min(1).max(3) })).min(2).max(4), hints: helps });
+/** The same few letters for the beginning of several words. rule stands on a note above them. */
+const FillLetters = activity('fill-letters', { letters: z.array(z.string().min(1)).min(2).max(3), rule: Text.nullish(), items: z.array(z.strictObject({ ...Question, word: Text, image: Id })).min(2).max(4) });
+const Shown = z.strictObject({ word: Text, image: Id });
+/** One part of a word is changed and it becomes the word of the second picture. choices: the words the tiles make, the right one among them. */
+const SwapPart = activity('swap-part', { part: z.enum(['onset', 'rhyme', 'tone']), items: z.array(z.strictObject({ id: Id, skill: Id, from: Shown, to: Shown, choices: z.array(Text).min(2).max(3) })).min(1) });
 const SentenceCards = activity('sentence-cards', { sentences: z.array(z.strictObject({ text: Text, images: z.array(Id).min(1), audio: Block.shape.audio })).min(1) });
 const Passage = activity('passage', { scene: Id.nullish(), sentences: z.array(Text).min(1) });
 const OpenQuestion = activity('open-question', { suggestions: z.array(Text).nullish() });
@@ -126,7 +137,7 @@ const Game = z.discriminatedUnion('template', [
 ]);
 const Finish = activity('finish', { effort: Text, badge: Text, cast: z.array(Id).min(1).max(4) });
 
-export const Activity = z.union([z.discriminatedUnion('type', [Choose, ListenChoose, DragDrop, Match, Order, TapCount, MergeGroups, NumberLine, PictureExplore, WordCards, RhymeCards, BuildWord, SentenceCards, Passage, OpenQuestion, Finish]), Game]);
+export const Activity = z.union([z.discriminatedUnion('type', [Choose, ListenChoose, DragDrop, Match, Order, TapCount, MergeGroups, NumberLine, PictureExplore, WordCards, RhymeCards, BuildWord, Columns, FillLetters, SwapPart, SentenceCards, Passage, OpenQuestion, Finish]), Game]);
 
 /* ---------- lesson ---------- */
 export const Lesson = z.strictObject({
@@ -135,6 +146,12 @@ export const Lesson = z.strictObject({
   title: Text.max(40, 'Tên bài dài quá 40 chữ'), description: Text, cover: Id, ages: Range, objective: Text,
   curriculumRef: z.strictObject({ source: Text, text: Text.nullable(), verified: z.boolean() }),
   skillTags: z.array(Id).min(1), durationMinutes: z.number().int().min(1),
+  /** Left out in an ordinary lesson. review: goes over earlier lessons, with hints. test: the same without hints. Their rules are in forms.ts. */
+  form: z.enum(['review', 'test']).optional(),
+  /** Ids of the lessons that a review or a test goes over. */
+  reviews: z.array(Id).min(1).optional(),
+  /** The worksheets that are done in one go, with the minutes they take. The finish line belongs to none of them. */
+  parts: z.array(z.strictObject({ title: Text.max(24, 'Tên buổi dài quá 24 chữ'), minutes: z.number().int().min(1), stops: z.array(Id).min(1) })).min(1).optional(),
   /** Words in the sentences or passage that the child has not learnt yet, each with a picture or an explanation. */
   newWords: z.array(z.strictObject({ text: Text, note: Text.nullish(), image: Id.nullish() })).optional(),
   stops: z.array(z.strictObject({ id: Id, kind: Kind, title: Text.max(30, 'Tên chặng dài quá 30 chữ'), icon: Id, activities: z.array(Activity).min(1) })).min(3),

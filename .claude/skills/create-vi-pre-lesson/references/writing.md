@@ -29,6 +29,15 @@ Tên chặng nói đúng việc bé làm trong chặng đó ("Ghép tiếng, n�
 - Đoạn đọc: "Con nhìn tranh rồi thử tự đọc nhé."
 - Hiểu bài: "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé." Gợi ý: "Con đọc lại câu đầu tiên nhé.", "Con đọc lại câu thứ hai nhé.", "Con đọc lại câu cuối cùng nhé."
 
+**Bài ôn tập và bài kiểm tra** làm bằng phiếu, không theo khung trên. Dữ liệu ở mục "Phiếu ôn tập và kiểm tra" của [activities.md](../../create-lesson/references/activities.md), bài mẫu là `vi-pre-book2-review-1`.
+- Ôn tập đứng ngay sau nhóm bài được ôn, mã `vi-pre-book2-review-<số>`, tên "Ôn tập 1: Bài 1 đến 10". Ba buổi "Từ", "Chữ", "Câu và bài đọc", mỗi buổi 2 phiếu, khoảng 40 câu: nghe 2, tìm vần 2, nối thành từ 8, điền chữ 12, đổi một phần 4, nối câu 6, xếp câu 3, hiểu bài 3.
+- Mỗi vần của nhóm có mặt ít nhất một lần, mỗi bài ít nhất 2 câu. Chỉ dùng vần đã học tới lúc đó.
+- Không có dạng "sửa từ sai" và không bao giờ cho bé thấy từ viết sai, kể cả khi bé chọn nhầm.
+- Dùng lại từ, câu và hình của các bài được ôn vì đã có audio; cảnh dùng lại, đoạn đọc viết mới, kể chuyện khác với đoạn của bài cũ.
+- Đổi dấu: chọn hai từ đều có dấu ("cò" thành "cỏ"). Ô của từ thứ hai hiện chữ chưa có dấu, nên với "dưa" thành "dừa" thì chữ "dưa" sẽ nằm dưới hình quả dừa.
+- Câu chỉ dẫn và gợi ý chép nguyên văn từ bài mẫu.
+- Bài kiểm tra cuối (`vi-pre-book2-46`, `form` là `test`): 6 phần, 70 câu, không gợi ý, không thẻ nhớ. Bốn phần đầu mỗi phần 12 câu (nghe 3, nối thành từ 4, điền chữ 3, đổi một phần 2), phần 5 có 10 câu (nghe 3, nối 4, tìm vần 3), phần 6 có 12 câu (nối câu 3, xếp câu 3, hai đoạn đọc, mỗi đoạn 3 câu hỏi). Mỗi bài trong 45 bài có ít nhất 1 câu. Đổi một phần có 3 lựa chọn, đều là từ có thật; không dùng lựa chọn "không dấu", vì nút này rộng làm nút thứ ba rớt xuống dưới thanh Tiếp trên điện thoại.
+
 **Tên bài** "Bài 3: ai, oi, ôi", ngăn bằng dấu phẩy: máy đọc " - " thành "trừ".
 
 ## Thời lượng
@@ -44,7 +53,6 @@ Tối đa 10 phút. Phần cố định hết khoảng 4,5 phút: khởi động
 - Mỗi câu hỏi nửa phút, một lượt nối 3 cặp là 1 phút. Dư câu thì bớt `build-word` còn 2 tiếng, `drag-drop` còn 1 câu.
 - Ít nhất 4 câu kỹ năng `vi-rhyme`, để báo cáo cho phụ huynh có đủ số liệu. Nghe chọn từ, tìm vần, ghép tiếng, kéo vần đều là `vi-rhyme`.
 - 4 vần: một thẻ vần chỉ chứa tối đa 3 vần, nên chia hai hoạt động `rhyme-cards`, mỗi hoạt động 2 vần.
-- Ôn tập (Bài 46): không có thẻ vần. Chọn các vần khó và dễ lẫn của cả tập, cho bé đọc nhiều câu hơn.
 
 ## Từ, câu, đoạn đọc
 - **Từ trên thẻ** là vật bé thấy được, từ phổ thông ("quả", "bố", "lợn", "bát"), tối đa 2 tiếng. Từ 2 tiếng thì cả hai tiếng phải đọc được.

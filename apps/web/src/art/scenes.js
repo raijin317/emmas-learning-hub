@@ -11,6 +11,8 @@ import { Art, Pen } from './art.js';
   const land = (s, far, near, inner) => () => sky(160, 160, s) + ground(160, 160, 108, far, near) + inner();
   const water = (s, c, inner) => () => sky(160, 160, s) + P('M0 96Q40 76 80 92t80-6v80H0z', '#BFE8A8') + `<path d="M0 108h160v52H0z" fill="${c}"/>` + inner();
   const DAY = '#D6F1FF', DAWN = '#FFE7EE', GOLD = '#FFF1C9', FAR = '#C9EDB4', NEAR = '#A6DE93';
+  /* The five reviews look alike: a worksheet with a stamp, and a friend from the lessons that it goes over. */
+  const sheetOf = (s, row, friend) => land(s, FAR, NEAR, () => Pen.turn(R(36, 20, 76, 98, 8, '#FFFDF6', '#D9B98A') + [0, 1, 2].map(i => R(46, 32 + i * 24, 16, 15, 4, row[i], 'none') + LN(`M70 ${36 + i * 24}h32M70 ${44 + i * 24}h20`, '#D8DEE8', 4)).join(''), -6, 74, 70) + Art.leaves(108, 42, .36) + friend());
   const COVERS = {
     'math-g1-more': land(DAY, FAR, NEAR, () => put('twobaskets', 10, 44, .94)),
     'math-g1-market': land(GOLD, FAR, NEAR, () => put('grandma', 18, 20, .82) + put('basket', 80, 78, .62)),
@@ -71,6 +73,12 @@ import { Art, Pen } from './art.js';
     'vi-pre-clown': land(GOLD, FAR, NEAR, () => put('clown', 14, 8, .82)),
     'vi-pre-ship': land(DAY, '#8FD3F2', '#5FB7E0', () => put('ship', 6, 34, .62)),
     'vi-pre-festival': land('#5D58A6', '#4E8A78', '#3F7866', () => put('lanternstar', 26, 20, .94)),
+    'vi-pre-review-1': sheetOf(DAY, ['#FFB3C3', '#FFD97A', '#9ADCF5'], () => put('turtle', 52, 72, .78)),
+    'vi-pre-review-2': sheetOf(GOLD, ['#FFC59B', '#9ADCF5', '#B8E8A4'], () => put('rabbit', 74, 62, .6)),
+    'vi-pre-review-3': sheetOf('#E6F7DA', ['#FFD97A', '#FFB3C3', '#C9B4F8'], () => put('bee', 62, 82, .44)),
+    'vi-pre-review-4': sheetOf(DAWN, ['#9ADCF5', '#FFC59B', '#FFD97A'], () => put('monkeybanana', 50, 78, .46)),
+    'vi-pre-review-5': sheetOf('#E4DEFA', ['#C9B4F8', '#B8E8A4', '#FFC59B'], () => put('bus', 54, 86, .48)),
+    'vi-pre-test': sheetOf('#FFE1E6', ['#9ADCF5', '#FFD97A', '#B8E8A4'], () => put('cup', 56, 62, .72)),
     'en-g1-farm': land(DAY, FAR, NEAR, () => put('barn', 78, 36, .44) + put('cow', 24, 52, .82)),
     'en-g1-toys': land(GOLD, '#FFDDB8', '#FFCE9E', () => put('teddy', 30, 26, .96)),
     'en-g1-colours': land('#F1EBFE', '#D9CCF8', '#C6B4F1', () => put('palette', 22, 32, .98))

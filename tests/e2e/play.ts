@@ -1,7 +1,7 @@
 /* Plays a lesson the way a child does: it only looks at the screen and taps. What is right comes from the lesson file. */
 import { expect, test as base, type Page } from '@playwright/test';
 import type { Activity, Lesson } from '#content';
-import { partsFor } from '#content/rhymes';
+import { partsFor, partsOf } from '#content/rhymes';
 import { loadLibrary } from '../../scripts/library/load.ts';
 import { SAMPLES } from '../helpers/samples.ts';
 import { LOOK, WORDS } from '../../apps/web/src/learn/words.ts';
@@ -128,6 +128,28 @@ export async function solve(page: Page, { activity: a, item }: Step, wrong = fal
     }
     case 'order': await putInOrder(page, a.items[item]!.pieces, wrong); break;
     case 'match': await pairUp(page, a.items, '.match', wrong); break;
+    case 'columns': {
+      const card = (side: 'a' | 'b', i: number) => host.locator(`[data-card="${side}${i}"]`);
+      if (wrong) { await card('a', 0).click(); await card('b', 1).click(); await hinted(page); }
+      for (const [i, q] of a.items.entries()) { await card('a', i).click(); await card('b', i).click(); await expect(host.locator('.finds li').nth(i)).toHaveClass('on'); if (a.look === 'words') await expect(host.locator('.finds li').nth(i)).toHaveText(`${q.a} ${q.b}`); }
+      await expect(host.locator('.ink')).toHaveCount(a.items.length);
+      await linesMeet(page);
+      break;
+    }
+    case 'fill-letters': {
+      const tile = (letter: string) => host.locator('.piece').filter({ hasText: new RegExp(`^${letter}$`) });
+      for (const [i, q] of a.items.entries()) {
+        const right = partsOf(q.word)!.onset, blank = host.locator('.blank').nth(i); await blank.click();
+        if (wrong) { await tile(a.letters.find(l => l !== right)!).click(); await hinted(page); await expect(blank.locator('.hole')).toHaveText(''); } // the wrong word is never written
+        await tile(right).click(); await expect(blank.locator('.word')).toHaveText(q.word);
+      }
+      break;
+    }
+    case 'swap-part': {
+      const q = a.items[item]!, label = (word: string) => { const p = partsOf(word)!; return a.part === 'onset' ? p.onset : a.part === 'rhyme' ? word.slice(p.onset.length) : p.tone === 'ngang' ? 'không dấu' : p.tone; }, tile = (word: string) => host.locator('.piece').filter({ hasText: new RegExp(`^${label(word)}$`) });
+      if (wrong) { await tile(q.choices.find(c => c !== q.to.word)!).click(); await hinted(page); }
+      await tile(q.to.word).click(); await expect(host.locator('.swap-side.to .word')).toHaveText(q.to.word); break;
+    }
     case 'open-question': await host.locator('.toy').click(); break;
     case 'finish': await expect(host.locator('.badge')).toContainText(a.badge); break;
     case 'game': await playGame(page, a, wrong);
@@ -207,14 +229,24 @@ function sumUp(choices: number[], goal: number): string[] {
 }
 
 /** Opens the stop that is waiting and plays it to the end. */
+/** Two columns: every line begins and ends at its two cards, also when the page grew, moved or was turned after the line was drawn. */
+export async function linesMeet(page: Page) {
+  await expect.poll(() => page.locator('.pair-cols').evaluate(box => {
+    const at = box.getBoundingClientRect(), edge = (side: 'a' | 'b', i: string) => { const r = box.querySelector(`[data-card="${side}${i}"]`)!.getBoundingClientRect(); return [(side === 'a' ? r.right : r.left) - at.left, r.top + r.height / 2 - at.top]; };
+    return [...box.querySelectorAll<SVGPathElement>('.ink[data-ink]')].flatMap(line => { const d = line.getAttribute('d')!.match(/-?[\d.]+/g)!.map(Number), i = line.dataset.ink!, want = [...edge('a', i), ...edge('b', i)], got = [d[0]!, d[1]!, d[6]!, d[7]!]; return got.some((n, k) => Math.abs(n - want[k]!) > 2) ? [{ i, got: got.map(Math.round), want: want.map(Math.round) }] : []; });
+  })).toEqual([]);
+}
 export async function playStop(page: Page, lesson: Lesson, index: number, { wrong = false, look }: { wrong?: boolean; look?: (name: string) => Promise<void> } = {}) {
-  const stop = lesson.stops[index]!, steps = stepsOf(stop);
-  await page.locator('.cta').click();
+  const stop = lesson.stops[index]!, steps = stepsOf(stop), cta = page.locator('.cta'), sheet = stop.kind === 'sheet', pages = 'abcdefghijklmnopqrstuvwxyz';
+  await expect(cta.or(page.locator('.go'))).toBeVisible(); if (await cta.isVisible()) await cta.click(); // after a worksheet the next one may be open already
   for (const [i, step] of steps.entries()) {
     await expect(page.locator(`.player.k-${LOOK[stop.kind]}`).getByRole('heading', { level: 1 })).toHaveText(step.ask);
-    await look?.(`${index + 1}${'abcdefgh'[i]}-start`);
-    await solve(page, step, wrong, look && (n => look(`${index + 1}${'abcdefgh'[i]}-card${n}`)));
-    await look?.(`${index + 1}${'abcdefgh'[i]}-done`);
+    await look?.(`${index + 1}${pages[i]}-start`);
+    await solve(page, step, wrong, look && (n => look(`${index + 1}${pages[i]}-card${n}`)));
+    await look?.(`${index + 1}${pages[i]}-done`); if (step.activity.type === 'columns') await linesMeet(page); // taking a picture of the whole page changes the size of the window for a moment
     await goOn(page);
   }
+  if (!sheet) return;
+  await expect(page.locator('.stamp')).toBeVisible(); await look?.(`${index + 1}-stamp`);
+  const rest = page.locator('.to-map.sun'); await (await rest.isVisible() ? rest : page.locator('.next-sheet')).click(); // at the end of a part the child takes a break
 }

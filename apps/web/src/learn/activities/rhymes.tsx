@@ -48,7 +48,7 @@ const SIGNS: Record<Tone, ReactNode> = {
   ngang: <path d="M12 20h16" strokeDasharray="1 8" />, huyền: <path d="M11 13l18 13" />, sắc: <path d="M29 13L11 26" />, hỏi: <path d="M14 14q1-7 7-7t7 6q0 5-6 7-2 1-2 5" />,
   ngã: <path d="M7 24q5-11 13-4t13-4" />, nặng: <circle cx="20" cy="20" r="4.500" fill="currentColor" />,
 };
-const Sign = ({ tone }: { tone: Tone }) => <svg className="sign" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">{SIGNS[tone]}</svg>;
+export const Sign = ({ tone }: { tone: Tone }) => <svg className="sign" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">{SIGNS[tone]}</svg>;
 
 type Part = 'onset' | 'rhyme' | 'tone';
 /** Onset, rhyme, tone: one after another, the way a word is spelt. */

@@ -15,6 +15,7 @@ import { framesOf, hzOf, lastPart, louder } from '../scripts/voice/mp3.ts';
 import { holds, written } from '../scripts/voice/store.ts';
 import { askFor, kindOf, takeFor, VOICES } from '../scripts/voice/vbee.ts';
 import { SAMPLES } from './helpers/samples.ts';
+import { reviewLesson, testLesson } from './helpers/sheets.ts';
 
 describe('what is said', () => {
   test('signs become words, every word is read whole, and "iê" is written the way voices know', () => {
@@ -54,9 +55,15 @@ describe('what is said', () => {
   test('what a child reads is told apart from what tells the child what to do', () => {
     const all = linesOf(loadLibrary()), of = (text: string) => all.find(l => l.id === lineId(text));
     for (const text of ['mía', 'chìa khóa', 'i, a, ia', 'ở', 'Bà chia mía cho bé.', 'Bé vẽ tòa nhà.', 'Nhà bà có lọ hoa to.', 'bốn quả ổi']) expect(of(text), text).toMatchObject({ reading: true });
-    for (const text of ['Con nghe vần mới.', 'Từ này có vần ia.', 'Nhà bà có gì?', 'Con kéo vần để có từ đĩa nhé.', 'Con đọc thật chậm: cua.']) expect(of(text), text).toMatchObject({ reading: false });
+    for (const text of ['Con nghe vần mới.', 'Từ này có vần ia.', 'Nhà bà có gì?', 'Con kéo vần để có từ đĩa nhé.', 'Con đọc thật chậm: cua.', 'gh đứng trước i, e, ê.']) expect(of(text), text).toMatchObject({ reading: false }); // the rule begins with a small letter and still is no sentence to read along with
     expect(linesOf(loadLibrary(SAMPLES)).find(l => l.text.startsWith('đi: '))).toMatchObject({ reading: false }); // what a new word means
     for (const l of linesOf(loadLibrary(), 'vi-pre-book2-01')) expect(l.reading, l.text).toBe(of(l.text)!.reading);
+  });
+  test('worksheets: every word that can be made is read, and a test only says that there is one more try', () => {
+    const library = loadLibrary(SAMPLES), ferry = library.lessons.find(l => l.id === 'vi-pre-ferry')!, of = (lesson: typeof ferry.lesson) => linesOf({ ...library, lessons: [{ ...ferry, id: lesson!.id, lesson }] }, lesson!.id), review = of(reviewLesson(ferry.lesson!)), exam = of(testLesson(ferry.lesson!)).map(l => l.text);
+    for (const text of ['gà', 'mái', 'gà mái', 'ghế', 'báo', 'dẫu', 'Gấu to', 'hái táo.', 'Gấu to hái táo.', 'Con nhìn hình vừa hiện ra ở dưới nhé.', 'Con nhìn lại hình thứ hai nhé.', 'Con xem chữ ngay sau ô trống nhé.']) expect(review.find(l => l.id === lineId(text)), text).toMatchObject({ praise: false });
+    for (const text of ['Gấu to hái táo.', 'Gấu to', 'gà mái']) expect(review.find(l => l.id === lineId(text))!.reading, text).toBe(true); expect(review.find(l => l.text.startsWith('Con nối'))!.reading).toBe(false);
+    expect(exam).toContain('Chưa đúng.'); expect(exam).toContain('Con thử lại một lần nữa nhé.'); expect(exam).toContain('Đây là đáp án đúng.'); expect(exam.filter(t => /vừa hiện ra|hình thứ hai|ngay sau ô trống/.test(t))).toEqual([]); expect(review.map(l => l.text)).not.toContain('Chưa đúng.');
   });
   test('a word is replaced only where it stands alone', () => {
     expect(written('Máy bay, bay cao, bays.', { bay: 'bây' })).toBe('Máy bây, bây cao, bays.'); expect(holds('Bé đi máy bay.', 'máy bay')).toBe(true); expect(holds('Bé có bánh', 'bán')).toBe(false); expect(written('a $& b', { a: '$&' })).toBe('$& $& b');

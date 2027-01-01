@@ -264,6 +264,11 @@ Chỉ dùng tên trong bảng này. Cần hình chưa có: chọn từ hoặc t�
 Màu dễ nhận ra ngay: đỏ `lantern`, vàng `mai`, hồng `peach`, xanh lá `cloverpatch`, cam `orange`, xanh trời `fishblue`, trắng `daisy`, nâu `teddy`.
 
 `hat` là mũ, không phải nón lá. Muốn nói "nón" thì dùng `kidhat` hoặc `grandma`.
+| `chair` | cái ghế gỗ |
+| `calf` | con nghé đứng cạnh trâu mẹ |
+| `bluecrab`, `turmeric`, `handbasket` | con ghẹ xanh (cua là `crab`); củ nghệ có lát cắt màu cam (củ gừng là `ginger`); cái giỏ có quai, đựng hoa |
+| `goose`, `shoes`, `joinpuzzle`, `listenkid` | con ngỗng; đôi giày; ghép hai mảnh hình; bé đeo tai nghe nghe nhạc |
+| `pushpin`, `tilttower` | cái ghim ghim tờ giấy lên bảng; tòa nhà nghiêng cạnh nhà thẳng |
 
 ## Cảnh, kèm vị trí để chạm (x, y theo phần trăm)
 
@@ -385,6 +390,12 @@ Mỗi ảnh nên dùng cho một bài. Lệnh `lesson:kit` in ra ảnh chưa dù
 | `vi-pre-clown` | chú hề |
 | `vi-pre-ship` | thủy thủ trên tàu |
 | `vi-pre-festival` | đèn ông sao trong đêm |
+| `vi-pre-review-1` | phiếu bài tập và con rùa, cho Ôn tập 1 |
+| `vi-pre-review-2` | phiếu bài tập và thỏ trắng, cho Ôn tập 2 |
+| `vi-pre-review-3` | phiếu bài tập và con ong, cho Ôn tập 3 |
+| `vi-pre-review-4` | phiếu bài tập và con khỉ, cho Ôn tập 4 |
+| `vi-pre-review-5` | phiếu bài tập và xe buýt, cho Ôn tập 5 |
+| `vi-pre-test` | phiếu bài tập và cúp vàng, cho bài kiểm tra cuối (Bài 46) |
 | `en-g1-farm` | bò và chuồng trại |
 | `en-g1-toys` | gấu bông |
 | `en-g1-colours` | bảng màu |

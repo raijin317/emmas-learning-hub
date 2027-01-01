@@ -1,5 +1,5 @@
 # STATE - Emma's Learning Hub
-Cập nhật: 2027-01-01 14:25 | Ghi bởi: Raijin
+Cập nhật: 2027-01-01 23:10 | Ghi bởi: Raijin
 
 ## Vị trí
 - Repo: D:\Project_Workspace\GitHub\emmas-learning-hub (remote origin: github.com/raijin317/emmas-learning-hub, nhánh main)
@@ -30,23 +30,33 @@ Người dùng yêu cầu 5 điểm: (1) đóng website/trình duyệt thì ph�
 | 7.6b | Người dùng nghe Bài 2 đến 5 và yêu cầu (2027-01-01): (1) **chỉ đánh vần ở phần Học vần**, mọi phần khác đọc nguyên từ ("ở" đang bị đánh vần ở phần đọc từ và câu), rà soát mọi từ như vậy; (2) **không tạo audio cho câu chào hỏi, giới thiệu**, chỉ bài học, bài đọc, hướng dẫn của từng mục; xóa audio giới thiệu đã tạo; đưa vào rule và skill. Chưa cho tạo toàn bộ | Xong code, test, rule, skill; đã xóa 35 file; chờ người dùng nghe lại Bài 1 đến 5 |
 | 7.6c | Người dùng đồng ý (2027-01-01) và yêu cầu ghi nhớ: bài mới **dùng lại nguyên văn câu chỉ dẫn đã có** để dùng chung audio | Xong, ghi ở `voice.md`, `writing.md`, `.claude/rules/content.md`; không tạo audio |
 | 7.6d | Người dùng yêu cầu (2027-01-01): (1) xóa audio không còn dùng; (2) tạo audio cho **Bài 6 đến 45** | Xong: xóa `voice/ngoc-lan`, `voice/ngoc-huyen`, các bản nghe thử trong `dist`; tạo 1.888 câu, sửa cách đọc vần và chữ cái trong lời chỉ dẫn rồi đọc lại 84 câu. Chờ người dùng nghe |
-| 7.6 | Tạo bản đọc cho Bài 46 | Chưa được yêu cầu |
+| 7.6 | Tạo bản đọc cho Bài 46 (bài kiểm tra cuối) | 37 câu, 488 điểm, **xong 2027-01-01**, chờ người dùng nghe: `dist/voice-check/bai-46.html` |
 
 Người dùng yêu cầu tối 2026-12-31 (khóa Vbee đã có trong `.dev.vars`): thử Bài 1 trước với giọng `ngoc-lan`; để tiết kiệm, **không tạo giọng cho câu cảm thán, câu khen khi hoàn thành**; ưu tiên lời chỉ dẫn, từ và câu trong bài; **từ cuối câu phải có dấu chấm**; chỉ làm các bài sau khi đã duyệt Bài 1.
 
 Người dùng nghe lần 1 (Ngọc Lan) và góp ý: đọc phải chậm rãi, to, rõ; **từ đơn bị cụt, không nghe rõ**. Sau đó chọn bản Ngọc Huyền cho Bài 1 và bỏ hẳn giọng của trình duyệt.
 
-Hiện nay: `voice.json` trỏ tới **Mai Phương**, 2.160 bản đọc (32 MB) của Bài 1 đến 45, chỉ gồm bài học, bài đọc và hướng dẫn của từng mục. Lời chào, lời giới thiệu, tên bài, lời dẫn đường, câu khen im lặng ở mọi bài. Chỉ thẻ vần ở phần Học vần được đánh vần. Bài 46 thiếu 32 câu (760 điểm) nên vẫn hiện dòng nhờ bố mẹ đọc cùng.
+Hiện nay: `voice.json` trỏ tới **Mai Phương**, 2.381 bản đọc của Bài 1 đến 46 và Ôn tập 1 đến 5, chỉ gồm bài học, bài đọc và hướng dẫn của từng mục. Lời chào, lời giới thiệu, tên bài, lời dẫn đường, câu khen im lặng ở mọi bài. Chỉ thẻ vần ở phần Học vần được đánh vần. Không bài nào còn thiếu câu.
 
 Tiếng rè (7.5c): đo thấy **nhiễu nằm sẵn trong giọng Ngọc Huyền thường của Vbee**, không do đọc chậm, nén mp3 hay nút "Chậm". Nguyệt Dương sạch hơn rõ, từ đơn dài hơn, cùng giá. Giọng ngoài gói chỉ được thử 5 lượt mỗi giọng (help.vbee.vn, mục FAQ); **cả ba giọng nữ miền Bắc cao cấp đã hết lượt**, Vbee trả 400 Bad Request. Số đo: docs/PROGRESS.md, mục cuối.
 
-**Bước kế tiếp:** người dùng nghe ở `dist/voice-check/nghe-bai-1-45.html` hoặc trong bài, nhất là từ Bài 15 (vần kết thúc bằng c, ch, p, t). Chuẩn audio: `.claude/skills/create-vi-pre-lesson/references/voice.md`. Bài 46 chưa được yêu cầu.
-1. Từ nào đọc sai thì `voice:fix`. Chỉ chạy `voice:make -- --lesson <mã bài>` cho bài người dùng yêu cầu, không chạy `voice:make` trống. Tháng này đã dùng khoảng 45.500 trong 62.500 điểm (tự tính, chưa đối chiếu với trang Vbee).
+**Khung ôn tập và kiểm tra** ([REVIEW-LESSON.md](REVIEW-LESSON.md), mục 0, người dùng duyệt 2027-01-01): 5 bài ôn tập (1-10, 11-20, 21-30, 31-40, 41-45) và 1 bài kiểm tra cuối thay Bài 46. Không có dạng sửa từ sai, không hiện từ viết sai.
+- **Ôn tập 1 đến 5 đã nghiệm thu, kèm audio** (người dùng nói "duyệt cả 5 bài ôn tập rồi", tối 2027-01-01), CHƯA commit (đã hỏi, người dùng chưa trả lời). **Lát 5, bài kiểm tra cuối: soạn xong, có đủ audio. Người dùng nói "Duyệt, hãy generate audio đầy đủ cho bài 46" (2027-01-01).** Thay nội dung `vi-pre-book2-46`, giữ mã bài và huy hiệu "Ngôi sao tập đọc"; nội dung cũ còn trong git (dfa6828). 6 phần, 70 câu, đã xem mọi màn ở 375 và 1440 px, đã `library:sync`. Sau đó còn lát 6 (bảng kết quả cho phụ huynh), chưa được yêu cầu.
+- Người dùng quyết định (2027-01-01): câu "Mình đi tiếp nhé." (hiện khi bé sai lần hai) **chỉ hiện chữ, không đọc** (`moveOn` trong `words.ts`); **bỏ giới hạn thời gian** của test bấm thử cho bài ôn tập và bài kiểm tra (`lesson.form` trong `tests/e2e/lessons.spec.ts`). Đã sửa, test liên quan đạt hết. Chưa chạy toàn bộ `npm run check`.
+- **Lát 4:** 4 bài đã soạn, chơi thử, xem mọi màn ở 375 và 1440 px, đã `library:sync`. Audio của 5 bài ôn tập: 185 câu mới, 2.930 điểm, không còn câu nào thiếu. Người dùng báo "chọn từ cuối không thấy đọc": nguyên nhân là thiếu file, nay mảnh cuối đọc hết ở cả 5 bài (thử bằng file giọng thật). Trang nghe riêng các câu mới: `dist/voice-check/on-tap-1-5.html`.
+- Luật của bài ôn và bài kiểm tra: `packages/content/src/forms.ts`. Màn hình: `apps/web/src/learn/Sheets.tsx`, `activities/sheets.tsx`, `styles/sheets.css`. Hình mới: `apps/web/src/art/spelling-review.js`, ảnh bìa dùng hàm `sheetOf` trong `scenes.js`. Cách soạn: `writing.md` của skill create-vi-pre-lesson, mục "Bài ôn tập và bài kiểm tra".
+- `order` trong file bài là chỗ đứng trên đường học, không còn bằng số bài (Bài 11 là 12, Bài 46 là 51; ôn tập 11, 22, 33, 44, 50). Có test trong `tests/skill.test.ts`.
+- Cách đọc tên chữ (gh "gờ kép", ngh "ngờ kép", k "ca") đã duyệt cùng 5 bài ôn tập, ghi ở `voice.md`.
+- Ảnh chụp cả trang của test ở 1440 đôi khi vẽ đường nối ngắn lại: do lúc chụp cửa sổ đổi cỡ trong chớp mắt, không phải lỗi bé thấy. `linesMeet` trong `tests/e2e/play.ts` kiểm tra đường nối thật.
+- Bản mẫu: `prototype/review-46/`, mở `dist/review-46/index.html`.
+
+**Bước kế tiếp:** (1) người dùng chơi thử Bài 46 (`http://localhost:8787/parent/lesson/vi-pre-book2-46`) và trả lời câu hỏi commit (Raijin chưa commit gì từ lát 2); (2) người dùng nghe ở `dist/voice-check/nghe-bai-1-45.html` hoặc trong bài, nhất là từ Bài 15 (vần kết thúc bằng c, ch, p, t). Chuẩn audio: `.claude/skills/create-vi-pre-lesson/references/voice.md`. Bài 46 chưa được yêu cầu.
+1. Từ nào đọc sai thì `voice:fix`. Chỉ chạy `voice:make -- --lesson <mã bài>` cho bài người dùng yêu cầu, không chạy `voice:make` trống. Tháng này đã dùng khoảng 48.400 trong 62.500 điểm (chưa kể 488 điểm của Bài 46; tự tính, chưa đối chiếu với trang Vbee).
 2. Cả 84 câu của Bài 1 nay đúng chuẩn.
 - Giọng Pro (7.5e) không dùng nữa nhưng code vẫn còn: thêm `--pro` vào `voice:make` hoặc `voice:list`. Khóa riêng nếu có: `VBEE_PRO_APP_ID`, `VBEE_PRO_TOKEN`.
 - Câu mẫu ở trang Cài đặt đều dùng lại bản đọc đã có, không cần tạo riêng.
 - Website của người dùng đang mở thì không chạy được test bấm thử trong thư mục này (khóa của Vite): chạy trên một bản sao ở thư mục tạm, không dùng `--bypass-lock`.
-- Người dùng đã tự commit và push fe087de (21:25) và 0828cfe (21:54) ngày 2026-12-31. Lát 7.5b đến 7.6d làm sau đó, **chưa commit**: website trên mạng vẫn là bản cũ (Ngọc Lan và giọng của trình duyệt). Kết quả kiểm tra: docs/PROGRESS.md, mục cuối.
+- Người dùng đã tự commit và push fe087de (21:25) và 0828cfe (21:54) ngày 2026-12-31. Lát 7.5b đến 7.6d người dùng đã tự commit và push: dfa6828 "Update audio" (14:31 ngày 2027-01-01). Raijin chưa kiểm tra website trên mạng đã cập nhật chưa. Kết quả kiểm tra: docs/PROGRESS.md, mục cuối.
 - Vbee nhận địa chỉ webhook mẫu `https://example.com/`. Chưa biết lời báo thật khi hết điểm.
 
 ## Đã xong, chờ nghiệm thu: Bài 21 đến Bài 46 (người dùng yêu cầu tối 2026-12-30: "gen và hoàn thành các bài học còn lại")

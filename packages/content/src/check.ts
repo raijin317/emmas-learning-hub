@@ -3,8 +3,9 @@ import { z } from 'zod';
 import { vi } from 'zod/locales';
 import { DEFAULT_STRUCTURE, Lesson, type Activity, type Program, type StopKind, type Structure, type Subject } from './schema.ts';
 import { PLANK } from './edits.ts';
-import { exercisesOf, scoredItems } from './items.ts';
-import { joined, namesOf, ONSETS, partsFor, partsOf, rhymesOf } from './rhymes.ts';
+import { checkForm, checkHints, checkLength, checkQuestions, checkSheetActivity } from './forms.ts';
+import { exercisesOf, scoredItems, SHEET_ACTIVITIES } from './items.ts';
+import { joined, ONSETS, partsFor, partsOf, rhymeNames, rhymesOf } from './rhymes.ts';
 import { checkSums } from './sums.ts';
 import { countSentences, looksVietnamese, syllables, texts } from './text.ts';
 
@@ -29,7 +30,7 @@ export function parse<T extends z.ZodType>(schema: T, data: unknown): { data: z.
   return r.success ? { data: r.data, issues: [] } : { data: null, issues: r.error.issues.map(i => ({ where: i.path.join('.') || 'cả file', message: i.message })) };
 }
 
-const KIND_NAMES: Record<StopKind, string> = { 'warm-up': 'Khởi động', learn: 'Học', practice: 'Luyện tập', read: 'Đọc', comprehension: 'Hiểu bài', game: 'Trò chơi', finish: 'Về đích' };
+const KIND_NAMES: Record<StopKind, string> = { 'warm-up': 'Khởi động', learn: 'Học', practice: 'Luyện tập', read: 'Đọc', comprehension: 'Hiểu bài', game: 'Trò chơi', sheet: 'Phiếu', finish: 'Về đích' };
 const road = (kinds: readonly StopKind[]) => kinds.map(k => KIND_NAMES[k]).join(' → ');
 
 /** Every road a structure allows, from the shortest to the longest. */
@@ -46,7 +47,7 @@ const ALLOWED: Record<StopKind, readonly Activity['type'][]> = {
   'warm-up': ['tap-count', 'picture-explore', 'word-cards', 'choose', 'listen-choose', 'match'],
   learn: ['tap-count', 'merge-groups', 'number-line', 'picture-explore', 'word-cards', 'rhyme-cards', 'sentence-cards'],
   practice: ['choose', 'listen-choose', 'drag-drop', 'match', 'order', 'build-word', 'open-question'],
-  read: ['passage'], comprehension: ['choose', 'open-question'], game: ['game'], finish: ['finish'],
+  read: ['passage'], comprehension: ['choose', 'open-question'], game: ['game'], sheet: SHEET_ACTIVITIES, finish: ['finish'],
 };
 
 const repeated = (list: readonly string[]) => [...new Set(list.filter((x, i) => list.indexOf(x) !== i))];
@@ -64,7 +65,8 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
 
   /* ----- road ----- */
   const allowed = roads(structure);
-  if (!allowed.some(r => r.length === kinds.length && r.every((k, i) => k === kinds[i]))) say('stops', `Đường đi chưa đúng. Bài đang là: ${road(kinds)}. Được phép: ${allowed.map(road).join(' | ')}`);
+  checkForm(lesson, ctx, say); checkHints(lesson, say);
+  if (!lesson.form && !allowed.some(r => r.length === kinds.length && r.every((k, i) => k === kinds[i]))) say('stops', `Đường đi chưa đúng. Bài đang là: ${road(kinds)}. Được phép: ${allowed.map(road).join(' | ')}`);
   lesson.stops.forEach((s, i) => { if (s.kind === 'learn' && kinds[i + 1] !== 'practice') say(`stops.${i}`, `Sau chặng Học "${s.title}" phải là một chặng Luyện tập`); });
   const templates = lesson.stops.flatMap(s => s.activities.flatMap(a => (a.type === 'game' ? [a.template] : [])));
   if (templates.length && !allowed.some(r => r.includes('game'))) say('stops', 'Chương trình này không có trò chơi');
@@ -101,10 +103,10 @@ export function checkLesson(data: unknown, ctx: Context): { lesson: Lesson | nul
   /* ----- wording, time, age ----- */
   for (const [where, value] of texts(lesson)) if (/\[\s*cần\s+kiểm\s+tra/iu.test(value)) say(where, 'Còn chữ [cần kiểm tra]');
   if (subject.uiLanguage === 'en') for (const [where, value] of texts({ title: lesson.title, newWords: lesson.newWords, stops: lesson.stops })) if (looksVietnamese(value)) say(where, `Bài Tiếng Anh còn chữ tiếng Việt: "${value}"`);
-  if (lesson.durationMinutes > program.maxMinutes) say('durationMinutes', `Bài dài ${lesson.durationMinutes} phút, chương trình ${program.names.vi} chỉ cho tối đa ${program.maxMinutes} phút`);
+  if (!lesson.form && lesson.durationMinutes > program.maxMinutes) say('durationMinutes', `Bài dài ${lesson.durationMinutes} phút, chương trình ${program.names.vi} chỉ cho tối đa ${program.maxMinutes} phút`);
   if (lesson.ages[0] < program.ages[0] || lesson.ages[1] > program.ages[1]) say('ages', `Độ tuổi phải nằm trong ${program.ages.join('–')} tuổi`);
 
-  if (program.reading) { checkReading(lesson, program.reading, ctx.learnt, reached(lesson, ctx.rhymes), say); checkRhymes(lesson, program.reading, ctx.rhymes, say); }
+  if (program.reading) { if (lesson.form) checkQuotes(lesson, say); else checkReading(lesson, program.reading, ctx.learnt, reached(lesson, ctx.rhymes), say); checkRhymes(lesson, program.reading, ctx.rhymes, say); }
   else checkQuotes(lesson, say);
   if (!program.reading?.rhymes && (rhymesOf(lesson).length || exercisesOf(lesson).includes('build-word'))) say('stops', `Chương trình ${program.names.vi} chưa khai báo phần học vần (reading.rhymes trong program.json)`);
   return { lesson, issues };
@@ -188,6 +190,7 @@ function checkActivity(a: Activity, at: string, say: Say) {
       });
       break;
     case 'order': ordered(a.items); break;
+    case 'columns': case 'fill-letters': case 'swap-part': checkSheetActivity(a, at, say); break;
     case 'number-line': if (a.from + a.by > a.max) say(at, `Nhảy tới ${a.from + a.by} nhưng tia số chỉ có đến ${a.max}`); break;
     case 'picture-explore': for (const w of repeated(a.spots.map(s => s.word))) say(at, `Từ "${w}" có ở hai chỗ`); break;
     case 'game':
@@ -252,8 +255,6 @@ function checkActivity(a: Activity, at: string, say: Say) {
   }
 }
 
-const rhymeNames = (syllable: string): string[] => { const p = partsOf(syllable); return p ? namesOf(p) : []; };
-
 /** A word as it is remembered between lessons: "Con đò" -> "con đò". */
 const wordKey = (text: string) => syllables(text).join(' ');
 const cardsOf = (a: Activity): readonly { text: string }[] => (a.type === 'word-cards' ? a.words : a.type === 'rhyme-cards' ? a.rhymes.flatMap(r => r.words) : []);
@@ -293,6 +294,9 @@ function readingOf(a: Activity): [where: string, text: string][] {
     case 'choose': case 'listen-choose': return a.items.flatMap((x, i) => x.options.flatMap((o): [string, string][] => (o.text ? [[`items.${i}`, o.text]] : [])));
     case 'match': return a.items.flatMap((x, i) => [x.a, x.b].flatMap((b): [string, string][] => (b.image ? [] : [[`items.${i}`, b.text]])));
     case 'build-word': return a.items.map((x, i) => [`items.${i}`, `${x.word} ${x.rhymes.join(' ')}`]);
+    case 'columns': return a.items.map((x, i) => [`items.${i}`, `${x.a} ${x.b}`]);
+    case 'fill-letters': return a.items.map((x, i) => [`items.${i}`, x.word]);
+    case 'swap-part': return a.items.map((x, i) => [`items.${i}`, [x.from.word, ...x.choices].join(' ')]);
     default: return [];
   }
 }
@@ -354,19 +358,14 @@ function checkReading(lesson: Lesson, limits: NonNullable<Program['reading']>, l
     if (a.type === 'drag-drop') a.items.forEach((x, n) => read(`${x.before} ${x.pieces.join(' ')} ${x.after}`.trim(), `${at}.items.${n}`));
     if (a.type === 'passage') {
       if (!sawSentences) say(at, 'Đọc đoạn phải đứng sau Đọc câu');
-      const count = a.sentences.reduce((n, x) => n + syllables(x).length, 0);
-      if (limits.sentences && !inRange(a.sentences.length, limits.sentences)) say(at, `Đoạn văn có ${a.sentences.length} câu, cho phép ${limits.sentences.join('–')} câu`);
-      if (!inRange(count, limits.syllables)) say(at, `Đoạn văn có ${count} tiếng, cho phép ${limits.syllables.join('–')} tiếng`);
+      checkLength(a, limits, at, say);
       a.sentences.forEach((x, n) => { oneSentence(x, `${at}.sentences.${n}`); read(x, `${at}.sentences.${n}`); });
     }
   }));
   if (!inRange(cards.size, spells ? [0, limits.words[1]] : limits.words)) say('stops', `Các thẻ từ dạy ${cards.size} từ mới, cho phép ${limits.words.join('–')} từ. Từ lặp lại hoặc đã học ở bài trước không được tính`);
   lesson.stops.forEach((stop, s) => {
     if (stop.kind !== 'comprehension') return;
-    const questions = stop.activities.flatMap(a => (a.type === 'choose' ? a.items : []));
-    if (!inRange(questions.length, limits.questions)) say(`stops.${s}`, `Phần Hiểu bài có ${questions.length} câu chọn đáp án, cho phép ${limits.questions.join('–')} câu`);
-    if (limits.pictureAnswers) for (const q of questions) if (q.options.some(o => !o.images)) say(`stops.${s}`, `Câu "${q.prompt.text}" có lựa chọn chưa có hình. Bé tiền tiểu học cần hình để chọn`);
-    if (limits.pictureAnswers) for (const q of questions) for (const look of repeated(q.options.flatMap(o => (o.images ? [o.images.join(', ')] : [])))) say(`stops.${s}`, `Câu "${q.prompt.text}" có hai lựa chọn cùng hình "${look}"`);
+    checkQuestions(stop.activities.flatMap(a => (a.type === 'choose' ? a.items : [])), limits, `stops.${s}`, say);
   });
   const news = lesson.newWords ?? [];
   if (news.length > limits.maxNewWords) say('newWords', `Có ${news.length} từ mới, tối đa ${limits.maxNewWords}`);

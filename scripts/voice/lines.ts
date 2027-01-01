@@ -27,7 +27,7 @@ function* inside(value: unknown, key = ''): Generator<Said> {
 }
 
 function ofActivity(a: Activity, t: Words, lesson: Lesson): Said[] {
-  const words = (texts: readonly string[]) => texts.flatMap(text => split(text).words), news = (lesson.newWords ?? []).map(w => w.note ?? w.text);
+  const helped = lesson.form !== 'test', words = (texts: readonly string[]) => texts.flatMap(text => split(text).words), news = (lesson.newWords ?? []).map(w => w.note ?? w.text);
   switch (a.type) {
     case 'choose': case 'listen-choose': return a.items.flatMap(q => [...(a.type === 'choose' ? q.options.filter(o => o.text && hasWords(o.text)).map(o => ({ text: o.text!, speech: o.speech })) : []), ...q.hints, ...(q.quote ? [q.quote] : []), cheer(q.praise ?? a.praise ?? t.right)]);
     case 'drag-drop': return a.items.flatMap(q => [...q.hints, cheer(q.praise ?? a.praise ?? t.right)]);
@@ -43,6 +43,9 @@ function ofActivity(a: Activity, t: Words, lesson: Lesson): Said[] {
     case 'word-cards': return [...a.words, cheer(a.praise ?? t.great)];
     case 'rhyme-cards': return a.rhymes.flatMap((r, i) => [...r.words, cheer(i === a.rhymes.length - 1 && a.praise ? a.praise : t.rhymeDone(rhymeInside(r)))]);
     case 'build-word': return a.items.flatMap(q => [{ text: q.word, speech: q.speech, audio: q.audio }, ...q.rhymes.map(rhymeWhole), ...q.hints, cheer(q.praise ?? a.praise ?? t.right)]);
+    case 'columns': return a.items.flatMap(q => [q.a, q.b, `${q.a} ${q.b}`, ...a.hints, ...(helped ? [t.paper.lookBelow] : [])]);
+    case 'fill-letters': return a.items.flatMap(q => [q.word, ...q.hints]);
+    case 'swap-part': return a.items.flatMap(q => [q.from.word, ...q.choices, ...(helped ? [t.paper.lookAgain] : [])]);
     case 'sentence-cards': return [...words(a.sentences.map(s => s.text)), ...a.sentences, ...news, cheer(a.praise ?? t.great)];
     case 'passage': return [...a.sentences, ...words(a.sentences), ...news];
     case 'open-question': return [...(a.suggestions ?? []), cheer(a.praise ?? t.great)];
@@ -56,6 +59,7 @@ const readIn = (lesson: Lesson): string[] => lesson.stops.flatMap(s => s.activit
     case 'sentence-cards': return a.sentences.map(x => x.text);
     case 'passage': return [...a.sentences];
     case 'order': return a.items.map(q => q.pieces.join(' '));
+    case 'columns': return a.look === 'sentences' ? a.items.flatMap(q => [q.a, q.b, `${q.a} ${q.b}`]) : [];
     case 'drag-drop': return a.items.map(q => `${q.before} ${q.answer} ${q.after}`.replace(/ (?=[.,!?])/g, '').trim());
     case 'choose': case 'listen-choose': return a.items.flatMap(q => [...q.options.flatMap(o => o.text ?? []), ...(q.quote ? [q.quote] : [])]);
     default: return [];
@@ -63,6 +67,7 @@ const readIn = (lesson: Lesson): string[] => lesson.stops.flatMap(s => s.activit
 }));
 function ofLesson(lesson: Lesson, t: Words): Said[] {
   return [
+    ...(lesson.form === 'test' ? [t.paper.oneMoreTry, t.paper.answer] : []),
     ...lesson.stops.flatMap(s => s.activities.flatMap(a => (a.type === 'finish' ? [a.instruction, a.badge].map(cheer) : [...stepsOf({ ...s, activities: [a] }).flatMap(step => step.say), ...ofActivity(a, t, lesson)]))),
   ];
 }
@@ -78,11 +83,11 @@ function ofWebsite(library: Library): { often: Said[]; trophies: Said[] } {
 
 /** Each sentence once, in the order in which a child meets them. only: just what that lesson says; an empty text means the website itself. */
 export function linesOf(library: Library, only?: string): Line[] {
-  const all = new Map<string, Line>(), site = ofWebsite(library), read = new Set(library.lessons.flatMap(l => (l.lesson && !l.issues.length ? readIn(l.lesson) : [])).flatMap(x => sentencesOf(x, VI)).map(lineId));
+  const all = new Map<string, Line>(), site = ofWebsite(library), rules = new Set(library.lessons.flatMap(l => l.lesson?.stops ?? []).flatMap(x => x.activities).flatMap(a => (a.type === 'fill-letters' && a.rule ? sentencesOf(a.rule, VI) : [])).map(lineId)), read = new Set(library.lessons.flatMap(l => (l.lesson && !l.issues.length ? readIn(l.lesson) : [])).flatMap(x => sentencesOf(x, VI)).map(lineId));
   const add = (lesson: string, said: readonly Said[]) => {
     for (const x of said) {
       const praise = typeof x !== 'string' && 'praise' in x, what = praise ? x.praise : x; if (typeof what !== 'string' && what.audio) continue;
-      for (const text of sentencesOf(what, VI)) { const id = lineId(text), known = all.get(id); if (/[\p{L}\d]/u.test(text) && (!known || (known.praise && !praise))) all.set(id, { id, text, lesson, praise, reading: read.has(id) || kindOf(text) !== 'line' || /^\p{Ll}[^:]*$/u.test(text) }); }
+      for (const text of sentencesOf(what, VI)) { const id = lineId(text), known = all.get(id); if (/[\p{L}\d]/u.test(text) && (!known || (known.praise && !praise))) all.set(id, { id, text, lesson, praise, reading: !rules.has(id) && (read.has(id) || kindOf(text) !== 'line' || /^\p{Ll}[^:]*$/u.test(text)) }); }
     }
   };
   if (only === '') { add('', site.often); return [...all.values()]; }

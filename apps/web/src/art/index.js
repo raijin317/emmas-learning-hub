@@ -11,4 +11,5 @@ import './spelling-26.js';
 import './spelling-31.js';
 import './spelling-36.js';
 import './spelling-41.js';
+import './spelling-review.js';
 export { Art, Pen, road } from './art.js';

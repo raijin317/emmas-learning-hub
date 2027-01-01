@@ -44,7 +44,9 @@ Nói cho người dùng biết ý tưởng trong vài dòng (cảnh, từ, đo�
 Làm theo [drawing.md](references/drawing.md): vẽ, xem bằng `npm run lesson:art -- <tên hình> cover:<tên> grid:<tên cảnh>`, sửa, xem lại. Hình nào nhìn vào mà không gọi ngay được tên thì vẽ lại.
 
 ## 4. Viết bài
-Theo khung và câu mẫu trong [writing.md](references/writing.md). Mã bài `vi-pre-book2-<số bài hai chữ số>`, `order` là số bài, `status` là `draft`, `setId` là `spelling-book-2`. File ở `library/vietnamese/pre-primary/<mã bài>/lesson.json`.
+Theo khung và câu mẫu trong [writing.md](references/writing.md). Mã bài `vi-pre-book2-<số bài hai chữ số>`. `order` là chỗ đứng trên đường học, không phải số bài: cứ sau 10 bài có một bài ôn tập chen vào, nên Bài 11 có `order` 12. `status` là `draft`, `setId` là `spelling-book-2`. File ở `library/vietnamese/pre-primary/<mã bài>/lesson.json`.
+
+Bài ôn tập và bài kiểm tra có khung riêng, làm bằng các phiếu: xem mục "Bài ôn tập và bài kiểm tra" trong [writing.md](references/writing.md).
 
 ## 5. Kiểm tra
 1. `npm run library:validate`, sửa theo lý do in ra, rồi đọc bảng vần in dưới tên bài.

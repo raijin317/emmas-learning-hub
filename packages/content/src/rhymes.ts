@@ -41,6 +41,8 @@ export function partsOf(syllable: string): Parts | null {
 }
 /** The names under which a rhyme may have been taught: "quyên" is qu + yên for one book and q + uyên for another. */
 export const namesOf = (p: Parts): string[] => (p.onset === 'qu' && p.rhyme.length > 1 && p.rhyme.startsWith('y') ? [p.rhyme, `u${p.rhyme}`].filter(r => RHYMES.has(r)) : [p.rhyme]);
+/** The rhymes a syllable holds; none when it is not Vietnamese. */
+export const rhymeNames = (syllable: string): string[] => { const p = partsOf(syllable); return p ? namesOf(p) : []; };
 /** Takes a word apart for the tiles it is built from: "quyển" is q + uyên when "uyên" is among them, otherwise qu + yên. */
 export function partsFor(word: string, rhymes: readonly string[]): Parts | null {
   const p = partsOf(word), name = p && !rhymes.includes(p.rhyme) ? namesOf(p).find(n => rhymes.includes(n)) : undefined;

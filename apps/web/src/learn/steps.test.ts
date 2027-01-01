@@ -4,7 +4,7 @@ import { withRound, type HomeData } from './data.ts';
 import { aloud, inWords } from './numbers.ts';
 import { newWordsIn, split } from './reading.ts';
 import { finish, newRound, pass } from './round.ts';
-import { hintFor, mix, shuffle, stepsOf, strong } from './steps.ts';
+import { crossed, hintFor, mix, sheetsByPart, shuffle, stepsOf, strong } from './steps.ts';
 import { gameOf, VI_GAMES } from '../../../../tests/helpers/games.ts';
 
 const lesson = (id: string) => samples.find(l => l.id === id)!, steps = (id: string, stop: string) => stepsOf(lesson(id).stops.find(s => s.id === stop)!);
@@ -36,6 +36,18 @@ describe('screens of a stop', () => {
     expect(own.length).toBeGreaterThan(1); expect(own.map(s => s.ask)).toEqual(items.map(i => i.prompt!.text)); expect(new Set(own.map(s => s.ask)).size).toBe(own.length);
   });
   test('no two screens of a stop share a key', () => { for (const l of lessons) for (const s of l.stops) { const keys = stepsOf(s).map(x => x.key); expect(new Set(keys).size).toBe(keys.length); } });
+});
+describe('worksheets', () => {
+  const review = lessons.find(l => l.id === 'vi-pre-review')!;
+  test('every word to change has its own screen and is read', () => {
+    expect(said(stepsOf(review.stops[3]!))).toEqual([['Con đổi chữ đầu để thành từ mới nhé.', 'táo'], ['Con đổi vần để thành từ mới nhé.', 'gấu'], ['Con đổi dấu để thành từ mới nhé.', 'dâu']]); expect(stepsOf(review.stops[1]!)).toHaveLength(1);
+  });
+  test('the parts know their sheets, also after a parent has hidden some', () => {
+    expect(sheetsByPart(review)).toEqual([{ no: 1, title: 'Từ', sheets: [0, 1] }, { no: 2, title: 'Chữ', sheets: [2, 3] }, { no: 3, title: 'Câu và bài đọc', sheets: [4, 5] }]);
+    expect(sheetsByPart({ ...review, stops: review.stops.slice(2) })).toEqual([{ no: 1, title: 'Chữ', sheets: [0, 1] }, { no: 2, title: 'Câu và bài đọc', sheets: [2, 3] }]); expect(sheetsByPart(samples[0]!)).toEqual([]);
+  });
+  test('no card of the second column stands next to its partner', () => { for (const n of [2, 3, 4]) for (let i = 0; i < 200; i++) { const row = crossed(n); expect([...row].sort()).toEqual([...Array(n).keys()]); expect(row.filter((x, k) => x === k)).toEqual([]); } });
+  test('a test has no hints to give', () => { expect(hintFor([], 0)).toBe(''); });
 });
 describe('helpers', () => {
   test('hints grow and the last one stays', () => { expect([0, 1, 2, 9].map(n => hintFor(['a', 'b'], n))).toEqual(['a', 'b', 'b', 'b']); });

@@ -24,8 +24,8 @@ export const LONGEST = 300;
 export const PLANK = 16;
 
 /** Games and exercises whose questions, pictures and answers belong together: only the instruction, the hints and the praise can be changed. */
-type Whole = Extract<Activity, { template: Exclude<GameName, 'load-the-boat' | 'lantern-pairs' | 'bridge-builder'> } | { type: 'build-word' }>;
-const isWhole = (a: Activity): a is Whole => a.type === 'build-word' || a.type === 'game' && a.template !== 'load-the-boat' && a.template !== 'lantern-pairs' && a.template !== 'bridge-builder';
+type Whole = Extract<Activity, { template: Exclude<GameName, 'load-the-boat' | 'lantern-pairs' | 'bridge-builder'> } | { type: 'build-word' | 'columns' | 'fill-letters' | 'swap-part' }>;
+const isWhole = (a: Activity): a is Whole => a.type === 'build-word' || a.type === 'columns' || a.type === 'fill-letters' || a.type === 'swap-part' || a.type === 'game' && a.template !== 'load-the-boat' && a.template !== 'lantern-pairs' && a.template !== 'bridge-builder';
 
 type At = (string | number)[];
 type Text = { text: string; speech?: string | null; audio?: string | null };
@@ -53,6 +53,7 @@ export function fieldsOf(lesson: Lesson): Field[] {
       case 'tap-count': add(g, 'count', [...at, 'count'], 'Số hình để đếm', a.count, { min: 1, max: 10 }); break;
       case 'merge-groups': add(g, 'a', [...at, 'a'], 'Nhóm thứ nhất', a.a, { min: 1, max: 10 }); add(g, 'b', [...at, 'b'], 'Nhóm thứ hai', a.b, { min: 1, max: 10 }); break;
       case 'number-line': add(g, 'from', [...at, 'from'], 'Bắt đầu từ số', a.from, { min: 0, max: a.max - 1 }); add(g, 'by', [...at, 'by'], 'Số bước nhảy', a.by, { min: 1, max: 10 }); break;
+      case 'fill-letters': if (a.rule) add(g, 'rule', [...at, 'rule'], 'Thẻ nhớ', a.rule, { kind: 'long' }); break;
       case 'open-question': lines(g, 'suggestions', [...at, 'suggestions'], 'Gợi ý trả lời', a.suggestions); break;
     }
     if ('hints' in a) lines(g, 'hints', [...at, 'hints'], 'Gợi ý khi sai', a.hints);
@@ -113,7 +114,7 @@ function restsOf(original: Lesson, fields: readonly Field[]): Map<string, string
 /** The changed pairs that would look like another pair of the same activity, so the child could not tell them apart. */
 function lookalikes(original: Lesson, changes: Patch['changes'], left: ReadonlySet<string>): string[] {
   const found = new Set<string>();
-  for (const stop of original.stops) for (const a of stop.activities) if ('items' in a) for (const side of ['a', 'b'] as const) {
+  for (const stop of original.stops) for (const a of stop.activities) if ('items' in a && a.type !== 'columns') for (const side of ['a', 'b'] as const) {
     const looks = a.items.flatMap(q => { if (!('a' in q)) return []; const group = `${stop.id}/${a.id}/${q.id}`, mine = left.has(group) ? undefined : changes[`${group}#${side}`]; return [{ group, mine: mine !== undefined, look: String(mine ?? q[side].text).toLowerCase() }]; });
     for (const x of looks) if (x.mine && looks.some(y => y !== x && y.look === x.look)) found.add(x.group);
   }

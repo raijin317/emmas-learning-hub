@@ -49,6 +49,10 @@ test('home shows only the lessons of this child, with what the road needs', asyn
   const b = await home('b');
   expect([h.child, b.child, b.lessons.map(l => l.id)]).toEqual([ids.a, ids.b, [MATH]]); // the browser compares child with who it thinks is signed in
 });
+test('the home knows which lessons are reviews, so they get no number', async () => {
+  await s.db.prepare(`UPDATE lessons SET content_json = json_set(content_json, '$.form', 'review') WHERE id = ?1`).bind(VIET).run();
+  try { expect((await home()).lessons.map(l => (l as { form?: string }).form)).toEqual([undefined, 'review']); } finally { await s.db.prepare(`UPDATE lessons SET content_json = json_remove(content_json, '$.form') WHERE id = ?1`).bind(VIET).run(); }
+});
 test('lessons under way are told with the newest last', async () => {
   for (const [first, second] of [[MATH, VIET], [VIET, MATH]] as const) {
     await s.db.batch(['answers', 'study_sessions'].map(t => s.db.prepare(`DELETE FROM ${t}`)));

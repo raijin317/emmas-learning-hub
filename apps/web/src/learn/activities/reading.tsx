@@ -95,7 +95,7 @@ export function Passage({ a }: { a: Of<'passage'> }) {
       {a.scene && <div className="stage"><Svg draw={Art.scene(a.scene)} /></div>}
       <div className="row"><button className="toy sun all" type="button" onClick={() => void listen()}><Icon name="sound" /> {t.hearAll}</button><button className="toy white self" type="button" aria-pressed={alone} onClick={toggle}><Icon name="eyeoff" /> {t.alone}</button></div>
       <div className="passage">{a.sentences.map((text, s) => <span key={s} className={now === s ? 'sent now' : 'sent'}><Readable text={text} hot={hot?.[0] === s ? hot[1] : null} onTap={(n, w) => tap(s, text, n, w)} /></span>)}</div>
-      <p className="count tip">{alone ? t.aloneTip : t.readTip}</p>
+      <p className="count tip">{alone ? t.aloneTip : t.readTip(!!play.lesson.newWords?.length)}</p>
     </div>
   );
 }

@@ -587,3 +587,53 @@ Câu giống hệt nhau giữa các bài vốn đã dùng chung một file. Ngư
 - Từ kết thúc bằng c, ch, p, t rất ngắn, 0,10 đến 0,25 giây ("ốc", "ấp", "cắt"). Thử 10 từ ở 0,65 và 0,5: chỉ dài thêm 0,02 đến 0,05 giây; đọc hai lần, thêm dấu ba chấm, chấm than, chấm hỏi trên 4 từ cũng không dài hơn. Nên giữ 0,8. Có 218 từ một tiếng như vậy. Trước đây người dùng từng chê từ kêu 0,14 giây là "cụt", nên đã báo để người dùng nghe riêng nhóm này.
 - Kiểm tra: chơi thử Bài 5 đến 45 với danh sách bản đọc thật, mọi file mở được, không còn dòng "chưa có đủ giọng đọc" (Bài 6 trượt một lần vì màn hình đăng nhập của test mở chậm, chạy lại 3 lần đều đạt); 8 bài đổi câu chỉ dẫn 16/16; voices và rhymes 21/21; test nhỏ liên quan 570/570, có 1 test mới; typecheck, lint sạch; library:validate đạt 46 bài.
 - Chưa kiểm tra: phát âm đúng hay sai (cần người nghe), iPad, Android, Cloudflare.
+
+## Bài 46 mới, lát 1: bản mẫu bấm được (2027-01-01 15:35)
+- Chơi tự động hết 6 phiếu, 40 câu ở 375x667, 390x844, 768x1024, 1024x768 và 1440x900 trên Edge: không lỗi, không tràn ngang, mọi nút từ 48 px. Có thử chọn sai, kéo thả, nối bằng cách kéo đường.
+- Sau mỗi lần điền chữ, kể cả điền nhầm, không thấy từ viết sai nào hiện ra (Phiếu 3). Phiếu 4: mọi lựa chọn đều ghép thành từ có thật.
+- Bản đọc Mai Phương phát được khi mở trang từ ổ đĩa. Lời chỉ dẫn mới chưa có audio nên im lặng.
+- Ở 375x667, câu "Thỏ viết thiếp mời voi." sau khi xếp xong phải cuộn 72 px mới thấy hết phiếu; đoạn đọc cũng phải cuộn.
+- Kiểu toàn project và lint sạch. Chưa thử trên iPad hay điện thoại thật.
+
+## Bài ôn tập và bài kiểm tra, lát 2 và 3 (2027-01-01 17:37)
+**Website:** bài ôn tập và bài kiểm tra làm bằng phiếu, chia buổi, mỗi phiếu xong được đóng dấu và lưu ngay. Ba dạng mới: nối hai cột, điền chữ đầu, đổi một phần của từ. Bài kiểm tra không có gợi ý, sai lần hai thì cho xem đáp án. Trên đường học, bài ôn hiện cây bút và không tính số. Luật kiểm tra: mỗi vần của nhóm phải có câu, mỗi bài ít nhất 2 câu.
+**Ôn tập 1:** 6 phiếu, 40 câu, 3 buổi, đủ 26 vần của Bài 1 đến 10. Vẽ mới: cái ghế, con nghé, ảnh bìa. Trang "d hay gi" trong bản mẫu đổi thành "d hay đ", vì Bài 1 đến 10 chưa dạy từ nào có gi.
+**Thứ tự:** đổi số thứ tự của Bài 11 đến 46, nội dung giữ nguyên.
+**Lỗi tìm thấy khi xem ảnh:** (1) xoay màn hình thì đường nối đứng sai chỗ, vì khung vẫn rộng như cũ nên website không đo lại; đã sửa, có test trượt ở bản cũ. (2) "dưa" thành "dừa" làm chữ "dưa" nằm dưới hình quả dừa; đổi sang "cò" thành "cỏ". (3) Dòng "Từ có gạch chân là từ mới" nay chỉ hiện khi bài có từ mới.
+- Kiểm tra: test bấm thử sheets, learn, rhymes, edit, shelf, voices, family, games, reopen, whole và Ôn tập 1 (375, 1440) đều đạt; phiếu mẫu đạt ở 320, 375, 390, 768, 1024, 1440. Test nhỏ: 679 và 164 đạt. Kiểu và lint sạch. 47 bài đạt `library:validate`, đã vào database trên máy.
+- Chưa kiểm tra: iPad, điện thoại thật, Cloudflare. Các câu mới chưa có audio nên im lặng.
+
+## Ôn tập 2 đến 5 và audio của 5 bài ôn tập, lát 4 (2027-01-01 20:18)
+Người dùng nghiệm thu Ôn tập 1, yêu cầu làm Ôn tập 2 đến 5 và tạo audio cho chỉ dẫn, bài tập. Người dùng báo: chọn từ cuối thì không thấy đọc.
+
+| Bài | Câu | Đoạn đọc |
+|---|---|---|
+| Ôn tập 2 (Bài 11 đến 20) | 40 | Bà rót trà hoa cúc. Mẹ ngắm cây ớt đỏ. Chim hát cho thỏ nghe. |
+| Ôn tập 3 (Bài 21 đến 30) | 40 | Ong bay đến thăm ông. Gà trống gáy ò ó o. Bé xếp trứng vào rổ. |
+| Ôn tập 4 (Bài 31 đến 40) | 40 | Voi đứng trên quả bóng. Khỉ thả diều lên trời. Thỏ vẽ hoa ở tấm thiếp. |
+| Ôn tập 5 (Bài 41 đến 45) | 28 | Bé huýt sáo bên bờ sông. Xe buýt đón bà về quê. Anh chèo thuyền cầm bông hoa. |
+
+- Vẽ mới 9 hình (con ghẹ, củ nghệ, cái giỏ, con ngỗng, đôi giày, ghép hình, bé nghe nhạc, cái ghim, tòa nhà nghiêng) và 4 ảnh bìa.
+- **Từ cuối không đọc:** do thiếu file, code không sai. Ôn tập 1 thiếu 52 câu, gồm các mảnh cuối "về quê.", "ở đồi.", "bụi cây.".
+- **Audio:** 185 câu mới, 2.930 điểm, không câu nào lỗi, hết 7 phút. Không file nào vỡ tiếng; từ một tiếng kêu 0,22 đến 0,40 giây, từ kết thúc bằng c, ch, p, t 0,14 đến 0,24 giây, chỉ dẫn 3,9 và câu đọc 3,4 tiếng mỗi giây, như Bài 1.
+- Tên chữ gửi cho Vbee: gh "gờ kép", ngh "ngờ kép", k "ca". Ôn tập 1 chỉ thêm `speech` cho 4 chỉ dẫn điền chữ, chữ trên màn hình giữ nguyên.
+- **Lỗi tìm thấy khi chơi thử:** chữ "xoong" tràn ô ở 375 px, đổi sang "buýt" thành "huýt".
+- Kiểm tra: chơi 5 bài bằng file giọng thật, đúng tốc độ: 49 câu nối, xếp, đổi phần đều đọc hết từ hoặc câu cuối, không file nào hỏng, không còn dòng "chưa có đủ giọng đọc". Test bấm thử 5 bài ôn tập (375, 1440) và `sheets`: 21/21. Test nhỏ (voice, skill, art, forms, library, study, steps): 166/166. Lint, kiểu sạch. `library:validate` đạt 51 bài, đã vào database trên máy.
+- Chưa kiểm tra: phát âm đúng hay sai (cần người nghe), iPad, điện thoại thật, Cloudflare. Không chạy toàn bộ `npm run check`.
+
+## Bài kiểm tra cuối tập 2, lát 5 (2027-01-01 22:25)
+Người dùng nghiệm thu 5 bài ôn tập, yêu cầu tạo bài kiểm tra cuối. Thay nội dung Bài 46, giữ mã bài và huy hiệu.
+
+| Phần | Kiểm tra | Câu |
+|---|---|---|
+| 1 đến 4 | Bài 1-10, 11-20, 21-30, 31-40: nghe chọn từ 3, nối thành từ 4, điền chữ 3, đổi một phần 2 | 12 mỗi phần |
+| 5 | Bài 41-45: nghe chọn từ 3, nối thành từ 4, tìm vần 3 | 10 |
+| 6 | Cả tập: nối câu 3, xếp câu 3, hai đoạn đọc | 12 |
+
+- Đoạn 1: "Ếch cầm đèn ông sao. Chuột đội nón đi thuyền. Hoẵng đọc sách cho cừu." Đoạn 2: "Tàu đi ra biển. Bé vẽ tranh ở boong tàu. Đầu bếp nấu súp cho cả lớp."
+- Mỗi bài trong 45 bài có ít nhất 1 câu. Chỉ vẽ mới ảnh bìa (phiếu và cúp vàng); hình và cảnh dùng lại.
+- **Lỗi tìm thấy khi xem ảnh:** "dứa" thành "dừa" làm chữ "dưa" nằm dưới hình quả dừa và nút thứ ba rớt khỏi màn hình điện thoại; đổi sang "bàn" thành "bạn".
+- Kiểm tra: chơi từng phần ở 375, 768, 1440 px và chơi một mạch cả bài ở 1440: 19/19; sau khi sửa Phần 1 chơi lại phần đó ở 3 cỡ và cả bài: 4/4; màn sai hai lần và màn huy hiệu: 4/4 (spec riêng, giờ dài hơn, không nằm trong project). Ôn tập 1 đến 5: 10/10. `library:validate` đạt 51 bài, đã vào database trên máy. Test nhỏ art, library, skill, forms, study, steps đạt; lint và kiểu sạch.
+- **Người dùng chốt (23:10):** "Mình đi tiếp nhé." chỉ hiện chữ, không đọc; bỏ giới hạn 60 giây của test bấm thử cho bài ôn tập và bài kiểm tra. Sau khi sửa: test giọng đọc 29/29, test nhỏ (skill, library, forms, art, study, steps) 137/137, lint và kiểu sạch, test bấm thử của phiếu, 5 bài ôn tập và Bài 46 23/23 (Bài 46 mất khoảng 1,3 phút mỗi cỡ màn hình). Người dùng cho xóa file audio thừa của câu này: còn 2.381 bản đọc.
+- **Audio (22:40):** 37 câu mới, 488 điểm, không câu nào lỗi, không file nào vỡ tiếng, độ to và tốc độ như Bài 1. Chơi cả 6 phần bằng giọng thật, đúng tốc độ: 6/6, không còn dòng "chưa có đủ giọng đọc", từ và câu cuối đều đọc hết; đo thời gian phát thì hai đoạn đọc và hai lời báo sai phát trọn. Chạy trên bản sao ở thư mục tạm vì website của người dùng đang mở.
+- Chưa kiểm tra: phát âm đúng hay sai (cần người nghe), iPad, điện thoại thật, Cloudflare.

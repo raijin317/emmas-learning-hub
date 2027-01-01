@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { expect, test } from 'vitest';
 import { Activity, LessonSet, Program } from '#content';
 import { Art, Pen } from '#art';
+import { loadLibrary } from '../scripts/library/load.ts';
 import { sortWords } from '../scripts/lesson/words.ts';
 
 const SKILL = '.claude/skills/create-lesson', SPELLING = '.claude/skills/create-vi-pre-lesson';
@@ -37,6 +38,11 @@ test('the table of contents of the spelling book is the order in which the progr
     const lesson = rows.find(m => m[2]!.split(', ').includes(names!.split(', ')[0]!)); if (!lesson) continue; // the head of the table
     for (const name of names!.split(', ')) expect(sortWords(reading!.rhymes!, rows.find(m => m[2]!.split(', ').includes(name))![2]!.split(', '), words!.split(', ')), name).toMatch(new RegExp(`^  ${name} \\([1-9]`, 'm'));
   }
+});
+test('the lessons of the spelling book stand in the order of their numbers, and every review right after the lessons that it goes over', () => {
+  const book = loadLibrary().lessons.flatMap(l => (l.lesson?.setId === 'spelling-book-2' ? [l.lesson] : [])).sort((a, b) => a.order - b.order), plain = book.filter(l => !l.form);
+  expect(plain.map(l => Number(/^Bài (\d+):/.exec(l.title)?.[1]))).toEqual(plain.map((_, i) => i + 1)); expect(new Set(book.map(l => l.order)).size).toBe(book.length);
+  for (const l of book.filter(x => x.form === 'review')) { const before = plain.filter(x => x.order < l.order).map(x => x.id); expect(before.slice(-l.reviews!.length), l.id).toEqual(l.reviews); expect(before.length % 10 === 0 || before.length === 45, l.id).toBe(true); }
 });
 test('the tools that the drawing guide names are there', () => {
   const guide = read(`${SPELLING}/references/drawing.md`), pen = Object.keys(Pen), named = [...guide.matchAll(/const \{ ([^}]+) \} = Pen/g)].flatMap(m => m[1]!.split(', ')); expect(named.length).toBeGreaterThan(10);

@@ -10,6 +10,8 @@ import { album, STARS } from './trophies.ts';
 import { WORDS } from './words.ts';
 
 const ISLES = ['sky', 'orange', 'grape', 'grass', 'berry', 'sun'], DECOR = ['tree', 'flower', 'bush', 'daisy'];
+/* A review or a test stands between the lessons and has a picture instead of a number, so "Bài 11" stays number 11. */
+const FORMS = { review: 'pencil', test: 'cup' };
 /* A four-leaf clover fills up, one leaf for every quarter of the lesson. */
 const leavesOf = (n: number, all: number) => (n >= all ? 4 : Math.min(3, Math.ceil(n / all * 4)));
 /* Where the child looked last, kept while the page is open. */
@@ -58,6 +60,7 @@ export function Home({ me, data, onLogout }: { me: Me; data: HomeData; onLogout:
         <div className="map world" style={{ height: H }}>
           <Svg draw={road(pts, H, k => finished(list[k]!))} />
           {list.map((l, k) => {
+            const no = list.slice(0, k + 1).filter(x => !x.form).length;
             const n = finished(l) ? l.stops : data.open[l.id] ?? 0, { x, y } = pts[k]!, side = x >= 50 ? ['left', 'right'] as const : ['right', 'left'] as const, near = wide ? (x === 50 ? 9 : 22) : 1;
             const plant = (name: string, cls: string, top: number, where: 'left' | 'right', away: number) => <span className={`decor ${cls}`} aria-hidden="true" style={{ top, [where]: `${away}%` }}><Svg draw={picture(name)} /></span>;
             return (
@@ -65,7 +68,7 @@ export function Home({ me, data, onLogout }: { me: Me; data: HomeData; onLogout:
                 {plant(decor[k * 2 % decor.length]!, '', y - 60, side[0], near)}{plant(decor[(k * 2 + 1) % decor.length]!, 's', y + 84, side[1], x === 50 ? 13 : 3)}{plant(k % 2 ? 'daisy' : 'cloverpatch', 'xs', y + 120, side[0], wide ? 6 : 3)}
                 <div className={`isle ${k === nextI ? 'here' : ''}`} style={{ left: `${x}%`, top: y }}>
                   <button type="button" className={`land ${ISLES[k % ISLES.length]}`} aria-label={`${l.title}, ${t.status(n, l.stops)}`} onClick={() => go(`/student/lesson/${l.id}`)}>
-                    <Svg className="disc" draw={cover(l.cover)} /><b className="num">{k + 1}</b><Svg className="leafs" draw={Art.clover(50, leavesOf(n, l.stops))} />
+                    <Svg className="disc" draw={cover(l.cover)} /><b className="num">{l.form ? <Svg draw={picture(FORMS[l.form])} /> : no}</b><Svg className="leafs" draw={Art.clover(50, leavesOf(n, l.stops))} />
                   </button>
                   <span className="name">{l.title}</span>
                   {k === nextI && <em className="start">{t.here}</em>}

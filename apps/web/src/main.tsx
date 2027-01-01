@@ -9,6 +9,7 @@ import '@fontsource/nunito/800.css';
 import './styles/kid.css';
 import './styles/games.css';
 import './styles/rhymes.css';
+import './styles/sheets.css';
 import './styles/parent.css';
 import './styles/motion.css';
 import './styles/app.css';

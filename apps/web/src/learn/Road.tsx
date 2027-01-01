@@ -4,11 +4,12 @@ import type { Lesson } from '#content';
 import { Art, road } from '../art/index.js';
 import { Icon, Svg } from '../Svg.tsx';
 import { cover, Heading, MuteButton, picture, useWide } from './parts.tsx';
+import { SheetMap } from './Sheets.tsx';
 import { stepsOf } from './steps.ts';
 import { useSilent } from './voice.ts';
 import { LOOK, type Words } from './words.ts';
 
-interface Props {
+export interface RoadProps {
   t: Words; lang: string; tone: string; lesson: Lesson;
   /** Stops the child has finished. */ done: readonly string[];
   /** The stop that is open now; equal to the number of stops when everything is done. */ here: number;
@@ -16,7 +17,9 @@ interface Props {
   /** The stop the guide walks from, when one was just finished. */ from: number | null;
   onExit: () => void; onOpen: (i: number) => void; onRestart: () => void;
 }
-export function Road({ t, lang, tone, lesson, done, here, from, free, onExit, onOpen, onRestart }: Props) {
+/** A review or a test has worksheets instead of a road. */
+export const Road = (p: RoadProps) => (p.lesson.parts ? <SheetMap {...p} /> : <Path {...p} />);
+function Path({ t, lang, tone, lesson, done, here, from, free, onExit, onOpen, onRestart }: RoadProps) {
   const stops = lesson.stops, all = here === stops.length, at = Math.min(here, stops.length - 1), cols = useWide() ? 4 : 2;
   const rowH = cols === 4 ? 256 : 204, height = Math.ceil(stops.length / cols) * rowH + 10;
   const pts = stops.map((_, i) => { const r = Math.floor(i / cols), c = r % 2 ? cols - 1 - i % cols : i % cols; return { x: (c + .5) / cols * 100, y: r * rowH + 84 + (cols === 4 && c % 2 ? 34 : 0) }; });

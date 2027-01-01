@@ -16,6 +16,7 @@
   "skills": [
     { "id": "vi-rhyme", "label": { "vi": "Vần", "en": "Rhymes" } },
     { "id": "vi-word", "label": { "vi": "Đọc từ", "en": "Reading words" } },
+    { "id": "vi-spelling", "label": { "vi": "Chính tả", "en": "Spelling" } },
     { "id": "vi-sentence", "label": { "vi": "Đọc câu", "en": "Reading sentences" } },
     { "id": "vi-vocab", "label": { "vi": "Vốn từ", "en": "Vocabulary" } },
     { "id": "vi-detail", "label": { "vi": "Đọc hiểu chi tiết", "en": "Finding details" } },

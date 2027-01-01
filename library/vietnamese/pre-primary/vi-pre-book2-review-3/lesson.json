@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "id": "vi-pre-book2-review-3",
+  "subject": "vietnamese",
+  "program": "pre-primary",
+  "setId": "spelling-book-2",
+  "order": 33,
+  "status": "published",
+  "title": "Ôn tập 3: Bài 21 đến 30",
+  "description": "Ôn 28 vần của Bài 21 đến Bài 30 bằng 6 phiếu, chia làm 3 buổi: nghe và tìm từ, nối tiếng thành từ, điền chữ đầu (g hay gh, c hay k, ng hay ngh, d hay gi), đổi một phần của từ, nối và xếp câu, rồi tự đọc đoạn 3 câu. Mỗi ngày nên làm một buổi.",
+  "cover": "vi-pre-review-3",
+  "ages": [5, 6],
+  "objective": "Đọc được từ và câu có 28 vần của Bài 21 đến Bài 30; viết đúng chữ đầu g hay gh, c hay k, ng hay ngh, d hay gi; đọc được đoạn 3 câu ngắn và trả lời câu hỏi về đoạn đó.",
+  "curriculumRef": {"source": "Đánh vần - tập 2, ôn tập Bài 21 đến Bài 30, theo khung chương trình người dùng duyệt", "text": null, "verified": false},
+  "skillTags": ["vi-rhyme", "vi-word", "vi-spelling", "vi-sentence", "vi-detail"],
+  "durationMinutes": 21,
+  "form": "review",
+  "reviews": ["vi-pre-book2-21", "vi-pre-book2-22", "vi-pre-book2-23", "vi-pre-book2-24", "vi-pre-book2-25", "vi-pre-book2-26", "vi-pre-book2-27", "vi-pre-book2-28", "vi-pre-book2-29", "vi-pre-book2-30"],
+  "parts": [
+    {"title": "Từ", "minutes": 6, "stops": ["p1", "p2"]},
+    {"title": "Chữ", "minutes": 7, "stops": ["p3", "p4"]},
+    {"title": "Câu và bài đọc", "minutes": 8, "stops": ["p5", "p6"]}
+  ],
+  "stops": [
+    {
+      "id": "p1",
+      "kind": "sheet",
+      "title": "Nghe, tìm từ",
+      "icon": "ear",
+      "activities": [
+        {
+          "id": "hear",
+          "type": "listen-choose",
+          "instruction": {"text": "Con nghe rồi chọn cho đúng nhé."},
+          "items": [
+            {"id": "hear-1", "skill": "vi-rhyme", "prompt": {"text": "Con nghe thấy từ nào?", "speech": "kênh"}, "options": [{"id": "a", "text": "kênh"}, {"id": "b", "text": "kính"}, {"id": "c", "text": "canh"}], "answer": "a", "reveal": "canal", "hints": ["Con nghe lại nhé. Chỗ này có nhiều nước, thuyền bơi qua được.", "Từ này có vần ênh."], "praise": "Đúng rồi, con kênh!"},
+            {"id": "hear-2", "skill": "vi-rhyme", "prompt": {"text": "Con nghe thấy từ nào?", "speech": "tháp"}, "options": [{"id": "a", "text": "thấp"}, {"id": "b", "text": "thắp"}, {"id": "c", "text": "tháp"}], "answer": "c", "reveal": "pagoda", "hints": ["Con nghe lại nhé. Nơi này rất cao, có nhiều tầng mái.", "Từ này có vần ap."], "praise": "Đúng rồi, cái tháp!"}
+          ]
+        },
+        {
+          "id": "find",
+          "type": "choose",
+          "instruction": {"text": "Con đọc từng từ rồi chọn nhé."},
+          "items": [
+            {"id": "find-1", "skill": "vi-rhyme", "prompt": {"text": "Từ nào có vần êch?"}, "options": [{"id": "a", "text": "gạch"}, {"id": "b", "text": "ếch"}, {"id": "c", "text": "lịch"}], "answer": "b", "reveal": "frog", "hints": ["Vần êch có chữ ê đứng trước hai chữ ch. Con nhìn kỹ dấu mũ của chữ ê nhé.", "Con vật này màu xanh, nhảy rất xa."], "praise": "Đúng rồi, ếch có vần êch!"},
+            {"id": "find-2", "skill": "vi-rhyme", "prompt": {"text": "Từ nào có vần ung?"}, "options": [{"id": "a", "text": "trống"}, {"id": "b", "text": "trứng"}, {"id": "c", "text": "thùng"}], "answer": "c", "reveal": "barrel", "hints": ["Vần ung có chữ u đứng trước hai chữ ng. Con nhìn kỹ, chữ u không có râu nhé.", "Vật này to, dùng để đựng nước hoặc gạo."], "praise": "Đúng rồi, thùng có vần ung!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "kind": "sheet",
+      "title": "Nối thành từ",
+      "icon": "puzzle",
+      "activities": [
+        {
+          "id": "join-a",
+          "type": "columns",
+          "look": "words",
+          "instruction": {"text": "Con nối hai tiếng để thành một từ nhé."},
+          "hints": ["Con đọc liền hai tiếng, xem có thành từ không nhé."],
+          "items": [
+            {"id": "join-a-1", "skill": "vi-word", "a": "xích", "b": "đu", "images": ["swing"]},
+            {"id": "join-a-2", "skill": "vi-word", "a": "cá", "b": "mập", "images": ["shark"]},
+            {"id": "join-a-3", "skill": "vi-word", "a": "tia", "b": "chớp", "images": ["lightning"]},
+            {"id": "join-a-4", "skill": "vi-word", "a": "bắp", "b": "cải", "images": ["cabbage"]}
+          ]
+        },
+        {
+          "id": "join-b",
+          "type": "columns",
+          "look": "words",
+          "instruction": {"text": "Con nối hai tiếng để thành một từ nhé."},
+          "hints": ["Con đọc liền hai tiếng, xem có thành từ không nhé."],
+          "items": [
+            {"id": "join-b-1", "skill": "vi-word", "a": "máy", "b": "tính", "images": ["laptop"]},
+            {"id": "join-b-2", "skill": "vi-word", "a": "vầng", "b": "trăng", "images": ["fullmoon"]},
+            {"id": "join-b-3", "skill": "vi-word", "a": "túi", "b": "xách", "images": ["handbag"]},
+            {"id": "join-b-4", "skill": "vi-word", "a": "chích", "b": "chòe", "images": ["magpie"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "kind": "sheet",
+      "title": "Điền chữ",
+      "icon": "pencil",
+      "activities": [
+        {
+          "id": "fill-g",
+          "type": "fill-letters",
+          "instruction": {"text": "Con điền g hay gh nhé.", "speech": "Con điền gờ hay gờ kép nhé."},
+          "rule": "gh đứng trước i, e, ê.",
+          "letters": ["g", "gh"],
+          "items": [
+            {"id": "fill-g-1", "skill": "vi-spelling", "word": "gạch", "image": "bricks", "hints": ["Con xem chữ ngay sau ô trống nhé.", "gh đứng trước i, e, ê."]},
+            {"id": "fill-g-2", "skill": "vi-spelling", "word": "ghép", "image": "joinpuzzle", "hints": ["Con xem chữ ngay sau ô trống nhé.", "gh đứng trước i, e, ê."]},
+            {"id": "fill-g-3", "skill": "vi-spelling", "word": "gừng", "image": "ginger", "hints": ["Con xem chữ ngay sau ô trống nhé.", "gh đứng trước i, e, ê."]}
+          ]
+        },
+        {
+          "id": "fill-c",
+          "type": "fill-letters",
+          "instruction": {"text": "Con điền c hay k nhé.", "speech": "Con điền cờ hay ca nhé."},
+          "rule": "k đứng trước i, e, ê.",
+          "letters": ["c", "k"],
+          "items": [
+            {"id": "fill-c-1", "skill": "vi-spelling", "word": "kính", "image": "glasses", "hints": ["Con xem chữ ngay sau ô trống nhé.", "k đứng trước i, e, ê."]},
+            {"id": "fill-c-2", "skill": "vi-spelling", "word": "cọp", "image": "tiger", "hints": ["Con xem chữ ngay sau ô trống nhé.", "k đứng trước i, e, ê."]},
+            {"id": "fill-c-3", "skill": "vi-spelling", "word": "kẹp", "image": "hairclip", "hints": ["Con xem chữ ngay sau ô trống nhé.", "k đứng trước i, e, ê."]}
+          ]
+        },
+        {
+          "id": "fill-ng",
+          "type": "fill-letters",
+          "instruction": {"text": "Con điền ng hay ngh nhé.", "speech": "Con điền ngờ hay ngờ kép nhé."},
+          "rule": "ngh đứng trước i, e, ê.",
+          "letters": ["ng", "ngh"],
+          "items": [
+            {"id": "fill-ng-1", "skill": "vi-spelling", "word": "nghe", "image": "listenkid", "hints": ["Con xem chữ ngay sau ô trống nhé.", "ngh đứng trước i, e, ê."]},
+            {"id": "fill-ng-2", "skill": "vi-spelling", "word": "ngỗng", "image": "goose", "hints": ["Con xem chữ ngay sau ô trống nhé.", "ngh đứng trước i, e, ê."]},
+            {"id": "fill-ng-3", "skill": "vi-spelling", "word": "ngủ", "image": "batsleep", "hints": ["Con xem chữ ngay sau ô trống nhé.", "ngh đứng trước i, e, ê."]}
+          ]
+        },
+        {
+          "id": "fill-d",
+          "type": "fill-letters",
+          "instruction": {"text": "Con điền d hay gi nhé.", "speech": "Con điền dờ hay gi nhé."},
+          "letters": ["d", "gi"],
+          "items": [
+            {"id": "fill-d-1", "skill": "vi-spelling", "word": "dép", "image": "sandals", "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: dép."]},
+            {"id": "fill-d-2", "skill": "vi-spelling", "word": "giày", "image": "shoes", "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: giày."]},
+            {"id": "fill-d-3", "skill": "vi-spelling", "word": "dừa", "image": "coconut", "hints": ["Con chạm vào hình để nghe lại nhé.", "Con đọc thật chậm: dừa."]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "kind": "sheet",
+      "title": "Đổi một phần",
+      "icon": "abc",
+      "activities": [
+        {
+          "id": "onset",
+          "type": "swap-part",
+          "part": "onset",
+          "instruction": {"text": "Con đổi chữ đầu để thành từ mới nhé."},
+          "items": [
+            {"id": "swap-1", "skill": "vi-rhyme", "from": {"word": "bút", "image": "pen"}, "to": {"word": "hút", "image": "dadvacuum"}, "choices": ["hút", "sút"]}
+          ]
+        },
+        {
+          "id": "rhyme",
+          "type": "swap-part",
+          "part": "rhyme",
+          "instruction": {"text": "Con đổi vần để thành từ mới nhé."},
+          "items": [
+            {"id": "swap-2", "skill": "vi-rhyme", "from": {"word": "hộp", "image": "lidbox"}, "to": {"word": "họp", "image": "meeting"}, "choices": ["hẹp", "họp"]},
+            {"id": "swap-3", "skill": "vi-rhyme", "from": {"word": "bánh", "image": "cake"}, "to": {"word": "bếp", "image": "stove"}, "choices": ["bếp", "bắp"]}
+          ]
+        },
+        {
+          "id": "tone",
+          "type": "swap-part",
+          "part": "tone",
+          "instruction": {"text": "Con đổi dấu để thành từ mới nhé."},
+          "items": [
+            {"id": "swap-4", "skill": "vi-rhyme", "from": {"word": "võng", "image": "hammock"}, "to": {"word": "vòng", "image": "rings"}, "choices": ["vọng", "vòng"]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "kind": "sheet",
+      "title": "Nối câu, xếp câu",
+      "icon": "bubble",
+      "activities": [
+        {
+          "id": "half-a",
+          "type": "columns",
+          "look": "sentences",
+          "instruction": {"text": "Con nối hai phần để thành câu nhé."},
+          "hints": ["Con đọc liền hai phần, xem câu có đúng không nhé."],
+          "items": [
+            {"id": "half-a-1", "skill": "vi-sentence", "a": "Ông đánh", "b": "trống tùng tùng.", "images": ["grandpadrum"]},
+            {"id": "half-a-2", "skill": "vi-sentence", "a": "Mẹ cắm", "b": "hoa huệ vào lọ.", "images": ["mumtuberose"]},
+            {"id": "half-a-3", "skill": "vi-sentence", "a": "Bố bắc", "b": "thang hái dừa.", "images": ["dadladder"]}
+          ]
+        },
+        {
+          "id": "half-b",
+          "type": "columns",
+          "look": "sentences",
+          "instruction": {"text": "Con nối hai phần để thành câu nhé."},
+          "hints": ["Con đọc liền hai phần, xem câu có đúng không nhé."],
+          "items": [
+            {"id": "half-b-1", "skill": "vi-sentence", "a": "Gấu gõ", "b": "nhịp cho cún múa.", "images": ["beatbear"]},
+            {"id": "half-b-2", "skill": "vi-sentence", "a": "Bé giúp mẹ", "b": "rửa rau.", "images": ["helpwash"]},
+            {"id": "half-b-3", "skill": "vi-sentence", "a": "Bé vứt", "b": "rác vào sọt.", "images": ["litterkid"]}
+          ]
+        },
+        {
+          "id": "order",
+          "type": "order",
+          "instruction": {"text": "Con nhìn tranh rồi xếp các từ thành câu nhé."},
+          "items": [
+            {"id": "order-1", "skill": "vi-sentence", "pieces": ["Vịt mẹ", "dắt", "vịt", "con."], "images": ["duckwalk"], "hints": ["Từ đầu câu viết hoa. Từ cuối câu có dấu chấm.", "Câu bắt đầu bằng từ Vịt mẹ."], "praise": "Đúng rồi! Vịt mẹ dắt vịt con."},
+            {"id": "order-2", "skill": "vi-sentence", "pieces": ["Cún con", "ôm", "quả", "bóng."], "images": ["pupball"], "hints": ["Từ đầu câu viết hoa. Từ cuối câu có dấu chấm.", "Câu bắt đầu bằng từ Cún con."], "praise": "Đúng rồi! Cún con ôm quả bóng."},
+            {"id": "order-3", "skill": "vi-sentence", "pieces": ["Công", "xòe", "cánh", "múa."], "images": ["peacock"], "hints": ["Từ đầu câu viết hoa. Từ cuối câu có dấu chấm.", "Câu bắt đầu bằng từ Công."], "praise": "Đúng rồi! Công xòe cánh múa."}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "kind": "sheet",
+      "title": "Đọc hiểu",
+      "icon": "book",
+      "activities": [
+        {
+          "id": "story",
+          "type": "passage",
+          "instruction": {"text": "Con nhìn tranh rồi thử tự đọc nhé."},
+          "scene": "grandpafarm",
+          "praise": "Con đã đọc xong cả đoạn!",
+          "sentences": ["Ong bay đến thăm ông.", "Gà trống gáy ò ó o.", "Bé xếp trứng vào rổ."]
+        },
+        {
+          "id": "ask",
+          "type": "choose",
+          "instruction": {"text": "Con nhớ lại đoạn vừa đọc rồi chọn hình nhé."},
+          "items": [
+            {"id": "ask-1", "skill": "vi-detail", "prompt": {"text": "Ong bay đến thăm ai?"}, "options": [{"id": "a", "images": ["doctor"], "label": "Hình 1"}, {"id": "b", "images": ["grandpa"], "label": "Hình 2"}, {"id": "c", "images": ["chef"], "label": "Hình 3"}], "answer": "b", "quote": "Ong bay đến thăm ông.", "hints": ["Con đọc lại câu đầu tiên nhé."], "praise": "Đúng rồi, ong bay đến thăm ông!"},
+            {"id": "ask-2", "skill": "vi-detail", "prompt": {"text": "Con gì gáy ò ó o?"}, "options": [{"id": "a", "images": ["cock"], "label": "Hình 1"}, {"id": "b", "images": ["duck"], "label": "Hình 2"}, {"id": "c", "images": ["puppy"], "label": "Hình 3"}], "answer": "a", "quote": "Gà trống gáy ò ó o.", "hints": ["Con đọc lại câu thứ hai nhé."], "praise": "Đúng rồi, gà trống gáy ò ó o!"},
+            {"id": "ask-3", "skill": "vi-detail", "prompt": {"text": "Bé xếp gì vào rổ?"}, "options": [{"id": "a", "images": ["orange"], "label": "Hình 1"}, {"id": "b", "images": ["corn"], "label": "Hình 2"}, {"id": "c", "images": ["eggs"], "label": "Hình 3"}], "answer": "c", "quote": "Bé xếp trứng vào rổ.", "hints": ["Con đọc lại câu cuối cùng nhé."], "praise": "Đúng rồi, bé xếp trứng vào rổ!"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "kind": "finish",
+      "title": "Về đích",
+      "icon": "cup",
+      "activities": [
+        {
+          "id": "done",
+          "type": "finish",
+          "instruction": {"text": "Con đã về đích rồi!"},
+          "effort": "Làm xong cả 6 phiếu",
+          "badge": "Bạn của gà trống",
+          "cast": ["bee", "cock", "grandpa"]
+        }
+      ]
+    }
+  ]
+}

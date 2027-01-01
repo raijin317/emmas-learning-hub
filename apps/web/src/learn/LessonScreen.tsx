@@ -91,9 +91,10 @@ function Playing({ me, home, id, stopId, onRound, opened, sub, read, reopen }: P
   if (stopId && !isOpen) return null;
 
   const shared = { t, lang: sub.speechLanguage, tone: sub.color, lesson };
+  const open = (i: number, replace = false) => { setFrom(null); const to = stops[i]!.id; if (!finished && !done.includes(to)) change(r => (r.stop === to ? r : { ...r, stop: to, at: Date.now() })); go(`${map}/${to}`, replace); };
   if (!stop) return (
     <Road key={finished ? 'all' : round?.id ?? 'new'} {...shared} done={done} here={here} from={from} onExit={() => go('/student')}
-      onOpen={i => { setFrom(null); if (!finished && !done.includes(stops[i]!.id)) change(r => (r.stop === stops[i]!.id ? r : { ...r, stop: stops[i]!.id, at: Date.now() })); go(`${map}/${stops[i]!.id}`); }}
+      onOpen={i => open(i)}
       onRestart={() => { clock.current = { sitting: newSitting(), hours: {} }; setFrom(null); setFinished(false); now.current = null; change(r => r); }} />
   );
   const again = finished || done.includes(stop.id); // looking back at a stop changes nothing
@@ -106,7 +107,8 @@ function Playing({ me, home, id, stopId, onRound, opened, sub, read, reopen }: P
   };
   return (
     <Stop key={stop.id} {...shared} ui={sub.uiLanguage} index={index} onExit={() => go(map)}
-      onDone={() => { if (stop.kind === 'finish') { go('/student'); return; } if (!again) { change(r => pass(r, stop.id)); setFrom(index); } go(map, true); }}
+      onPass={() => { if (!again) change(r => pass(r, stop.id)); }}
+      onDone={next => { if (stop.kind === 'finish') { go('/student'); return; } if (!again) { change(r => pass(r, stop.id)); setFrom(index); } if (next) open(index + 1, true); else go(map, true); }}
       miss={item => { if (!again) change(r => miss(r, item)); }} solve={item => { if (!again) change(r => solve(r, item)); }} finish={finish} />
   );
 }

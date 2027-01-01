@@ -23,7 +23,7 @@ Audio chỉ dành cho **bài học, bài đọc, và hướng dẫn của từng
 |---|---|
 | Từ, cặp từ, câu, đoạn đọc | Lời chào, lời rủ ở trang môn học: "Mình đi tới "Bài 2: ua, ưa" nhé!" |
 | Vần ở phần Học vần | Tên môn, tên bài, tên chặng |
-| Hướng dẫn việc phải làm trong mục: "Con chạm vào chỗ sáng để nghe tên nhé." | Lời dẫn đường trên bản đồ: "Đường này có 8 chặng.", "Tiếp theo: Mưa ở hồ.", "Mình dừng lại luyện tập một chút nhé!", "Sắp về đích rồi!" |
+| Hướng dẫn việc phải làm trong mục: "Con chạm vào chỗ sáng để nghe tên nhé." | Lời dẫn đường trên bản đồ: "Đường này có 8 chặng.", "Tiếp theo: Mưa ở hồ.", "Mình dừng lại luyện tập một chút nhé!", "Sắp về đích rồi!", "Mình đi tiếp nhé." |
 | Câu hỏi và gợi ý của bài tập | Lời giới thiệu bài: "Hôm nay mình học vần ua và vần ưa." |
 | | Câu khen, câu cảm thán |
 
@@ -35,6 +35,7 @@ Audio chỉ dành cho **bài học, bài đọc, và hướng dẫn của từng
 - Câu nào cũng kết thúc bằng dấu câu. Mảnh cuối của bài xếp câu có dấu chấm ("tổ."), mảnh kéo vào giữa câu thì không có.
 - **Chỉ thẻ vần ở phần Học vần (`rhyme-cards`) được đánh vần**, website tự làm và đọc lại cả vần ở cuối: "i, ê, mờ, iêm". Mọi chỗ khác đọc nguyên từ, nguyên vần: "ở" đọc "ở", không đọc "ơ, hỏi, ở"; ô vần "ua" ở bài ghép tiếng đọc "ua". Không viết lời đánh vần trong bài.
 - Trong câu chỉ dẫn và gợi ý, viết vần và chữ cái bình thường: "Từ này có vần ac.", "Vần êch có chữ ê đứng trước hai chữ ch." Website tự đổi lời gửi cho Vbee thành "vần ác", "chữ cờ", "hai chữ cờ hờ", vì để nguyên thì Vbee đọc rời thành "a xê". Chữ trên màn hình không đổi. Muốn nói "hai chữ ch" thì viết đúng như vậy, đừng viết "chữ ch".
+- Tên chữ trong chỉ dẫn điền chữ, người dùng đã nghe và duyệt cùng 5 bài ôn tập: g "gờ", gh "gờ kép", ng "ngờ", ngh "ngờ kép", c "cờ", k "ca", d "dờ", gi "gi". Thêm `speech` viết tên chữ, chữ trên màn hình giữ nguyên: `{"text": "Con điền g hay gh nhé.", "speech": "Con điền gờ hay gờ kép nhé."}`.
 
 ## Dùng lại audio đã có
 Câu, từ, lời chỉ dẫn giống hệt câu đã có ở bất kỳ bài nào thì dùng chung một file, không đọc lại, không tốn điểm. Lệnh `voice:make` tự làm việc này. Người soạn bài giữ cho các câu giống hệt nhau:

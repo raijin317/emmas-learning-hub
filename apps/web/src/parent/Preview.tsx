@@ -27,7 +27,8 @@ export function Preview({ id, stopId, onExit }: { id: string; stopId: string | u
     <>
       <p className="preview-bar" lang="vi">Đang xem trước. Kết quả không được lưu.</p>
       {stop ? <Stop key={stop.id} {...shared} ui={sub.uiLanguage} index={index} onExit={() => go(map)} miss={nothing} solve={nothing} finish={() => ({ fresh: false, cup: null, next: album([]).next, fixed: 0 })}
-        onDone={() => { if (stop.kind === 'finish') { onExit(); return; } setDone([...new Set([...done, stop.id])]); setFrom(index); go(map, true); }} />
+        onPass={() => setDone([...new Set([...done, stop.id])])}
+        onDone={next => { if (stop.kind === 'finish') { onExit(); return; } setDone([...new Set([...done, stop.id])]); setFrom(next ? null : index); go(next ? `${map}/${stops[index + 1]!.id}` : map, true); }} />
         : <Road key={done.length} {...shared} free done={done} here={here} from={from} onExit={onExit} onOpen={i => { setFrom(null); go(`${map}/${stops[i]!.id}`); }} onRestart={() => { setFrom(null); setDone([]); }} />}
     </>
   );

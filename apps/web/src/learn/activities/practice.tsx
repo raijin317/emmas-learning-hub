@@ -10,9 +10,13 @@ import { usePlay, type GameOf, type Of } from './play.ts';
 const TONES = ['sky', 'orange', 'grape', 'grass'];
 type Asked = Of<'choose'> | Of<'listen-choose'>;
 export function Choose({ a, q }: { a: Asked; q: Asked['items'][number] }) {
-  const play = usePlay(), { t } = play, [tried, setTried] = useState<string[]>([]), [solved, setSolved] = useState(false), listening = a.type === 'listen-choose';
+  const play = usePlay(), { t } = play, [tried, setTried] = useState<string[]>([]), [solved, setSolved] = useState(false), [shown, setShown] = useState(false), listening = a.type === 'listen-choose';
   const tap = (id: string) => {
-    if (id !== q.answer) { play.hint(hintFor(q.hints, tried.length), q.quote); play.miss(q.id); setTried([...tried, id]); return; }
+    if (id !== q.answer) {
+      play.miss(q.id); setTried([...tried, id]);
+      if (play.over(tried.length + 1)) { setSolved(true); setShown(true); play.reveal(q.id); play.ready(); } else play.hint(hintFor(q.hints, tried.length), q.quote);
+      return;
+    }
     setSolved(true); play.solve(q.id); void play.praise(q.praise ?? a.praise ?? t.right); play.ready();
   };
   return (
@@ -25,8 +29,8 @@ export function Choose({ a, q }: { a: Asked; q: Asked['items'][number] }) {
         const right = solved && o.id === q.answer;
         return (
           <div key={o.id} className="opt-wrap">
-            <button type="button" className={`opt ${TONES[i]} ${right ? 'right' : ''} ${tried.includes(o.id) ? 'tried' : ''}`} disabled={solved || tried.includes(o.id)} aria-label={o.text ? undefined : o.label ?? undefined} onClick={() => tap(o.id)}>
-              {right && q.reveal && <Pics names={[q.reveal]} />}{o.images && <Pics names={o.images} />}{o.text && <span>{o.text}</span>}{right && <Svg className="mark" draw={Art.clover(46)} />}
+            <button type="button" className={`opt ${TONES[i]} ${right ? (shown ? 'right shown' : 'right') : ''} ${tried.includes(o.id) ? 'tried' : ''}`} disabled={solved || tried.includes(o.id)} aria-label={o.text ? undefined : o.label ?? undefined} onClick={() => tap(o.id)}>
+              {right && q.reveal && <Pics names={[q.reveal]} />}{o.images && <Pics names={o.images} />}{o.text && <span>{o.text}</span>}{right && !shown && <Svg className="mark" draw={Art.clover(46)} />}
             </button>
             {/* In a listening question this button would give the answer away. */}
             {!listening && o.text && hasWords(o.text) && <ListenButton label={`${t.listen}: ${o.text}`} onClick={() => void play.name({ text: o.text!, speech: o.speech })} />}
@@ -69,8 +73,8 @@ export function DragDrop({ a, q }: { a: Of<'drag-drop'>; q: Of<'drag-drop'>['ite
   );
 }
 
-/** The pieces a child has put down so far. Wrong ones go back to the tray, right ones stay. */
-export function useOrder(pieces: readonly string[], on: { put: (piece: string) => void; wrong: () => void; right: () => void }) {
+/** The pieces a child has put down so far. Wrong ones go back to the tray, right ones stay. wrong: answers 'show' when the right order has to be shown now. */
+export function useOrder(pieces: readonly string[], on: { put: (piece: string) => void; wrong: () => 'show' | undefined; right: () => void }) {
   const [tray] = useState(() => shuffle(pieces.map((_, i) => i), i => pieces[i]!)), [row, setRow] = useState<(number | null)[]>(() => pieces.map(() => null)), solved = row.every((r, i) => r !== null && pieces[r] === pieces[i]);
   return {
     row, solved, left: tray.filter(i => !row.includes(i)),
@@ -79,7 +83,7 @@ export function useOrder(pieces: readonly string[], on: { put: (piece: string) =
       const next = row.with(at, i); on.put(pieces[i]!);
       if (next.includes(null)) { setRow(next); return; }
       const kept = next.map((r, k) => (pieces[r!] === pieces[k] ? r : null)); setRow(kept);
-      if (kept.includes(null)) on.wrong(); else on.right();
+      if (!kept.includes(null)) on.right(); else if (on.wrong() === 'show') setRow(pieces.map((_, k) => k));
     },
     back(at: number) { if (!solved) setRow(row.with(at, null)); },
   };
@@ -87,7 +91,12 @@ export function useOrder(pieces: readonly string[], on: { put: (piece: string) =
 export function Order({ a, q }: { a: Of<'order'>; q: Of<'order'>['items'][number] }) {
   const play = usePlay(), { t } = play, tries = useRef(0);
   const { row, solved, left, put, back } = useOrder(q.pieces, {
-    put: piece => void play.name(piece), wrong() { play.miss(q.id); play.hint(hintFor(q.hints, tries.current++)); },
+    put: piece => void play.name(piece),
+    wrong() {
+      play.miss(q.id); tries.current++;
+      if (play.over(tries.current)) { play.reveal(q.id); play.ready(); return 'show'; }
+      play.hint(hintFor(q.hints, tries.current - 1)); return undefined;
+    },
     right() { play.solve(q.id); void play.praise(q.praise ?? a.praise ?? t.right); play.ready(); },
   });
   return (

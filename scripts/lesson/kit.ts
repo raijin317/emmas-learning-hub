@@ -30,11 +30,13 @@ export function kit(library: Library, subjectId: string, programId: string, coun
   } else add(`CHƯƠNG TRÌNH ${programId}: CHƯA CÓ`, `Tạo library/${subjectId}/${programId}/program.json trước, theo mẫu trong references/programs.md của skill create-lesson.`, `Chương trình đang có của môn này: ${programs.map(p => p.id).join(', ') || 'chưa có'}`);
 
   const mine = library.lessons.flatMap(l => (l.lesson?.subject === subjectId && l.lesson.program === programId ? [{ ...l, lesson: l.lesson }] : [])).sort((a, b) => a.lesson.order - b.lesson.order);
+  /* The place on the road is not the number in the title, because reviews stand between the lessons. */
+  const nameOf = ({ title, order }: { title: string; order: number }) => (/^(Bài|Ôn tập) \d+/.exec(title)?.[0] ?? `bài ${order}`).toLowerCase();
   add('BÀI ĐÃ CÓ trong chương trình này', ...(mine.length ? mine.map(l => `${l.lesson.order}. ${l.id}: ${l.lesson.title} (${l.lesson.skillTags.join(', ')})${l.issues.length ? ' [chưa đạt]' : ''}`) : ['chưa có bài nào']));
   const free = freeOrders(mine.map(l => l.lesson.order), count + 2); add('SỐ THỨ TỰ còn trống', free.join(', '));
-  if (program?.reading) add('TỪ BÉ ĐÃ HỌC, theo thứ tự bài', ...(mine.length ? mine.map(l => `sau bài ${l.lesson.order}: ${taught(l.lesson).join(', ')}`) : ['chưa có từ nào']));
+  if (program?.reading) add('TỪ BÉ ĐÃ HỌC, theo thứ tự bài', ...(mine.length ? mine.map(l => `sau ${nameOf(l.lesson)}: ${taught(l.lesson).join(', ')}`) : ['chưa có từ nào']));
   const rhymes = program?.reading?.rhymes, learnt = [...new Set(mine.flatMap(l => (l.issues.length ? [] : rhymesOf(l.lesson))))];
-  if (rhymes) add('HỌC VẦN', `biết sẵn: ${rhymes.known.join(', ')}`, `đã học: ${mine.filter(l => !l.issues.length && rhymesOf(l.lesson).length).map(l => `${rhymesOf(l.lesson).join(', ')} (bài ${l.lesson.order})`).join('; ') || 'chưa có vần nào'}`,
+  if (rhymes) add('HỌC VẦN', `biết sẵn: ${rhymes.known.join(', ')}`, `đã học: ${mine.filter(l => !l.issues.length && rhymesOf(l.lesson).length).map(l => `${rhymesOf(l.lesson).join(', ')} (${nameOf(l.lesson)})`).join('; ') || 'chưa có vần nào'}`,
     rhymes.order.length ? `học tiếp theo trình tự: ${rhymes.order.filter(r => !learnt.includes(r) && !rhymes.known.includes(r)).slice(0, 3 * (count + 1)).join(', ') || 'đã hết trình tự'}` : 'trình tự: chưa có. Người dùng sẽ đưa danh sách; ghi vào reading.rhymes.order trong program.json');
   add('MÃ BÀI đã dùng ở mọi môn', library.lessons.map(l => l.id).join(', ') || 'chưa có');
   add('BỘ BÀI đã có', ...(library.sets.length ? library.sets.map(s => `${s.id}: ${s.name} (${s.createdAt})`) : ['chưa có']));

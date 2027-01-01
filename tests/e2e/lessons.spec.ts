@@ -12,7 +12,7 @@ const library = loadLibrary(), { subjects, lessons } = library, lines = new Set(
 for (const { id, lesson, issues } of lessons) for (const [width, height] of [[375, 667], [1440, 900]] as const) {
   if (!lesson || issues.length) continue; // a draft; npm run library:validate says what is wrong with it
   test(`${id} can be played at ${width}px`, async ({ page }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(lesson.form ? 0 : 60_000); // a review or the test of a whole book takes as long as it takes; a step that hangs still fails on its own
     await page.setViewportSize({ width, height }); await pretendVoice(page, .2);
     /* The test server knows the sample lessons only, so this lesson is handed to the page directly. */
     await parentIn(page, HOMES[24]!.parent); const shelf = { ...await api(page, 'GET', '/parent/library'), subjects };

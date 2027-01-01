@@ -18,7 +18,7 @@ export function FinishLine({ a }: { a: Of<'finish'> }) {
   if (!won) return null;
   return (
     <div className="party"><Confetti n={16} /><div className="cast yay"><Pics names={a.cast} /></div>
-      <div className="stars3">{[t.walked, a.effort, won.fixed ? t.fixed(won.fixed) : t.perfect].map((reason, i) => <div key={i} style={{ animationDelay: `${i * .25}s` }}><Svg draw={picture('star')} /><p>{reason}</p></div>)}</div>
+      <div className="stars3">{[t.walked, a.effort, play.test ? t.paper.careful : won.fixed ? t.fixed(won.fixed) : t.perfect].map((reason, i) => <div key={i} style={{ animationDelay: `${i * .25}s` }}><Svg draw={picture('star')} /><p>{reason}</p></div>)}</div>
       <div className="badge"><Medal name={play.lesson.cover} /><div>{won.fresh ? t.newBadge : t.myBadge}<strong>{a.badge}</strong>{won.fresh && !won.cup && <small>{t.toCup(won.next.size - won.next.got.length, pageName(won.next, ui))}</small>}</div></div>
       {party && won.cup && <CupParty page={won.cup} ui={ui} lang={play.lang} onClose={() => setParty(false)} />}
     </div>

@@ -19,6 +19,7 @@ Mỗi chặng: `{ "id": "s1", "kind": "warm-up", "title": "Đếm cá", "icon": 
 | `comprehension` | choose, open-question |
 | `game` | game, mỗi chặng đúng một |
 | `finish` | finish |
+| `sheet`, phiếu của bài ôn tập và bài kiểm tra | choose, listen-choose, order, columns, fill-letters, swap-part, passage |
 
 Mọi mã (`id`) của chặng, hoạt động và câu hỏi không được trùng nhau trong một bài.
 
@@ -88,6 +89,25 @@ Ghép tiếng, chỉ cho chương trình có học vần. Bé nghe từ rồi ch
 Nói với bố mẹ, không chấm. Thường đứng cuối một chặng Luyện tập hoặc Hiểu bài. Nên có một gợi ý: hai gợi ý đẩy nút "Con nói xong rồi" xuống dưới màn điện thoại.
 ```json
 { "id": "tell", "type": "open-question", "instruction": { "text": "Con kể cho bố mẹ nghe: trời mưa con mang gì?" }, "suggestions": ["Con mang áo mưa."] }
+```
+
+## Phiếu ôn tập và kiểm tra
+
+Chỉ dùng trong chặng `sheet`, và hiện chỉ cho chương trình có học vần. Khung bài thêm ba mục: `form` là `"review"` (có gợi ý) hoặc `"test"` (không có `hints`, `quote`, `rule`); `reviews` là mã các bài được ôn; `parts` là các buổi, mỗi buổi `{ "title", "minutes", "stops" }` không quá thời gian tối đa của chương trình, cộng lại bằng `durationMinutes`. Bài gồm các phiếu rồi tới `finish`. Lệnh kiểm tra đòi mỗi bài được ôn có ít nhất 2 câu và mọi vần của các bài đó có mặt (bài kiểm tra: mỗi bài ít nhất 1 câu). Bài mẫu: `vi-pre-book2-review-1`.
+
+Không bao giờ cho bé thấy một từ viết sai. Bé chọn nhầm thì chữ không được ghi vào ô.
+
+Nối hai cột, 2–4 cặp. `look` là `words` (mỗi thẻ một tiếng) hoặc `sentences` (mỗi thẻ nửa câu, hai nửa ghép lại thành một câu có chữ hoa đầu câu và dấu chấm). Không cặp nào được nối chéo mà vẫn có nghĩa. Hình chỉ hiện ra khi bé nối nhầm lần thứ hai hoặc đã nối đúng.
+```json
+{ "id": "halves", "type": "columns", "look": "sentences", "instruction": { "text": "Con nối hai phần để thành câu nhé." }, "hints": ["Con đọc liền hai phần, xem câu có đúng không nhé."], "items": [{ "id": "halves-1", "skill": "vi-sentence", "a": "Mẹ nấu", "b": "cháo cho bé.", "images": ["porridge"] }, { "id": "halves-2", "skill": "vi-sentence", "a": "Bố sơn", "b": "cửa sổ.", "images": ["paintwindow"] }] }
+```
+Điền chữ đầu, 2–4 từ một trang, mỗi từ một tiếng và một hình. `letters` là 2–3 chữ, chữ nào cũng phải có từ dùng tới. `rule` là thẻ "Nhớ nhé", bỏ đi khi không có quy tắc. Hai chữ đọc giống nhau mà không có quy tắc (d và gi) thì chỉ hỏi từ bé đã học.
+```json
+{ "id": "fill", "type": "fill-letters", "instruction": { "text": "Con điền g hay gh nhé." }, "rule": "gh đứng trước i, e, ê.", "letters": ["g", "gh"], "items": [{ "id": "fill-1", "skill": "vi-spelling", "word": "gấu", "image": "bear", "hints": ["Con xem chữ ngay sau ô trống nhé."] }, { "id": "fill-2", "skill": "vi-spelling", "word": "ghế", "image": "chair", "hints": ["Con xem chữ ngay sau ô trống nhé."] }] }
+```
+Đổi một phần của từ. `part` là `onset` (chữ đầu), `rhyme` (vần) hoặc `tone` (dấu). `choices` là 2–3 từ có thật, trong đó có `to.word`, và từ nào cũng chỉ khác `from.word` ở đúng phần đó. Gợi ý có sẵn trong website.
+```json
+{ "id": "tone", "type": "swap-part", "part": "tone", "instruction": { "text": "Con đổi dấu để thành từ mới nhé." }, "items": [{ "id": "swap-1", "skill": "vi-rhyme", "from": { "word": "cò", "image": "stork" }, "to": { "word": "cỏ", "image": "tuft" }, "choices": ["có", "cỏ"] }] }
 ```
 
 ## Đọc
